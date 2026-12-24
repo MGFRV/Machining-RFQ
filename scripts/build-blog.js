@@ -35,6 +35,9 @@ const CATEGORY_LABELS = {
   quality: 'Quality & Inspection'
 };
 const REQUIRED_FIELDS = ['title', 'date', 'preview', 'category', 'slug'];
+const SITE_URL = 'https://precisionmachining.co';
+const SITE_NAME = 'Precision Machining Co.';
+const STATIC_PAGES = ['/', '/about/', '/blog/', '/privacy/', '/terms/'];
 const ROOT = path.resolve(__dirname, '..');
 const CONTENT_DIR = path.join(ROOT, 'content', 'articles');
 const BLOG_DIR = path.join(ROOT, 'blog');
@@ -112,6 +115,37 @@ function validateArticle(data, filePath, seenSlugs) {
   seenSlugs.add(data.slug);
 }
 
+function articleJsonLd(article) {
+  const url = `${SITE_URL}/blog/${article.slug}/`;
+  const data = {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: article.title,
+    description: article.description || article.preview,
+    datePublished: article.date,
+    dateModified: article.modified || article.date,
+    mainEntityOfPage: url,
+    author: { '@type': 'Organization', name: SITE_NAME, url: SITE_URL },
+    publisher: { '@type': 'Organization', name: SITE_NAME, url: SITE_URL }
+  };
+  // "<" is escaped so the JSON cannot close the script tag
+  return JSON.stringify(data).replace(/</g, '\\u003c');
+}
+
+function renderSitemap(articles) {
+  const latest = articles.length ? articles[0].date : undefined;
+  const urls = [
+    ...STATIC_PAGES.map((p) => ({ loc: `${SITE_URL}${p}`, lastmod: p === '/blog/' ? latest : undefined })),
+    ...articles.map((a) => ({ loc: `${SITE_URL}/blog/${a.slug}/`, lastmod: a.modified || a.date }))
+  ];
+  const body = urls.map((u) => `  <url><loc>${escapeHtml(u.loc)}</loc>${u.lastmod ? `<lastmod>${u.lastmod}</lastmod>` : ''}</url>`).join('\n');
+  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${body}\n</urlset>\n`;
+}
+
+function renderRobots() {
+  return `User-agent: *\nAllow: /\n\nSitemap: ${SITE_URL}/sitemap.xml\n`;
+}
+
 function renderArticlePage(article) {
   const replacements = {
     '{{TITLE}}': escapeHtml(article.title),
@@ -121,10 +155,12 @@ function renderArticlePage(article) {
     '{{H1}}': escapeHtml(article.h1 || article.title),
     '{{PREVIEW}}': escapeHtml(article.preview),
     '{{BREADCRUMB}}': escapeHtml(titleCase(article.slug)),
+    '{{CANONICAL}}': escapeHtml(`${SITE_URL}/blog/${article.slug}/`),
+    '{{JSONLD}}': articleJsonLd(article),
     '{{BODY}}': article.bodyHtml.trim() ? `\n${article.bodyHtml}\n` : '\n'
   };
   let html = ARTICLE_TEMPLATE;
-  for (const [key, value] of Object.entries(replacements)) html = html.replace(key, value);
+  for (const [key, value] of Object.entries(replacements)) html = html.replaceAll(key, () => value);
   return html;
 }
 
@@ -262,6 +298,9 @@ function main() {
   const listing = articles.map(({ slug, title, date, preview, icon, category }) => ({ slug, title, date, preview, icon, category }));
   fs.writeFileSync(path.join(BLOG_DIR, 'articles.json'), `${JSON.stringify(listing, null, 2)}\n`);
   fs.writeFileSync(path.join(BLOG_DIR, 'index.html'), renderBlogIndex(listing, categories));
+
+  fs.writeFileSync(path.join(ROOT, 'sitemap.xml'), renderSitemap(articles));
+  fs.writeFileSync(path.join(ROOT, 'robots.txt'), renderRobots());
 
   console.log(`Built ${articles.length} articles.`);
   for (const c of categories) console.log(` - ${c}: ${categoryCount[c]}`);

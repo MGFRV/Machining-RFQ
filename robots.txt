@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://precisionmachining.co/sitemap.xml

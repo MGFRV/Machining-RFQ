@@ -42,4 +42,4 @@ jobs:
         uses: stefanzweifel/git-auto-commit-action@v5
         with:
           commit_message: 'chore(blog): auto-publish generated pages from MDX'
-          file_pattern: 'blog/**'
+          file_pattern: 'blog/** sitemap.xml robots.txt'
