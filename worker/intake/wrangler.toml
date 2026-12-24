@@ -7,7 +7,7 @@ workers_dev = true
 [[d1_databases]]
 binding = "DB"
 database_name = "pm-intake"
-database_id = "REPLACE_WITH_D1_ID"
+database_id = "6b3ae501-03d8-4672-85d9-dd6e87f7081a"
 
 [vars]
 ALLOWED_ORIGINS = "https://precisionmachining.co,https://www.precisionmachining.co"
