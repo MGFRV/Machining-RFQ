@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex" />
+  <title>For machine shops | Precision Machining Co.</title>
+  <meta name="description" content="Tell us what your shop can make. Join the Precision Machining Co. network." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root { --c50:#F5F4F0; --c100:#ECEAE6; --c200:#D5D1CB; --c400:#9E978D; --c500:#857F77; --c600:#665F57; --c900:#1C1917; --white:#FFFFFF; --accent:#0A1930; --mono:'IBM Plex Mono', monospace; }
+    body { font-family: var(--mono); background: var(--c50); color: var(--c900); line-height: 1.7; }
+    .container { max-width: 860px; margin: 0 auto; padding: 0 48px; }
+    nav { position: fixed; inset: 0 0 auto 0; height: 64px; z-index: 10; background: rgba(245,244,240,.96); border-bottom: 1px solid var(--c200); }
+    .nav-inner { max-width: 1200px; margin: 0 auto; padding: 0 48px; height: 100%; display: flex; align-items: center; justify-content: space-between; }
+    .logo { font-size: .82rem; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--c900); text-decoration: none; }
+    .nav-back { font-size: .68rem; text-transform: uppercase; letter-spacing: .14em; color: var(--c600); text-decoration: none; }
+    .page { padding: 112px 0 88px; }
+    .label { font-size: .68rem; text-transform: uppercase; letter-spacing: .18em; color: var(--accent); border-bottom: 1px solid var(--accent); display: inline-flex; margin-bottom: 24px; }
+    h1 { font-size: clamp(1.9rem,3.6vw,3rem); font-weight: 300; margin-bottom: 28px; line-height: 1.2; }
+    .section { border-top: 1px solid var(--c200); padding: 36px 0; }
+    .section:first-of-type { margin-top: 16px; }
+    .kicker { color: var(--c500); text-transform: uppercase; letter-spacing: .14em; font-size: .65rem; margin-bottom: 10px; }
+    h2 { font-size: 1rem; margin-bottom: 14px; }
+    p { font-size: .84rem; color: var(--c600); margin-bottom: 12px; }
+    p:last-child { margin-bottom: 0; }
+    a.inline { color: var(--accent); text-decoration: none; }
+    footer { background: var(--c900); padding: 32px 0; }
+    .footer-bottom { max-width: 1200px; margin: 0 auto; padding: 0 48px; display: flex; justify-content: space-between; color: var(--c600); font-size: .65rem; letter-spacing: .06em; flex-wrap: wrap; gap: 8px; }
+    .footer-bottom a { color: var(--c600); text-decoration: none; }
+    @media (max-width: 960px) { .container,.nav-inner,.footer-bottom { padding: 0 28px; } }
+  
+    .container { max-width: 860px; }
+    fieldset { border: 1px solid var(--c200); padding: 20px 24px 8px; margin: 0 0 24px; background: var(--white); }
+    legend { padding: 0 8px; color: var(--c500); text-transform: uppercase; letter-spacing: .14em; font-size: .65rem; }
+    label.field { display: block; font-size: .72rem; color: var(--c600); margin-bottom: 16px; }
+    label.field > span.req::after, legend .req::after { content: " *"; color: var(--accent); }
+    input[type=text], input[type=email], input[type=tel], input[type=number], select, textarea { display: block; width: 100%; margin-top: 6px; padding: 10px 12px; font: inherit; font-size: .82rem; border: 1px solid var(--c200); background: var(--c50); color: var(--c900); }
+    input:focus, select:focus, textarea:focus { outline: 2px solid var(--accent); outline-offset: 0; }
+    .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0 20px; }
+    .checks { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-bottom: 16px; }
+    .checks label { font-size: .78rem; color: var(--c900); display: inline-flex; gap: 8px; align-items: center; cursor: pointer; }
+    .err { color: #9b1c1c; font-size: .7rem; margin-top: 4px; min-height: 0; }
+    .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+    button.submit { font: inherit; font-size: .72rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; background: var(--accent); color: var(--white); border: 1px solid var(--accent); padding: 14px 28px; cursor: pointer; }
+    button.submit[disabled] { opacity: .5; cursor: default; }
+    #form-status { margin-top: 16px; font-size: .8rem; }
+    #form-status.ok { color: #14532d; } #form-status.bad { color: #9b1c1c; }
+    @media (max-width: 640px) { .grid2 { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+<nav><div class="nav-inner"><a href="/" class="logo">Precision Machining Co.</a><a class="nav-back" href="/">← Back to Home</a></div></nav>
+<div class="page"><div class="container">
+  <div class="label">For shops</div>
+  <h1>Tell us what your shop can make.</h1>
+  <p>Two minutes. We use this to match your shop with buyers whose parts fit your equipment. Your company name and contact details are never shown publicly; buyers see only anonymised capabilities, and an introduction happens only for a specific job.</p>
+
+  <form id="shop-form" data-endpoint="https://pm-intake.REPLACE_ME.workers.dev/api/shop" novalidate>
+    <fieldset><legend>Company</legend>
+      <div class="grid2">
+        <label class="field"><span class="req">Company name</span><input type="text" name="company_name" maxlength="120" autocomplete="organization" required /><div class="err" data-err="company_name"></div></label>
+        <label class="field"><span class="req">Your name</span><input type="text" name="contact_name" maxlength="100" autocomplete="name" required /><div class="err" data-err="contact_name"></div></label>
+        <label class="field"><span class="req">Email</span><input type="email" name="email" maxlength="160" autocomplete="email" required /><div class="err" data-err="email"></div></label>
+        <label class="field"><span>Phone</span><input type="tel" name="phone" maxlength="40" autocomplete="tel" /><div class="err" data-err="phone"></div></label>
+        <label class="field"><span>Website</span><input type="text" name="website" maxlength="200" placeholder="yourshop.com" /><div class="err" data-err="website"></div></label>
+        <label class="field"><span class="req">State</span><select name="state" required><option value="">Select…</option><option>AL</option><option>AK</option><option>AZ</option><option>AR</option><option>CA</option><option>CO</option><option>CT</option><option>DE</option><option>DC</option><option>FL</option><option>GA</option><option>HI</option><option>ID</option><option>IL</option><option>IN</option><option>IA</option><option>KS</option><option>KY</option><option>LA</option><option>ME</option><option>MD</option><option>MA</option><option>MI</option><option>MN</option><option>MS</option><option>MO</option><option>MT</option><option>NE</option><option>NV</option><option>NH</option><option>NJ</option><option>NM</option><option>NY</option><option>NC</option><option>ND</option><option>OH</option><option>OK</option><option>OR</option><option>PA</option><option>RI</option><option>SC</option><option>SD</option><option>TN</option><option>TX</option><option>UT</option><option>VT</option><option>VA</option><option>WA</option><option>WV</option><option>WI</option><option>WY</option></select><div class="err" data-err="state"></div></label>
+        <label class="field"><span>City</span><input type="text" name="city" maxlength="80" autocomplete="address-level2" /></label>
+      </div>
+    </fieldset>
+
+    <fieldset><legend>Processes <span class="req"></span></legend><div class="checks" data-group="processes"><label><input type="checkbox" name="processes" value="milling_3ax" /> 3-axis milling</label><label><input type="checkbox" name="processes" value="milling_4ax" /> 4-axis milling</label><label><input type="checkbox" name="processes" value="milling_5ax" /> 5-axis milling</label><label><input type="checkbox" name="processes" value="turning" /> CNC turning</label><label><input type="checkbox" name="processes" value="mill_turn" /> Mill-turn</label><label><input type="checkbox" name="processes" value="swiss" /> Swiss screw machining</label><label><input type="checkbox" name="processes" value="wire_edm" /> Wire EDM</label><label><input type="checkbox" name="processes" value="sinker_edm" /> Sinker EDM</label><label><input type="checkbox" name="processes" value="grinding" /> Grinding</label><label><input type="checkbox" name="processes" value="other" /> Other</label></div><div class="err" data-err="processes"></div></fieldset>
+    <fieldset><legend>Materials you machine <span class="req"></span></legend><div class="checks" data-group="materials"><label><input type="checkbox" name="materials" value="aluminum" /> Aluminum</label><label><input type="checkbox" name="materials" value="stainless" /> Stainless steel</label><label><input type="checkbox" name="materials" value="carbon_alloy_steel" /> Carbon / alloy steel</label><label><input type="checkbox" name="materials" value="tool_steel" /> Tool steel</label><label><input type="checkbox" name="materials" value="titanium" /> Titanium</label><label><input type="checkbox" name="materials" value="brass_copper" /> Brass / copper</label><label><input type="checkbox" name="materials" value="nickel_alloys" /> Nickel alloys (Inconel etc.)</label><label><input type="checkbox" name="materials" value="plastics" /> Plastics (Delrin, PEEK, etc.)</label><label><input type="checkbox" name="materials" value="other" /> Other</label></div><div class="err" data-err="materials"></div></fieldset>
+
+    <fieldset><legend>Capability</legend>
+      <div class="grid2">
+        <label class="field"><span class="req">Best repeatable tolerance</span><select name="tolerance_best" required><option value="">Select…</option><option value="0.005">±0.005" (general)</option><option value="0.001">±0.001" (precision)</option><option value="0.0005">±0.0005" (high precision)</option><option value="0.0002">±0.0002" or tighter</option></select><div class="err" data-err="tolerance_best"></div></label>
+        <label class="field"><span>Largest part (inches, longest side)</span><input type="number" name="max_envelope_in" min="0.1" max="400" step="0.1" inputmode="decimal" /><div class="err" data-err="max_envelope_in"></div></label>
+        <label class="field"><span>Number of CNC machines</span><input type="number" name="machines_count" min="0" max="1000" step="1" inputmode="numeric" /><div class="err" data-err="machines_count"></div></label>
+      </div>
+      <div class="kicker" style="margin-top:8px">Order sizes you take <span class="req"></span></div><div class="checks" data-group="batches"><label><input type="checkbox" name="batches" value="prototype" /> Prototype (1-10)</label><label><input type="checkbox" name="batches" value="low_1_100" /> Low volume (1-100)</label><label><input type="checkbox" name="batches" value="mid_100_1000" /> Mid volume (100-1,000)</label><label><input type="checkbox" name="batches" value="high_1000_plus" /> High volume (1,000+)</label></div><div class="err" data-err="batches"></div>
+    </fieldset>
+
+    <fieldset><legend>Certifications</legend><div class="checks" data-group="certs"><label><input type="checkbox" name="certs" value="iso9001" /> ISO 9001</label><label><input type="checkbox" name="certs" value="as9100" /> AS9100</label><label><input type="checkbox" name="certs" value="itar_registered" /> ITAR registered</label><label><input type="checkbox" name="certs" value="nadcap" /> NADCAP</label><label><input type="checkbox" name="certs" value="iso13485" /> ISO 13485</label><label><input type="checkbox" name="certs" value="iatf16949" /> IATF 16949</label><label><input type="checkbox" name="certs" value="none" /> None</label></div><div class="err" data-err="certs"></div></fieldset>
+    <fieldset><legend>Secondary operations</legend><div class="checks" data-group="secondary"><label><input type="checkbox" name="secondary" value="anodizing" /> Anodizing</label><label><input type="checkbox" name="secondary" value="plating" /> Plating</label><label><input type="checkbox" name="secondary" value="heat_treat" /> Heat treat</label><label><input type="checkbox" name="secondary" value="passivation" /> Passivation</label><label><input type="checkbox" name="secondary" value="welding" /> Welding</label><label><input type="checkbox" name="secondary" value="assembly" /> Assembly</label><label><input type="checkbox" name="secondary" value="cmm_inspection" /> CMM inspection</label><label><input type="checkbox" name="secondary" value="painting_coating" /> Painting / coating</label><label><input type="checkbox" name="secondary" value="none" /> None</label></div><div class="err" data-err="secondary"></div></fieldset>
+
+    <fieldset><legend>Anything else</legend>
+      <label class="field"><span>What do you do best? Typical parts, industries, capacity (max 600 characters)</span><textarea name="note" rows="4" maxlength="600"></textarea></label>
+    </fieldset>
+
+    <div class="hp" aria-hidden="true"><label>Leave this empty<input type="text" name="hp" tabindex="-1" autocomplete="off" /></label></div>
+
+    <label class="field" style="display:flex;gap:10px;align-items:flex-start">
+      <input type="checkbox" name="consent" style="margin-top:4px" />
+      <span>I agree that Precision Machining Co. may list my shop's capabilities anonymously and contact me about matching jobs. See the <a class="inline" href="/privacy/">Privacy Policy</a>.</span>
+    </label>
+    <div class="err" data-err="consent"></div>
+
+    <button class="submit" type="submit">Submit shop profile</button>
+    <div id="form-status" role="status" aria-live="polite"></div>
+  </form>
+</div></div>
+<footer><div class="footer-bottom"><span>© <span class="copyright-year"></span> Advanced Tech Solutions LLC. All rights reserved.</span><span><a href="/privacy/">Privacy Policy</a> · <a href="/terms/">Terms of Service</a></span></div></footer>
+<script>
+document.querySelectorAll('.copyright-year').forEach(el => { el.textContent = new Date().getFullYear(); });
+(function () {
+  var form = document.getElementById('shop-form');
+  var status = document.getElementById('form-status');
+  var btn = form.querySelector('button.submit');
+  var GROUPS = ['processes', 'materials', 'batches', 'certs', 'secondary'];
+  function setStatus(msg, cls) { status.textContent = msg; status.className = cls || ''; }
+  function clearErrors() { form.querySelectorAll('[data-err]').forEach(function (e) { e.textContent = ''; }); }
+  function showErrors(errors) {
+    Object.keys(errors).forEach(function (k) {
+      var el = form.querySelector('[data-err="' + k + '"]');
+      if (el) el.textContent = errors[k];
+    });
+  }
+  form.addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    clearErrors();
+    var endpoint = form.getAttribute('data-endpoint');
+    if (endpoint.indexOf('REPLACE_ME') !== -1) { setStatus('This form is not active yet. Please email rfq@precisionmachining.co.', 'bad'); return; }
+    var fd = new FormData(form);
+    var payload = {};
+    ['company_name','contact_name','email','phone','website','state','city','tolerance_best','max_envelope_in','machines_count','note','hp'].forEach(function (k) { payload[k] = fd.get(k) || ''; });
+    GROUPS.forEach(function (g) { payload[g] = fd.getAll(g); });
+    payload.consent = form.elements.consent.checked;
+    btn.disabled = true; setStatus('Sending…');
+    fetch(endpoint, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(payload) })
+      .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return { status: r.status, body: j }; }); })
+      .then(function (res) {
+        if (res.body.ok) { form.reset(); setStatus('Thank you. Your profile is in review and we will contact you at the email you gave.', 'ok'); return; }
+        if (res.status === 422 && res.body.errors) { showErrors(res.body.errors); setStatus('Please fix the highlighted fields.', 'bad'); return; }
+        if (res.status === 429) { setStatus('Too many attempts. Please try again later or email rfq@precisionmachining.co.', 'bad'); return; }
+        setStatus('Something went wrong. Please email rfq@precisionmachining.co.', 'bad');
+      })
+      .catch(function () { setStatus('Network error. Please try again or email rfq@precisionmachining.co.', 'bad'); })
+      .then(function () { btn.disabled = false; });
+  });
+})();
+</script>
+</body>
+</html>
