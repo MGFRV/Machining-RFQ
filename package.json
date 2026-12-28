@@ -3,7 +3,8 @@
   "version": "1.0.0",
   "private": true,
   "scripts": {
-    "build": "node scripts/build-blog.js"
+    "build": "node scripts/build-blog.js && node scripts/build-tools.js",
+    "test": "node --test test/*.test.mjs"
   },
   "devDependencies": {
     "gray-matter": "^4.0.3",
