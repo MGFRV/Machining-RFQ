@@ -252,7 +252,7 @@ test('admin endpoints for rfqs/claims require the token', async () => {
 test('directory data: only whitelisted public fields, unique ids and slugs, no contacts, built pages exist', () => {
   const root = path.join(here, '..', '..', '..', 'directory');
   const shops = JSON.parse(readFileSync(path.join(root, 'data', 'shops.json'), 'utf8'));
-  const ALLOWED = ['id', 'slug', 'cc', 'country', 'name', 'city', 'founded', 'employees', 'processes', 'materials', 'certs', 'source'];
+  const ALLOWED = ['id', 'slug', 'cc', 'country', 'name', 'city', 'founded', 'employees', 'processes', 'materials', 'certs', 'industries', 'makers', 'source'];
   assert.ok(shops.length > 0);
   const ids = new Set(), slugs = new Set();
   for (const s of shops) {
