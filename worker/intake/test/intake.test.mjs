@@ -182,3 +182,68 @@ test('admin: auth required; list, csv (formula-safe) and status change', async (
   assert.equal(r.status, 404);
   assert.equal((await worker.fetch(admin('/api/admin/shops?status=bogus'), env(db))).status, 400);
 });
+
+// ---------- Directory: RFQ to a listed shop, claim / remove ----------
+const postTo = (p, body, { origin = ORIGIN, ip = '2.2.2.2' } = {}) => new Request(`https://w.example${p}`, {
+  method: 'POST', headers: { 'content-type': 'application/json', ...(origin ? { origin } : {}), 'cf-connecting-ip': ip }, body: JSON.stringify(body)
+});
+const goodRfq = () => ({
+  shop_id: 'no-ab12cd', shop_name: 'Almek Industri AS', name: 'Sam Buyer', email: 'Sam@Buyer.example', company: 'Buyer Inc', country: 'US',
+  description: '50 pcs 6061 housings, 3-axis, drawings available, tolerance +/-0.05 mm', material: 'aluminum', quantity: '11_100',
+  export_control: 'no', drawing_url: 'https://files.example/part.pdf', consent: true, hp: ''
+});
+const goodClaim = () => ({ shop_id: 'fi-0a1b2c3d', shop_name: 'Konepaja Oy', kind: 'remove', name: 'Owner', email: 'owner@shop.example', role: 'CEO', message: 'Please remove our listing.' });
+
+test('rfq: stored as new, contact data is not echoed, admin can list and change status', async () => {
+  const db = makeDb(); const e = env(db);
+  const r = await worker.fetch(postTo('/api/rfq', goodRfq()), e);
+  assert.equal(r.status, 200);
+  const body = await r.json();
+  assert.equal(body.ok, true); assert.equal(body.ref.length, 8);
+  const list = await (await worker.fetch(admin('/api/admin/rfqs?status=new'), e)).json();
+  assert.equal(list.count, 1);
+  assert.equal(list.rfqs[0].shop_id, 'no-ab12cd');
+  assert.equal(list.rfqs[0].email, 'sam@buyer.example');
+  assert.equal(list.rfqs[0].material, 'aluminum');
+  const st = await worker.fetch(admin(`/api/admin/rfqs/${list.rfqs[0].id}/status`, { method: 'POST', body: { status: 'forwarded' } }), e);
+  assert.equal(st.status, 200);
+  assert.equal((await (await worker.fetch(admin('/api/admin/rfqs?status=new'), e)).json()).count, 0);
+  const csv = await (await worker.fetch(admin('/api/admin/rfqs?format=csv'), e)).text();
+  assert.match(csv, /^id,shop_id,status/);
+});
+
+test('rfq: validation errors, bad shop id, missing consent', async () => {
+  const e = env(makeDb());
+  const r = await worker.fetch(postTo('/api/rfq', { ...goodRfq(), shop_id: 'x', email: 'bad', description: 'short', material: 'gold', quantity: '5', export_control: '', consent: false, drawing_url: 'javascript:alert(1)' }), e);
+  assert.equal(r.status, 422);
+  const { errors } = await r.json();
+  for (const k of ['shop_id', 'email', 'description', 'material', 'quantity', 'export_control', 'consent', 'drawing_url']) assert.ok(errors[k], `missing ${k}`);
+});
+
+test('rfq/claim: origin allow-list, honeypot stores nothing, rate limit shared with other forms', async () => {
+  const db = makeDb(); const e = env(db);
+  assert.equal((await worker.fetch(postTo('/api/rfq', goodRfq(), { origin: 'https://evil.example' }), e)).status, 403);
+  const hp = await worker.fetch(postTo('/api/claim', { ...goodClaim(), hp: 'bot' }), e);
+  assert.equal((await hp.json()).ok, true);
+  assert.equal(db.raw.prepare('SELECT COUNT(*) n FROM claims').get().n, 0);
+  for (let i = 0; i < 5; i++) await worker.fetch(postTo('/api/rfq', goodRfq(), { ip: '9.9.9.9' }), e);
+  assert.equal((await worker.fetch(postTo('/api/claim', goodClaim(), { ip: '9.9.9.9' }), e)).status, 429);
+});
+
+test('claim: remove request stored open, correct needs a message, admin closes it', async () => {
+  const e = env(makeDb());
+  assert.equal((await worker.fetch(postTo('/api/claim', goodClaim()), e)).status, 200);
+  const bad = await worker.fetch(postTo('/api/claim', { ...goodClaim(), kind: 'correct', message: '' }), e);
+  assert.equal(bad.status, 422);
+  assert.ok((await bad.json()).errors.message);
+  const list = await (await worker.fetch(admin('/api/admin/claims?status=open'), e)).json();
+  assert.equal(list.count, 1); assert.equal(list.claims[0].kind, 'remove'); assert.equal(list.claims[0].shop_id, 'fi-0a1b2c3d');
+  await worker.fetch(admin(`/api/admin/claims/${list.claims[0].id}/status`, { method: 'POST', body: { status: 'done' } }), e);
+  assert.equal((await (await worker.fetch(admin('/api/admin/claims?status=open'), e)).json()).count, 0);
+});
+
+test('admin endpoints for rfqs/claims require the token', async () => {
+  const e = env(makeDb());
+  assert.equal((await worker.fetch(admin('/api/admin/rfqs', { token: null }), e)).status, 401);
+  assert.equal((await worker.fetch(admin('/api/admin/claims', { token: 'wrong' }), e)).status, 401);
+});
