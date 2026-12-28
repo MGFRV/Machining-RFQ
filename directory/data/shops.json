@@ -1,5 +1,37 @@
 [
  {
+  "id": "at-e9dc9fb4",
+  "slug": "cnc-gluck-e9dc9f",
+  "cc": "AT",
+  "country": "Austria",
+  "name": "CNC Glück",
+  "city": "Wolfern",
+  "founded": null,
+  "employees": "",
+  "processes": [
+   "cnc_machining",
+   "cnc_milling",
+   "grinding"
+  ],
+  "materials": [
+   "brass",
+   "steel"
+  ],
+  "certs": [],
+  "industries": [
+   "energy"
+  ],
+  "makers": [
+   "Emco",
+   "Fanuc",
+   "Hardinge",
+   "Hurco",
+   "Mitutoyo",
+   "Zeiss"
+  ],
+  "source": "OpenStreetMap contributors (ODbL)"
+ },
+ {
   "id": "fi-731648ad",
   "slug": "ab-keymet-oy-731648",
   "cc": "FI",
@@ -15,6 +47,7 @@
    "welding"
   ],
   "materials": [
+   "aluminium",
    "stainless",
    "steel",
    "titanium"
@@ -23,6 +56,14 @@
    "iso14001",
    "iso45001",
    "iso9001"
+  ],
+  "industries": [
+   "aerospace",
+   "medical",
+   "robotics"
+  ],
+  "makers": [
+   "Haas"
   ],
   "source": "Finnish Patent and Registration Office (CC BY 4.0)"
  },
@@ -50,6 +91,12 @@
    "titanium"
   ],
   "certs": [],
+  "industries": [
+   "marine"
+  ],
+  "makers": [
+   "Haas"
+  ],
   "source": "Finnish Patent and Registration Office (CC BY 4.0)"
  },
  {
@@ -62,56 +109,156 @@
   "founded": 1965,
   "employees": "",
   "processes": [
-   "cnc_machining"
+   "cnc_machining",
+   "cnc_milling",
+   "cnc_turning"
   ],
-  "materials": [],
+  "materials": [
+   "brass",
+   "inconel"
+  ],
   "certs": [
    "iso9001"
+  ],
+  "industries": [],
+  "makers": [
+   "DMG Mori",
+   "Fanuc",
+   "Hyundai Wia"
   ],
   "source": "Finnish Patent and Registration Office (CC BY 4.0)"
  },
  {
-  "id": "fi-d9d97ca3",
-  "slug": "berryglade-oy-d9d97c",
+  "id": "fi-a434bca6",
+  "slug": "billetti-oy-a434bc",
   "cc": "FI",
   "country": "Finland",
-  "name": "Berryglade Oy",
-  "city": "Nurmes",
-  "founded": 2015,
+  "name": "Billetti Oy",
+  "city": "Mikkeli",
+  "founded": 2017,
+  "employees": "",
+  "processes": [
+   "cnc_machining"
+  ],
+  "materials": [],
+  "certs": [
+   "en1090",
+   "iso14001",
+   "iso3834",
+   "iso9001"
+  ],
+  "industries": [
+   "defence",
+   "food"
+  ],
+  "makers": [],
+  "source": "Finnish Patent and Registration Office (CC BY 4.0)"
+ },
+ {
+  "id": "fi-5fe1ed8f",
+  "slug": "cn-center-oy-5fe1ed",
+  "cc": "FI",
+  "country": "Finland",
+  "name": "CN Center Oy",
+  "city": "Esbo",
+  "founded": 1989,
+  "employees": "",
+  "processes": [
+   "5axis",
+   "cnc_machining",
+   "cnc_turning"
+  ],
+  "materials": [
+   "brass"
+  ],
+  "certs": [],
+  "industries": [],
+  "makers": [
+   "Mazak"
+  ],
+  "source": "Finnish Patent and Registration Office (CC BY 4.0)"
+ },
+ {
+  "id": "fi-f6e4797d",
+  "slug": "componenta-manufacturing-oy-f6e479",
+  "cc": "FI",
+  "country": "Finland",
+  "name": "Componenta Manufacturing Oy",
+  "city": "Jyväskylä",
+  "founded": 2012,
+  "employees": "",
+  "processes": [
+   "cnc_machining",
+   "cnc_milling",
+   "cnc_turning"
+  ],
+  "materials": [],
+  "certs": [
+   "en1090",
+   "iso3834"
+  ],
+  "industries": [
+   "defence",
+   "marine"
+  ],
+  "makers": [],
+  "source": "Finnish Patent and Registration Office (CC BY 4.0)"
+ },
+ {
+  "id": "fi-d46de17e",
+  "slug": "heatmasters-oy-d46de1",
+  "cc": "FI",
+  "country": "Finland",
+  "name": "Heatmasters Oy",
+  "city": "Hollola",
+  "founded": 2010,
   "employees": "",
   "processes": [
    "cmm_inspection",
-   "cnc_machining",
-   "cnc_turning",
-   "prototyping",
-   "swiss",
+   "grinding",
    "welding"
   ],
-  "materials": [],
-  "certs": [
-   "iso14001",
-   "iso9001"
+  "materials": [
+   "steel"
   ],
-  "source": "Finnish Patent and Registration Office (CC BY 4.0)"
- },
- {
-  "id": "fi-192a4303",
-  "slug": "bjornsteel-oy-192a43",
-  "cc": "FI",
-  "country": "Finland",
-  "name": "Björnsteel Oy",
-  "city": "Horo",
-  "founded": 1982,
-  "employees": "",
-  "processes": [
-   "cnc_machining"
-  ],
-  "materials": [],
   "certs": [
-   "iso14001",
    "iso45001",
    "iso9001"
   ],
+  "industries": [
+   "aerospace",
+   "defence",
+   "energy",
+   "marine",
+   "medical"
+  ],
+  "makers": [],
+  "source": "Finnish Patent and Registration Office (CC BY 4.0)"
+ },
+ {
+  "id": "fi-7cafb931",
+  "slug": "ht-laser-oy-7cafb9",
+  "cc": "FI",
+  "country": "Finland",
+  "name": "HT Laser Oy",
+  "city": "Keuruu",
+  "founded": 1991,
+  "employees": "",
+  "processes": [
+   "5axis",
+   "cnc_machining",
+   "cnc_turning"
+  ],
+  "materials": [
+   "brass",
+   "inconel"
+  ],
+  "certs": [],
+  "industries": [
+   "defence",
+   "energy"
+  ],
+  "makers": [],
   "source": "Finnish Patent and Registration Office (CC BY 4.0)"
  },
  {
@@ -134,6 +281,13 @@
   "certs": [
    "iso9001"
   ],
+  "industries": [
+   "defence",
+   "energy",
+   "medical",
+   "robotics"
+  ],
+  "makers": [],
   "source": "Finnish Patent and Registration Office (CC BY 4.0)"
  },
  {
@@ -146,12 +300,45 @@
   "founded": 2005,
   "employees": "",
   "processes": [
-   "cnc_machining"
+   "cnc_machining",
+   "cnc_milling"
   ],
   "materials": [
    "steel"
   ],
   "certs": [],
+  "industries": [
+   "food"
+  ],
+  "makers": [],
+  "source": "Finnish Patent and Registration Office (CC BY 4.0)"
+ },
+ {
+  "id": "fi-1f92cae1",
+  "slug": "jv-nortech-metal-oy-1f92ca",
+  "cc": "FI",
+  "country": "Finland",
+  "name": "JV Nortech Metal Oy",
+  "city": "Isokyrö",
+  "founded": 1996,
+  "employees": "",
+  "processes": [
+   "5axis",
+   "cnc_machining",
+   "cnc_milling",
+   "cnc_turning"
+  ],
+  "materials": [
+   "brass"
+  ],
+  "certs": [],
+  "industries": [],
+  "makers": [
+   "Doosan",
+   "Haas",
+   "Hyundai Wia",
+   "Mazak"
+  ],
   "source": "Finnish Patent and Registration Office (CC BY 4.0)"
  },
  {
@@ -175,23 +362,38 @@
    "iso13485",
    "iso9001"
   ],
+  "industries": [
+   "defence",
+   "medical",
+   "semiconductor"
+  ],
+  "makers": [],
   "source": "Finnish Patent and Registration Office (CC BY 4.0)"
  },
  {
-  "id": "fi-9d563bef",
-  "slug": "metallipalvelu-koskinen-oy-9d563b",
+  "id": "fi-6f0f8ca0",
+  "slug": "mitumill-oy-6f0f8c",
   "cc": "FI",
   "country": "Finland",
-  "name": "Metallipalvelu Koskinen Oy",
-  "city": "Sastamala",
-  "founded": 2012,
+  "name": "Mitumill Oy",
+  "city": "Nivala",
+  "founded": 2019,
   "employees": "",
   "processes": [
-   "cnc_machining"
+   "5axis",
+   "cnc_machining",
+   "cnc_milling",
+   "cnc_turning"
   ],
   "materials": [],
-  "certs": [
-   "iso9001"
+  "certs": [],
+  "industries": [
+   "energy"
+  ],
+  "makers": [
+   "DMG Mori",
+   "Haas",
+   "Index"
   ],
   "source": "Finnish Patent and Registration Office (CC BY 4.0)"
  },
@@ -215,26 +417,12 @@
    "steel"
   ],
   "certs": [],
-  "source": "Finnish Patent and Registration Office (CC BY 4.0)"
- },
- {
-  "id": "fi-489d10c8",
-  "slug": "pohjolan-yhtyneet-metallintuojat-oy-489d10",
-  "cc": "FI",
-  "country": "Finland",
-  "name": "Pohjolan Yhtyneet Metallintuojat Oy",
-  "city": "Vanda",
-  "founded": 1994,
-  "employees": "",
-  "processes": [
-   "cnc_machining",
-   "cnc_turning"
+  "industries": [
+   "automotive"
   ],
-  "materials": [
-   "brass",
-   "inconel"
+  "makers": [
+   "DMG Mori"
   ],
-  "certs": [],
   "source": "Finnish Patent and Registration Office (CC BY 4.0)"
  },
  {
@@ -249,30 +437,40 @@
   "processes": [
    "cnc_machining"
   ],
-  "materials": [],
+  "materials": [
+   "plastics"
+  ],
   "certs": [
    "iso14001",
    "iso9001"
   ],
+  "industries": [],
+  "makers": [
+   "DMG Mori"
+  ],
   "source": "Finnish Patent and Registration Office (CC BY 4.0)"
  },
  {
-  "id": "fi-120e6d0d",
-  "slug": "protohouse-finland-oy-120e6d",
+  "id": "fi-3ef0b1ea",
+  "slug": "simetek-works-oy-3ef0b1",
   "cc": "FI",
   "country": "Finland",
-  "name": "Protohouse Finland Oy",
-  "city": "Salo",
-  "founded": 2015,
+  "name": "Simetek Works Oy",
+  "city": "Siilinjärvi",
+  "founded": 2011,
   "employees": "",
   "processes": [
-   "5axis",
    "cnc_machining"
   ],
-  "materials": [
-   "aluminium"
+  "materials": [],
+  "certs": [
+   "iso3834"
   ],
-  "certs": [],
+  "industries": [
+   "energy",
+   "mining"
+  ],
+  "makers": [],
   "source": "Finnish Patent and Registration Office (CC BY 4.0)"
  },
  {
@@ -293,6 +491,10 @@
   "certs": [
    "iso9001"
   ],
+  "industries": [],
+  "makers": [
+   "Hyundai Wia"
+  ],
   "source": "Finnish Patent and Registration Office (CC BY 4.0)"
  },
  {
@@ -310,7 +512,12 @@
   ],
   "materials": [],
   "certs": [
+   "iso3834",
    "iso9001"
+  ],
+  "industries": [],
+  "makers": [
+   "Mazak"
   ],
   "source": "Finnish Patent and Registration Office (CC BY 4.0)"
  },
@@ -329,26 +536,39 @@
   "materials": [
    "steel"
   ],
-  "certs": [],
+  "certs": [
+   "en1090"
+  ],
+  "industries": [],
+  "makers": [],
   "source": "Finnish Patent and Registration Office (CC BY 4.0)"
  },
  {
-  "id": "fi-bb050aa8",
-  "slug": "terastyo-nikula-oy-bb050a",
+  "id": "fi-d3e69b14",
+  "slug": "timaco-oy-d3e69b",
   "cc": "FI",
   "country": "Finland",
-  "name": "Terästyö-Nikula Oy",
-  "city": "Pulkkila",
-  "founded": 1990,
+  "name": "Timaco Oy",
+  "city": "Iisalmi",
+  "founded": 1996,
   "employees": "",
   "processes": [
    "cnc_machining",
+   "cnc_milling",
    "cnc_turning"
   ],
   "materials": [
-   "steel"
+   "plastics"
   ],
   "certs": [],
+  "industries": [],
+  "makers": [
+   "DMG Mori",
+   "Doosan",
+   "Mazak",
+   "Okuma",
+   "Renishaw"
+  ],
   "source": "Finnish Patent and Registration Office (CC BY 4.0)"
  },
  {
@@ -361,51 +581,86 @@
   "founded": 1991,
   "employees": "",
   "processes": [
-   "cnc_machining"
+   "cnc_machining",
+   "cnc_milling"
   ],
   "materials": [
    "steel"
   ],
   "certs": [],
+  "industries": [
+   "food"
+  ],
+  "makers": [],
   "source": "Finnish Patent and Registration Office (CC BY 4.0)"
  },
  {
-  "id": "fi-5b1ad7af",
-  "slug": "vantaan-koneistus-oy-5b1ad7",
-  "cc": "FI",
-  "country": "Finland",
-  "name": "Vantaan Koneistus Oy",
-  "city": "Vanda",
-  "founded": 2026,
+  "id": "de-96c4e242",
+  "slug": "bimatec-soraluce-machining-technology-gmbh-96c4e2",
+  "cc": "DE",
+  "country": "Germany",
+  "name": "Bimatec Soraluce Machining Technology GmbH",
+  "city": "Limburg A. D. Lahn",
+  "founded": null,
   "employees": "",
   "processes": [
-   "5axis",
-   "cnc_machining"
+   "cmm_inspection",
+   "cnc_machining",
+   "cnc_milling",
+   "cnc_turning"
   ],
   "materials": [
-   "brass"
+   "plastics",
+   "steel"
   ],
-  "certs": [],
-  "source": "Finnish Patent and Registration Office (CC BY 4.0)"
+  "certs": [
+   "iso45001"
+  ],
+  "industries": [
+   "aerospace",
+   "energy",
+   "marine",
+   "rail"
+  ],
+  "makers": [
+   "Trumpf"
+  ],
+  "source": "OpenStreetMap contributors (ODbL)"
  },
  {
-  "id": "fi-28c356eb",
-  "slug": "vilkkis-weldings-oy-28c356",
-  "cc": "FI",
-  "country": "Finland",
-  "name": "Vilkkis Weldings Oy",
-  "city": "Jyväskylä",
-  "founded": 2019,
+  "id": "de-926fd8bb",
+  "slug": "cnc-technik-gerdes-gmbh-926fd8",
+  "cc": "DE",
+  "country": "Germany",
+  "name": "CNC Technik Gerdes GmbH",
+  "city": "Haren (Ems)",
+  "founded": null,
   "employees": "",
   "processes": [
+   "cnc_machining",
+   "cnc_milling",
    "cnc_turning",
+   "prototyping",
+   "sheet_metal",
    "welding"
   ],
   "materials": [
-   "brass"
+   "aluminium",
+   "stainless",
+   "steel"
   ],
-  "certs": [],
-  "source": "Finnish Patent and Registration Office (CC BY 4.0)"
+  "certs": [
+   "iso3834",
+   "iso9001"
+  ],
+  "industries": [
+   "defence",
+   "energy"
+  ],
+  "makers": [
+   "Trumpf"
+  ],
+  "source": "OpenStreetMap contributors (ODbL)"
  },
  {
   "id": "de-22d3d4a4",
@@ -424,10 +679,43 @@
   ],
   "materials": [
    "aluminium",
-   "steel"
+   "inconel",
+   "steel",
+   "titanium"
   ],
   "certs": [
    "iso9001"
+  ],
+  "industries": [],
+  "makers": [
+   "DMG Mori",
+   "Grob"
+  ],
+  "source": "OpenStreetMap contributors (ODbL)"
+ },
+ {
+  "id": "de-b8a7ab8d",
+  "slug": "dreherei-ruff-b8a7ab",
+  "cc": "DE",
+  "country": "Germany",
+  "name": "Dreherei Ruff",
+  "city": "Regensburg",
+  "founded": null,
+  "employees": "",
+  "processes": [
+   "cnc_machining",
+   "cnc_milling",
+   "cnc_turning"
+  ],
+  "materials": [
+   "steel"
+  ],
+  "certs": [],
+  "industries": [
+   "automotive"
+  ],
+  "makers": [
+   "Grob"
   ],
   "source": "OpenStreetMap contributors (ODbL)"
  },
@@ -442,14 +730,24 @@
   "employees": "",
   "processes": [
    "cnc_machining",
+   "cnc_milling",
+   "grinding",
    "sheet_metal",
    "welding"
   ],
   "materials": [
+   "aluminium",
+   "brass",
+   "stainless",
    "steel"
   ],
   "certs": [
+   "iso3834",
    "iso9001"
+  ],
+  "industries": [],
+  "makers": [
+   "Mikron"
   ],
   "source": "OpenStreetMap contributors (ODbL)"
  },
@@ -472,7 +770,15 @@
    "steel"
   ],
   "certs": [
+   "iso3834",
    "iso9001"
+  ],
+  "industries": [
+   "energy",
+   "semiconductor"
+  ],
+  "makers": [
+   "Grob"
   ],
   "source": "OpenStreetMap contributors (ODbL)"
  },
@@ -502,6 +808,77 @@
   "certs": [
    "iso9001"
   ],
+  "industries": [],
+  "makers": [
+   "Haas",
+   "Kellenberger"
+  ],
+  "source": "OpenStreetMap contributors (ODbL)"
+ },
+ {
+  "id": "de-82d19bd0",
+  "slug": "metec-cnc-prazisionsteile-82d19b",
+  "cc": "DE",
+  "country": "Germany",
+  "name": "METEC CNC Präzisionsteile",
+  "city": "Eschenburg",
+  "founded": null,
+  "employees": "",
+  "processes": [
+   "cnc_machining",
+   "cnc_milling",
+   "cnc_turning",
+   "grinding",
+   "prototyping"
+  ],
+  "materials": [
+   "aluminium",
+   "steel",
+   "titanium"
+  ],
+  "certs": [],
+  "industries": [
+   "aerospace",
+   "automotive",
+   "energy",
+   "food",
+   "medical"
+  ],
+  "makers": [
+   "DMG Mori",
+   "Haas",
+   "Hexagon"
+  ],
+  "source": "OpenStreetMap contributors (ODbL)"
+ },
+ {
+  "id": "de-ec7acd54",
+  "slug": "metz-metallzerspanungswerkzeuge-ec7acd",
+  "cc": "DE",
+  "country": "Germany",
+  "name": "Metz Metallzerspanungswerkzeuge",
+  "city": "Zell Am Harmersbach",
+  "founded": null,
+  "employees": "",
+  "processes": [
+   "5axis",
+   "cnc_machining",
+   "cnc_milling",
+   "grinding"
+  ],
+  "materials": [],
+  "certs": [
+   "iso9001"
+  ],
+  "industries": [
+   "aerospace",
+   "automotive",
+   "energy",
+   "medical"
+  ],
+  "makers": [
+   "Fanuc"
+  ],
   "source": "OpenStreetMap contributors (ODbL)"
  },
  {
@@ -526,26 +903,99 @@
   "certs": [
    "iso9001"
   ],
+  "industries": [
+   "aerospace",
+   "energy",
+   "marine",
+   "rail"
+  ],
+  "makers": [
+   "DMG Mori",
+   "Hermle",
+   "Okuma",
+   "Wenzel"
+  ],
   "source": "OpenStreetMap contributors (ODbL)"
  },
  {
-  "id": "nl-d64b3223",
-  "slug": "hwi-machining-d64b32",
-  "cc": "NL",
-  "country": "Netherlands",
-  "name": "HWI Machining",
-  "city": "Alphen Aan Den Rijn",
+  "id": "de-e0d3692a",
+  "slug": "pki-zerspanungstechnik-gmbh-e0d369",
+  "cc": "DE",
+  "country": "Germany",
+  "name": "PKI Zerspanungstechnik GmbH",
+  "city": "Mannheim",
   "founded": null,
   "employees": "",
   "processes": [
    "cnc_machining",
    "prototyping"
   ],
-  "materials": [
-   "aluminium"
-  ],
+  "materials": [],
   "certs": [
    "iso9001"
+  ],
+  "industries": [
+   "medical"
+  ],
+  "makers": [
+   "DMG Mori"
+  ],
+  "source": "OpenStreetMap contributors (ODbL)"
+ },
+ {
+  "id": "de-877055fe",
+  "slug": "raditek-cnc-technik-877055",
+  "cc": "DE",
+  "country": "Germany",
+  "name": "Raditek CNC-Technik",
+  "city": "Markdorf",
+  "founded": null,
+  "employees": "",
+  "processes": [
+   "cnc_machining",
+   "cnc_milling",
+   "cnc_turning",
+   "edm"
+  ],
+  "materials": [
+   "brass"
+  ],
+  "certs": [],
+  "industries": [
+   "automotive",
+   "medical"
+  ],
+  "makers": [
+   "Hermle",
+   "Hyundai Wia"
+  ],
+  "source": "OpenStreetMap contributors (ODbL)"
+ },
+ {
+  "id": "de-6b0ea855",
+  "slug": "wagner-maschinen-und-apparatebau-6b0ea8",
+  "cc": "DE",
+  "country": "Germany",
+  "name": "Wagner Maschinen- und Apparatebau",
+  "city": "Görlitz",
+  "founded": null,
+  "employees": "",
+  "processes": [
+   "cnc_machining",
+   "cnc_milling",
+   "cnc_turning",
+   "grinding",
+   "welding"
+  ],
+  "materials": [
+   "steel"
+  ],
+  "certs": [
+   "iso3834"
+  ],
+  "industries": [],
+  "makers": [
+   "Hermle"
   ],
   "source": "OpenStreetMap contributors (ODbL)"
  },
@@ -563,25 +1013,17 @@
    "cnc_machining",
    "welding"
   ],
-  "materials": [],
-  "certs": [],
-  "source": "Brønnøysund Register Centre (NLOD 2.0)"
- },
- {
-  "id": "no-ad49842d",
-  "slug": "asbjrn-krogstad-as-ad4984",
-  "cc": "NO",
-  "country": "Norway",
-  "name": "ASBJØRN KROGSTAD AS",
-  "city": "Lundamo",
-  "founded": 2016,
-  "employees": "10-49",
-  "processes": [
-   "cnc_machining",
-   "welding"
+  "materials": [
+   "steel"
   ],
-  "materials": [],
   "certs": [],
+  "industries": [
+   "energy"
+  ],
+  "makers": [
+   "Mitutoyo",
+   "Renishaw"
+  ],
   "source": "Brønnøysund Register Centre (NLOD 2.0)"
  },
  {
@@ -594,12 +1036,26 @@
   "founded": 1991,
   "employees": "50-249",
   "processes": [
+   "5axis",
    "cnc_machining",
+   "cnc_milling",
    "cnc_turning",
+   "grinding",
+   "prototyping",
    "welding"
   ],
-  "materials": [],
+  "materials": [
+   "aluminium",
+   "stainless",
+   "steel"
+  ],
   "certs": [],
+  "industries": [
+   "medical"
+  ],
+  "makers": [
+   "Okuma"
+  ],
   "source": "Brønnøysund Register Centre (NLOD 2.0)"
  },
  {
@@ -621,24 +1077,12 @@
   ],
   "materials": [],
   "certs": [],
-  "source": "Brønnøysund Register Centre (NLOD 2.0)"
- },
- {
-  "id": "no-4c562ca0",
-  "slug": "finn-brynildsrud-snner-as-4c562c",
-  "cc": "NO",
-  "country": "Norway",
-  "name": "FINN BRYNILDSRUD & SØNNER AS",
-  "city": "Moss",
-  "founded": 1980,
-  "employees": "",
-  "processes": [
-   "grinding"
+  "industries": [
+   "defence",
+   "energy",
+   "marine"
   ],
-  "materials": [
-   "brass"
-  ],
-  "certs": [],
+  "makers": [],
   "source": "Brønnøysund Register Centre (NLOD 2.0)"
  },
  {
@@ -652,6 +1096,7 @@
   "employees": "10-49",
   "processes": [
    "cnc_machining",
+   "cnc_turning",
    "prototyping",
    "welding"
   ],
@@ -663,27 +1108,8 @@
   "certs": [
    "iso9001"
   ],
-  "source": "Brønnøysund Register Centre (NLOD 2.0)"
- },
- {
-  "id": "no-da7a0b5e",
-  "slug": "fredrikstad-metallindustri-as-da7a0b",
-  "cc": "NO",
-  "country": "Norway",
-  "name": "FREDRIKSTAD METALLINDUSTRI AS",
-  "city": "Gressvik",
-  "founded": 1995,
-  "employees": "",
-  "processes": [
-   "cnc_turning"
-  ],
-  "materials": [
-   "aluminium",
-   "brass",
-   "plastics",
-   "steel"
-  ],
-  "certs": [],
+  "industries": [],
+  "makers": [],
   "source": "Brønnøysund Register Centre (NLOD 2.0)"
  },
  {
@@ -705,6 +1131,12 @@
    "stainless"
   ],
   "certs": [],
+  "industries": [],
+  "makers": [
+   "DMG Mori",
+   "Kellenberger",
+   "Okuma"
+  ],
   "source": "Brønnøysund Register Centre (NLOD 2.0)"
  },
  {
@@ -726,6 +1158,15 @@
   "materials": [],
   "certs": [
    "iso9001"
+  ],
+  "industries": [
+   "defence"
+  ],
+  "makers": [
+   "DMG Mori",
+   "Doosan",
+   "Mazak",
+   "Okuma"
   ],
   "source": "Brønnøysund Register Centre (NLOD 2.0)"
  },
@@ -755,6 +1196,13 @@
   "certs": [
    "iso9001"
   ],
+  "industries": [
+   "energy",
+   "marine"
+  ],
+  "makers": [
+   "DMG Mori"
+  ],
   "source": "Brønnøysund Register Centre (NLOD 2.0)"
  },
  {
@@ -779,7 +1227,13 @@
    "steel",
    "titanium"
   ],
-  "certs": [],
+  "certs": [
+   "iso3834"
+  ],
+  "industries": [],
+  "makers": [
+   "Mazak"
+  ],
   "source": "Brønnøysund Register Centre (NLOD 2.0)"
  },
  {
@@ -806,6 +1260,39 @@
    "iso14001",
    "iso9001"
   ],
+  "industries": [
+   "energy"
+  ],
+  "makers": [
+   "Okuma",
+   "Spinner"
+  ],
+  "source": "Brønnøysund Register Centre (NLOD 2.0)"
+ },
+ {
+  "id": "no-2277a0fe",
+  "slug": "jbm-products-as-2277a0",
+  "cc": "NO",
+  "country": "Norway",
+  "name": "JBM PRODUCTS AS",
+  "city": "Klepp Stasjon",
+  "founded": 2007,
+  "employees": "10-49",
+  "processes": [
+   "grinding",
+   "prototyping",
+   "sheet_metal",
+   "welding"
+  ],
+  "materials": [
+   "aluminium",
+   "steel"
+  ],
+  "certs": [
+   "iso9001"
+  ],
+  "industries": [],
+  "makers": [],
   "source": "Brønnøysund Register Centre (NLOD 2.0)"
  },
  {
@@ -826,7 +1313,13 @@
    "aluminium",
    "steel"
   ],
-  "certs": [],
+  "certs": [
+   "en1090"
+  ],
+  "industries": [
+   "rail"
+  ],
+  "makers": [],
   "source": "Brønnøysund Register Centre (NLOD 2.0)"
  },
  {
@@ -850,6 +1343,8 @@
    "steel"
   ],
   "certs": [],
+  "industries": [],
+  "makers": [],
   "source": "Brønnøysund Register Centre (NLOD 2.0)"
  },
  {
@@ -871,7 +1366,13 @@
    "stainless",
    "steel"
   ],
-  "certs": [],
+  "certs": [
+   "en1090"
+  ],
+  "industries": [
+   "energy"
+  ],
+  "makers": [],
   "source": "Brønnøysund Register Centre (NLOD 2.0)"
  },
  {
@@ -884,12 +1385,20 @@
   "founded": 2007,
   "employees": "10-49",
   "processes": [
+   "5axis",
+   "cmm_inspection",
    "cnc_machining",
    "cnc_turning",
    "welding"
   ],
   "materials": [],
   "certs": [],
+  "industries": [
+   "marine"
+  ],
+  "makers": [
+   "Wenzel"
+  ],
   "source": "Brønnøysund Register Centre (NLOD 2.0)"
  },
  {
@@ -912,6 +1421,11 @@
    "steel"
   ],
   "certs": [],
+  "industries": [
+   "energy",
+   "marine"
+  ],
+  "makers": [],
   "source": "Brønnøysund Register Centre (NLOD 2.0)"
  },
  {
@@ -931,6 +1445,10 @@
    "steel"
   ],
   "certs": [],
+  "industries": [
+   "defence"
+  ],
+  "makers": [],
   "source": "Brønnøysund Register Centre (NLOD 2.0)"
  },
  {
@@ -943,15 +1461,52 @@
   "founded": 2008,
   "employees": "250+",
   "processes": [
+   "cmm_inspection",
    "cnc_machining"
   ],
   "materials": [
    "aluminium",
-   "stainless"
+   "stainless",
+   "steel"
   ],
   "certs": [
    "iso9001"
   ],
+  "industries": [
+   "defence",
+   "energy",
+   "mining",
+   "robotics"
+  ],
+  "makers": [],
+  "source": "Brønnøysund Register Centre (NLOD 2.0)"
+ },
+ {
+  "id": "no-89988147",
+  "slug": "nli-grenland-as-899881",
+  "cc": "NO",
+  "country": "Norway",
+  "name": "NLI GRENLAND AS",
+  "city": "Larvik",
+  "founded": 2000,
+  "employees": "50-249",
+  "processes": [
+   "cnc_machining",
+   "welding"
+  ],
+  "materials": [
+   "stainless",
+   "steel",
+   "titanium"
+  ],
+  "certs": [
+   "en1090",
+   "iso3834"
+  ],
+  "industries": [
+   "energy"
+  ],
+  "makers": [],
   "source": "Brønnøysund Register Centre (NLOD 2.0)"
  },
  {
@@ -974,6 +1529,14 @@
   "certs": [
    "iso9001"
   ],
+  "industries": [
+   "energy"
+  ],
+  "makers": [
+   "Makino",
+   "Mazak",
+   "Okuma"
+  ],
   "source": "Brønnøysund Register Centre (NLOD 2.0)"
  },
  {
@@ -995,59 +1558,34 @@
    "steel"
   ],
   "certs": [],
-  "source": "Brønnøysund Register Centre (NLOD 2.0)"
- },
- {
-  "id": "no-1a342059",
-  "slug": "norsk-vannskjring-as-1a3420",
-  "cc": "NO",
-  "country": "Norway",
-  "name": "NORSK VANNSKJÆRING AS",
-  "city": "Sande I Vestfold",
-  "founded": 2002,
-  "employees": "1-9",
-  "processes": [
-   "5axis",
-   "cnc_machining",
-   "grinding",
-   "welding"
+  "industries": [
+   "energy"
   ],
-  "materials": [],
-  "certs": [],
+  "makers": [],
   "source": "Brønnøysund Register Centre (NLOD 2.0)"
  },
  {
-  "id": "no-5ea7f067",
-  "slug": "oddaprodukt-as-5ea7f0",
+  "id": "no-81a4b0e6",
+  "slug": "nos-service-as-81a4b0",
   "cc": "NO",
   "country": "Norway",
-  "name": "ODDAPRODUKT AS",
-  "city": "Odda",
-  "founded": 1975,
+  "name": "NOS SERVICE AS",
+  "city": "Sandnes",
+  "founded": 2015,
   "employees": "10-49",
   "processes": [
-   "cnc_milling",
-   "cnc_turning",
-   "welding"
+   "cmm_inspection",
+   "cnc_machining",
+   "prototyping"
   ],
   "materials": [],
   "certs": [],
-  "source": "Brønnøysund Register Centre (NLOD 2.0)"
- },
- {
-  "id": "no-4a0601a5",
-  "slug": "oslo-mekaniske-industri-as-4a0601",
-  "cc": "NO",
-  "country": "Norway",
-  "name": "OSLO MEKANISKE INDUSTRI AS",
-  "city": "Oslo",
-  "founded": 2021,
-  "employees": "1-9",
-  "processes": [
-   "cnc_machining"
+  "industries": [
+   "energy",
+   "marine",
+   "rail"
   ],
-  "materials": [],
-  "certs": [],
+  "makers": [],
   "source": "Brønnøysund Register Centre (NLOD 2.0)"
  },
  {
@@ -1066,10 +1604,19 @@
    "welding"
   ],
   "materials": [
+   "inconel",
+   "stainless",
    "steel"
   ],
   "certs": [
    "iso9001"
+  ],
+  "industries": [
+   "energy"
+  ],
+  "makers": [
+   "Doosan",
+   "Okuma"
   ],
   "source": "Brønnøysund Register Centre (NLOD 2.0)"
  },
@@ -1093,6 +1640,8 @@
   "certs": [
    "iso9001"
   ],
+  "industries": [],
+  "makers": [],
   "source": "Brønnøysund Register Centre (NLOD 2.0)"
  },
  {
@@ -1112,6 +1661,8 @@
    "steel"
   ],
   "certs": [],
+  "industries": [],
+  "makers": [],
   "source": "Brønnøysund Register Centre (NLOD 2.0)"
  },
  {
@@ -1134,6 +1685,10 @@
    "steel"
   ],
   "certs": [],
+  "industries": [
+   "marine"
+  ],
+  "makers": [],
   "source": "Brønnøysund Register Centre (NLOD 2.0)"
  },
  {
@@ -1153,22 +1708,8 @@
   "certs": [
    "iso9001"
   ],
-  "source": "Brønnøysund Register Centre (NLOD 2.0)"
- },
- {
-  "id": "no-9d3a06e0",
-  "slug": "slipehuset-as-9d3a06",
-  "cc": "NO",
-  "country": "Norway",
-  "name": "SLIPEHUSET AS",
-  "city": "Steinkjer",
-  "founded": 2012,
-  "employees": "1-9",
-  "processes": [
-   "grinding"
-  ],
-  "materials": [],
-  "certs": [],
+  "industries": [],
+  "makers": [],
   "source": "Brønnøysund Register Centre (NLOD 2.0)"
  },
  {
@@ -1189,6 +1730,8 @@
    "iso14001",
    "iso9001"
   ],
+  "industries": [],
+  "makers": [],
   "source": "Brønnøysund Register Centre (NLOD 2.0)"
  },
  {
@@ -1202,12 +1745,23 @@
   "employees": "10-49",
   "processes": [
    "cnc_machining",
+   "cnc_milling",
+   "cnc_turning",
+   "grinding",
    "welding"
   ],
   "materials": [
-   "aluminium"
+   "aluminium",
+   "inconel",
+   "stainless"
   ],
   "certs": [],
+  "industries": [
+   "energy"
+  ],
+  "makers": [
+   "Okuma"
+  ],
   "source": "Brønnøysund Register Centre (NLOD 2.0)"
  },
  {
@@ -1231,24 +1785,13 @@
   ],
   "certs": [
    "iso14001",
+   "iso3834",
    "iso9001"
   ],
-  "source": "Brønnøysund Register Centre (NLOD 2.0)"
- },
- {
-  "id": "no-57e70213",
-  "slug": "strysse-mek-as-57e702",
-  "cc": "NO",
-  "country": "Norway",
-  "name": "STRYSSE MEK AS",
-  "city": "Veggli",
-  "founded": 2013,
-  "employees": "1-9",
-  "processes": [
-   "cnc_machining"
+  "industries": [
+   "energy"
   ],
-  "materials": [],
-  "certs": [],
+  "makers": [],
   "source": "Brønnøysund Register Centre (NLOD 2.0)"
  },
  {
@@ -1262,11 +1805,24 @@
   "employees": "10-49",
   "processes": [
    "cnc_machining",
+   "cnc_turning",
+   "grinding",
    "welding"
   ],
-  "materials": [],
+  "materials": [
+   "aluminium",
+   "brass",
+   "stainless",
+   "steel",
+   "titanium"
+  ],
   "certs": [
+   "iso3834",
    "iso9001"
+  ],
+  "industries": [],
+  "makers": [
+   "Mazak"
   ],
   "source": "Brønnøysund Register Centre (NLOD 2.0)"
  },
@@ -1285,6 +1841,10 @@
   ],
   "materials": [],
   "certs": [],
+  "industries": [
+   "energy"
+  ],
+  "makers": [],
   "source": "Brønnøysund Register Centre (NLOD 2.0)"
  },
  {
@@ -1306,7 +1866,11 @@
    "stainless",
    "steel"
   ],
-  "certs": [],
+  "certs": [
+   "en1090"
+  ],
+  "industries": [],
+  "makers": [],
   "source": "Brønnøysund Register Centre (NLOD 2.0)"
  },
  {
@@ -1319,11 +1883,27 @@
   "founded": 2000,
   "employees": "10-49",
   "processes": [
+   "5axis",
+   "cmm_inspection",
    "cnc_machining",
-   "prototyping"
+   "cnc_turning",
+   "prototyping",
+   "welding"
   ],
-  "materials": [],
+  "materials": [
+   "inconel",
+   "titanium"
+  ],
   "certs": [],
+  "industries": [],
+  "makers": [
+   "DMG Mori",
+   "Hermle",
+   "Makino",
+   "Mazak",
+   "Okuma",
+   "Studer"
+  ],
   "source": "Brønnøysund Register Centre (NLOD 2.0)"
  },
  {
@@ -1348,6 +1928,62 @@
   "certs": [
    "as9100",
    "iso9001"
+  ],
+  "industries": [
+   "aerospace"
+  ],
+  "makers": [
+   "DMG Mori",
+   "Doosan",
+   "Fanuc",
+   "Heller",
+   "Hermle",
+   "Mazak",
+   "Mikron",
+   "Mitutoyo",
+   "Tornos",
+   "Zeiss"
+  ],
+  "source": "OpenStreetMap contributors (ODbL)"
+ },
+ {
+  "id": "se-c8ab7f4a",
+  "slug": "matenco-ab-cnc-production-c8ab7f",
+  "cc": "SE",
+  "country": "Sweden",
+  "name": "Matenco AB CNC production",
+  "city": "Skogås",
+  "founded": null,
+  "employees": "",
+  "processes": [
+   "5axis",
+   "cmm_inspection",
+   "cnc_machining",
+   "cnc_milling",
+   "cnc_turning",
+   "edm",
+   "sheet_metal",
+   "welding"
+  ],
+  "materials": [
+   "aluminium",
+   "brass",
+   "plastics",
+   "stainless",
+   "steel",
+   "titanium"
+  ],
+  "certs": [],
+  "industries": [
+   "aerospace",
+   "automotive",
+   "defence",
+   "food"
+  ],
+  "makers": [
+   "Doosan",
+   "Fanuc",
+   "Haas"
   ],
   "source": "OpenStreetMap contributors (ODbL)"
  }
