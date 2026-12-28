@@ -215,19 +215,99 @@ ${faq.map(([q, a]) => `<h3>${esc(q)}</h3><p>${esc(a)}</p>`).join('\n')}
     body, ld,
   }));
 
+  // ---- IT grades lookup page --------------------------------------------------------------------------------
+  {
+    const itUrl = `${SITE_URL}/tools/iso-tolerance-grades-it/`;
+    const it25 = iso.it(25, 7);
+    const faqIt = [
+      ['What is the IT7 tolerance for a 25 mm diameter?', `${it25} µm (${it25 / 1000} mm). The value is the same for a hole and a shaft: it is the width of the tolerance interval, not its position. The position comes from the letter of the class (H7, g7, …).`],
+      ['What does a higher IT number mean?', 'A larger tolerance: the part may deviate more. IT1 is the tightest grade in the table above 500 mm, IT01 the tightest up to 500 mm, IT18 the coarsest. For one grade the tolerance also grows with the nominal size range.'],
+      ['Is the IT grade the same as the class H7 or g6?', 'No. The class combines a letter (position of the interval relative to the nominal size) and the IT grade (its width). H7 is an interval of width IT7 starting at the nominal size; g6 is an interval of width IT6 lying just below it. The fits calculator turns classes into limit deviations.'],
+      ['Which IT grade can a machine or process hold?', 'ISO 286 does not say. It defines the grades, not process capability. Capability depends on machine, tooling, material, part size and inspection method, so ask the shop for its capability data rather than relying on a general chart.'],
+      ['Which sizes and grades are covered?', 'Nominal sizes over 0 up to 3150 mm. IT01 and IT0 exist only up to 500 mm; above 500 mm the table starts at IT1. Grades IT14 to IT18 shall not be used for sizes up to and including 1 mm (notes to ISO 286-2 Tables 6 and 7).'],
+    ];
+    const itBody = `
+<p>Enter a nominal size to see the standard tolerance of every grade IT01 to IT18 for that size range, or type one grade to see only that value. The numbers are the standard tolerances of ISO 286-1:2010 (Table 1, repeated as Table 1 of ISO 286-2:2010).</p>
+<div class="tool-card" id="calculator">
+  <form id="calc" class="calc-form" autocomplete="off" novalidate>
+    <div class="calc-grid">
+      <div class="calc-field"><label for="d">Nominal size, mm</label><input id="d" name="d" inputmode="decimal" value="25" /><p class="calc-hint">Over 0 up to 3150 mm</p></div>
+      <div class="calc-field"><label for="grade">Grade (optional)</label><input id="grade" name="grade" value="" placeholder="7 or IT7" autocapitalize="off" spellcheck="false" /><p class="calc-hint">Leave empty to list all grades</p></div>
+    </div>
+  </form>
+  <div id="result" aria-live="polite">${ui.renderItTable(25, iso.it)}</div>
+  <div class="calc-actions"><button type="button" id="copy-link">Copy link to this result</button></div>
+  <noscript><p class="calc-warn">The lookup needs JavaScript. The example above is plain HTML.</p></noscript>
+</div>
+
+<h2>How to read a standard tolerance</h2>
+<ol>
+<li><strong>Find the size range.</strong> Ranges are "over lower, up to and including upper": 30 mm belongs to the range over 18 up to 30, 30.1 mm to over 30 up to 50. The tolerance is the same for every size inside one range (ISO 286-1:2010, 4.1.2.3).</li>
+<li><strong>Pick the grade.</strong> The number after IT. A larger number is a larger, cheaper tolerance. Inside Table 1, IT12 to IT18 are exactly ten times IT7 to IT13 for every size range.</li>
+<li><strong>Use it as a width.</strong> IT is the difference between the upper and the lower limit of size. Where the interval sits relative to the nominal size is decided by the fundamental deviation, the letter in the class designation (ISO 286-1:2010, 4.1.2.4–4.1.2.5). To get limit deviations and fits, use the <a href="/tools/iso-286-fits-calculator/">ISO 286 fits calculator</a>.</li>
+</ol>
+
+<h2>What this page does not claim</h2>
+<ul>
+<li>It does not say which IT grade a given machine or process achieves; ISO 286 defines grades, not process capability.</li>
+<li>It is not a copy of Table 1: it returns the row for the size you enter, with the same values as the standard.</li>
+<li>Millimetres only; no general tolerances (ISO 2768), no angular sizes.</li>
+</ul>
+
+<h2>How this lookup was checked</h2>
+<ul>
+<li>All 21 size rows of Table 1 were extracted from ISO 286-2:2010 and checked: for every row IT12 to IT18 equal ten times IT7 to IT13 (automated test).</li>
+<li>The same values reproduce the tolerance widths of all 6,896 limit-deviation pairs printed in ISO 286-2 Tables 2 to 32 (upper minus lower deviation equals IT), except twelve printed values listed on the <a href="/tools/iso-286-fits-calculator/">fits calculator page</a>.</li>
+<li>One printed inconsistency: ISO 286-2 Table 6 shows +25 µm for H1 over 2500 to 3150 mm while Table 1 gives IT1 = 26 µm; this page uses Table 1.</li>
+</ul>
+
+<h2>Frequently asked questions</h2>
+${faqIt.map(([q, a]) => `<h3>${esc(q)}</h3><p>${esc(a)}</p>`).join('\n')}
+
+<h2>Standards used</h2>
+<ul class="std-list">
+<li>ISO 286-1:2010, Geometrical product specifications (GPS) — ISO code system for tolerances on linear sizes — Part 1: Basis of tolerances, deviations and fits.</li>
+<li>ISO 286-2:2010, … Part 2: Tables of standard tolerance classes and limit deviations for holes and shafts.</li>
+</ul>
+<p class="calc-note">The numerical values are facts taken from these standards; the standards remain © ISO. Buy the current edition for contractual use.</p>
+<p>Need parts to a specific grade? <a href="/#rfq">Submit an RFQ</a> with the drawing and tolerance callouts.</p>
+<script type="module" src="/tools/assets/iso286-it-page.js"></script>`;
+    const itTitle = 'ISO Tolerance Grades IT01–IT18: Standard Tolerance for Any Size up to 3150 mm';
+    const itDesc = 'Look up the ISO 286 standard tolerance (IT grade) for any nominal size up to 3150 mm: IT7 for 25 mm, IT6, IT8 and every other grade, with the standard clause behind each value.';
+    const itLd = jsonLd({
+      '@context': 'https://schema.org',
+      '@graph': [
+        { '@type': 'WebApplication', name: 'ISO tolerance grades (IT) lookup', url: itUrl, description: itDesc, applicationCategory: 'EngineeringApplication', operatingSystem: 'Any', browserRequirements: 'Requires JavaScript', offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }, publisher: { '@type': 'Organization', name: 'Precision Machining Co.', url: SITE_URL }, dateModified: DATE },
+        { '@type': 'FAQPage', mainEntity: faqIt.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+        { '@type': 'BreadcrumbList', itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_URL}/` },
+          { '@type': 'ListItem', position: 2, name: 'Tools', item: `${SITE_URL}/tools/` },
+          { '@type': 'ListItem', position: 3, name: 'ISO tolerance grades', item: itUrl },
+        ] },
+      ],
+    });
+    const itDir = path.join(ROOT, 'tools', 'iso-tolerance-grades-it');
+    fs.mkdirSync(itDir, { recursive: true });
+    fs.writeFileSync(path.join(itDir, 'index.html'), page({
+      title: itTitle, description: itDesc, canonical: itUrl, h1: 'ISO Tolerance <strong>Grades</strong> (IT)', crumb: 'ISO tolerance grades', category: 'free tools',
+      lead: 'Standard tolerance of every grade IT01 to IT18 for any nominal size up to 3150 mm, straight from ISO 286.', body: itBody, ld: itLd,
+    }));
+  }
+
   // hub
   const hubUrl = `${SITE_URL}/tools/`;
   const hubBody = `<p>Free reference tools for people who draw, buy and inspect machined parts. Each tool states the standard behind its numbers and ships with automated tests.</p>
 <h2>Available now</h2>
 <ul>
 <li><a href="/tools/iso-286-fits-calculator/"><strong>ISO 286 fits calculator</strong></a>: hole and shaft tolerance classes, limit deviations, clearance and interference fits up to 3150 mm.</li>
+<li><a href="/tools/iso-tolerance-grades-it/"><strong>ISO tolerance grades (IT) lookup</strong></a>: the standard tolerance of every grade IT01 to IT18 for any size up to 3150 mm.</li>
 </ul>`;
   fs.writeFileSync(path.join(ROOT, 'tools', 'index.html'), page({
-    title: 'Free Machining Tools and Calculators', description: 'Free machining tools: ISO 286 fits and tolerances calculator with every step tied to the standard.', canonical: hubUrl,
+    title: 'Free Machining Tools and Calculators', description: 'Free machining tools: ISO 286 fits calculator and IT tolerance grades lookup, with every step tied to the standard.', canonical: hubUrl,
     h1: 'Free <strong>Tools</strong>', crumb: 'Tools', category: 'free tools', lead: 'Calculators that cite the standard behind every number.', body: hubBody,
     ld: jsonLd({ '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'Free machining tools', url: hubUrl }),
   }));
-  console.log('Built tools hub + ISO 286 calculator page.');
+  console.log('Built tools hub, ISO 286 fits calculator and IT grades pages.');
 }
 
 main().catch((e) => { console.error(`Tools build failed: ${e.stack || e.message}`); process.exit(1); });

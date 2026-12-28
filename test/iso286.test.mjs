@@ -192,3 +192,31 @@ test('restrictions up to 1 mm are reported', () => {
   const h = iso.limits(1, 'H14');
   assert.ok(h.warning && /IT14/.test(h.warning));
 });
+
+// ---- IT grades lookup page ---------------------------------------------------------------------------------------------
+import { renderItTable } from '../tools/assets/iso286-ui.js';
+
+test('IT lookup: each grade grows (or stays) with the size range; IT01/IT0 exist only up to 500 mm', () => {
+  const sizes = [3, 6, 10, 18, 30, 50, 80, 120, 180, 250, 315, 400, 500, 630, 800, 1000, 1250, 1600, 2000, 2500, 3150];
+  for (let g = 1; g <= 18; g++) {
+    let prev = 0;
+    for (const d of sizes) {
+      const v = iso.it(d, String(g));
+      assert.ok(v !== null && v >= prev, `IT${g} at ${d}: ${v} < ${prev}`);
+      prev = v;
+    }
+  }
+  assert.equal(iso.it(501, '01'), null);
+  assert.equal(iso.it(500, '01') > 0, true);
+});
+
+test('IT lookup rendering: full row, single grade, errors', () => {
+  const all = renderItTable(25, iso.it);
+  assert.match(all, /IT01/); assert.match(all, /IT18/); assert.match(all, />21 µm</);
+  const big = renderItTable(600, iso.it);
+  assert.doesNotMatch(big, /IT01/); assert.match(big, /IT1</);
+  assert.match(renderItTable(25, iso.it, '7'), /IT7/);
+  assert.match(renderItTable(600, iso.it, '01'), /does not exist/);
+  assert.match(renderItTable(0, iso.it), /calc-error/);
+  assert.match(renderItTable(1, iso.it), /not for sizes up to 1 mm/);
+});
