@@ -54,3 +54,10 @@ Tables `rfqs` and `claims` are in `worker/intake/schema.sql` (additive migration
 
 - Site: revert the PR.
 - Worker: `wrangler rollback 448573d5-eb4e-46b2-b34c-0c67f5b2afb8` (the version before this change). The new tables can stay; they are unused by the old version.
+
+## Quality gate and indexing (28.12, owner decision)
+- **Not indexable.** Every directory page carries `noindex,follow` and `sitemap.xml` lists no directory URL (`INDEXABLE = false` in `scripts/build-directory.js`). Flip the flag only together with a reviewed data refresh.
+- **Publication threshold.** A shop is listed only if its own website shows machining and at least 4 of 6 facts are known: city, registration year, employee band (registry) and processes, materials, certifications (read from the shop's website). 696 candidates -> 65 shops (NO 38, FI 20, DE 5, NL 1, ES 1). The other 175 that passed the website check had fewer than 4 facts.
+- **No generated prose.** A profile shows a table of facts, each with its source (the register, or "company's own website, automatic read"). Website-derived facts are not verified by us.
+- **RFQ wording.** Requests come to Precision Machining Co., which distributes them to suitable shops itself; the pages no longer promise automatic forwarding.
+- Not done yet: deeper extraction (machines, part sizes, certificate numbers), city pages (planned only for cities with 5+ complete profiles), independent review and a 30-profile manual check against the shops' sites.

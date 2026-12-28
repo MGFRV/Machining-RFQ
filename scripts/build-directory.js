@@ -66,16 +66,23 @@ button.cta[disabled]{opacity:.5;cursor:default}
 .status{margin-top:14px;font-size:.8rem}.status.ok{color:#14532d}.status.bad{color:#9b1c1c}
 .rfq-box{border:1px solid var(--c200);background:var(--white);padding:22px 24px;margin-top:10px}
 .small{font-size:.7rem;color:var(--c500)}
+.facts{width:100%;border-collapse:collapse;margin:0 0 12px}.facts th,.facts td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--c200);font-size:.8rem}.facts th{width:30%;font-weight:500;color:var(--c600)}.facts td.small{width:28%}
 footer{background:var(--c900);padding:30px 0}
 .footer-bottom{max-width:1200px;margin:0 auto;padding:0 48px;display:flex;justify-content:space-between;color:var(--c600);font-size:.65rem;flex-wrap:wrap;gap:8px}
 .footer-bottom a{color:var(--c600);text-decoration:none}
 @media(max-width:960px){.container,.nav-inner,.footer-bottom{padding:0 24px}.filters{grid-template-columns:1fr 1fr}.grid2{grid-template-columns:1fr}}
 `;
 
+const WEBSRC = "Company's own website (automatic read)";
 const FOOT = `<footer><div class="footer-bottom"><span>© <span class="copyright-year"></span> Advanced Tech Solutions LLC. All rights reserved.</span><span><a href="/directory/">Shop directory</a> · <a href="/privacy/">Privacy Policy</a> · <a href="/terms/">Terms of Service</a></span></div></footer>
 <script>document.querySelectorAll('.copyright-year').forEach(function(e){e.textContent=new Date().getFullYear()});</script>`;
 
+// 28.12 (owner decision): the directory is NOT indexable until the quality gate and an independent review pass.
+// Flip to true only together with a reviewed data refresh; sitemap.xml follows this flag.
+const INDEXABLE = false;
+
 function head({ title, desc, canonical, robots, jsonld }) {
+  if (!INDEXABLE) robots = 'noindex,follow';
   return `<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -141,7 +148,7 @@ const MATOPTS = [['aluminum', 'Aluminium'], ['stainless', 'Stainless steel'], ['
 
 function rfqForm(s) {
   return `<div class="rfq-box" id="rfq"><div class="kicker">Request a quote</div>
-<p>Describe your part. We forward your request to this shop, and to other suitable shops if it cannot take the job. Shop contact details are not published; you hear back from us.</p>
+<p>Describe your part. Your request comes to us and we distribute it to suitable shops ourselves. Shop contact details are not published; we reply to you by email.</p>
 ${EXPORT_NOTICE}
 <form id="rfq-form" novalidate>
 <div class="grid2">
@@ -165,18 +172,6 @@ pmForm(document.getElementById('rfq-form'), '/api/rfq', function () { return { s
 </script>`;
 }
 
-function intro(s) {
-  const bits = [`${s.name} is a machining company in ${s.city ? s.city + ', ' : ''}${s.country}`];
-  if (s.founded) bits[0] += `, registered in ${s.founded}`;
-  if (s.employees) bits[0] += `, with roughly ${s.employees} employees`;
-  const out = [bits[0] + '.'];
-  const p = labels(s.processes, PROC), m = labels(s.materials, MAT), c = labels(s.certs, CERT);
-  if (p.length) out.push(`Its own website mentions ${list(p).toLowerCase().replace('cnc', 'CNC').replace('edm', 'EDM').replace('cmm', 'CMM')}.`);
-  if (m.length) out.push(`Materials mentioned: ${list(m).toLowerCase()}.`);
-  if (c.length) out.push(`Certifications and standards mentioned: ${list(c)}.`);
-  return out.join(' ');
-}
-
 function shopPage(s, peers) {
   const url = `${SITE}/directory/${ccLower(s.cc)}/${s.slug}/`;
   const p = labels(s.processes, PROC);
@@ -190,12 +185,17 @@ function shopPage(s, peers) {
   }) + `<div class="crumbs"><a href="/directory/">Shop directory</a> / <a href="/directory/${ccLower(s.cc)}/">${esc(s.country)}</a> / ${esc(s.name)}</div>
 <div class="label">Machine shop profile</div>
 <h1>${esc(s.name)}</h1>
-<p>${esc(intro(s))}</p>
-<div class="section"><div class="kicker">Location</div><p>${esc(s.city || '—')}, ${esc(s.country)}</p>
-${p.length ? `<div class="kicker">Processes</div>${tags(p)}` : ''}
-${s.materials.length ? `<div class="kicker">Materials</div>${tags(labels(s.materials, MAT))}` : ''}
-${s.certs.length ? `<div class="kicker">Certifications and standards</div>${tags(labels(s.certs, CERT))}` : ''}
-<p class="small">Capabilities are read automatically from the company's public website and are not verified by us. Contact details are not published here. Source of company data: ${esc(s.source)}.</p></div>
+<div class="section"><table class="facts"><tbody>
+${[
+  s.city ? ['Location', esc(s.city + ', ' + s.country), s.source] : null,
+  s.founded ? ['Registered', esc(String(s.founded)), s.source] : null,
+  s.employees ? ['Employees', esc(s.employees), s.source] : null,
+  p.length ? ['Processes', tags(p), WEBSRC] : null,
+  s.materials.length ? ['Materials', tags(labels(s.materials, MAT)), WEBSRC] : null,
+  s.certs.length ? ['Certifications and standards mentioned', tags(labels(s.certs, CERT)), WEBSRC] : null,
+].filter(Boolean).map(([k, v, src]) => `<tr><th scope="row">${k}</th><td>${v}</td><td class="small">${esc(src)}</td></tr>`).join('\n')}
+</tbody></table>
+<p class="small">Each fact names where it comes from. Processes, materials and certifications are read automatically from the shop's own website and are not verified by us. Contact details are not published here.</p></div>
 <div class="section">${rfqForm(s)}</div>
 <div class="section"><h2>Is this your company?</h2><p>You can <a class="inline" href="/directory/claim/?shop=${s.id}&kind=claim">claim this listing</a>, <a class="inline" href="/directory/claim/?shop=${s.id}&kind=correct">correct it</a> or <a class="inline" href="/directory/claim/?shop=${s.id}&kind=remove">ask us to remove it</a>. Removal requests are honoured.</p></div>
 ${peers.length ? `<div class="section"><div class="kicker">Other shops in ${esc(s.country)}</div><div class="grid">${peers.map((x) => `<div class="card"><a href="/directory/${ccLower(x.cc)}/${x.slug}/"><b>${esc(x.name)}</b>${esc(x.city)}</a></div>`).join('')}</div></div>` : ''}
@@ -222,7 +222,7 @@ function hubPage(shops, countries) {
   const opt = (o) => Object.entries(o).map(([k, v]) => `<option value="${k}">${esc(v)}</option>`).join('');
   return head({ title, desc, canonical: `${SITE}/directory/`, jsonld: [crumbsLd([['Shop directory', '/directory/']])] }) + `
 <div class="label">Directory</div><h1>Machine shop directory</h1>
-<p>Machine shops around the world, found in public company registers and on their own websites. Company contact details are not published: pick a shop, describe your part, and we forward the request.</p>
+<p>Machine shops around the world, found in public company registers and on their own websites. Company contact details are not published: describe your part and the request comes to us; we distribute it to suitable shops ourselves.</p>
 <div class="stats"><div><b>${shops.length}</b>shops</div><div><b>${countries.length}</b>countries</div></div>
 <div class="section"><div class="kicker">Search</div>
 <div class="filters">
@@ -236,8 +236,8 @@ function hubPage(shops, countries) {
 <noscript><p>JavaScript is needed for search. Browse by country below.</p></noscript></div>
 <div class="section"><div class="kicker">Countries</div><div class="grid">${countries.map((c) => `<div class="card"><a href="/directory/${ccLower(c.cc)}/"><b>${esc(c.name)}</b>${c.n} shop${c.n === 1 ? '' : 's'}</a></div>`).join('')}</div></div>
 <div class="section"><h2>How this directory works</h2>
-<p>Each profile comes from a public company register or OpenStreetMap, combined with what the shop's own website says it does. A shop is listed only if its website shows machining. Capabilities are read automatically and are not verified by us.</p>
-<p>No phone numbers, emails or websites are shown. Requests go through us. Shops can <a class="inline" href="/directory/claim/">claim, correct or remove</a> their listing at any time.</p>
+<p>Each profile comes from a public company register or OpenStreetMap, combined with what the shop's own website says it does. A shop is listed only if its website shows machining and at least four of these six facts are known: city, year of registration, employee band, processes, materials, certifications. Registry facts come from the register named on the profile; processes, materials and certifications are read automatically from the shop's own website and are not verified by us. Shops that do not reach four facts are not listed.</p>
+<p>No phone numbers, emails or websites are shown. Requests come to us and we distribute them to suitable shops. Shops can <a class="inline" href="/directory/claim/">claim, correct or remove</a> their listing at any time.</p>
 ${EXPORT_NOTICE}
 <p class="small">Data sources: Brønnøysund Register Centre (NLOD 2.0), Finnish Patent and Registration Office (CC BY 4.0), © OpenStreetMap contributors (ODbL). Only legal entities are listed.</p>
 <p><a class="cta" href="/#rfq">Send a general RFQ</a></p></div>
@@ -330,7 +330,7 @@ function main() {
   write('claim/index.html', claimPage());
   const index = shops.map((s) => ({ i: s.id, s: s.slug, c: s.cc, k: s.country, n: s.name, t: s.city, p: s.processes, m: s.materials, e: s.certs }));
   fs.writeFileSync(path.join(DIR, 'data', 'index.json'), JSON.stringify(index));
-  fs.writeFileSync(path.join(DIR, 'data', 'urls.json'), JSON.stringify(urls));
+  fs.writeFileSync(path.join(DIR, 'data', 'urls.json'), JSON.stringify(INDEXABLE ? urls : []));
   console.log(`directory: ${shops.length} shops, ${countries.length} countries, ${urls.length} URLs`);
 }
 
