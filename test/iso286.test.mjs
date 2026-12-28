@@ -7,7 +7,7 @@ const data = JSON.parse(fs.readFileSync(new URL('../tools/data/iso286.json', imp
 const iso = createIso286(data);
 const near = (a, b, msg) => assert.ok(Math.abs(a - b) < 1e-9, `${msg}: ${a} != ${b}`);
 
-// ---- ISO 286-1:2010 Table 1 (as printed in ISO 286-2 Table 1 and GOST 25346-2013 Table 1) --------------------------
+// ---- ISO 286-1:2010 Table 1 (as printed in ISO 286-2 Table 1) --------------------------
 test('Table 1: spot values for standard tolerance grades', () => {
   const spots = [
     [3, '01', 0.3], [3, '7', 10], [6, '6', 8], [6, '9', 30], [10, '7', 15], [18, '7', 18], [30, '7', 21], [50, '7', 25],
@@ -16,7 +16,7 @@ test('Table 1: spot values for standard tolerance grades', () => {
   for (const [d, g, v] of spots) near(iso.it(d, g), v, `IT${g} at ${d}`);
 });
 
-test('GOST 25346 4.1.2.3 note 2: IT12..IT18 are exactly 10x IT7..IT13 (the table is built that way)', () => {
+test('ISO 286-1 4.1.2.3 note 2: IT12..IT18 are exactly 10x IT7..IT13 (the table is built that way)', () => {
   for (const d of [3, 6, 10, 18, 30, 50, 80, 120, 180, 250, 315, 400, 500, 630, 800, 1000, 1250, 1600, 2000, 2500, 3150]) {
     for (let g = 7; g <= 13; g++) {
       const a = iso.it(d, g);
@@ -38,12 +38,12 @@ const L = (d, c) => {
   return r;
 };
 
-test('GOST 25346 4.3.2.2: IT7 for over 80 to 120 mm = 35 um; IT9 for over 18 to 30 mm = 52 um', () => {
+test('ISO 286-1 4.3.2.2: IT7 for over 80 to 120 mm = 35 um; IT9 for over 18 to 30 mm = 52 um', () => {
   near(iso.it(90, '7'), 35, 'IT7 at 90');
   near(iso.it(28, '9'), 52, 'IT9 at 28');
 });
 
-test('GOST 25346 4.3.2.4 examples: 90F7, 90f7, 28P9', () => {
+test('ISO 286-1 4.3.2.4 examples: 90F7, 90f7, 28P9', () => {
   const F7 = L(90, 'F7');
   near(F7.ei, 36, '90F7 EI'); near(F7.es, 71, '90F7 ES');
   const f7 = L(90, 'f7');
@@ -52,40 +52,40 @@ test('GOST 25346 4.3.2.4 examples: 90F7, 90f7, 28P9', () => {
   near(P9.es, -22, '28P9 ES'); near(P9.ei, -74, '28P9 EI');
 });
 
-test('GOST 25346 4.3.2.5 examples with the delta correction: 20K7, 40U6', () => {
+test('ISO 286-1 4.3.2.5 examples with the delta correction: 20K7, 40U6', () => {
   const K7 = L(20, 'K7');
   near(K7.es, 6, '20K7 ES'); near(K7.ei, -15, '20K7 EI');
   const U6 = L(40, 'U6');
   near(U6.es, -55, '40U6 ES'); near(U6.ei, -71, '40U6 EI');
 });
 
-test('GOST 25346 4.3.3 example: 60M6 -> ES -5, EI -24', () => {
+test('ISO 286-1 4.3.3 example: 60M6 -> ES -5, EI -24', () => {
   const M6 = L(60, 'M6');
   near(M6.es, -5, 'ES'); near(M6.ei, -24, 'EI');
 });
 
-test('GOST 25346 Annex B.2 example 1: 36 H8/f7 clearance fit, min 25, max 89, span 64', () => {
+test('ISO 286-1 Annex B.2 example 1: 36 H8/f7 clearance fit, min 25, max 89, span 64', () => {
   const f = iso.fit(36, 'H8', 'f7');
   near(f.hole.es, 39, 'H8 ES'); near(f.shaft.es, -25, 'f7 es'); near(f.shaft.ei, -50, 'f7 ei');
   assert.equal(f.type, 'clearance');
   near(f.minClearance, 25, 'min'); near(f.maxClearance, 89, 'max'); near(f.span, 64, 'span');
 });
 
-test('GOST 25346 Annex B.2 example 2: 36 H7/n6 transition fit, max clearance 8, max interference 33, span 41', () => {
+test('ISO 286-1 Annex B.2 example 2: 36 H7/n6 transition fit, max clearance 8, max interference 33, span 41', () => {
   const f = iso.fit(36, 'H7', 'n6');
   near(f.shaft.es, 33, 'n6 es'); near(f.shaft.ei, 17, 'n6 ei');
   assert.equal(f.type, 'transition');
   near(f.maxClearance, 8, 'max clearance'); near(f.maxInterference, 33, 'max interference'); near(f.span, 41, 'span');
 });
 
-test('GOST 25346 Annex B.2 example 3: 36 H7/s6 interference fit, max 59, min 18, span 41', () => {
+test('ISO 286-1 Annex B.2 example 3: 36 H7/s6 interference fit, max 59, min 18, span 41', () => {
   const f = iso.fit(36, 'H7', 's6');
   near(f.shaft.es, 59, 's6 es'); near(f.shaft.ei, 43, 's6 ei');
   assert.equal(f.type, 'interference');
   near(f.maxInterference, 59, 'max'); near(f.minInterference, 18, 'min'); near(f.span, 41, 'span');
 });
 
-test('GOST 25346 Annex B.4: 40 H8/f7 gives min clearance 25 and max clearance 89', () => {
+test('ISO 286-1 Annex B.4: 40 H8/f7 gives min clearance 25 and max clearance 89', () => {
   const f = iso.fit(40, 'H8', 'f7');
   near(f.minClearance, 25, 'min'); near(f.maxClearance, 89, 'max');
 });
