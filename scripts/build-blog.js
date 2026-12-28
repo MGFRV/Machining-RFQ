@@ -230,7 +230,7 @@ function renderBlogIndex(articles, categories) {
   </style>
 </head>
 <body>
-<nav><div class="nav-inner"><a href="/" class="logo">Precision Machining Co.</a><div class="nav-links"><a href="/#process">Process</a><a href="/#capabilities">Capabilities</a><a href="/#why">Why Us</a><a href="/blog/">Blog</a>
+<nav><div class="nav-inner"><a href="/" class="logo">Precision Machining Co.</a><div class="nav-links"><a href="/#process">Process</a><a href="/#capabilities">Capabilities</a><a href="/#why">Why Us</a><a href="/blog/">Blog</a><a href="/tools/">Tools</a>
   <a href="/about/">About</a><a href="/#rfq" class="nav-cta">Contact Us →</a></div></div></nav>
 <div class="page-header grid-bg"><div class="container"><span class="section-label">// knowledge base</span><h1><strong>Machining</strong> Insights</h1><p>Practical guides on CNC processes, tolerances, materials, and sourcing for engineers.</p></div></div>
 <section class="articles-section"><div class="container"><div class="filters" id="filters">${categoryButtons}</div><div id="article-list">${cards}</div></div></section>

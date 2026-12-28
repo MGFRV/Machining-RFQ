@@ -103,7 +103,7 @@ for (letter, lo, hi), items in sorted(by.items(), key=lambda kv: (kv[0][0], kv[0
             continue
         rec[(lo, hi)] = {'base': str(vals.pop())}
 
-# J6 at 250..315: the printed ES (+25) agrees with GOST 25346 Table 2 (J: +25/+36/+55 for IT6/IT7/IT8); only the printed EI (-5) is wrong
+# J6 at 250..315: the printed ES (+25) agrees with the J column of the fundamental-deviation table of ISO 286-1 (+25/+36/+55 for IT6/IT7/IT8); only the printed EI (-5) is wrong
 fund['J'][(250, 315)]['byGrade']['6'] = D(25)
 
 print('letters', len(fund), 'issues', len(issues))
@@ -147,9 +147,8 @@ data = {
         'standards': [
             'ISO 286-1:2010 Geometrical product specifications (GPS) - ISO code system for tolerances on linear sizes - Part 1: Basis of tolerances, deviations and fits',
             'ISO 286-2:2010 ... Part 2: Tables of standard tolerance classes and limit deviations for holes and shafts',
-            'GOST 25346-2013 (ISO 286-1:2010, MOD); GOST 25347-2013 (ISO 286-2:2010, MOD)',
         ],
-        'generated_from': 'ISO 286-2:2010 Tables 1-32 (digital copy), rules of ISO 286-1:2010 clause 4.3 / Tables 1-5 as printed in GOST 25346-2013',
+        'generated_from': 'ISO 286-2:2010 Tables 1-32 (digital copy), rules of ISO 286-1:2010 clause 4.3 / Tables 1-5',
         'unit': 'micrometre',
         'rows': 'size row (lo, hi]: lo < D <= hi, millimetres',
     },
