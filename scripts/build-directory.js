@@ -18,7 +18,8 @@ const NAME = 'Precision Machining Co.';
 
 const PROC = { cnc_machining: 'Machining (general)', cnc_milling: 'CNC milling', cnc_turning: 'CNC turning', swiss: 'Swiss-type turning', '5axis': '5-axis machining', grinding: 'Grinding', edm: 'EDM', sheet_metal: 'Sheet metal', welding: 'Welding', prototyping: 'Prototyping', cmm_inspection: 'Inspection / CMM' };
 const MAT = { aluminium: 'Aluminium', stainless: 'Stainless steel', steel: 'Steel', titanium: 'Titanium', brass: 'Brass / copper alloys', plastics: 'Plastics', inconel: 'Nickel alloys' };
-const CERT = { iso9001: 'ISO 9001', as9100: 'AS9100 / EN 9100', iso13485: 'ISO 13485', iatf16949: 'IATF 16949', iso14001: 'ISO 14001', iso45001: 'ISO 45001', nadcap: 'Nadcap', itar: 'ITAR mentioned on website' };
+const IND = { aerospace: 'Aerospace', medical: 'Medical', automotive: 'Automotive', defence: 'Defence', energy: 'Energy / oil and gas', marine: 'Marine', robotics: 'Robotics', semiconductor: 'Semiconductor', rail: 'Rail', food: 'Food industry', mining: 'Mining' };
+const CERT = { iso9001: 'ISO 9001', as9100: 'AS9100 / EN 9100', iso13485: 'ISO 13485', iatf16949: 'IATF 16949', iso14001: 'ISO 14001', iso45001: 'ISO 45001', nadcap: 'Nadcap', iso3834: 'ISO 3834 (welding)', en1090: 'EN 1090', iso17025: 'ISO/IEC 17025', iso50001: 'ISO 50001', iso27001: 'ISO/IEC 27001', itar: 'ITAR mentioned on website' };
 
 const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const ld = (o) => JSON.stringify(o).replace(/</g, '\\u003c');
@@ -73,6 +74,7 @@ footer{background:var(--c900);padding:30px 0}
 @media(max-width:960px){.container,.nav-inner,.footer-bottom{padding:0 24px}.filters{grid-template-columns:1fr 1fr}.grid2{grid-template-columns:1fr}}
 `;
 
+const META = (() => { try { return JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'directory', 'data', 'meta.json'), 'utf8')); } catch { return { min_facts: 4, fact_types: 6 }; } })();
 const WEBSRC = "Company's own website (automatic read)";
 const FOOT = `<footer><div class="footer-bottom"><span>© <span class="copyright-year"></span> Advanced Tech Solutions LLC. All rights reserved.</span><span><a href="/directory/">Shop directory</a> · <a href="/privacy/">Privacy Policy</a> · <a href="/terms/">Terms of Service</a></span></div></footer>
 <script>document.querySelectorAll('.copyright-year').forEach(function(e){e.textContent=new Date().getFullYear()});</script>`;
@@ -193,6 +195,8 @@ ${[
   p.length ? ['Processes', tags(p), WEBSRC] : null,
   s.materials.length ? ['Materials', tags(labels(s.materials, MAT)), WEBSRC] : null,
   s.certs.length ? ['Certifications and standards mentioned', tags(labels(s.certs, CERT)), WEBSRC] : null,
+  (s.industries || []).length ? ['Industries mentioned', tags(labels(s.industries, IND)), WEBSRC] : null,
+  (s.makers || []).length ? ['Machine and inspection equipment makers named', tags(s.makers), WEBSRC] : null,
 ].filter(Boolean).map(([k, v, src]) => `<tr><th scope="row">${k}</th><td>${v}</td><td class="small">${esc(src)}</td></tr>`).join('\n')}
 </tbody></table>
 <p class="small">Each fact names where it comes from. Processes, materials and certifications are read automatically from the shop's own website and are not verified by us. Contact details are not published here.</p></div>
@@ -236,7 +240,7 @@ function hubPage(shops, countries) {
 <noscript><p>JavaScript is needed for search. Browse by country below.</p></noscript></div>
 <div class="section"><div class="kicker">Countries</div><div class="grid">${countries.map((c) => `<div class="card"><a href="/directory/${ccLower(c.cc)}/"><b>${esc(c.name)}</b>${c.n} shop${c.n === 1 ? '' : 's'}</a></div>`).join('')}</div></div>
 <div class="section"><h2>How this directory works</h2>
-<p>Each profile comes from a public company register or OpenStreetMap, combined with what the shop's own website says it does. A shop is listed only if its website shows machining and at least four of these six facts are known: city, year of registration, employee band, processes, materials, certifications. Registry facts come from the register named on the profile; processes, materials and certifications are read automatically from the shop's own website and are not verified by us. Shops that do not reach four facts are not listed.</p>
+<p>Each profile comes from a public company register or OpenStreetMap, combined with what the shop's own website says it does. A shop is listed only if its website shows machining and at least ${META.min_facts} of these ${META.fact_types} facts are known: city, year of registration, employee band, processes, materials, certifications, industries mentioned, machine or inspection equipment makers named. Registry facts come from the register named on the profile; processes, materials and certifications are read automatically from the shop's own website and are not verified by us. Shops that do not reach ${META.min_facts} facts are not listed.</p>
 <p>No phone numbers, emails or websites are shown. Requests come to us and we distribute them to suitable shops. Shops can <a class="inline" href="/directory/claim/">claim, correct or remove</a> their listing at any time.</p>
 ${EXPORT_NOTICE}
 <p class="small">Data sources: Brønnøysund Register Centre (NLOD 2.0), Finnish Patent and Registration Office (CC BY 4.0), © OpenStreetMap contributors (ODbL). Only legal entities are listed.</p>
