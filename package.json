@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "scripts": {
-    "build": "node scripts/build-blog.js"
+    "build": "node scripts/build-directory.js && node scripts/build-blog.js"
   },
   "devDependencies": {
     "gray-matter": "^4.0.3",

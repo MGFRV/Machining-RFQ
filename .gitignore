@@ -1,1 +1,4 @@
 node_modules/
+
+# local Worker dev state
+worker/intake/.wrangler/

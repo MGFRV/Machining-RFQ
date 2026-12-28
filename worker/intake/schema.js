@@ -87,3 +87,61 @@ export function validateShop(input) {
 
   return Object.keys(errors).length ? { ok: false, errors } : { ok: true, value };
 }
+
+// ---- Directory: buyer RFQ to a listed shop, and shop claim / removal requests ----
+export const RFQ_MATERIALS = ['aluminum', 'stainless', 'carbon_alloy_steel', 'tool_steel', 'titanium', 'brass_copper', 'nickel_alloys', 'plastics', 'other', 'unsure'];
+export const RFQ_QTY = ['1_10', '11_100', '101_1000', '1000_plus'];
+export const EXPORT_CONTROL = ['no', 'itar_ear', 'unsure'];
+export const CLAIM_KINDS = ['claim', 'remove', 'correct'];
+const SHOP_ID_RE = /^[a-z]{2}-[a-z0-9]{6,12}$/;
+
+function pickOne(v, allowed, field, errors, label) {
+  const x = typeof v === 'string' ? v.trim() : '';
+  if (!allowed.includes(x)) errors[field] = `Select ${label}.`;
+  return x;
+}
+
+export function validateRfq(input) {
+  const errors = {};
+  const d = input && typeof input === 'object' && !Array.isArray(input) ? input : {};
+  const shop_id = clean(d.shop_id, 20).toLowerCase();
+  if (!SHOP_ID_RE.test(shop_id)) errors.shop_id = 'Unknown shop.';
+  const name = clean(d.name, 100);
+  if (name.length < 2) errors.name = 'Your name is required.';
+  const email = clean(d.email, 160).toLowerCase();
+  if (!EMAIL_RE.test(email)) errors.email = 'Enter a valid email address.';
+  const description = clean(d.description, 2000);
+  if (description.length < 20) errors.description = 'Describe the part in at least 20 characters.';
+  const value = {
+    shop_id, shop_name: clean(d.shop_name, 120), name, email,
+    company: clean(d.company, 120), country: clean(d.country, 60),
+    description,
+    material: pickOne(d.material, RFQ_MATERIALS, 'material', errors, 'a material'),
+    quantity: pickOne(d.quantity, RFQ_QTY, 'quantity', errors, 'a quantity'),
+    export_control: pickOne(d.export_control, EXPORT_CONTROL, 'export_control', errors, 'an export-control answer'),
+    drawing_url: '', consent: d.consent === true
+  };
+  const du = clean(d.drawing_url, 300);
+  if (du) {
+    try { const u = new URL(du); if (!['http:', 'https:'].includes(u.protocol)) throw new Error('p'); value.drawing_url = u.href; }
+    catch { errors.drawing_url = 'Enter a valid link or leave it empty.'; }
+  }
+  if (!value.consent) errors.consent = 'Consent is required to forward your request.';
+  return Object.keys(errors).length ? { ok: false, errors } : { ok: true, value };
+}
+
+export function validateClaim(input) {
+  const errors = {};
+  const d = input && typeof input === 'object' && !Array.isArray(input) ? input : {};
+  const shop_id = clean(d.shop_id, 20).toLowerCase();
+  if (!SHOP_ID_RE.test(shop_id)) errors.shop_id = 'Unknown shop.';
+  const kind = pickOne(d.kind, CLAIM_KINDS, 'kind', errors, 'a request type');
+  const name = clean(d.name, 100);
+  if (name.length < 2) errors.name = 'Your name is required.';
+  const email = clean(d.email, 160).toLowerCase();
+  if (!EMAIL_RE.test(email)) errors.email = 'Enter a valid email address.';
+  const role = clean(d.role, 100);
+  const message = clean(d.message, 1000);
+  if (kind === 'correct' && message.length < 5) errors.message = 'Tell us what to correct.';
+  return Object.keys(errors).length ? { ok: false, errors } : { ok: true, value: { shop_id, shop_name: clean(d.shop_name, 120), kind, name, email, role, message } };
+}
