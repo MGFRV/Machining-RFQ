@@ -1,0 +1,234 @@
+#!/usr/bin/env node
+/*
+ * Builds the free engineering tools section: /tools/ (hub) and /tools/iso-286-fits-calculator/.
+ * The calculator result tables are rendered here with the same engine the browser uses, so the static HTML
+ * already contains correct numbers (worked examples, preferred fits) and the page works without JavaScript for reading.
+ * Run: node scripts/build-tools.js   (also called from build-blog.js via package.json "build")
+ */
+const fs = require('fs');
+const path = require('path');
+
+const ROOT = path.resolve(__dirname, '..');
+const SITE_URL = 'https://precisionmachining.co';
+const TEMPLATE = fs.readFileSync(path.join(ROOT, 'scripts', 'templates', 'article.html'), 'utf8');
+const DATE = '2026-12-28';
+const esc = (v) => String(v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+const jsonLd = (o) => JSON.stringify(o).replace(/</g, '\\u003c');
+
+const TOOL_CSS = `
+    .article-content { min-width: 0; }
+    .tool-card { border: 1px solid var(--c200); background: var(--white); padding: 24px; margin: 0 0 32px; }
+    .calc-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 16px; }
+    .calc-field label { display: block; font-size: 0.65rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.12em; color: var(--c500); margin-bottom: 6px; }
+    .calc-field input { width: 100%; font-family: var(--mono); font-size: 0.95rem; padding: 10px 12px; border: 1px solid var(--c200); background: var(--c50); color: var(--c900); }
+    .calc-field input:focus { outline: 2px solid var(--accent); outline-offset: 0; }
+    .calc-hint { font-size: 0.7rem; color: var(--c500); margin: 4px 0 0; line-height: 1.5; }
+    .calc-quick { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 16px; }
+    .calc-quick button, .calc-actions button { font-family: var(--mono); font-size: 0.68rem; letter-spacing: 0.08em; border: 1px solid var(--c200); background: transparent; color: var(--c600); padding: 7px 12px; cursor: pointer; }
+    .calc-quick button:hover, .calc-actions button:hover { border-color: var(--accent); color: var(--accent); }
+    .calc-actions { display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
+    .calc-fit { font-size: 1.05rem !important; text-transform: none !important; letter-spacing: 0 !important; margin: 4px 0 12px !important; }
+    .tbl-wrap { overflow-x: auto; margin-bottom: 12px; }
+    .calc-table th, .calc-table td { white-space: nowrap; padding: 8px 10px; }
+    .calc-table thead th { text-transform: none; letter-spacing: 0.02em; font-size: 0.68rem; white-space: normal; }
+    .tool-card .calc-note { margin-top: 14px; }
+    .calc-table tbody th { background: var(--c100); text-transform: none; letter-spacing: 0; font-size: 0.78rem; color: var(--c900); }
+    .calc-error { color: #8a1c1c; font-size: 0.85rem; border-left: 3px solid #8a1c1c; padding: 8px 12px; background: #fbeeee; }
+    .calc-warn { color: #7a5a00; font-size: 0.78rem; border-left: 3px solid #c9a227; padding: 8px 12px; background: #fdf7e3; margin: 8px 0; }
+    .calc-note { font-size: 0.72rem; color: var(--c500); }
+    .pref td.c { background: #eef3fa; } .pref td.t { background: #f3f1e6; } .pref td.i { background: #f6ebe7; }
+    .pref b { color: var(--accent); }
+    .std-list li { font-size: 0.8rem; }
+    @media (max-width: 640px) { .calc-grid { grid-template-columns: 1fr; } }
+    @media print { nav, footer, .article-sidebar, .calc-actions, .calc-quick { display: none !important; } .article-wrap { display: block; } }
+`;
+
+function page({ title, description, canonical, h1, lead, crumb, body, ld, category }) {
+  let html = TEMPLATE;
+  const sub = {
+    '{{TITLE}}': esc(title), '{{DESCRIPTION}}': esc(description), '{{CANONICAL}}': esc(canonical), '{{JSONLD}}': ld,
+    '{{CATEGORY}}': esc(category), '{{DATE_LABEL}}': 'Updated Dec 28, 2026', '{{H1}}': h1, '{{PREVIEW}}': esc(lead), '{{BODY}}': body,
+  };
+  html = html.replace(/<div class="breadcrumb">[\s\S]*?<\/div>/, `<div class="breadcrumb"><a href="/">Home</a><span>/</span><a href="/tools/">Tools</a><span>/</span><span>${esc(crumb)}</span></div>`);
+  html = html.replace('<a href="/blog/" class="back-link">← Back to Blog</a>', '<a href="/tools/" class="back-link">← All tools</a>');
+  html = html.replace('content="article"', 'content="website"');
+  for (const [k, v] of Object.entries(sub)) html = html.split(k).join(v);
+  html = html.replace('</style>', `${TOOL_CSS}  </style>`);
+  html = html.replace(/<div class="sidebar-block">\s*<div class="sidebar-block-head">Related<\/div>[\s\S]*?<\/div>\s*<\/aside>/, `<div class="sidebar-block">
+        <div class="sidebar-block-head">Related</div>
+        <a href="/blog/cmm-inspection-explained-what-procurement-teams-need-to-know/" class="rel">CMM inspection explained</a>
+        <a href="/blog/cnc-machining-for-aerospace-materials-tolerances-and-as9100-explained/" class="rel">Aerospace tolerances and AS9100</a>
+        <a href="/blog/" class="rel">← All articles</a>
+      </div>
+    </aside>`);
+  html = html.replace('</style>', '    .rel { font-size: 0.75rem; color: var(--c500); display: block; text-decoration: none; padding: 6px 0; } .rel:hover { color: var(--accent); }\n  </style>');
+  return html;
+}
+
+// Preferred fits: GOST 25346-2013 Figure 12 (= ISO 286-1:2010 Figure 12), read from the printed figure.
+// k: c clearance group, t transition group, i interference group (the columns of the figure); p = framed (first choice)
+const HOLE_BASIS = [
+  ['H6', [['g5', 'c'], ['h5', 'c'], ['js5', 't'], ['k5', 't'], ['m5', 't'], ['n5', 'i'], ['p5', 'i']]],
+  ['H7', [['f6', 'c'], ['g6', 'c', 1], ['h6', 'c', 1], ['js6', 't', 1], ['k6', 't', 1], ['m6', 't'], ['n6', 't', 1], ['p6', 'i', 1], ['r6', 'i', 1], ['s6', 'i', 1], ['t6', 'i'], ['u6', 'i'], ['x6', 'i']]],
+  ['H8', [['e7', 'c'], ['f7', 'c', 1], ['h7', 'c', 1], ['js7', 't'], ['k7', 't'], ['m7', 't'], ['s7', 'i'], ['u7', 'i']]],
+  ['H8', [['d8', 'c'], ['e8', 'c', 1], ['f8', 'c'], ['h8', 'c']]],
+  ['H9', [['d8', 'c'], ['e8', 'c', 1], ['f8', 'c'], ['h8', 'c']]],
+  ['H10', [['b9', 'c'], ['c9', 'c'], ['d9', 'c', 1], ['e9', 'c'], ['h9', 'c', 1]]],
+  ['H11', [['b11', 'c', 1], ['c11', 'c', 1], ['d10', 'c'], ['h10', 'c']]],
+];
+// GOST 25346-2013 Figure 13 (shaft basis)
+const SHAFT_BASIS = [
+  ['h5', [['G6', 'c'], ['H6', 'c'], ['JS6', 't'], ['K6', 't'], ['M6', 't'], ['N6', 'i'], ['P6', 'i']]],
+  ['h6', [['F7', 'c'], ['G7', 'c'], ['H7', 'c'], ['JS7', 't'], ['K7', 't'], ['M7', 't'], ['N7', 't'], ['P7', 'i'], ['R7', 'i'], ['S7', 'i'], ['T7', 'i'], ['U7', 'i'], ['X7', 'i']]],
+  ['h7', [['E8', 'c'], ['F8', 'c'], ['H8', 'c']]],
+  ['h8', [['D9', 'c'], ['E9', 'c'], ['F9', 'c'], ['H9', 'c']]],
+  ['h9', [['E8', 'c'], ['F8', 'c'], ['H8', 'c']]],
+  ['h9', [['D9', 'c'], ['E9', 'c'], ['F9', 'c'], ['H9', 'c']]],
+  ['h9', [['B11', 'c'], ['C10', 'c'], ['D10', 'c'], ['H10', 'c']]],
+];
+
+async function main() {
+  const { createIso286 } = await import('../tools/assets/iso286.js');
+  const ui = await import('../tools/assets/iso286-ui.js');
+  const data = JSON.parse(fs.readFileSync(path.join(ROOT, 'tools', 'data', 'iso286.json'), 'utf8'));
+  const iso = createIso286(data);
+  const sizeLimits = iso.sizeLimits;
+
+  const exampleFit = (d, h, s) => ui.renderFit(iso.fit(d, h, s), sizeLimits);
+  const typeOf = (d, h, s) => iso.fit(d, h, s);
+
+  const fitRow = (basisHole, cell, nominal, hole) => {
+    const [code, kind, framed] = cell;
+    const h = hole ? code : basisHole; // hole=true: the listed codes are hole classes
+    const s = hole ? basisHole : code;
+    const f = typeOf(nominal, h, s);
+    if (f.error) return `<td class="${kind}">${esc(h)}/${esc(s)}<br><span class="calc-note">n/a</span></td>`;
+    const range = f.type === 'clearance' ? `${f.minClearance}…${f.maxClearance}` : f.type === 'interference' ? `${f.minInterference}…${f.maxInterference}` : `+${f.maxClearance} / −${f.maxInterference}`;
+    const label = `${esc(h)}/${esc(s)}`;
+    return `<td class="${kind}">${framed ? `<b>${label}</b>` : label}<br><span class="calc-note">${range}</span></td>`;
+  };
+  const prefTable = (rows, hole, nominal) => rows.map(([base, cells]) => `<tr><th scope="row">${esc(base)}</th>${cells.map((c) => fitRow(base, c, nominal, hole)).join('')}</tr>`).join('');
+
+  const ex1 = exampleFit(36, 'H8', 'f7');
+  const ex2 = exampleFit(36, 'H7', 'n6');
+  const ex3 = exampleFit(36, 'H7', 's6');
+
+  const typos = data.print_typos.map((t) => `<li>${esc(t.cls)} over ${t.from} to ${t.to} mm (Table ${t.table}): printed ES/es ${esc(t.printed_es)}, EI/ei ${esc(t.printed_ei)} µm</li>`).join('');
+
+  const faq = [
+    ['What does H7/g6 mean?', 'The capital letter H is the fundamental deviation of the hole and the number 7 is its tolerance grade IT7. The lower-case letter g and the number 6 describe the shaft. Both parts share one nominal size. H7/g6 is a hole-basis clearance fit: the hole has a lower deviation of zero and the shaft always ends below the nominal size.'],
+    ['How do I know whether a fit has clearance, interference or is a transition fit?', 'Compare the limits of size. If the smallest hole is not smaller than the largest shaft the fit always has clearance. If the largest hole is not larger than the smallest shaft the fit always has interference. In every other case both are possible and the fit is a transition fit (GOST 25346-2013, 3.3.3).'],
+    ['What is the difference between the hole-basis and the shaft-basis system?', 'In the hole-basis system the hole has a lower deviation of zero (class H) and the fit is set by choosing the shaft class. In the shaft-basis system the shaft has an upper deviation of zero (class h) and the fit is set by choosing the hole class. The standard recommends hole-basis for general use because it needs fewer tools and gauges (GOST 25346-2013, 5.3.3).'],
+    ['Up to which size does the calculator work?', 'From over 0 up to 3150 mm, the full range of ISO 286-1 Table 1. Not every class exists in every size range: the calculator accepts the classes that ISO 286-2 tabulates for the size you enter and tells you when a class is not tabulated.'],
+    ['Can I rely on these numbers for a drawing?', 'The values reproduce the printed tables of ISO 286-2:2010, but this page is a reference tool and not a substitute for the standard. For a drawing or a contract, check the class against the current edition of the standard and your own quality system.'],
+  ];
+
+  const body = `
+<p>Enter a nominal size and a hole class, a shaft class, or both. The calculator returns the limit deviations, the limits of size and, for a fit, the minimum and maximum clearance or interference, using the ISO 286 system of limits and fits (tolerance grades IT01 to IT18, fundamental deviations A–ZC and a–zc, sizes up to 3150 mm).</p>
+
+<div class="tool-card" id="calculator">
+  <form id="calc" class="calc-form" autocomplete="off" novalidate>
+    <div class="calc-grid">
+      <div class="calc-field"><label for="d">Nominal size, mm</label><input id="d" name="d" inputmode="decimal" value="25" aria-describedby="d-hint" /><p class="calc-hint" id="d-hint">Over 0 up to 3150 mm</p></div>
+      <div class="calc-field"><label for="hole">Hole class</label><input id="hole" name="hole" value="H7" list="hole-list" autocapitalize="off" spellcheck="false" /><p class="calc-hint">Capital letters, e.g. H7, F8, P7</p><datalist id="hole-list"></datalist></div>
+      <div class="calc-field"><label for="shaft">Shaft class</label><input id="shaft" name="shaft" value="g6" list="shaft-list" autocapitalize="off" spellcheck="false" /><p class="calc-hint">Lower-case letters, e.g. g6, h6, p6</p><datalist id="shaft-list"></datalist></div>
+    </div>
+    <div class="calc-quick" role="group" aria-label="Common fits"></div>
+  </form>
+  <div id="result" aria-live="polite">${ui.renderFit(iso.fit(25, 'H7', 'g6'), sizeLimits)}</div>
+  <div class="calc-actions"><button type="button" id="copy-link">Copy link to this result</button><button type="button" id="print">Print</button></div>
+  <p class="calc-note">Sizes and deviations: µm = 0.001 mm. Clearance is positive, interference is shown as a positive magnitude. Leave one class empty to see a single class.</p>
+  <noscript><p class="calc-warn">The calculator needs JavaScript. The example above and the tables below are plain HTML.</p></noscript>
+</div>
+
+<h2>How the numbers are calculated</h2>
+<ol>
+<li><strong>Tolerance IT.</strong> The grade number in the class (7 in H7) and the nominal size select the standard tolerance from Table 1 of ISO 286-1:2010 (reproduced in GOST 25346-2013, 4.1.2.3, and in ISO 286-2:2010 Table 1). Size ranges are "over lower, up to and including upper".</li>
+<li><strong>Fundamental deviation.</strong> The letter gives the deviation closest to the nominal size: EI for holes A–H, ES for holes J–ZC, es for shafts a–h and ei for shafts j–zc (Tables 2 to 5 of ISO 286-1:2010, GOST 25346-2013, 4.1.2.5). JS and js are placed symmetrically, ±IT/2.</li>
+<li><strong>Other deviation.</strong> It follows from the first two: ES = EI + IT for holes, ei = es − IT for shafts (GOST 25346-2013, 4.3.2.4).</li>
+<li><strong>Delta correction.</strong> For holes K, M, N up to IT8 and P to ZC up to IT7 the tabulated value is increased by Δ = IT<sub>n</sub> − IT<sub>n−1</sub> between 3 and 500 mm (Table 3 of ISO 286-1:2010, GOST 25346-2013, 4.3.2.5). One special case is built in: M6 over 250 to 315 mm uses ES = −9 µm instead of the computed −11 µm (GOST 25346-2013, Table 2, note b).</li>
+<li><strong>Fit.</strong> Minimum clearance = lower limit of the hole − upper limit of the shaft; maximum clearance = upper limit of the hole − lower limit of the shaft. A negative result is interference. The span of a fit is the sum of the two tolerances (GOST 25346-2013, 3.3.1–3.3.4).</li>
+</ol>
+
+<h2>Worked examples from the standard</h2>
+<p>GOST 25346-2013 (the modified adoption of ISO 286-1:2010), Annex B.2, works three fits at a nominal size of 36 mm. This page reproduces them with the same engine as the calculator.</p>
+${ex1}${ex2}${ex3}
+
+<h2>Preferred fits</h2>
+<p>Figures 12 and 13 of GOST 25346-2013 (ISO 286-1:2010) list the fits recommended for general use. The tables below recompute them at Ø25 mm; in the hole-basis table, fits printed in bold are the ones the standard frames as first choice. Values in µm: clearance range, interference range, or maximum clearance / maximum interference for transition fits. Colours: blue clearance group, yellow transition group, red interference group, as arranged in the standard's figure.</p>
+<h3>Hole-basis fits at Ø25 mm</h3>
+<div class="tbl-wrap"><table class="calc-table pref"><tbody>${prefTable(HOLE_BASIS, false, 25)}</tbody></table></div>
+<h3>Shaft-basis fits at Ø25 mm</h3>
+<div class="tbl-wrap"><table class="calc-table pref"><tbody>${prefTable(SHAFT_BASIS, true, 25)}</tbody></table></div>
+
+<h2>How this calculator was checked</h2>
+<ul>
+<li>The 6,896 limit-deviation pairs printed in ISO 286-2:2010 Tables 2 to 32 were extracted from the standard (every numeric cell). The engine reproduces 6,884 of them exactly. The other twelve contradict their own table's tolerance (upper minus lower deviation does not equal IT); the engine follows the rule of the standard there (listed below).</li>
+<li>The numeric examples in GOST 25346-2013 (4.3.2.2 to 4.3.3 and Annex B) are reproduced exactly.</li>
+<li>The automated test suite and the generator scripts are in the site's repository (<code>tools/</code> and <code>test/iso286.test.mjs</code>). The ISO 286-2 tables themselves are not republished here.</li>
+</ul>
+<h3>Printed values that disagree with the standard's own rule</h3>
+<ul>${typos}</ul>
+<h3>Limits</h3>
+<ul>
+<li>Only classes that ISO 286-2 tabulates for the entered size are offered. Other combinations could be computed from ISO 286-1, but they are left out on purpose.</li>
+<li>Over 500 mm the standard gives no delta correction and fewer letters; the calculator follows the tables.</li>
+<li>Millimetres only. The calculator does not cover limits for angular sizes, general tolerances (ISO 2768), or the thermal and elastic effects that decide a real press fit.</li>
+<li>ISO 286-2 Table 6 prints +25 µm for H1 over 2500 to 3150 mm while Table 1 gives IT1 = 26 µm for that range; the calculator uses Table 1.</li>
+</ul>
+
+<h2>Frequently asked questions</h2>
+${faq.map(([q, a]) => `<h3>${esc(q)}</h3><p>${esc(a)}</p>`).join('\n')}
+
+<h2>Standards used</h2>
+<ul class="std-list">
+<li>ISO 286-1:2010, Geometrical product specifications (GPS) — ISO code system for tolerances on linear sizes — Part 1: Basis of tolerances, deviations and fits.</li>
+<li>ISO 286-2:2010, … Part 2: Tables of standard tolerance classes and limit deviations for holes and shafts.</li>
+<li>GOST 25346-2013 (ISO 286-1:2010, MOD) and GOST 25347-2013 (ISO 286-2:2010, MOD), the interstate editions of the same two parts.</li>
+</ul>
+<p class="calc-note">The numerical values are facts taken from these standards; the standards remain © ISO. Buy the current edition for contractual use.</p>
+
+<p>Need parts made to a fit class? <a href="/#rfq">Submit an RFQ</a> with the drawing and the fit callouts, and read how inspection is handled in <a href="/blog/cmm-inspection-explained-what-procurement-teams-need-to-know/">CMM inspection explained</a>.</p>
+
+<script type="module" src="/tools/assets/iso286-page.js"></script>`;
+
+  const url = `${SITE_URL}/tools/iso-286-fits-calculator/`;
+  const title = 'ISO 286 Fits Calculator: H7/g6, IT Grades and Limit Deviations up to 3150 mm';
+  const description = 'Free ISO 286 calculator for hole and shaft tolerance classes (H7, g6, p6 …): limit deviations, limits of size, clearance or interference, with the standard clause behind every step.';
+  const ld = jsonLd({
+    '@context': 'https://schema.org',
+    '@graph': [
+      { '@type': 'WebApplication', name: 'ISO 286 Fits Calculator', url, description, applicationCategory: 'EngineeringApplication', operatingSystem: 'Any', browserRequirements: 'Requires JavaScript', offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }, publisher: { '@type': 'Organization', name: 'Precision Machining Co.', url: SITE_URL }, dateModified: DATE },
+      { '@type': 'FAQPage', mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+      { '@type': 'BreadcrumbList', itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_URL}/` },
+        { '@type': 'ListItem', position: 2, name: 'Tools', item: `${SITE_URL}/tools/` },
+        { '@type': 'ListItem', position: 3, name: 'ISO 286 Fits Calculator', item: url },
+      ] },
+    ],
+  });
+
+  const outDir = path.join(ROOT, 'tools', 'iso-286-fits-calculator');
+  fs.mkdirSync(outDir, { recursive: true });
+  fs.writeFileSync(path.join(outDir, 'index.html'), page({
+    title, description, canonical: url, h1: 'ISO 286 <strong>Fits</strong> Calculator', crumb: 'ISO 286 fits calculator', category: 'free tools',
+    lead: 'Hole and shaft tolerance classes, limit deviations and fits from ISO 286-1 and ISO 286-2, up to 3150 mm. Every step names the clause it comes from.',
+    body, ld,
+  }));
+
+  // hub
+  const hubUrl = `${SITE_URL}/tools/`;
+  const hubBody = `<p>Free reference tools for people who draw, buy and inspect machined parts. Each tool states the standard behind its numbers and ships with automated tests.</p>
+<h2>Available now</h2>
+<ul>
+<li><a href="/tools/iso-286-fits-calculator/"><strong>ISO 286 fits calculator</strong></a>: hole and shaft tolerance classes, limit deviations, clearance and interference fits up to 3150 mm.</li>
+</ul>`;
+  fs.writeFileSync(path.join(ROOT, 'tools', 'index.html'), page({
+    title: 'Free Machining Tools and Calculators', description: 'Free machining tools: ISO 286 fits and tolerances calculator with every step tied to the standard.', canonical: hubUrl,
+    h1: 'Free <strong>Tools</strong>', crumb: 'Tools', category: 'free tools', lead: 'Calculators that cite the standard behind every number.', body: hubBody,
+    ld: jsonLd({ '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'Free machining tools', url: hubUrl }),
+  }));
+  console.log('Built tools hub + ISO 286 calculator page.');
+}
+
+main().catch((e) => { console.error(`Tools build failed: ${e.stack || e.message}`); process.exit(1); });
