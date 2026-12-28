@@ -53,3 +53,17 @@ export function renderSingle(lim, sizeLimits, d) {
   const warn = lim.warning ? `<p class="calc-warn">${esc(lim.warning)}</p>` : '';
   return `<div class="calc-out"><h3 class="calc-fit">Ø${esc(trim(d))} ${esc(lim.cls)}</h3><div class="tbl-wrap"><table class="calc-table">${head}<tbody>${classRows(lim.hole ? 'Hole' : 'Shaft', lim, d, sizeLimits)}</tbody></table></div>${warn}</div>`;
 }
+
+/** All standard tolerance grades for one nominal size (Table 1 row). `it` is engine.it(d, grade) in micrometres or null. */
+export function renderItTable(d, it, only) {
+  if (!(d > 0 && d <= 3150)) return `<p class="calc-error" role="alert">Nominal size must be over 0 and up to 3150 mm.</p>`;
+  const grades = ['01', '0', ...Array.from({ length: 18 }, (_, i) => String(i + 1))].filter((g) => it(d, g) !== null);
+  const shown = only && grades.includes(String(only)) ? [String(only)] : grades;
+  if (only && !grades.includes(String(only))) return `<p class="calc-error" role="alert">IT${esc(only)} does not exist for ${esc(trim(d))} mm (IT01 and IT0 stop at 500 mm; the table runs IT1 to IT18 above that).</p>`;
+  const rows = shown.map((g) => {
+    const v = it(d, g);
+    const warn = d <= 1 && Number(g) >= 14 ? ' <span class="calc-note">not for sizes up to 1 mm</span>' : '';
+    return `<tr><th scope="row">IT${g}</th><td>${trim(v)} µm</td><td>${trim(v / 1000)} mm</td><td>${warn}</td></tr>`;
+  }).join('');
+  return `<div class="calc-out"><h3 class="calc-fit">Standard tolerances for Ø${esc(trim(d))} mm</h3><div class="tbl-wrap"><table class="calc-table"><thead><tr><th>Grade</th><th>Tolerance, µm</th><th>Tolerance, mm</th><th></th></tr></thead><tbody>${rows}</tbody></table></div></div>`;
+}
