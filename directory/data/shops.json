@@ -1,0 +1,4463 @@
+[
+ {
+  "id": "at-e9dc9fb4",
+  "slug": "cnc-gluck-e9dc9f",
+  "cc": "AT",
+  "country": "Austria",
+  "name": "CNC Glück",
+  "city": "Wolfern",
+  "founded": null,
+  "employees": "",
+  "processes": [
+   "cnc_machining",
+   "cnc_milling",
+   "grinding"
+  ],
+  "materials": [
+   "steel"
+  ],
+  "certs": [],
+  "source": "OpenStreetMap contributors (ODbL)"
+ },
+ {
+  "id": "at-fc316cb5",
+  "slug": "cnc-service-fc316c",
+  "cc": "AT",
+  "country": "Austria",
+  "name": "CNC Service",
+  "city": "Schlüßlberg",
+  "founded": null,
+  "employees": "",
+  "processes": [
+   "cnc_machining"
+  ],
+  "materials": [],
+  "certs": [],
+  "source": "OpenStreetMap contributors (ODbL)"
+ },
+ {
+  "id": "at-2d5cc307",
+  "slug": "danieli-2d5cc3",
+  "cc": "AT",
+  "country": "Austria",
+  "name": "Danieli",
+  "city": "",
+  "founded": null,
+  "employees": "",
+  "processes": [
+   "cnc_turning"
+  ],
+  "materials": [
+   "aluminium",
+   "steel"
+  ],
+  "certs": [],
+  "source": "OpenStreetMap contributors (ODbL)"
+ },
+ {
+  "id": "at-4a657f46",
+  "slug": "ebenhoch-cnc-technik-4a657f",
+  "cc": "AT",
+  "country": "Austria",
+  "name": "Ebenhoch CNC-Technik",
+  "city": "Klaus",
+  "founded": null,
+  "employees": "",
+  "processes": [
+   "cnc_machining",
+   "cnc_milling",
+   "cnc_turning"
+  ],
+  "materials": [],
+  "certs": [],
+  "source": "OpenStreetMap contributors (ODbL)"
+ },
+ {
+  "id": "at-dce330d4",
+  "slug": "gillich-gmbh-co-kg-dce330",
+  "cc": "AT",
+  "country": "Austria",
+  "name": "Gillich GmbH & Co KG",
+  "city": "Graz",
+  "founded": null,
+  "employees": "",
+  "processes": [
+   "grinding"
+  ],
+  "materials": [
+   "aluminium"
+  ],
+  "certs": [],
+  "source": "OpenStreetMap contributors (ODbL)"
+ },
+ {
+  "id": "at-fba21b79",
+  "slug": "pkf-fba21b",
+  "cc": "AT",
+  "country": "Austria",
+  "name": "PKF",
+  "city": "",
+  "founded": null,
+  "employees": "",
+  "processes": [
+   "cnc_machining",
+   "cnc_milling",
+   "edm"
+  ],
+  "materials": [],
+  "certs": [],
+  "source": "OpenStreetMap contributors (ODbL)"
+ },
+ {
+  "id": "br-ea0d3d16",
+  "slug": "cooperfer-ferramentaria-ea0d3d",
+  "cc": "BR",
+  "country": "Brazil",
+  "name": "Cooperfer Ferramentaria",
+  "city": "",
+  "founded": null,
+  "employees": "",
+  "processes": [
+   "cnc_machining"
+  ],
+  "materials": [],
+  "certs": [],
+  "source": "OpenStreetMap contributors (ODbL)"
+ },
+ {
+  "id": "br-a303cc31",
+  "slug": "hidefran-ferramentaria-a303cc",
+  "cc": "BR",
+  "country": "Brazil",
+  "name": "Hidefran Ferramentaria",
+  "city": "Joinville",
+  "founded": null,
+  "employees": "",
+  "processes": [
+   "cnc_machining"
+  ],
+  "materials": [],
+  "certs": [],
+  "source": "OpenStreetMap contributors (ODbL)"
+ },
+ {
+  "id": "br-732fb175",
+  "slug": "master-tech-usinagem-732fb1",
+  "cc": "BR",
+  "country": "Brazil",
+  "name": "Master Tech Usinagem",
+  "city": "",
+  "founded": null,
+  "employees": "",
+  "processes": [
+   "cnc_machining"
+  ],
+  "materials": [],
+  "certs": [],
+  "source": "OpenStreetMap contributors (ODbL)"
+ },
+ {
+  "id": "br-afd15978",
+  "slug": "mn-usinagem-afd159",
+  "cc": "BR",
+  "country": "Brazil",
+  "name": "MN Usinagem",
+  "city": "Joinville",
+  "founded": null,
+  "employees": "",
+  "processes": [
+   "cnc_machining"
+  ],
+  "materials": [],
+  "certs": [],
+  "source": "OpenStreetMap contributors (ODbL)"
+ },
+ {
+  "id": "br-f4426707",
+  "slug": "sermec-f44267",
+  "cc": "BR",
+  "country": "Brazil",
+  "name": "Sermec",
+  "city": "Timbó",
+  "founded": null,
+  "employees": "",
+  "processes": [
+   "cnc_machining"
+  ],
+  "materials": [],
+  "certs": [],
+  "source": "OpenStreetMap contributors (ODbL)"
+ },
+ {
+  "id": "hr-41ff04a4",
+  "slug": "constantia-drnis-41ff04",
+  "cc": "HR",
+  "country": "Croatia",
+  "name": "Constantia Drniš",
+  "city": "",
+  "founded": null,
+  "employees": "",
+  "processes": [
+   "cmm_inspection",
+   "cnc_turning"
+  ],
+  "materials": [
+   "aluminium",
+   "plastics"
+  ],
+  "certs": [
+   "iso14001",
+   "iso45001",
+   "iso9001"
+  ],
+  "source": "OpenStreetMap contributors (ODbL)"
+ },
+ {
+  "id": "cz-dffe7fcf",
+  "slug": "alba-metal-spol-s-r-o-dffe7f",
+  "cc": "CZ",
+  "country": "Czechia",
+  "name": "Alba - Metal, spol. s r.o.",
+  "city": "Ladná",
+  "founded": null,
+  "employees": "",
+  "processes": [
+   "cnc_turning"
+  ],
+  "materials": [],
+  "certs": [
+   "iatf16949",
+   "iso14001",
+   "iso9001"
+  ],
+  "source": "OpenStreetMap contributors (ODbL)"
+ },
+ {
+  "id": "cz-50f58136",
+  "slug": "bast-s-r-o-50f581",
+  "cc": "CZ",
+  "country": "Czechia",
+  "name": "BAST s.r.o.",
+  "city": "",
+  "founded": null,
+  "employees": "",
+  "processes": [
+   "cnc_machining"
+  ],
+  "materials": [],
+  "certs": [],
+  "source": "OpenStreetMap contributors (ODbL)"
+ },
+ {
+  "id": "cz-194dbe87",
+  "slug": "jepas-s-r-o-194dbe",
+  "cc": "CZ",
+  "country": "Czechia",
+  "name": "JEPAS s.r.o.",
+  "city": "Železná",
+  "founded": null,
+  "employees": "",
+  "processes": [
+   "cnc_machining",
+   "prototyping"
+  ],
+  "materials": [],
+  "certs": [],
+  "source": "OpenStreetMap contributors (ODbL)"
+ },
+ {
+  "id": "cz-94059053",
+  "slug": "mubea-pribram-940590",
+  "cc": "CZ",
+  "country": "Czechia",
+  "name": "Mubea Příbram",
+  "city": "Příbram Vi",
+  "founded": null,
+  "employees": "",
+  "processes": [
+   "cnc_machining"
+  ],
+  "materials": [],
+  "certs": [],
+  "source": "OpenStreetMap contributors (ODbL)"
+ },
+ {
+  "id": "cz-a9ab7c9b",
+  "slug": "tecpa-a9ab7c",
+  "cc": "CZ",
+  "country": "Czechia",
+  "name": "Tecpa",
+  "city": "",
+  "founded": null,
+  "employees": "",
+  "processes": [
+   "cnc_machining",
+   "cnc_turning",
+   "prototyping"
+  ],
+  "materials": [
+   "plastics",
+   "stainless",
+   "steel",
+   "titanium"
+  ],
+  "certs": [],
+  "source": "OpenStreetMap contributors (ODbL)"
+ },
+ {
+  "id": "cz-a55b9951",
+  "slug": "transl-v-o-s-a55b99",
+  "cc": "CZ",
+  "country": "Czechia",
+  "name": "Transl, v.o.s.",
+  "city": "",
+  "founded": null,
+  "employees": "",
+  "processes": [
+   "cnc_turning"
+  ],
+  "materials": [],
+  "certs": [],
+  "source": "OpenStreetMap contributors (ODbL)"
+ },
+ {
+  "id": "fi-731648ad",
+  "slug": "ab-keymet-oy-731648",
+  "cc": "FI",
+  "country": "Finland",
+  "name": "Ab Keymet Oy",
+  "city": "Jakobstad",
+  "founded": 2006,
+  "employees": "",
+  "processes": [
+   "cmm_inspection",
+   "cnc_machining",
+   "sheet_metal",
+   "welding"
+  ],
+  "materials": [
+   "stainless",
+   "steel",
+   "titanium"
+  ],
+  "certs": [
+   "iso14001",
+   "iso45001",
+   "iso9001"
+  ],
+  "source": "Finnish Patent and Registration Office (CC BY 4.0)"
+ },
+ {
+  "id": "fi-77895c30",
+  "slug": "ab-wi-bo-metall-oy-77895c",
+  "cc": "FI",
+  "country": "Finland",
+  "name": "Ab Wi-Bo Metall Oy",
+  "city": "Jakobstad",
+  "founded": 2003,
+  "employees": "",
+  "processes": [
+   "cnc_machining",
+   "cnc_turning",
+   "grinding",
+   "prototyping",
+   "sheet_metal",
+   "welding"
+  ],
+  "materials": [
+   "aluminium",
+   "stainless",
+   "steel",
+   "titanium"
+  ],
+  "certs": [],
+  "source": "Finnish Patent and Registration Office (CC BY 4.0)"
+ },
+ {
+  "id": "fi-531da959",
+  "slug": "adeweld-oy-531da9",
+  "cc": "FI",
+  "country": "Finland",
+  "name": "Adeweld Oy",
+  "city": "Hollola",
+  "founded": 2013,
+  "employees": "",
+  "processes": [
+   "cnc_milling",
+   "cnc_turning"
+  ],
+  "materials": [],
+  "certs": [],
+  "source": "Finnish Patent and Registration Office (CC BY 4.0)"
+ },
+ {
+  "id": "fi-cd205434",
+  "slug": "am-koneistus-oy-cd2054",
+  "cc": "FI",
+  "country": "Finland",
+  "name": "AM-Koneistus Oy",
+  "city": "Joensuu",
+  "founded": 2000,
+  "employees": "",
+  "processes": [
+   "5axis",
+   "cnc_machining",
+   "cnc_milling",
+   "cnc_turning"
+  ],
+  "materials": [],
+  "certs": [],
+  "source": "Finnish Patent and Registration Office (CC BY 4.0)"
+ },
+ {
+  "id": "fi-d1e9a51e",
+  "slug": "amak-oy-d1e9a5",
+  "cc": "FI",
+  "country": "Finland",
+  "name": "Amak Oy",
+  "city": "Helsingfors",
+  "founded": 1965,
+  "employees": "",
+  "processes": [
+   "cnc_machining"
+  ],
+  "materials": [],
+  "certs": [
+   "iso9001"
+  ],
+  "source": "Finnish Patent and Registration Office (CC BY 4.0)"
+ },
+ {
+  "id": "fi-6e5a55c3",
+  "slug": "arctic-metal-oy-6e5a55",
+  "cc": "FI",
+  "country": "Finland",
+  "name": "Arctic Metal Oy",
+  "city": "Hirvas",
+  "founded": 2022,
+  "employees": "",
+  "processes": [
+   "cnc_turning"
+  ],
+  "materials": [],
+  "certs": [],
+  "source": "Finnish Patent and Registration Office (CC BY 4.0)"
+ },
+ {
+  "id": "fi-9b4e2209",
+  "slug": "asennuspalvelu-nikka-ky-9b4e22",
+  "cc": "FI",
+  "country": "Finland",
+  "name": "Asennuspalvelu Nikka Ky",
+  "city": "Joroinen",
+  "founded": 2016,
+  "employees": "",
+  "processes": [
+   "cnc_machining"
+  ],
+  "materials": [],
+  "certs": [],
+  "source": "Finnish Patent and Registration Office (CC BY 4.0)"
+ },
+ {
+  "id": "fi-d9d97ca3",
+  "slug": "berryglade-oy-d9d97c",
+  "cc": "FI",
+  "country": "Finland",
+  "name": "Berryglade Oy",
+  "city": "Nurmes",
+  "founded": 2015,
+  "employees": "",
+  "processes": [
+   "cmm_inspection",
+   "cnc_machining",
+   "cnc_turning",
+   "prototyping",
+   "swiss",
+   "welding"
+  ],
+  "materials": [],
+  "certs": [
+   "iso14001",
+   "iso9001"
+  ],
+  "source": "Finnish Patent and Registration Office (CC BY 4.0)"
+ },
+ {
+  "id": "fi-192a4303",
+  "slug": "bjornsteel-oy-192a43",
+  "cc": "FI",
+  "country": "Finland",
+  "name": "Björnsteel Oy",
+  "city": "Horo",
+  "founded": 1982,
+  "employees": "",
+  "processes": [
+   "cnc_machining"
+  ],
+  "materials": [],
+  "certs": [
+   "iso14001",
+   "iso45001",
+   "iso9001"
+  ],
+  "source": "Finnish Patent and Registration Office (CC BY 4.0)"
+ },
+ {
+  "id": "fi-f55d9c53",
+  "slug": "camtronic-oy-f55d9c",
+  "cc": "FI",
+  "country": "Finland",
+  "name": "Camtronic Oy",
+  "city": "Ylivieska",
+  "founded": 2001,
+  "employees": "",
+  "processes": [
+   "cnc_machining",
+   "cnc_milling",
+   "cnc_turning"
+  ],
+  "materials": [],
+  "certs": [],
+  "source": "Finnish Patent and Registration Office (CC BY 4.0)"
+ },
+ {
+  "id": "fi-5fe1ed8f",
+  "slug": "cn-center-oy-5fe1ed",
+  "cc": "FI",
+  "country": "Finland",
+  "name": "CN Center Oy",
+  "city": "Esbo",
+  "founded": 1989,
+  "employees": "",
+  "processes": [
+   "cnc_machining"
+  ],
+  "materials": [],
+  "certs": [],
+  "source": "Finnish Patent and Registration Office (CC BY 4.0)"
+ },
+ {
+  "id": "fi-f6e4797d",
+  "slug": "componenta-manufacturing-oy-f6e479",
+  "cc": "FI",
+  "country": "Finland",
+  "name": "Componenta Manufacturing Oy",
+  "city": "Jyväskylä",
+  "founded": 2012,
+  "employees": "",
+  "processes": [
+   "cnc_machining"
+  ],
+  "materials": [],
+  "certs": [],
+  "source": "Finnish Patent and Registration Office (CC BY 4.0)"
+ },
+ {
+  "id": "fi-96cab2f0",
+  "slug": "e-p-tyostotekniikka-oy-96cab2",
+  "cc": "FI",
+  "country": "Finland",
+  "name": "E-P Työstötekniikka Oy",
+  "city": "Seinäjoki",
+  "founded": 2022,
+  "employees": "",
+  "processes": [
+   "cnc_machining"
+  ],
+  "materials": [],
+  "certs": [],
+  "source": "Finnish Patent and Registration Office (CC BY 4.0)"
+ },
+ {
+  "id": "fi-96f692be",
+  "slug": "e-niemela-weld-oy-96f692",
+  "cc": "FI",
+  "country": "Finland",
+  "name": "E. Niemelä Weld Oy",
+  "city": "Vikby",
+  "founded": 2003,
+  "employees": "",
+  "processes": [
+   "cnc_machining"
+  ],
+  "materials": [],
+  "certs": [],
+  "source": "Finnish Patent and Registration Office (CC BY 4.0)"
+ },
+ {
+  "id": "fi-7b3ba6e1",
+  "slug": "electrodischarge-machines-scandinavia-oy-7b3ba6",
+  "cc": "FI",
+  "country": "Finland",
+  "name": "Electrodischarge Machines Scandinavia Oy",
+  "city": "Turenki",
+  "founded": 1995,
+  "employees": "",
+  "processes": [
+   "cnc_machining",
+   "cnc_milling"
+  ],
+  "materials": [],
+  "certs": [],
+  "source": "Finnish Patent and Registration Office (CC BY 4.0)"
+ },
+ {
+  "id": "fi-065270a3",
+  "slug": "fibercut-oy-065270",
+  "cc": "FI",
+  "country": "Finland",
+  "name": "Fibercut Oy",
+  "city": "Ähtäri",
+  "founded": 2016,
+  "employees": "",
+  "processes": [
+   "cnc_machining",
+   "cnc_turning"
+  ],
+  "materials": [],
+  "certs": [],
+  "source": "Finnish Patent and Registration Office (CC BY 4.0)"
+ },
+ {
+  "id": "fi-2beb32be",
+  "slug": "halikko-tools-oy-2beb32",
+  "cc": "FI",
+  "country": "Finland",
+  "name": "Halikko Tools Oy",
+  "city": "Turku",
+  "founded": 2004,
+  "employees": "",
+  "processes": [
+   "cnc_machining",
+   "cnc_milling",
+   "cnc_turning"
+  ],
+  "materials": [],
+  "certs": [],
+  "source": "Finnish Patent and Registration Office (CC BY 4.0)"
+ },
+ {
+  "id": "fi-50232e58",
+  "slug": "helkone-group-oy-50232e",
+  "cc": "FI",
+  "country": "Finland",
+  "name": "Helkone Group Oy",
+  "city": "Helsingfors",
+  "founded": 1943,
+  "employees": "",
+  "processes": [
+   "cnc_machining",
+   "cnc_milling",
+   "cnc_turning"
+  ],
+  "materials": [],
+  "certs": [],
+  "source": "Finnish Patent and Registration Office (CC BY 4.0)"
+ },
+ {
+  "id": "fi-70888d45",
+  "slug": "hevimet-oy-70888d",
+  "cc": "FI",
+  "country": "Finland",
+  "name": "HeViMet Oy",
+  "city": "Forssa",
+  "founded": 2014,
+  "employees": "",
+  "processes": [
+   "cnc_machining"
+  ],
+  "materials": [],
+  "certs": [],
+  "source": "Finnish Patent and Registration Office (CC BY 4.0)"
+ },
+ {
+  "id": "fi-0274a635",
+  "slug": "holemig-oy-0274a6",
+  "cc": "FI",
+  "country": "Finland",
+  "name": "Holemig Oy",
+  "city": "Orivesi",
+  "founded": 2011,
+  "employees": "",
+  "processes": [
+   "cnc_machining"
+  ],
+  "materials": [],
+  "certs": [],
+  "source": "Finnish Patent and Registration Office (CC BY 4.0)"
+ },
+ {
+  "id": "fi-b17860a5",
+  "slug": "holetec-industrial-oy-b17860",
+  "cc": "FI",
+  "country": "Finland",
+  "name": "Holetec Industrial Oy",
+  "city": "Orivesi",
+  "founded": 2007,
+  "employees": "",
+  "processes": [
+   "cnc_machining"
+  ],
+  "materials": [],
+  "certs": [],
+  "source": "Finnish Patent and Registration Office (CC BY 4.0)"
+ },
+ {
+  "id": "fi-7cafb931",
+  "slug": "ht-laser-oy-7cafb9",
+  "cc": "FI",
+  "country": "Finland",
+  "name": "HT Laser Oy",
+  "city": "Keuruu",
+  "founded": 1991,
+  "employees": "",
+  "processes": [
+   "cnc_machining"
+  ],
+  "materials": [],
+  "certs": [],
+  "source": "Finnish Patent and Registration Office (CC BY 4.0)"
+ },
+ {
+  "id": "fi-dd3b494c",
+  "slug": "iin-solutions-oy-dd3b49",
+  "cc": "FI",
+  "country": "Finland",
+  "name": "IIN Solutions Oy",
+  "city": "Kempele",
+  "founded": 2013,
+  "employees": "",
+  "processes": [
+   "cmm_inspection",
+   "cnc_machining",
+   "prototyping",
+   "sheet_metal",
+   "welding"
+  ],
+  "materials": [],
+  "certs": [
+   "iso9001"
+  ],
+  "source": "Finnish Patent and Registration Office (CC BY 4.0)"
+ },
+ {
+  "id": "fi-24042eae",
+  "slug": "ilkka-hakkarainen-ky-24042e",
+  "cc": "FI",
+  "country": "Finland",
+  "name": "Ilkka Hakkarainen Ky",
+  "city": "Äänekoski",
+  "founded": 2017,
+  "employees": "",
+  "processes": [
+   "cnc_machining",
+   "cnc_milling",
+   "cnc_turning"
+  ],
+  "materials": [],
+  "certs": [],
+  "source": "Finnish Patent and Registration Office (CC BY 4.0)"
+ },
+ {
+  "id": "fi-1ef01605",
+  "slug": "ita-nordic-oy-1ef016",
+  "cc": "FI",
+  "country": "Finland",
+  "name": "ITA Nordic Oy",
+  "city": "Puntala",
+  "founded": 1981,
+  "employees": "",
+  "processes": [
+   "cnc_machining"
+  ],
+  "materials": [],
+  "certs": [],
+  "source": "Finnish Patent and Registration Office (CC BY 4.0)"
+ },
+ {
+  "id": "fi-58c71c51",
+  "slug": "jaloterat-oy-58c71c",
+  "cc": "FI",
+  "country": "Finland",
+  "name": "Jaloterät Oy",
+  "city": "Kangasala",
+  "founded": 2005,
+  "employees": "",
+  "processes": [
+   "cnc_machining"
+  ],
+  "materials": [
+   "steel"
+  ],
+  "certs": [],
+  "source": "Finnish Patent and Registration Office (CC BY 4.0)"
+ },
+ {
+  "id": "fi-249e6e4d",
+  "slug": "jmt-koneistus-oy-249e6e",
+  "cc": "FI",
+  "country": "Finland",
+  "name": "JMT-Koneistus Oy",
+  "city": "Jurva",
+  "founded": 2008,
+  "employees": "",
+  "processes": [
+   "cnc_machining",
+   "cnc_milling"
+  ],
+  "materials": [],
+  "certs": [],
+  "source": "Finnish Patent and Registration Office (CC BY 4.0)"
+ },
+ {
+  "id": "fi-0f65c31f",
+  "slug": "jousteel-oy-0f65c3",
+  "cc": "FI",
+  "country": "Finland",
+  "name": "Jousteel Oy",
+  "city": "Rauha",
+  "founded": 2010,
+  "employees": "",
+  "processes": [
+   "cnc_machining"
+  ],
+  "materials": [],
+  "certs": [],
+  "source": "Finnish Patent and Registration Office (CC BY 4.0)"
+ },
+ {
+  "id": "fi-68b0ab7e",
+  "slug": "jps-avarti-met-oy-68b0ab",
+  "cc": "FI",
+  "country": "Finland",
+  "name": "JPS Avarti-met Oy",
+  "city": "Pirkkala",
+  "founded": 2009,
+  "employees": "",
+  "processes": [
+   "cnc_machining",
+   "cnc_turning"
+  ],
+  "materials": [],
+  "certs": [],
+  "source": "Finnish Patent and Registration Office (CC BY 4.0)"
+ },
+ {
+  "id": "fi-1f92cae1",
+  "slug": "jv-nortech-metal-oy-1f92ca",
+  "cc": "FI",
+  "country": "Finland",
+  "name": "JV Nortech Metal Oy",
+  "city": "Isokyrö",
+  "founded": 1996,
+  "employees": "",
+  "processes": [
+   "cnc_machining"
+  ],
+  "materials": [],
+  "certs": [],
+  "source": "Finnish Patent and Registration Office (CC BY 4.0)"
+ },
+ {
+  "id": "fi-015cb6c3",
+  "slug": "kauskote-oy-015cb6",
+  "cc": "FI",
+  "country": "Finland",
+  "name": "Kauskote Oy",
+  "city": "Tesjoki",
+  "founded": 1977,
+  "employees": "",
+  "processes": [
+   "cnc_turning"
+  ],
+  "materials": [],
+  "certs": [],
+  "source": "Finnish Patent and Registration Office (CC BY 4.0)"
+ },
+ {
+  "id": "fi-375a983a",
+  "slug": "kesmac-oy-375a98",
+  "cc": "FI",
+  "country": "Finland",
+  "name": "Kesmac Oy",
+  "city": "Kesälahti",
+  "founded": 1993,
+  "employees": "",
+  "processes": [
+   "cnc_machining",
+   "cnc_milling",
+   "cnc_turning"
+  ],
+  "materials": [],
+  "certs": [],
+  "source": "Finnish Patent and Registration Office (CC BY 4.0)"
+ },
+ {
+  "id": "fi-dc8da098",
+  "slug": "kiteen-koneistus-oy-dc8da0",
+  "cc": "FI",
+  "country": "Finland",
+  "name": "Kiteen Koneistus Oy",
+  "city": "Tohmajärvi",
+  "founded": 2019,
+  "employees": "",
+  "processes": [
+   "cnc_machining",
+   "cnc_milling"
+  ],
+  "materials": [],
+  "certs": [],
+  "source": "Finnish Patent and Registration Office (CC BY 4.0)"
+ },
+ {
+  "id": "fi-75feac0d",
+  "slug": "koneistus-suomi-oy-75feac",
+  "cc": "FI",
+  "country": "Finland",
+  "name": "Koneistus Suomi Oy",
+  "city": "Hartola",
+  "founded": 1987,
+  "employees": "",
+  "processes": [
+   "cnc_machining"
+  ],
+  "materials": [],
+  "certs": [],
+  "source": "Finnish Patent and Registration Office (CC BY 4.0)"
+ },
+ {
+  "id": "fi-29119163",
+  "slug": "koneistus-vartiainen-ky-291191",
+  "cc": "FI",
+  "country": "Finland",
+  "name": "Koneistus Vartiainen Ky",
+  "city": "Kiuruvesi",
+  "founded": 2003,
+  "employees": "",
+  "processes": [
+   "cnc_machining",
+   "cnc_milling",
+   "cnc_turning"
+  ],
+  "materials": [],
+  "certs": [],
+  "source": "Finnish Patent and Registration Office (CC BY 4.0)"
+ },
+ {
+  "id": "fi-9e22b437",
+  "slug": "koneistustyo-heikkila-oy-9e22b4",
+  "cc": "FI",
+  "country": "Finland",
+  "name": "Koneistustyö Heikkilä Oy",
+  "city": "Sastamala",
+  "founded": 2010,
+  "employees": "",
+  "processes": [
+   "cnc_machining",
+   "cnc_turning"
+  ],
+  "materials": [],
+  "certs": [],
+  "source": "Finnish Patent and Registration Office (CC BY 4.0)"
+ },
+ {
+  "id": "fi-1d1d58af",
+  "slug": "lapinlahden-koneistus-oy-1d1d58",
+  "cc": "FI",
+  "country": "Finland",
+  "name": "Lapinlahden Koneistus Oy",
+  "city": "Lapinlahti",
+  "founded": 2005,
+  "employees": "",
+  "processes": [
+   "cnc_machining"
+  ],
+  "materials": [],
+  "certs": [],
+  "source": "Finnish Patent and Registration Office (CC BY 4.0)"
+ },
+ {
+  "id": "fi-4e69247c",
+  "slug": "maxi-laser-ab-oy-4e6924",
+  "cc": "FI",
+  "country": "Finland",
+  "name": "Maxi Laser Ab Oy",
+  "city": "Närpes St",
+  "founded": 2014,
+  "employees": "",
+  "processes": [
+   "cnc_machining",
+   "cnc_milling",
+   "cnc_turning",
+   "sheet_metal",
+   "welding"
+  ],
+  "materials": [],
+  "certs": [],
+  "source": "Finnish Patent and Registration Office (CC BY 4.0)"
+ },
+ {
+  "id": "fi-efb604c3",
+  "slug": "mectalent-oy-efb604",
+  "cc": "FI",
+  "country": "Finland",
+  "name": "Mectalent Oy",
+  "city": "Oulu",
+  "founded": 1981,
+  "employees": "",
+  "processes": [
+   "cnc_machining",
+   "edm",
+   "prototyping",
+   "sheet_metal",
+   "welding"
+  ],
+  "materials": [],
+  "certs": [
+   "iso13485",
+   "iso9001"
+  ],
+  "source": "Finnish Patent and Registration Office (CC BY 4.0)"
+ },
+ {
+  "id": "fi-74788cad",
+  "slug": "mekos-oy-74788c",
+  "cc": "FI",
+  "country": "Finland",
+  "name": "Mekos Oy",
+  "city": "Tampere",
+  "founded": 1996,
+  "employees": "",
+  "processes": [
+   "cnc_machining"
+  ],
+  "materials": [],
+  "certs": [],
+  "source": "Finnish Patent and Registration Office (CC BY 4.0)"
+ },
+ {
+  "id": "fi-9d563bef",
+  "slug": "metallipalvelu-koskinen-oy-9d563b",
+  "cc": "FI",
+  "country": "Finland",
+  "name": "Metallipalvelu Koskinen Oy",
+  "city": "Sastamala",
+  "founded": 2012,
+  "employees": "",
+  "processes": [
+   "cnc_machining"
+  ],
+  "materials": [],
+  "certs": [
+   "iso9001"
+  ],
+  "source": "Finnish Patent and Registration Office (CC BY 4.0)"
+ },
+ {
+  "id": "fi-6f0f8ca0",
+  "slug": "mitumill-oy-6f0f8c",
+  "cc": "FI",
+  "country": "Finland",
+  "name": "Mitumill Oy",
+  "city": "Nivala",
+  "founded": 2019,
+  "employees": "",
+  "processes": [
+   "5axis",
+   "cnc_machining",
+   "cnc_milling",
+   "cnc_turning"
+  ],
+  "materials": [],
+  "certs": [],
+  "source": "Finnish Patent and Registration Office (CC BY 4.0)"
+ },
+ {
+  "id": "fi-b413a082",
+  "slug": "mj-koneistus-oy-b413a0",
+  "cc": "FI",
+  "country": "Finland",
+  "name": "MJ-Koneistus Oy",
+  "city": "Jyväskylä",
+  "founded": 2011,
+  "employees": "",
+  "processes": [
+   "cnc_machining"
+  ],
+  "materials": [],
+  "certs": [],
+  "source": "Finnish Patent and Registration Office (CC BY 4.0)"
+ },
+ {
+  "id": "fi-7b3c0296",
+  "slug": "mrt-engineering-oy-7b3c02",
+  "cc": "FI",
+  "country": "Finland",
+  "name": "MRT Engineering Oy",
+  "city": "Tampere",
+  "founded": 2019,
+  "employees": "",
+  "processes": [
+   "cnc_machining",
+   "cnc_turning",
+   "welding"
+  ],
+  "materials": [
+   "aluminium",
+   "stainless",
+   "steel"
+  ],
+  "certs": [],
+  "source": "Finnish Patent and Registration Office (CC BY 4.0)"
+ },
+ {
+  "id": "fi-aad6b00f",
+  "slug": "niemisen-konepaja-oy-aad6b0",
+  "cc": "FI",
+  "country": "Finland",
+  "name": "Niemisen Konepaja Oy",
+  "city": "Virttaa",
+  "founded": 1981,
+  "employees": "",
+  "processes": [
+   "cnc_machining",
+   "cnc_milling",
+   "cnc_turning"
+  ],
+  "materials": [],
+  "certs": [],
+  "source": "Finnish Patent and Registration Office (CC BY 4.0)"
+ },
+ {
+  "id": "fi-a6e6901d",
+  "slug": "niksor-oy-a6e690",
+  "cc": "FI",
+  "country": "Finland",
+  "name": "Niksor Oy",
+  "city": "Vilppula",
+  "founded": 2015,
+  "employees": "",
+  "processes": [
+   "cnc_milling",
+   "cnc_turning"
+  ],
+  "materials": [],
+  "certs": [],
+  "source": "Finnish Patent and Registration Office (CC BY 4.0)"
+ },
+ {
+  "id": "fi-01a8662d",
+  "slug": "nordic-special-welding-oy-01a866",
+  "cc": "FI",
+  "country": "Finland",
+  "name": "Nordic Special Welding Oy",
+  "city": "Karleby",
+  "founded": 2016,
+  "employees": "",
+  "processes": [
+   "cnc_machining",
+   "welding"
+  ],
+  "materials": [],
+  "certs": [],
+  "source": "Finnish Patent and Registration Office (CC BY 4.0)"
+ },
+ {
+  "id": "fi-79d704f2",
+  "slug": "okun-koneistuspalvelu-oy-79d704",
+  "cc": "FI",
+  "country": "Finland",
+  "name": "Okun Koneistuspalvelu Oy",
+  "city": "Outokumpu",
+  "founded": 1979,
+  "employees": "",
+  "processes": [
+   "cnc_machining"
+  ],
+  "materials": [],
+  "certs": [],
+  "source": "Finnish Patent and Registration Office (CC BY 4.0)"
+ },
+ {
+  "id": "fi-83cdb23c",
+  "slug": "painosorvaamo-painopojat-oy-83cdb2",
+  "cc": "FI",
+  "country": "Finland",
+  "name": "Painosorvaamo Painopojat Oy",
+  "city": "Urjalankylä",
+  "founded": 2010,
+  "employees": "",
+  "processes": [
+   "cnc_machining"
+  ],
+  "materials": [],
+  "certs": [],
+  "source": "Finnish Patent and Registration Office (CC BY 4.0)"
+ },
+ {
+  "id": "fi-a5a36560",
+  "slug": "pekeija-oy-a5a365",
+  "cc": "FI",
+  "country": "Finland",
+  "name": "Pekeija Oy",
+  "city": "Vuolijoki",
+  "founded": 2004,
+  "employees": "",
+  "processes": [
+   "cnc_milling"
+  ],
+  "materials": [],
+  "certs": [],
+  "source": "Finnish Patent and Registration Office (CC BY 4.0)"
+ },
+ {
+  "id": "fi-e36aa90d",
+  "slug": "pietila-subcon-oy-e36aa9",
+  "cc": "FI",
+  "country": "Finland",
+  "name": "Pietilä Subcon Oy",
+  "city": "Pusula",
+  "founded": 2008,
+  "employees": "",
+  "processes": [
+   "cnc_machining"
+  ],
+  "materials": [],
+  "certs": [],
+  "source": "Finnish Patent and Registration Office (CC BY 4.0)"
+ },
+ {
+  "id": "fi-489d10c8",
+  "slug": "pohjolan-yhtyneet-metallintuojat-oy-489d10",
+  "cc": "FI",
+  "country": "Finland",
+  "name": "Pohjolan Yhtyneet Metallintuojat Oy",
+  "city": "Vanda",
+  "founded": 1994,
+  "employees": "",
+  "processes": [
+   "cnc_machining",
+   "cnc_turning"
+  ],
+  "materials": [
+   "brass",
+   "inconel"
+  ],
+  "certs": [],
+  "source": "Finnish Patent and Registration Office (CC BY 4.0)"
+ },
+ {
+  "id": "fi-93da3ffc",
+  "slug": "premeka-oy-93da3f",
+  "cc": "FI",
+  "country": "Finland",
+  "name": "Premeka Oy",
+  "city": "Muurame",
+  "founded": 2015,
+  "employees": "",
+  "processes": [
+   "cnc_turning"
+  ],
+  "materials": [],
+  "certs": [],
+  "source": "Finnish Patent and Registration Office (CC BY 4.0)"
+ },
+ {
+  "id": "fi-e02efb84",
+  "slug": "pro-machining-oy-e02efb",
+  "cc": "FI",
+  "country": "Finland",
+  "name": "Pro-Machining Oy",
+  "city": "Ylämylly",
+  "founded": 2018,
+  "employees": "",
+  "processes": [
+   "cnc_machining"
+  ],
+  "materials": [],
+  "certs": [
+   "iso14001",
+   "iso9001"
+  ],
+  "source": "Finnish Patent and Registration Office (CC BY 4.0)"
+ },
+ {
+  "id": "fi-120e6d0d",
+  "slug": "protohouse-finland-oy-120e6d",
+  "cc": "FI",
+  "country": "Finland",
+  "name": "Protohouse Finland Oy",
+  "city": "Salo",
+  "founded": 2015,
+  "employees": "",
+  "processes": [
+   "5axis",
+   "cnc_machining"
+  ],
+  "materials": [
+   "aluminium"
+  ],
+  "certs": [],
+  "source": "Finnish Patent and Registration Office (CC BY 4.0)"
+ },
+ {
+  "id": "fi-6614a382",
+  "slug": "rr-koneistus-oy-6614a3",
+  "cc": "FI",
+  "country": "Finland",
+  "name": "RR-Koneistus Oy",
+  "city": "Bjärnå",
+  "founded": 2025,
+  "employees": "",
+  "processes": [
+   "cnc_machining",
+   "cnc_turning"
+  ],
+  "materials": [],
+  "certs": [],
+  "source": "Finnish Patent and Registration Office (CC BY 4.0)"
+ },
+ {
+  "id": "fi-72ae44fd",
+  "slug": "sideko-oy-72ae44",
+  "cc": "FI",
+  "country": "Finland",
+  "name": "Sideko Oy",
+  "city": "Lohja",
+  "founded": 2002,
+  "employees": "",
+  "processes": [
+   "cnc_machining"
+  ],
+  "materials": [],
+  "certs": [],
+  "source": "Finnish Patent and Registration Office (CC BY 4.0)"
+ },
+ {
+  "id": "fi-3ef0b1ea",
+  "slug": "simetek-works-oy-3ef0b1",
+  "cc": "FI",
+  "country": "Finland",
+  "name": "Simetek Works Oy",
+  "city": "Siilinjärvi",
+  "founded": 2011,
+  "employees": "",
+  "processes": [
+   "cnc_machining"
+  ],
+  "materials": [],
+  "certs": [],
+  "source": "Finnish Patent and Registration Office (CC BY 4.0)"
+ },
+ {
+  "id": "fi-ac1184bd",
+  "slug": "suomen-cnc-koneistus-oy-ac1184",
+  "cc": "FI",
+  "country": "Finland",
+  "name": "Suomen CNC-Koneistus Oy",
+  "city": "Jyväskylä",
+  "founded": 2008,
+  "employees": "",
+  "processes": [
+   "cnc_machining",
+   "cnc_milling",
+   "cnc_turning"
+  ],
+  "materials": [],
+  "certs": [
+   "iso9001"
+  ],
+  "source": "Finnish Patent and Registration Office (CC BY 4.0)"
+ },
+ {
+  "id": "fi-0b6c4dd0",
+  "slug": "tamminiitty-oy-0b6c4d",
+  "cc": "FI",
+  "country": "Finland",
+  "name": "Tamminiitty Oy",
+  "city": "Köyliö",
+  "founded": 2013,
+  "employees": "",
+  "processes": [
+   "5axis",
+   "cnc_machining"
+  ],
+  "materials": [],
+  "certs": [
+   "iso9001"
+  ],
+  "source": "Finnish Patent and Registration Office (CC BY 4.0)"
+ },
+ {
+  "id": "fi-10d2c9f4",
+  "slug": "tamsub-oy-10d2c9",
+  "cc": "FI",
+  "country": "Finland",
+  "name": "Tamsub Oy",
+  "city": "Tampere",
+  "founded": 2016,
+  "employees": "",
+  "processes": [
+   "cnc_machining",
+   "cnc_milling",
+   "cnc_turning"
+  ],
+  "materials": [],
+  "certs": [],
+  "source": "Finnish Patent and Registration Office (CC BY 4.0)"
+ },
+ {
+  "id": "fi-49fc9dc6",
+  "slug": "team-steel-oy-49fc9d",
+  "cc": "FI",
+  "country": "Finland",
+  "name": "Team-Steel Oy",
+  "city": "Rautalampi",
+  "founded": 2005,
+  "employees": "",
+  "processes": [
+   "cnc_machining"
+  ],
+  "materials": [
+   "steel"
+  ],
+  "certs": [],
+  "source": "Finnish Patent and Registration Office (CC BY 4.0)"
+ },
+ {
+  "id": "fi-4ace9f20",
+  "slug": "tehovinssi-oy-4ace9f",
+  "cc": "FI",
+  "country": "Finland",
+  "name": "Tehovinssi Oy",
+  "city": "Petäjävesi",
+  "founded": 1983,
+  "employees": "",
+  "processes": [
+   "cnc_milling"
+  ],
+  "materials": [],
+  "certs": [],
+  "source": "Finnish Patent and Registration Office (CC BY 4.0)"
+ },
+ {
+  "id": "fi-bb050aa8",
+  "slug": "terastyo-nikula-oy-bb050a",
+  "cc": "FI",
+  "country": "Finland",
+  "name": "Terästyö-Nikula Oy",
+  "city": "Pulkkila",
+  "founded": 1990,
+  "employees": "",
+  "processes": [
+   "cnc_machining",
+   "cnc_turning"
+  ],
+  "materials": [
+   "steel"
+  ],
+  "certs": [],
+  "source": "Finnish Patent and Registration Office (CC BY 4.0)"
+ },
+ {
+  "id": "fi-8c4fcecb",
+  "slug": "tigertech-oy-8c4fce",
+  "cc": "FI",
+  "country": "Finland",
+  "name": "TigerTech Oy",
+  "city": "Pirkkala",
+  "founded": 2025,
+  "employees": "",
+  "processes": [
+   "cnc_machining",
+   "cnc_turning"
+  ],
+  "materials": [],
+  "certs": [],
+  "source": "Finnish Patent and Registration Office (CC BY 4.0)"
+ },
+ {
+  "id": "fi-d3e69b14",
+  "slug": "timaco-oy-d3e69b",
+  "cc": "FI",
+  "country": "Finland",
+  "name": "Timaco Oy",
+  "city": "Iisalmi",
+  "founded": 1996,
+  "employees": "",
+  "processes": [
+   "cnc_milling",
+   "cnc_turning"
+  ],
+  "materials": [],
+  "certs": [],
+  "source": "Finnish Patent and Registration Office (CC BY 4.0)"
+ },
+ {
+  "id": "fi-c965fda9",
+  "slug": "tomekon-oy-c965fd",
+  "cc": "FI",
+  "country": "Finland",
+  "name": "Tomekon Oy",
+  "city": "Kangasala",
+  "founded": 1991,
+  "employees": "",
+  "processes": [
+   "cnc_machining"
+  ],
+  "materials": [
+   "steel"
+  ],
+  "certs": [],
+  "source": "Finnish Patent and Registration Office (CC BY 4.0)"
+ },
+ {
+  "id": "fi-cdafc338",
+  "slug": "tyokaluvalmistus-nisula-oy-cdafc3",
+  "cc": "FI",
+  "country": "Finland",
+  "name": "Työkaluvalmistus Nisula Oy",
+  "city": "Maalahti",
+  "founded": 2007,
+  "employees": "",
+  "processes": [
+   "cnc_machining",
+   "cnc_milling",
+   "cnc_turning"
+  ],
+  "materials": [],
+  "certs": [],
+  "source": "Finnish Patent and Registration Office (CC BY 4.0)"
+ },
+ {
+  "id": "fi-5b1ad7af",
+  "slug": "vantaan-koneistus-oy-5b1ad7",
+  "cc": "FI",
+  "country": "Finland",
+  "name": "Vantaan Koneistus Oy",
+  "city": "Vanda",
+  "founded": 2026,
+  "employees": "",
+  "processes": [
+   "5axis",
+   "cnc_machining"
+  ],
+  "materials": [
+   "brass"
+  ],
+  "certs": [],
+  "source": "Finnish Patent and Registration Office (CC BY 4.0)"
+ },
+ {
+  "id": "fi-48463520",
+  "slug": "varpa-set-oy-484635",
+  "cc": "FI",
+  "country": "Finland",
+  "name": "Varpa-Set Oy",
+  "city": "Pieksämäki",
+  "founded": 1992,
+  "employees": "",
+  "processes": [
+   "cnc_machining",
+   "cnc_turning"
+  ],
+  "materials": [],
+  "certs": [],
+  "source": "Finnish Patent and Registration Office (CC BY 4.0)"
+ },
+ {
+  "id": "fi-cdb27b90",
+  "slug": "vh-koneistus-oy-cdb27b",
+  "cc": "FI",
+  "country": "Finland",
+  "name": "VH Koneistus Oy",
+  "city": "Tammela",
+  "founded": 2018,
+  "employees": "",
+  "processes": [
+   "cnc_machining"
+  ],
+  "materials": [],
+  "certs": [],
+  "source": "Finnish Patent and Registration Office (CC BY 4.0)"
+ },
+ {
+  "id": "fi-28c356eb",
+  "slug": "vilkkis-weldings-oy-28c356",
+  "cc": "FI",
+  "country": "Finland",
+  "name": "Vilkkis Weldings Oy",
+  "city": "Jyväskylä",
+  "founded": 2019,
+  "employees": "",
+  "processes": [
+   "cnc_turning",
+   "welding"
+  ],
+  "materials": [
+   "brass"
+  ],
+  "certs": [],
+  "source": "Finnish Patent and Registration Office (CC BY 4.0)"
+ },
+ {
+  "id": "fi-71c809eb",
+  "slug": "wp-koneistus-oy-71c809",
+  "cc": "FI",
+  "country": "Finland",
+  "name": "WP Koneistus Oy",
+  "city": "Virrat",
+  "founded": 2006,
+  "employees": "",
+  "processes": [
+   "cnc_machining"
+  ],
+  "materials": [],
+  "certs": [],
+  "source": "Finnish Patent and Registration Office (CC BY 4.0)"
+ },
+ {
+  "id": "fr-04c0f961",
+  "slug": "bazin-mecanum-04c0f9",
+  "cc": "FR",
+  "country": "France",
+  "name": "Bazin Mécanum",
+  "city": "",
+  "founded": null,
+  "employees": "",
+  "processes": [
+   "5axis",
+   "cnc_machining",
+   "cnc_milling",
+   "cnc_turning"
+  ],
+  "materials": [],
+  "certs": [
+   "as9100",
+   "iso9001"
+  ],
+  "source": "OpenStreetMap contributors (ODbL)"
+ },
+ {
+  "id": "fr-25092d86",
+  "slug": "centralu-usinage-25092d",
+  "cc": "FR",
+  "country": "France",
+  "name": "Centralu usinage",
+  "city": "Gannat",
+  "founded": null,
+  "employees": "",
+  "processes": [
+   "cnc_machining"
+  ],
+  "materials": [
+   "aluminium"
+  ],
+  "certs": [],
+  "source": "OpenStreetMap contributors (ODbL)"
+ },
+ {
+  "id": "fr-ee71c215",
+  "slug": "concept-mecanique-usinage-et-precision-ee71c2",
+  "cc": "FR",
+  "country": "France",
+  "name": "Concept Mécanique Usinage et Précision",
+  "city": "",
+  "founded": null,
+  "employees": "",
+  "processes": [
+   "cnc_machining",
+   "cnc_milling",
+   "cnc_turning",
+   "prototyping"
+  ],
+  "materials": [],
+  "certs": [],
+  "source": "OpenStreetMap contributors (ODbL)"
+ },
+ {
+  "id": "fr-da6f2297",
+  "slug": "fives-machining-da6f22",
+  "cc": "FR",
+  "country": "France",
+  "name": "Fives Machining",
+  "city": "",
+  "founded": null,
+  "employees": "",
+  "processes": [
+   "cmm_inspection",
+   "cnc_machining",
+   "grinding",
+   "prototyping"
+  ],
+  "materials": [
+   "aluminium",
+   "steel"
+  ],
+  "certs": [],
+  "source": "OpenStreetMap contributors (ODbL)"
+ },
+ {
+  "id": "fr-910c8b58",
+  "slug": "forges-de-courcelles-usinage-910c8b",
+  "cc": "FR",
+  "country": "France",
+  "name": "Forges de Courcelles Usinage",
+  "city": "",
+  "founded": null,
+  "employees": "",
+  "processes": [
+   "cnc_machining"
+  ],
+  "materials": [],
+  "certs": [],
+  "source": "OpenStreetMap contributors (ODbL)"
+ },
+ {
+  "id": "fr-a59a51d9",
+  "slug": "lavie-cambot-mecanique-de-precision-a59a51",
+  "cc": "FR",
+  "country": "France",
+  "name": "Lavie-Cambot Mécanique de précision",
+  "city": "",
+  "founded": null,
+  "employees": "",
+  "processes": [
+   "cnc_machining",
+   "cnc_milling",
+   "cnc_turning"
+  ],
+  "materials": [],
+  "certs": [],
+  "source": "OpenStreetMap contributors (ODbL)"
+ },
+ {
+  "id": "fr-4d75a347",
+  "slug": "moureaux-4d75a3",
+  "cc": "FR",
+  "country": "France",
+  "name": "Moureaux",
+  "city": "",
+  "founded": null,
+  "employees": "",
+  "processes": [
+   "cnc_machining",
+   "prototyping"
+  ],
+  "materials": [
+   "aluminium"
+  ],
+  "certs": [],
+  "source": "OpenStreetMap contributors (ODbL)"
+ },
+ {
+  "id": "fr-ced10042",
+  "slug": "project-mecanique-de-precision-sa-ced100",
+  "cc": "FR",
+  "country": "France",
+  "name": "Project Mécanique de Précision SA",
+  "city": "Vendôme",
+  "founded": null,
+  "employees": "",
+  "processes": [
+   "cnc_machining",
+   "prototyping"
+  ],
+  "materials": [],
+  "certs": [],
+  "source": "OpenStreetMap contributors (ODbL)"
+ },
+ {
+  "id": "fr-ae37abc1",
+  "slug": "rc-usinage-ae37ab",
+  "cc": "FR",
+  "country": "France",
+  "name": "RC Usinage",
+  "city": "",
+  "founded": null,
+  "employees": "",
+  "processes": [
+   "cnc_machining",
+   "prototyping"
+  ],
+  "materials": [],
+  "certs": [],
+  "source": "OpenStreetMap contributors (ODbL)"
+ },
+ {
+  "id": "fr-59db8b7d",
+  "slug": "sautel-etude-realisation-moules-outillages-59db8b",
+  "cc": "FR",
+  "country": "France",
+  "name": "Sautel Etude & Realisation Moules & Outillages",
+  "city": "",
+  "founded": null,
+  "employees": "",
+  "processes": [
+   "cnc_machining"
+  ],
+  "materials": [],
+  "certs": [],
+  "source": "OpenStreetMap contributors (ODbL)"
+ },
+ {
+  "id": "fr-8a2120e1",
+  "slug": "septem-8a2120",
+  "cc": "FR",
+  "country": "France",
+  "name": "Septem",
+  "city": "",
+  "founded": null,
+  "employees": "",
+  "processes": [
+   "swiss"
+  ],
+  "materials": [],
+  "certs": [],
+  "source": "OpenStreetMap contributors (ODbL)"
+ },
+ {
+  "id": "fr-f5b35530",
+  "slug": "usinage-numerique-f5b355",
+  "cc": "FR",
+  "country": "France",
+  "name": "USINAGE NUMERIQUE",
+  "city": "Droue-Sur-Drouette",
+  "founded": null,
+  "employees": "",
+  "processes": [
+   "5axis",
+   "cnc_machining",
+   "cnc_milling",
+   "cnc_turning"
+  ],
+  "materials": [],
+  "certs": [
+   "iso9001"
+  ],
+  "source": "OpenStreetMap contributors (ODbL)"
+ },
+ {
+  "id": "de-cc6a5aa2",
+  "slug": "al-zerspanungstechnik-cc6a5a",
+  "cc": "DE",
+  "country": "Germany",
+  "name": "AL Zerspanungstechnik",
+  "city": "Wetzlar",
+  "founded": null,
+  "employees": "",
+  "processes": [
+   "cnc_machining",
+   "cnc_milling",
+   "prototyping"
+  ],
+  "materials": [],
+  "certs": [],
+  "source": "OpenStreetMap contributors (ODbL)"
+ },
+ {
+  "id": "de-57585ac1",
+  "slug": "automatendreherei-japschynski-57585a",
+  "cc": "DE",
+  "country": "Germany",
+  "name": "Automatendreherei Japschynski",
+  "city": "Markneukirchen",
+  "founded": null,
+  "employees": "",
+  "processes": [
+   "cnc_turning"
+  ],
+  "materials": [],
+  "certs": [],
+  "source": "OpenStreetMap contributors (ODbL)"
+ },
+ {
+  "id": "de-96c4e242",
+  "slug": "bimatec-soraluce-machining-technology-gmbh-96c4e2",
+  "cc": "DE",
+  "country": "Germany",
+  "name": "Bimatec Soraluce Machining Technology GmbH",
+  "city": "Limburg A. D. Lahn",
+  "founded": null,
+  "employees": "",
+  "processes": [
+   "cmm_inspection",
+   "cnc_machining",
+   "cnc_milling",
+   "cnc_turning"
+  ],
+  "materials": [],
+  "certs": [
+   "iso45001"
+  ],
+  "source": "OpenStreetMap contributors (ODbL)"
+ },
+ {
+  "id": "de-7cc5602c",
+  "slug": "brendle-7cc560",
+  "cc": "DE",
+  "country": "Germany",
+  "name": "Brendle",
+  "city": "",
+  "founded": null,
+  "employees": "",
+  "processes": [
+   "cnc_machining",
+   "cnc_turning",
+   "prototyping"
+  ],
+  "materials": [],
+  "certs": [],
+  "source": "OpenStreetMap contributors (ODbL)"
+ },
+ {
+  "id": "de-ddfae486",
+  "slug": "borner-cnc-technik-ddfae4",
+  "cc": "DE",
+  "country": "Germany",
+  "name": "Börner CNC-Technik",
+  "city": "",
+  "founded": null,
+  "employees": "",
+  "processes": [
+   "cnc_milling",
+   "cnc_turning",
+   "grinding",
+   "prototyping",
+   "welding"
+  ],
+  "materials": [],
+  "certs": [],
+  "source": "OpenStreetMap contributors (ODbL)"
+ },
+ {
+  "id": "de-339cd1ea",
+  "slug": "cnc-lindenmann-gmbh-co-prazisionsteile-kg-339cd1",
+  "cc": "DE",
+  "country": "Germany",
+  "name": "CNC Lindenmann GmbH + Co Präzisionsteile KG",
+  "city": "Stollberg/Erzgebirge",
+  "founded": null,
+  "employees": "",
+  "processes": [
+   "cnc_machining"
+  ],
+  "materials": [],
+  "certs": [],
+  "source": "OpenStreetMap contributors (ODbL)"
+ },
+ {
+  "id": "de-926fd8bb",
+  "slug": "cnc-technik-gerdes-gmbh-926fd8",
+  "cc": "DE",
+  "country": "Germany",
+  "name": "CNC Technik Gerdes GmbH",
+  "city": "Haren (Ems)",
+  "founded": null,
+  "employees": "",
+  "processes": [
+   "cnc_machining",
+   "prototyping",
+   "sheet_metal",
+   "welding"
+  ],
+  "materials": [],
+  "certs": [
+   "iso9001"
+  ],
+  "source": "OpenStreetMap contributors (ODbL)"
+ },
+ {
+  "id": "de-ee3e5970",
+  "slug": "cnc-metal-processing-ee3e59",
+  "cc": "DE",
+  "country": "Germany",
+  "name": "CNC-METAL-PROCESSING",
+  "city": "Kleve",
+  "founded": null,
+  "employees": "",
+  "processes": [
+   "cnc_machining",
+   "cnc_milling",
+   "prototyping",
+   "sheet_metal",
+   "welding"
+  ],
+  "materials": [],
+  "certs": [],
+  "source": "OpenStreetMap contributors (ODbL)"
+ },
+ {
+  "id": "de-9daf85d2",
+  "slug": "cnc-plus-9daf85",
+  "cc": "DE",
+  "country": "Germany",
+  "name": "CNC-PLUS",
+  "city": "Selmsdorf",
+  "founded": null,
+  "employees": "",
+  "processes": [
+   "cnc_milling",
+   "grinding"
+  ],
+  "materials": [
+   "aluminium",
+   "brass",
+   "stainless",
+   "steel"
+  ],
+  "certs": [],
+  "source": "OpenStreetMap contributors (ODbL)"
+ },
+ {
+  "id": "de-22d3d4a4",
+  "slug": "cnc-power-22d3d4",
+  "cc": "DE",
+  "country": "Germany",
+  "name": "CNC-Power",
+  "city": "Hilpoltstein",
+  "founded": null,
+  "employees": "",
+  "processes": [
+   "cnc_machining",
+   "cnc_milling",
+   "cnc_turning",
+   "prototyping"
+  ],
+  "materials": [
+   "aluminium",
+   "steel"
+  ],
+  "certs": [
+   "iso9001"
+  ],
+  "source": "OpenStreetMap contributors (ODbL)"
+ },
+ {
+  "id": "de-40955f06",
+  "slug": "cnc-schleiftechnik-klein-gmbh-40955f",
+  "cc": "DE",
+  "country": "Germany",
+  "name": "CNC-Schleiftechnik Klein GmbH",
+  "city": "",
+  "founded": null,
+  "employees": "",
+  "processes": [
+   "grinding"
+  ],
+  "materials": [],
+  "certs": [],
+  "source": "OpenStreetMap contributors (ODbL)"
+ },
+ {
+  "id": "de-358bf98e",
+  "slug": "dema-cnc-fertigung-gmbh-358bf9",
+  "cc": "DE",
+  "country": "Germany",
+  "name": "DEMA CNC-Fertigung GmbH",
+  "city": "Mannheim",
+  "founded": null,
+  "employees": "",
+  "processes": [
+   "cnc_milling"
+  ],
+  "materials": [],
+  "certs": [],
+  "source": "OpenStreetMap contributors (ODbL)"
+ },
+ {
+  "id": "de-af961648",
+  "slug": "dreherei-kindel-af9616",
+  "cc": "DE",
+  "country": "Germany",
+  "name": "Dreherei Kindel",
+  "city": "Lippetal",
+  "founded": null,
+  "employees": "",
+  "processes": [
+   "cnc_machining"
+  ],
+  "materials": [],
+  "certs": [],
+  "source": "OpenStreetMap contributors (ODbL)"
+ },
+ {
+  "id": "de-b8a7ab8d",
+  "slug": "dreherei-ruff-b8a7ab",
+  "cc": "DE",
+  "country": "Germany",
+  "name": "Dreherei Ruff",
+  "city": "Regensburg",
+  "founded": null,
+  "employees": "",
+  "processes": [
+   "cnc_machining",
+   "cnc_milling",
+   "cnc_turning"
+  ],
+  "materials": [
+   "steel"
+  ],
+  "certs": [],
+  "source": "OpenStreetMap contributors (ODbL)"
+ },
+ {
+  "id": "de-a7b9d140",
+  "slug": "eder-maschinenbau-gmbh-a7b9d1",
+  "cc": "DE",
+  "country": "Germany",
+  "name": "Eder Maschinenbau GmbH",
+  "city": "Friedberg",
+  "founded": null,
+  "employees": "",
+  "processes": [
+   "cnc_machining",
+   "sheet_metal",
+   "welding"
+  ],
+  "materials": [
+   "steel"
+  ],
+  "certs": [
+   "iso9001"
+  ],
+  "source": "OpenStreetMap contributors (ODbL)"
+ },
+ {
+  "id": "de-8aae86d8",
+  "slug": "ekk-anlagentechnik-8aae86",
+  "cc": "DE",
+  "country": "Germany",
+  "name": "EKK Anlagentechnik",
+  "city": "Friedberg",
+  "founded": null,
+  "employees": "",
+  "processes": [
+   "cnc_milling",
+   "welding"
+  ],
+  "materials": [
+   "aluminium"
+  ],
+  "certs": [],
+  "source": "OpenStreetMap contributors (ODbL)"
+ },
+ {
+  "id": "de-5c76a02c",
+  "slug": "eloxal-5c76a0",
+  "cc": "DE",
+  "country": "Germany",
+  "name": "Eloxal",
+  "city": "Ebersberg",
+  "founded": null,
+  "employees": "",
+  "processes": [
+   "cnc_machining"
+  ],
+  "materials": [],
+  "certs": [
+   "iso9001"
+  ],
+  "source": "OpenStreetMap contributors (ODbL)"
+ },
+ {
+  "id": "de-184962b0",
+  "slug": "emb-zerspanungstechnik-184962",
+  "cc": "DE",
+  "country": "Germany",
+  "name": "EMB Zerspanungstechnik",
+  "city": "Biedenkopf",
+  "founded": null,
+  "employees": "",
+  "processes": [
+   "cnc_machining",
+   "cnc_milling",
+   "cnc_turning"
+  ],
+  "materials": [],
+  "certs": [],
+  "source": "OpenStreetMap contributors (ODbL)"
+ },
+ {
+  "id": "de-3360c045",
+  "slug": "emc-elektronik-mechanik-gmbh-3360c0",
+  "cc": "DE",
+  "country": "Germany",
+  "name": "emc Elektronik&Mechanik GmbH",
+  "city": "Thalheim/Erzgebirge",
+  "founded": null,
+  "employees": "",
+  "processes": [
+   "cnc_machining",
+   "cnc_milling"
+  ],
+  "materials": [],
+  "certs": [],
+  "source": "OpenStreetMap contributors (ODbL)"
+ },
+ {
+  "id": "de-34f59620",
+  "slug": "ems-elektro-maschinenservice-klahr-34f596",
+  "cc": "DE",
+  "country": "Germany",
+  "name": "EMS ELEKTRO- MASCHINENSERVICE KLÄHR",
+  "city": "Frankfurt (Oder)",
+  "founded": null,
+  "employees": "",
+  "processes": [
+   "cnc_machining",
+   "cnc_milling",
+   "cnc_turning",
+   "welding"
+  ],
+  "materials": [
+   "steel"
+  ],
+  "certs": [
+   "iso9001"
+  ],
+  "source": "OpenStreetMap contributors (ODbL)"
+ },
+ {
+  "id": "de-228db710",
+  "slug": "fa-mechaplus-cnc-modellbau-228db7",
+  "cc": "DE",
+  "country": "Germany",
+  "name": "Fa. MechaPlus / CNC-Modellbau",
+  "city": "Gerabronn",
+  "founded": null,
+  "employees": "",
+  "processes": [
+   "cnc_machining",
+   "cnc_milling"
+  ],
+  "materials": [],
+  "certs": [],
+  "source": "OpenStreetMap contributors (ODbL)"
+ },
+ {
+  "id": "de-e7faaf6d",
+  "slug": "falke-cnc-technik-e7faaf",
+  "cc": "DE",
+  "country": "Germany",
+  "name": "Falke CNC Technik",
+  "city": "Herford",
+  "founded": null,
+  "employees": "",
+  "processes": [
+   "cnc_machining",
+   "cnc_milling",
+   "cnc_turning",
+   "edm",
+   "prototyping",
+   "welding"
+  ],
+  "materials": [
+   "aluminium"
+  ],
+  "certs": [],
+  "source": "OpenStreetMap contributors (ODbL)"
+ },
+ {
+  "id": "de-556fa26e",
+  "slug": "feuerbacher-cnc-556fa2",
+  "cc": "DE",
+  "country": "Germany",
+  "name": "Feuerbacher CNC",
+  "city": "Winnenden",
+  "founded": null,
+  "employees": "",
+  "processes": [
+   "cnc_machining"
+  ],
+  "materials": [],
+  "certs": [],
+  "source": "OpenStreetMap contributors (ODbL)"
+ },
+ {
+  "id": "de-0eebc3c8",
+  "slug": "haas-zerspanungstechnik-0eebc3",
+  "cc": "DE",
+  "country": "Germany",
+  "name": "Haas Zerspanungstechnik",
+  "city": "Roßtal",
+  "founded": null,
+  "employees": "",
+  "processes": [
+   "cnc_machining"
+  ],
+  "materials": [],
+  "certs": [],
+  "source": "OpenStreetMap contributors (ODbL)"
+ },
+ {
+  "id": "de-25e2291a",
+  "slug": "haberland-zerspanungstechnik-gmbh-25e229",
+  "cc": "DE",
+  "country": "Germany",
+  "name": "Haberland Zerspanungstechnik GmbH",
+  "city": "Melle",
+  "founded": null,
+  "employees": "",
+  "processes": [
+   "cnc_machining",
+   "cnc_milling",
+   "cnc_turning"
+  ],
+  "materials": [],
+  "certs": [],
+  "source": "OpenStreetMap contributors (ODbL)"
+ },
+ {
+  "id": "de-50405e91",
+  "slug": "hager-maschinenbau-50405e",
+  "cc": "DE",
+  "country": "Germany",
+  "name": "Hager Maschinenbau",
+  "city": "Emmerting",
+  "founded": null,
+  "employees": "",
+  "processes": [
+   "cnc_machining",
+   "cnc_milling",
+   "cnc_turning",
+   "sheet_metal",
+   "welding"
+  ],
+  "materials": [
+   "stainless",
+   "steel"
+  ],
+  "certs": [],
+  "source": "OpenStreetMap contributors (ODbL)"
+ },
+ {
+  "id": "de-cfabe32c",
+  "slug": "herrigel-cnc-frastechnik-cfabe3",
+  "cc": "DE",
+  "country": "Germany",
+  "name": "Herrigel CNC-Frästechnik",
+  "city": "Neckarsulm",
+  "founded": null,
+  "employees": "",
+  "processes": [
+   "cnc_milling"
+  ],
+  "materials": [],
+  "certs": [],
+  "source": "OpenStreetMap contributors (ODbL)"
+ },
+ {
+  "id": "de-d9326d1f",
+  "slug": "huttenwerke-konigsbronn-d9326d",
+  "cc": "DE",
+  "country": "Germany",
+  "name": "Hüttenwerke Königsbronn",
+  "city": "",
+  "founded": null,
+  "employees": "",
+  "processes": [
+   "cnc_machining"
+  ],
+  "materials": [],
+  "certs": [],
+  "source": "OpenStreetMap contributors (ODbL)"
+ },
+ {
+  "id": "de-50a59f14",
+  "slug": "jte-werkzeuge-50a59f",
+  "cc": "DE",
+  "country": "Germany",
+  "name": "JTE Werkzeuge",
+  "city": "Beilngries",
+  "founded": null,
+  "employees": "",
+  "processes": [
+   "cnc_machining",
+   "cnc_milling",
+   "cnc_turning",
+   "grinding",
+   "prototyping"
+  ],
+  "materials": [
+   "aluminium",
+   "brass",
+   "stainless",
+   "steel",
+   "titanium"
+  ],
+  "certs": [
+   "iso9001"
+  ],
+  "source": "OpenStreetMap contributors (ODbL)"
+ },
+ {
+  "id": "de-fd99e6a9",
+  "slug": "klaus-beck-prazisionsdreherei-gmbh-fd99e6",
+  "cc": "DE",
+  "country": "Germany",
+  "name": "Klaus Beck Präzisionsdreherei GmbH",
+  "city": "Zell Im Wiesental",
+  "founded": null,
+  "employees": "",
+  "processes": [
+   "cnc_machining",
+   "cnc_milling",
+   "cnc_turning"
+  ],
+  "materials": [],
+  "certs": [],
+  "source": "OpenStreetMap contributors (ODbL)"
+ },
+ {
+  "id": "de-b8345461",
+  "slug": "kohlersbauer-cnc-b83454",
+  "cc": "DE",
+  "country": "Germany",
+  "name": "Kohlersbauer CNC",
+  "city": "Igensdorf",
+  "founded": null,
+  "employees": "",
+  "processes": [
+   "cnc_milling",
+   "prototyping"
+  ],
+  "materials": [],
+  "certs": [],
+  "source": "OpenStreetMap contributors (ODbL)"
+ },
+ {
+  "id": "de-2ffd844e",
+  "slug": "kahmann-2ffd84",
+  "cc": "DE",
+  "country": "Germany",
+  "name": "Kähmann",
+  "city": "Herne",
+  "founded": null,
+  "employees": "",
+  "processes": [
+   "cnc_machining"
+  ],
+  "materials": [],
+  "certs": [],
+  "source": "OpenStreetMap contributors (ODbL)"
+ },
+ {
+  "id": "de-3b2a536d",
+  "slug": "lauscher-prazisionstechnik-gmbh-3b2a53",
+  "cc": "DE",
+  "country": "Germany",
+  "name": "Lauscher Präzisionstechnik GmbH",
+  "city": "Aachen",
+  "founded": null,
+  "employees": "",
+  "processes": [
+   "cnc_machining"
+  ],
+  "materials": [
+   "aluminium",
+   "steel",
+   "titanium"
+  ],
+  "certs": [],
+  "source": "OpenStreetMap contributors (ODbL)"
+ },
+ {
+  "id": "de-f4c0202d",
+  "slug": "lr-pure-f4c020",
+  "cc": "DE",
+  "country": "Germany",
+  "name": "LR Pure",
+  "city": "",
+  "founded": null,
+  "employees": "",
+  "processes": [
+   "cnc_machining"
+  ],
+  "materials": [],
+  "certs": [],
+  "source": "OpenStreetMap contributors (ODbL)"
+ },
+ {
+  "id": "de-82ad4e2c",
+  "slug": "lr-pure-82ad4e",
+  "cc": "DE",
+  "country": "Germany",
+  "name": "LR Pure",
+  "city": "",
+  "founded": null,
+  "employees": "",
+  "processes": [
+   "cnc_machining"
+  ],
+  "materials": [],
+  "certs": [],
+  "source": "OpenStreetMap contributors (ODbL)"
+ },
+ {
+  "id": "de-d6350802",
+  "slug": "maestral-dreherei-gmbh-d63508",
+  "cc": "DE",
+  "country": "Germany",
+  "name": "MAESTRAL Dreherei GmbH",
+  "city": "Wörth A.D.Isar",
+  "founded": null,
+  "employees": "",
+  "processes": [
+   "cnc_milling",
+   "cnc_turning",
+   "welding"
+  ],
+  "materials": [],
+  "certs": [],
+  "source": "OpenStreetMap contributors (ODbL)"
+ },
+ {
+  "id": "de-ffbb38e8",
+  "slug": "maschinenfabrik-parey-ffbb38",
+  "cc": "DE",
+  "country": "Germany",
+  "name": "Maschinenfabrik Parey",
+  "city": "Elbe-Parey",
+  "founded": null,
+  "employees": "",
+  "processes": [
+   "cnc_milling"
+  ],
+  "materials": [],
+  "certs": [],
+  "source": "OpenStreetMap contributors (ODbL)"
+ },
+ {
+  "id": "de-82d19bd0",
+  "slug": "metec-cnc-prazisionsteile-82d19b",
+  "cc": "DE",
+  "country": "Germany",
+  "name": "METEC CNC Präzisionsteile",
+  "city": "Eschenburg",
+  "founded": null,
+  "employees": "",
+  "processes": [
+   "cnc_machining",
+   "cnc_milling",
+   "cnc_turning",
+   "prototyping"
+  ],
+  "materials": [
+   "aluminium",
+   "steel",
+   "titanium"
+  ],
+  "certs": [],
+  "source": "OpenStreetMap contributors (ODbL)"
+ },
+ {
+  "id": "de-ec7acd54",
+  "slug": "metz-metallzerspanungswerkzeuge-ec7acd",
+  "cc": "DE",
+  "country": "Germany",
+  "name": "Metz Metallzerspanungswerkzeuge",
+  "city": "Zell Am Harmersbach",
+  "founded": null,
+  "employees": "",
+  "processes": [
+   "5axis",
+   "cnc_machining",
+   "cnc_milling",
+   "grinding"
+  ],
+  "materials": [],
+  "certs": [
+   "iso9001"
+  ],
+  "source": "OpenStreetMap contributors (ODbL)"
+ },
+ {
+  "id": "de-6c97bb3e",
+  "slug": "mfb-gmbh-co-kg-6c97bb",
+  "cc": "DE",
+  "country": "Germany",
+  "name": "MFB GmbH & Co. KG",
+  "city": "Dahme/Mark",
+  "founded": null,
+  "employees": "",
+  "processes": [
+   "cnc_machining",
+   "cnc_milling",
+   "cnc_turning",
+   "prototyping"
+  ],
+  "materials": [
+   "aluminium",
+   "steel"
+  ],
+  "certs": [
+   "iso9001"
+  ],
+  "source": "OpenStreetMap contributors (ODbL)"
+ },
+ {
+  "id": "de-d9b60bd6",
+  "slug": "niles-simmons-d9b60b",
+  "cc": "DE",
+  "country": "Germany",
+  "name": "Niles-Simmons",
+  "city": "",
+  "founded": null,
+  "employees": "",
+  "processes": [
+   "cnc_machining",
+   "cnc_milling",
+   "cnc_turning",
+   "grinding"
+  ],
+  "materials": [
+   "titanium"
+  ],
+  "certs": [],
+  "source": "OpenStreetMap contributors (ODbL)"
+ },
+ {
+  "id": "de-e0d3692a",
+  "slug": "pki-zerspanungstechnik-gmbh-e0d369",
+  "cc": "DE",
+  "country": "Germany",
+  "name": "PKI Zerspanungstechnik GmbH",
+  "city": "Mannheim",
+  "founded": null,
+  "employees": "",
+  "processes": [
+   "cnc_machining",
+   "prototyping"
+  ],
+  "materials": [],
+  "certs": [
+   "iso9001"
+  ],
+  "source": "OpenStreetMap contributors (ODbL)"
+ },
+ {
+  "id": "de-57b3e45a",
+  "slug": "pro4cut-cnc-metallbearbeitung-57b3e4",
+  "cc": "DE",
+  "country": "Germany",
+  "name": "pro4cut CNC-Metallbearbeitung",
+  "city": "Wipperfürth",
+  "founded": null,
+  "employees": "",
+  "processes": [
+   "cnc_machining"
+  ],
+  "materials": [],
+  "certs": [],
+  "source": "OpenStreetMap contributors (ODbL)"
+ },
+ {
+  "id": "de-c6dba961",
+  "slug": "prazisionsdreherei-bauer-gmbh-c6dba9",
+  "cc": "DE",
+  "country": "Germany",
+  "name": "Präzisionsdreherei Bauer GmbH",
+  "city": "Fambach",
+  "founded": null,
+  "employees": "",
+  "processes": [
+   "cnc_machining",
+   "cnc_milling",
+   "cnc_turning"
+  ],
+  "materials": [],
+  "certs": [],
+  "source": "OpenStreetMap contributors (ODbL)"
+ },
+ {
+  "id": "de-74530743",
+  "slug": "puttmer-gmbh-745307",
+  "cc": "DE",
+  "country": "Germany",
+  "name": "Püttmer GmbH",
+  "city": "Ebersbach An Der Fils",
+  "founded": null,
+  "employees": "",
+  "processes": [
+   "cnc_machining",
+   "prototyping"
+  ],
+  "materials": [],
+  "certs": [],
+  "source": "OpenStreetMap contributors (ODbL)"
+ },
+ {
+  "id": "de-877055fe",
+  "slug": "raditek-cnc-technik-877055",
+  "cc": "DE",
+  "country": "Germany",
+  "name": "Raditek CNC-Technik",
+  "city": "Markdorf",
+  "founded": null,
+  "employees": "",
+  "processes": [
+   "cnc_milling",
+   "cnc_turning",
+   "edm"
+  ],
+  "materials": [],
+  "certs": [],
+  "source": "OpenStreetMap contributors (ODbL)"
+ },
+ {
+  "id": "de-9523fcfa",
+  "slug": "s-r-zerspanung-9523fc",
+  "cc": "DE",
+  "country": "Germany",
+  "name": "S&R Zerspanung",
+  "city": "Stamsried",
+  "founded": null,
+  "employees": "",
+  "processes": [
+   "cnc_machining",
+   "cnc_milling",
+   "prototyping"
+  ],
+  "materials": [
+   "aluminium",
+   "brass",
+   "steel"
+  ],
+  "certs": [],
+  "source": "OpenStreetMap contributors (ODbL)"
+ },
+ {
+  "id": "de-fedb22a0",
+  "slug": "santelmann-zerspanungstechnik-fedb22",
+  "cc": "DE",
+  "country": "Germany",
+  "name": "Santelmann Zerspanungstechnik",
+  "city": "Gifhorn",
+  "founded": null,
+  "employees": "",
+  "processes": [
+   "cnc_machining",
+   "cnc_milling",
+   "cnc_turning"
+  ],
+  "materials": [],
+  "certs": [],
+  "source": "OpenStreetMap contributors (ODbL)"
+ },
+ {
+  "id": "de-46846775",
+  "slug": "schlecht-gmbh-zerspanungstechnik-metallverarbeitung-468467",
+  "cc": "DE",
+  "country": "Germany",
+  "name": "Schlecht GmbH Zerspanungstechnik Metallverarbeitung",
+  "city": "Pfatter",
+  "founded": null,
+  "employees": "",
+  "processes": [
+   "cnc_milling",
+   "cnc_turning"
+  ],
+  "materials": [],
+  "certs": [],
+  "source": "OpenStreetMap contributors (ODbL)"
+ },
+ {
+  "id": "de-138289e6",
+  "slug": "schmidt-cnc-wasserstrahlschneiden-138289",
+  "cc": "DE",
+  "country": "Germany",
+  "name": "Schmidt CNC Wasserstrahlschneiden",
+  "city": "Marpingen",
+  "founded": null,
+  "employees": "",
+  "processes": [
+   "cnc_machining"
+  ],
+  "materials": [],
+  "certs": [],
+  "source": "OpenStreetMap contributors (ODbL)"
+ },
+ {
+  "id": "de-f847aa08",
+  "slug": "schopstal-maschinenbau-f847aa",
+  "cc": "DE",
+  "country": "Germany",
+  "name": "Schöpstal Maschinenbau",
+  "city": "",
+  "founded": null,
+  "employees": "",
+  "processes": [
+   "cnc_machining",
+   "welding"
+  ],
+  "materials": [
+   "stainless"
+  ],
+  "certs": [],
+  "source": "OpenStreetMap contributors (ODbL)"
+ },
+ {
+  "id": "de-0b4bb896",
+  "slug": "seebatech-0b4bb8",
+  "cc": "DE",
+  "country": "Germany",
+  "name": "seebatech",
+  "city": "Rhönblick",
+  "founded": null,
+  "employees": "",
+  "processes": [
+   "cnc_machining",
+   "cnc_milling",
+   "cnc_turning"
+  ],
+  "materials": [],
+  "certs": [],
+  "source": "OpenStreetMap contributors (ODbL)"
+ },
+ {
+  "id": "de-c2bafd21",
+  "slug": "skr-cnc-schleiftechnik-c2bafd",
+  "cc": "DE",
+  "country": "Germany",
+  "name": "SKR CNC-Schleiftechnik",
+  "city": "Bebra",
+  "founded": null,
+  "employees": "",
+  "processes": [
+   "grinding"
+  ],
+  "materials": [],
+  "certs": [],
+  "source": "OpenStreetMap contributors (ODbL)"
+ },
+ {
+  "id": "de-266b50f7",
+  "slug": "st-266b50",
+  "cc": "DE",
+  "country": "Germany",
+  "name": "ST",
+  "city": "",
+  "founded": null,
+  "employees": "",
+  "processes": [
+   "cnc_machining",
+   "cnc_milling",
+   "cnc_turning"
+  ],
+  "materials": [],
+  "certs": [],
+  "source": "OpenStreetMap contributors (ODbL)"
+ },
+ {
+  "id": "de-b18b588e",
+  "slug": "swc-walzlager-b18b58",
+  "cc": "DE",
+  "country": "Germany",
+  "name": "SWC Wälzlager",
+  "city": "Niederwerrn",
+  "founded": null,
+  "employees": "",
+  "processes": [
+   "cnc_machining"
+  ],
+  "materials": [
+   "stainless"
+  ],
+  "certs": [],
+  "source": "OpenStreetMap contributors (ODbL)"
+ },
+ {
+  "id": "de-5103c6bf",
+  "slug": "vetec-zerspanungs-und-feinwerktechnik-gmbh-5103c6",
+  "cc": "DE",
+  "country": "Germany",
+  "name": "VETEC Zerspanungs- und Feinwerktechnik GmbH",
+  "city": "Rostock",
+  "founded": null,
+  "employees": "",
+  "processes": [
+   "cnc_machining",
+   "cnc_milling",
+   "cnc_turning"
+  ],
+  "materials": [],
+  "certs": [],
+  "source": "OpenStreetMap contributors (ODbL)"
+ },
+ {
+  "id": "de-41991484",
+  "slug": "volcker-u-wiens-gbr-zerspanungstechnik-419914",
+  "cc": "DE",
+  "country": "Germany",
+  "name": "Völcker u. Wiens GbR Zerspanungstechnik",
+  "city": "Bielefeld",
+  "founded": null,
+  "employees": "",
+  "processes": [
+   "cnc_milling",
+   "prototyping"
+  ],
+  "materials": [],
+  "certs": [],
+  "source": "OpenStreetMap contributors (ODbL)"
+ },
+ {
+  "id": "de-6b0ea855",
+  "slug": "wagner-maschinen-und-apparatebau-6b0ea8",
+  "cc": "DE",
+  "country": "Germany",
+  "name": "Wagner Maschinen- und Apparatebau",
+  "city": "Görlitz",
+  "founded": null,
+  "employees": "",
+  "processes": [
+   "cnc_machining",
+   "cnc_milling",
+   "cnc_turning",
+   "grinding",
+   "welding"
+  ],
+  "materials": [
+   "steel"
+  ],
+  "certs": [],
+  "source": "OpenStreetMap contributors (ODbL)"
+ },
+ {
+  "id": "de-e0f94378",
+  "slug": "wbk-cnc-zerspanungstechnik-gmbh-e0f943",
+  "cc": "DE",
+  "country": "Germany",
+  "name": "wbk CNC-Zerspanungstechnik GmbH",
+  "city": "Kirchlengern",
+  "founded": null,
+  "employees": "",
+  "processes": [
+   "cnc_machining",
+   "cnc_milling",
+   "prototyping"
+  ],
+  "materials": [],
+  "certs": [],
+  "source": "OpenStreetMap contributors (ODbL)"
+ },
+ {
+  "id": "de-f8364d5c",
+  "slug": "weber-cnc-zerspanung-f8364d",
+  "cc": "DE",
+  "country": "Germany",
+  "name": "Weber CNC - Zerspanung",
+  "city": "Homberg (Ohm)",
+  "founded": null,
+  "employees": "",
+  "processes": [
+   "cnc_machining",
+   "cnc_milling",
+   "cnc_turning"
+  ],
+  "materials": [],
+  "certs": [
+   "iso14001",
+   "iso9001"
+  ],
+  "source": "OpenStreetMap contributors (ODbL)"
+ },
+ {
+  "id": "de-663aeb29",
+  "slug": "werner-wilke-zerspanungstechnik-gmbh-663aeb",
+  "cc": "DE",
+  "country": "Germany",
+  "name": "Werner Wilke Zerspanungstechnik GmbH",
+  "city": "Homberg (Ohm)",
+  "founded": null,
+  "employees": "",
+  "processes": [
+   "cnc_machining"
+  ],
+  "materials": [],
+  "certs": [],
+  "source": "OpenStreetMap contributors (ODbL)"
+ },
+ {
+  "id": "de-664cd73a",
+  "slug": "wimmer-cnc-fertigung-664cd7",
+  "cc": "DE",
+  "country": "Germany",
+  "name": "Wimmer CNC-Fertigung",
+  "city": "Abstatt",
+  "founded": null,
+  "employees": "",
+  "processes": [
+   "cnc_machining",
+   "cnc_milling",
+   "cnc_turning"
+  ],
+  "materials": [],
+  "certs": [],
+  "source": "OpenStreetMap contributors (ODbL)"
+ },
+ {
+  "id": "de-f0c6783b",
+  "slug": "zmt-osterlein-gmbh-zerspanungs-und-maschinenbautechnik-f0c678",
+  "cc": "DE",
+  "country": "Germany",
+  "name": "ZMT Österlein GmbH Zerspanungs- und Maschinenbautechnik",
+  "city": "Fichtenau",
+  "founded": null,
+  "employees": "",
+  "processes": [
+   "cnc_machining",
+   "cnc_milling",
+   "cnc_turning",
+   "grinding",
+   "welding"
+  ],
+  "materials": [
+   "aluminium",
+   "stainless"
+  ],
+  "certs": [],
+  "source": "OpenStreetMap contributors (ODbL)"
+ },
+ {
+  "id": "hu-4f9f9d61",
+  "slug": "j-technik-kft-4f9f9d",
+  "cc": "HU",
+  "country": "Hungary",
+  "name": "J-Technik Kft.",
+  "city": "Monor",
+  "founded": null,
+  "employees": "",
+  "processes": [
+   "cnc_machining",
+   "cnc_milling"
+  ],
+  "materials": [],
+  "certs": [
+   "iso9001"
+  ],
+  "source": "OpenStreetMap contributors (ODbL)"
+ },
+ {
+  "id": "it-07223e78",
+  "slug": "la-milano-alluminio-07223e",
+  "cc": "IT",
+  "country": "Italy",
+  "name": "La Milano Alluminio",
+  "city": "",
+  "founded": null,
+  "employees": "",
+  "processes": [
+   "cnc_machining"
+  ],
+  "materials": [],
+  "certs": [],
+  "source": "OpenStreetMap contributors (ODbL)"
+ },
+ {
+  "id": "it-11a67a8e",
+  "slug": "moresco-f-lli-snc-lavorazioni-meccaniche-11a67a",
+  "cc": "IT",
+  "country": "Italy",
+  "name": "Moresco F.lli snc Lavorazioni Meccaniche",
+  "city": "Barge",
+  "founded": null,
+  "employees": "",
+  "processes": [
+   "cnc_machining"
+  ],
+  "materials": [],
+  "certs": [],
+  "source": "OpenStreetMap contributors (ODbL)"
+ },
+ {
+  "id": "it-865066bd",
+  "slug": "officina-meccanica-lombarda-865066",
+  "cc": "IT",
+  "country": "Italy",
+  "name": "Officina Meccanica Lombarda",
+  "city": "Trivolzio",
+  "founded": null,
+  "employees": "",
+  "processes": [
+   "5axis"
+  ],
+  "materials": [],
+  "certs": [],
+  "source": "OpenStreetMap contributors (ODbL)"
+ },
+ {
+  "id": "it-14abced9",
+  "slug": "polbert-14abce",
+  "cc": "IT",
+  "country": "Italy",
+  "name": "Polbert",
+  "city": "San Lazzaro Di Savena",
+  "founded": null,
+  "employees": "",
+  "processes": [
+   "cnc_machining",
+   "cnc_milling",
+   "cnc_turning"
+  ],
+  "materials": [],
+  "certs": [],
+  "source": "OpenStreetMap contributors (ODbL)"
+ },
+ {
+  "id": "it-b629263b",
+  "slug": "tecnofiniture-spa-b62926",
+  "cc": "IT",
+  "country": "Italy",
+  "name": "Tecnofiniture spa",
+  "city": "Arcore",
+  "founded": null,
+  "employees": "",
+  "processes": [
+   "cnc_machining"
+  ],
+  "materials": [],
+  "certs": [],
+  "source": "OpenStreetMap contributors (ODbL)"
+ },
+ {
+  "id": "it-cc03b8ce",
+  "slug": "vamer-costruzioni-meccaniche-cc03b8",
+  "cc": "IT",
+  "country": "Italy",
+  "name": "Vamer costruzioni meccaniche",
+  "city": "",
+  "founded": null,
+  "employees": "",
+  "processes": [
+   "cnc_machining"
+  ],
+  "materials": [],
+  "certs": [
+   "iso9001"
+  ],
+  "source": "OpenStreetMap contributors (ODbL)"
+ },
+ {
+  "id": "nl-b13d9201",
+  "slug": "bouman-b13d92",
+  "cc": "NL",
+  "country": "Netherlands",
+  "name": "Bouman",
+  "city": "Almelo",
+  "founded": null,
+  "employees": "",
+  "processes": [
+   "cnc_machining"
+  ],
+  "materials": [],
+  "certs": [
+   "iso9001"
+  ],
+  "source": "OpenStreetMap contributors (ODbL)"
+ },
+ {
+  "id": "nl-064c45dd",
+  "slug": "gmi-064c45",
+  "cc": "NL",
+  "country": "Netherlands",
+  "name": "GMI",
+  "city": "Tilburg",
+  "founded": null,
+  "employees": "",
+  "processes": [
+   "edm",
+   "prototyping"
+  ],
+  "materials": [],
+  "certs": [],
+  "source": "OpenStreetMap contributors (ODbL)"
+ },
+ {
+  "id": "nl-d64b3223",
+  "slug": "hwi-machining-d64b32",
+  "cc": "NL",
+  "country": "Netherlands",
+  "name": "HWI Machining",
+  "city": "Alphen Aan Den Rijn",
+  "founded": null,
+  "employees": "",
+  "processes": [
+   "cnc_machining",
+   "prototyping"
+  ],
+  "materials": [
+   "aluminium"
+  ],
+  "certs": [
+   "iso9001"
+  ],
+  "source": "OpenStreetMap contributors (ODbL)"
+ },
+ {
+  "id": "nl-14d8a911",
+  "slug": "meijer-14d8a9",
+  "cc": "NL",
+  "country": "Netherlands",
+  "name": "Meijer",
+  "city": "",
+  "founded": null,
+  "employees": "",
+  "processes": [
+   "cnc_milling",
+   "sheet_metal",
+   "welding"
+  ],
+  "materials": [],
+  "certs": [],
+  "source": "OpenStreetMap contributors (ODbL)"
+ },
+ {
+  "id": "no-1a73ed68",
+  "slug": "aarbakke-as-1a73ed",
+  "cc": "NO",
+  "country": "Norway",
+  "name": "AARBAKKE AS",
+  "city": "Bryne",
+  "founded": 2000,
+  "employees": "250+",
+  "processes": [
+   "cmm_inspection",
+   "cnc_machining",
+   "welding"
+  ],
+  "materials": [],
+  "certs": [],
+  "source": "Brønnøysund Register Centre (NLOD 2.0)"
+ },
+ {
+  "id": "no-ad49842d",
+  "slug": "asbjrn-krogstad-as-ad4984",
+  "cc": "NO",
+  "country": "Norway",
+  "name": "ASBJØRN KROGSTAD AS",
+  "city": "Lundamo",
+  "founded": 2016,
+  "employees": "10-49",
+  "processes": [
+   "cnc_machining",
+   "welding"
+  ],
+  "materials": [],
+  "certs": [],
+  "source": "Brønnøysund Register Centre (NLOD 2.0)"
+ },
+ {
+  "id": "no-4c9842d8",
+  "slug": "attende-as-4c9842",
+  "cc": "NO",
+  "country": "Norway",
+  "name": "ATTENDE AS",
+  "city": "Stavanger",
+  "founded": 1991,
+  "employees": "50-249",
+  "processes": [
+   "cnc_machining",
+   "cnc_turning",
+   "welding"
+  ],
+  "materials": [],
+  "certs": [],
+  "source": "Brønnøysund Register Centre (NLOD 2.0)"
+ },
+ {
+  "id": "no-c10effcb",
+  "slug": "bandak-as-c10eff",
+  "cc": "NO",
+  "country": "Norway",
+  "name": "BANDAK AS",
+  "city": "Lunde",
+  "founded": 1984,
+  "employees": "50-249",
+  "processes": [
+   "cmm_inspection",
+   "cnc_machining",
+   "cnc_milling",
+   "cnc_turning",
+   "grinding",
+   "welding"
+  ],
+  "materials": [],
+  "certs": [],
+  "source": "Brønnøysund Register Centre (NLOD 2.0)"
+ },
+ {
+  "id": "no-cc4dcc6d",
+  "slug": "cycle-start-as-cc4dcc",
+  "cc": "NO",
+  "country": "Norway",
+  "name": "CYCLE START AS",
+  "city": "Tønsberg",
+  "founded": 2020,
+  "employees": "",
+  "processes": [
+   "5axis",
+   "cnc_machining",
+   "prototyping"
+  ],
+  "materials": [],
+  "certs": [],
+  "source": "Brønnøysund Register Centre (NLOD 2.0)"
+ },
+ {
+  "id": "no-3ed2462e",
+  "slug": "fagerhaug-maskineringsteknikk-as-3ed246",
+  "cc": "NO",
+  "country": "Norway",
+  "name": "FAGERHAUG MASKINERINGSTEKNIKK AS",
+  "city": "Lonevåg",
+  "founded": 2019,
+  "employees": "",
+  "processes": [
+   "cnc_machining",
+   "prototyping"
+  ],
+  "materials": [],
+  "certs": [],
+  "source": "Brønnøysund Register Centre (NLOD 2.0)"
+ },
+ {
+  "id": "no-0919f21e",
+  "slug": "fask-tools-as-0919f2",
+  "cc": "NO",
+  "country": "Norway",
+  "name": "FASK-TOOLS AS",
+  "city": "Ørsta",
+  "founded": 2013,
+  "employees": "",
+  "processes": [
+   "cnc_machining"
+  ],
+  "materials": [],
+  "certs": [],
+  "source": "Brønnøysund Register Centre (NLOD 2.0)"
+ },
+ {
+  "id": "no-4c562ca0",
+  "slug": "finn-brynildsrud-snner-as-4c562c",
+  "cc": "NO",
+  "country": "Norway",
+  "name": "FINN BRYNILDSRUD & SØNNER AS",
+  "city": "Moss",
+  "founded": 1980,
+  "employees": "",
+  "processes": [
+   "grinding"
+  ],
+  "materials": [
+   "brass"
+  ],
+  "certs": [],
+  "source": "Brønnøysund Register Centre (NLOD 2.0)"
+ },
+ {
+  "id": "no-8c223506",
+  "slug": "folla-tech-as-8c2235",
+  "cc": "NO",
+  "country": "Norway",
+  "name": "FOLLA TECH AS",
+  "city": "Follafoss",
+  "founded": 2022,
+  "employees": "",
+  "processes": [
+   "cmm_inspection",
+   "cnc_machining"
+  ],
+  "materials": [],
+  "certs": [],
+  "source": "Brønnøysund Register Centre (NLOD 2.0)"
+ },
+ {
+  "id": "no-d16c2f18",
+  "slug": "follo-produkter-as-d16c2f",
+  "cc": "NO",
+  "country": "Norway",
+  "name": "FOLLO PRODUKTER AS",
+  "city": "Vestby",
+  "founded": 2004,
+  "employees": "10-49",
+  "processes": [
+   "cnc_machining",
+   "prototyping",
+   "welding"
+  ],
+  "materials": [
+   "aluminium",
+   "stainless",
+   "steel"
+  ],
+  "certs": [
+   "iso9001"
+  ],
+  "source": "Brønnøysund Register Centre (NLOD 2.0)"
+ },
+ {
+  "id": "no-da7a0b5e",
+  "slug": "fredrikstad-metallindustri-as-da7a0b",
+  "cc": "NO",
+  "country": "Norway",
+  "name": "FREDRIKSTAD METALLINDUSTRI AS",
+  "city": "Gressvik",
+  "founded": 1995,
+  "employees": "",
+  "processes": [
+   "cnc_turning"
+  ],
+  "materials": [
+   "aluminium",
+   "brass",
+   "plastics",
+   "steel"
+  ],
+  "certs": [],
+  "source": "Brønnøysund Register Centre (NLOD 2.0)"
+ },
+ {
+  "id": "no-6101e83f",
+  "slug": "fusa-mekaniske-industri-as-6101e8",
+  "cc": "NO",
+  "country": "Norway",
+  "name": "Fusa Mekaniske Industri AS",
+  "city": "Eikelandsosen",
+  "founded": 1978,
+  "employees": "10-49",
+  "processes": [
+   "cnc_machining",
+   "cnc_turning",
+   "welding"
+  ],
+  "materials": [
+   "aluminium",
+   "stainless"
+  ],
+  "certs": [],
+  "source": "Brønnøysund Register Centre (NLOD 2.0)"
+ },
+ {
+  "id": "no-1b109948",
+  "slug": "gmv-as-1b1099",
+  "cc": "NO",
+  "country": "Norway",
+  "name": "GMV AS",
+  "city": "Sandnes",
+  "founded": 1994,
+  "employees": "50-249",
+  "processes": [
+   "cmm_inspection",
+   "cnc_machining",
+   "cnc_milling",
+   "cnc_turning",
+   "prototyping"
+  ],
+  "materials": [],
+  "certs": [
+   "iso9001"
+  ],
+  "source": "Brønnøysund Register Centre (NLOD 2.0)"
+ },
+ {
+  "id": "no-412d49f5",
+  "slug": "hh-maskinering-as-412d49",
+  "cc": "NO",
+  "country": "Norway",
+  "name": "HH MASKINERING AS",
+  "city": "Rennesøy",
+  "founded": 2013,
+  "employees": "",
+  "processes": [
+   "cnc_machining"
+  ],
+  "materials": [],
+  "certs": [],
+  "source": "Brønnøysund Register Centre (NLOD 2.0)"
+ },
+ {
+  "id": "no-6d091067",
+  "slug": "hmr-mikromekanikk-as-6d0910",
+  "cc": "NO",
+  "country": "Norway",
+  "name": "HMR MIKROMEKANIKK AS",
+  "city": "Mjølkeråen",
+  "founded": 1998,
+  "employees": "10-49",
+  "processes": [
+   "5axis",
+   "cmm_inspection",
+   "cnc_machining",
+   "cnc_turning",
+   "welding"
+  ],
+  "materials": [
+   "aluminium",
+   "inconel",
+   "plastics",
+   "steel",
+   "titanium"
+  ],
+  "certs": [
+   "iso9001"
+  ],
+  "source": "Brønnøysund Register Centre (NLOD 2.0)"
+ },
+ {
+  "id": "no-dbc49e86",
+  "slug": "iconel-as-dbc49e",
+  "cc": "NO",
+  "country": "Norway",
+  "name": "ICONEL AS",
+  "city": "Fjellstrand",
+  "founded": 2019,
+  "employees": "",
+  "processes": [
+   "cnc_machining",
+   "cnc_milling",
+   "prototyping",
+   "welding"
+  ],
+  "materials": [
+   "aluminium",
+   "inconel",
+   "stainless",
+   "steel",
+   "titanium"
+  ],
+  "certs": [],
+  "source": "Brønnøysund Register Centre (NLOD 2.0)"
+ },
+ {
+  "id": "no-f50c066b",
+  "slug": "jankos-mek-verksted-as-f50c06",
+  "cc": "NO",
+  "country": "Norway",
+  "name": "JANKOS MEK. VERKSTED AS",
+  "city": "Snillfjord",
+  "founded": 2012,
+  "employees": "10-49",
+  "processes": [
+   "cnc_machining",
+   "cnc_milling",
+   "cnc_turning",
+   "prototyping",
+   "welding"
+  ],
+  "materials": [
+   "aluminium",
+   "stainless"
+  ],
+  "certs": [
+   "iso14001",
+   "iso9001"
+  ],
+  "source": "Brønnøysund Register Centre (NLOD 2.0)"
+ },
+ {
+  "id": "no-bff4f602",
+  "slug": "jhs-construction-as-bff4f6",
+  "cc": "NO",
+  "country": "Norway",
+  "name": "JHS CONSTRUCTION AS",
+  "city": "Larvik",
+  "founded": 2007,
+  "employees": "10-49",
+  "processes": [
+   "cnc_milling",
+   "cnc_turning",
+   "welding"
+  ],
+  "materials": [
+   "aluminium",
+   "steel"
+  ],
+  "certs": [],
+  "source": "Brønnøysund Register Centre (NLOD 2.0)"
+ },
+ {
+  "id": "no-5ad68862",
+  "slug": "k-lery-metallindustri-as-5ad688",
+  "cc": "NO",
+  "country": "Norway",
+  "name": "K LERØY METALLINDUSTRI AS",
+  "city": "Lonevåg",
+  "founded": 1983,
+  "employees": "50-249",
+  "processes": [
+   "cnc_machining",
+   "cnc_turning",
+   "edm",
+   "welding"
+  ],
+  "materials": [
+   "aluminium",
+   "stainless",
+   "steel"
+  ],
+  "certs": [],
+  "source": "Brønnøysund Register Centre (NLOD 2.0)"
+ },
+ {
+  "id": "no-42bf1ed8",
+  "slug": "lsi-welding-as-42bf1e",
+  "cc": "NO",
+  "country": "Norway",
+  "name": "LSI WELDING AS",
+  "city": "Sande I Vestfold",
+  "founded": 1989,
+  "employees": "1-9",
+  "processes": [
+   "cnc_machining",
+   "grinding",
+   "welding"
+  ],
+  "materials": [
+   "aluminium",
+   "stainless",
+   "steel"
+  ],
+  "certs": [],
+  "source": "Brønnøysund Register Centre (NLOD 2.0)"
+ },
+ {
+  "id": "no-71ffc1bd",
+  "slug": "mecan-as-71ffc1",
+  "cc": "NO",
+  "country": "Norway",
+  "name": "MECAN AS",
+  "city": "Avaldsnes",
+  "founded": 2007,
+  "employees": "10-49",
+  "processes": [
+   "cnc_machining",
+   "cnc_turning",
+   "welding"
+  ],
+  "materials": [],
+  "certs": [],
+  "source": "Brønnøysund Register Centre (NLOD 2.0)"
+ },
+ {
+  "id": "no-2d59571d",
+  "slug": "mento-service-as-2d5957",
+  "cc": "NO",
+  "country": "Norway",
+  "name": "MENTO SERVICE AS",
+  "city": "Kolltveit",
+  "founded": 1997,
+  "employees": "10-49",
+  "processes": [
+   "cnc_machining",
+   "cnc_milling",
+   "cnc_turning",
+   "sheet_metal"
+  ],
+  "materials": [
+   "brass",
+   "steel"
+  ],
+  "certs": [],
+  "source": "Brønnøysund Register Centre (NLOD 2.0)"
+ },
+ {
+  "id": "no-d061d301",
+  "slug": "meto-gruppen-as-d061d3",
+  "cc": "NO",
+  "country": "Norway",
+  "name": "METO GRUPPEN AS",
+  "city": "Gamle Fredrikstad",
+  "founded": 2005,
+  "employees": "",
+  "processes": [
+   "cnc_machining",
+   "prototyping"
+  ],
+  "materials": [],
+  "certs": [],
+  "source": "Brønnøysund Register Centre (NLOD 2.0)"
+ },
+ {
+  "id": "no-464a67aa",
+  "slug": "miras-solutions-as-464a67",
+  "cc": "NO",
+  "country": "Norway",
+  "name": "MIRAS SOLUTIONS AS",
+  "city": "Mo I Rana",
+  "founded": 1989,
+  "employees": "10-49",
+  "processes": [
+   "cnc_machining",
+   "welding"
+  ],
+  "materials": [
+   "steel"
+  ],
+  "certs": [],
+  "source": "Brønnøysund Register Centre (NLOD 2.0)"
+ },
+ {
+  "id": "no-513bbdfc",
+  "slug": "momek-services-as-513bbd",
+  "cc": "NO",
+  "country": "Norway",
+  "name": "MOMEK SERVICES AS",
+  "city": "Mo I Rana",
+  "founded": 2008,
+  "employees": "250+",
+  "processes": [
+   "cnc_machining"
+  ],
+  "materials": [
+   "aluminium",
+   "stainless"
+  ],
+  "certs": [
+   "iso9001"
+  ],
+  "source": "Brønnøysund Register Centre (NLOD 2.0)"
+ },
+ {
+  "id": "no-18d99864",
+  "slug": "nomek-as-18d998",
+  "cc": "NO",
+  "country": "Norway",
+  "name": "NOMEK AS",
+  "city": "Ranheim",
+  "founded": 1999,
+  "employees": "10-49",
+  "processes": [
+   "cnc_machining",
+   "cnc_milling",
+   "cnc_turning",
+   "edm",
+   "prototyping"
+  ],
+  "materials": [],
+  "certs": [
+   "iso9001"
+  ],
+  "source": "Brønnøysund Register Centre (NLOD 2.0)"
+ },
+ {
+  "id": "no-6527d606",
+  "slug": "norse-cutting-as-6527d6",
+  "cc": "NO",
+  "country": "Norway",
+  "name": "NORSE CUTTING AS",
+  "city": "Sola",
+  "founded": 2015,
+  "employees": "10-49",
+  "processes": [
+   "cnc_machining",
+   "cnc_milling",
+   "cnc_turning",
+   "welding"
+  ],
+  "materials": [
+   "steel"
+  ],
+  "certs": [],
+  "source": "Brønnøysund Register Centre (NLOD 2.0)"
+ },
+ {
+  "id": "no-1a342059",
+  "slug": "norsk-vannskjring-as-1a3420",
+  "cc": "NO",
+  "country": "Norway",
+  "name": "NORSK VANNSKJÆRING AS",
+  "city": "Sande I Vestfold",
+  "founded": 2002,
+  "employees": "1-9",
+  "processes": [
+   "5axis",
+   "cnc_machining",
+   "grinding",
+   "welding"
+  ],
+  "materials": [],
+  "certs": [],
+  "source": "Brønnøysund Register Centre (NLOD 2.0)"
+ },
+ {
+  "id": "no-5ea7f067",
+  "slug": "oddaprodukt-as-5ea7f0",
+  "cc": "NO",
+  "country": "Norway",
+  "name": "ODDAPRODUKT AS",
+  "city": "Odda",
+  "founded": 1975,
+  "employees": "10-49",
+  "processes": [
+   "cnc_milling",
+   "cnc_turning",
+   "welding"
+  ],
+  "materials": [],
+  "certs": [],
+  "source": "Brønnøysund Register Centre (NLOD 2.0)"
+ },
+ {
+  "id": "no-4a0601a5",
+  "slug": "oslo-mekaniske-industri-as-4a0601",
+  "cc": "NO",
+  "country": "Norway",
+  "name": "OSLO MEKANISKE INDUSTRI AS",
+  "city": "Oslo",
+  "founded": 2021,
+  "employees": "1-9",
+  "processes": [
+   "cnc_machining"
+  ],
+  "materials": [],
+  "certs": [],
+  "source": "Brønnøysund Register Centre (NLOD 2.0)"
+ },
+ {
+  "id": "no-3fd9c37a",
+  "slug": "rush-maskinering-as-3fd9c3",
+  "cc": "NO",
+  "country": "Norway",
+  "name": "RUSH MASKINERING AS",
+  "city": "Jørpeland",
+  "founded": 1996,
+  "employees": "10-49",
+  "processes": [
+   "cnc_machining",
+   "cnc_milling",
+   "cnc_turning",
+   "welding"
+  ],
+  "materials": [
+   "steel"
+  ],
+  "certs": [
+   "iso9001"
+  ],
+  "source": "Brønnøysund Register Centre (NLOD 2.0)"
+ },
+ {
+  "id": "no-d1dbb7ba",
+  "slug": "simplicity-as-d1dbb7",
+  "cc": "NO",
+  "country": "Norway",
+  "name": "SIMPLICITY AS",
+  "city": "Vigrestad",
+  "founded": 2001,
+  "employees": "10-49",
+  "processes": [
+   "cnc_machining",
+   "prototyping",
+   "welding"
+  ],
+  "materials": [
+   "steel"
+  ],
+  "certs": [
+   "iso9001"
+  ],
+  "source": "Brønnøysund Register Centre (NLOD 2.0)"
+ },
+ {
+  "id": "no-14aeb697",
+  "slug": "sirevag-mekaniske-as-14aeb6",
+  "cc": "NO",
+  "country": "Norway",
+  "name": "SIREVÅG MEKANISKE AS",
+  "city": "Sirevåg",
+  "founded": 2000,
+  "employees": "50-249",
+  "processes": [
+   "cnc_machining",
+   "welding"
+  ],
+  "materials": [
+   "steel"
+  ],
+  "certs": [],
+  "source": "Brønnøysund Register Centre (NLOD 2.0)"
+ },
+ {
+  "id": "no-16c4b399",
+  "slug": "skodje-sveis-as-16c4b3",
+  "cc": "NO",
+  "country": "Norway",
+  "name": "SKODJE SVEIS AS",
+  "city": "Skodje",
+  "founded": 2004,
+  "employees": "1-9",
+  "processes": [
+   "cnc_machining",
+   "prototyping",
+   "welding"
+  ],
+  "materials": [
+   "aluminium",
+   "stainless",
+   "steel"
+  ],
+  "certs": [],
+  "source": "Brønnøysund Register Centre (NLOD 2.0)"
+ },
+ {
+  "id": "no-ce820a9a",
+  "slug": "slagen-industri-montasje-as-ce820a",
+  "cc": "NO",
+  "country": "Norway",
+  "name": "SLAGEN INDUSTRI & MONTASJE AS",
+  "city": "Stokke",
+  "founded": 2015,
+  "employees": "10-49",
+  "processes": [
+   "cnc_machining",
+   "welding"
+  ],
+  "materials": [],
+  "certs": [
+   "iso9001"
+  ],
+  "source": "Brønnøysund Register Centre (NLOD 2.0)"
+ },
+ {
+  "id": "no-9d3a06e0",
+  "slug": "slipehuset-as-9d3a06",
+  "cc": "NO",
+  "country": "Norway",
+  "name": "SLIPEHUSET AS",
+  "city": "Steinkjer",
+  "founded": 2012,
+  "employees": "1-9",
+  "processes": [
+   "grinding"
+  ],
+  "materials": [],
+  "certs": [],
+  "source": "Brønnøysund Register Centre (NLOD 2.0)"
+ },
+ {
+  "id": "no-d1576097",
+  "slug": "smitek-as-d15760",
+  "cc": "NO",
+  "country": "Norway",
+  "name": "SMITEK AS",
+  "city": "Lena",
+  "founded": 2013,
+  "employees": "10-49",
+  "processes": [
+   "grinding",
+   "welding"
+  ],
+  "materials": [],
+  "certs": [
+   "iso14001",
+   "iso9001"
+  ],
+  "source": "Brønnøysund Register Centre (NLOD 2.0)"
+ },
+ {
+  "id": "no-d1090775",
+  "slug": "sollid-mek-verksted-as-d10907",
+  "cc": "NO",
+  "country": "Norway",
+  "name": "SOLLID MEK VERKSTED AS",
+  "city": "Surnadal",
+  "founded": 1982,
+  "employees": "10-49",
+  "processes": [
+   "cnc_machining",
+   "welding"
+  ],
+  "materials": [
+   "aluminium"
+  ],
+  "certs": [],
+  "source": "Brønnøysund Register Centre (NLOD 2.0)"
+ },
+ {
+  "id": "no-689fa305",
+  "slug": "stavanger-mekaniske-as-689fa3",
+  "cc": "NO",
+  "country": "Norway",
+  "name": "STAVANGER MEKANISKE AS",
+  "city": "Stavanger",
+  "founded": 2006,
+  "employees": "50-249",
+  "processes": [
+   "cnc_turning",
+   "welding"
+  ],
+  "materials": [
+   "inconel",
+   "stainless",
+   "steel",
+   "titanium"
+  ],
+  "certs": [
+   "iso14001",
+   "iso9001"
+  ],
+  "source": "Brønnøysund Register Centre (NLOD 2.0)"
+ },
+ {
+  "id": "no-57e70213",
+  "slug": "strysse-mek-as-57e702",
+  "cc": "NO",
+  "country": "Norway",
+  "name": "STRYSSE MEK AS",
+  "city": "Veggli",
+  "founded": 2013,
+  "employees": "1-9",
+  "processes": [
+   "cnc_machining"
+  ],
+  "materials": [],
+  "certs": [],
+  "source": "Brønnøysund Register Centre (NLOD 2.0)"
+ },
+ {
+  "id": "no-07a9111f",
+  "slug": "tamek-as-07a911",
+  "cc": "NO",
+  "country": "Norway",
+  "name": "Tamek AS",
+  "city": "Frogner",
+  "founded": 1984,
+  "employees": "10-49",
+  "processes": [
+   "cnc_machining",
+   "welding"
+  ],
+  "materials": [],
+  "certs": [
+   "iso9001"
+  ],
+  "source": "Brønnøysund Register Centre (NLOD 2.0)"
+ },
+ {
+  "id": "no-c5c4442e",
+  "slug": "thermotech-as-c5c444",
+  "cc": "NO",
+  "country": "Norway",
+  "name": "THERMOTECH AS",
+  "city": "Haugesund",
+  "founded": 1994,
+  "employees": "50-249",
+  "processes": [
+   "cnc_machining",
+   "welding"
+  ],
+  "materials": [],
+  "certs": [],
+  "source": "Brønnøysund Register Centre (NLOD 2.0)"
+ },
+ {
+  "id": "no-54948e1f",
+  "slug": "varia-mek-verksted-as-54948e",
+  "cc": "NO",
+  "country": "Norway",
+  "name": "VARIA MEK VERKSTED AS",
+  "city": "Hagan",
+  "founded": 1998,
+  "employees": "10-49",
+  "processes": [
+   "cnc_machining",
+   "prototyping",
+   "welding"
+  ],
+  "materials": [
+   "aluminium",
+   "stainless",
+   "steel"
+  ],
+  "certs": [],
+  "source": "Brønnøysund Register Centre (NLOD 2.0)"
+ },
+ {
+  "id": "no-5d763fa4",
+  "slug": "verkstedpartner-as-5d763f",
+  "cc": "NO",
+  "country": "Norway",
+  "name": "VERKSTEDPARTNER AS",
+  "city": "Trondheim",
+  "founded": 2000,
+  "employees": "10-49",
+  "processes": [
+   "cnc_machining",
+   "prototyping"
+  ],
+  "materials": [],
+  "certs": [],
+  "source": "Brønnøysund Register Centre (NLOD 2.0)"
+ },
+ {
+  "id": "pl-fae66583",
+  "slug": "altum-tech-fae665",
+  "cc": "PL",
+  "country": "Poland",
+  "name": "Altum Tech",
+  "city": "",
+  "founded": null,
+  "employees": "",
+  "processes": [
+   "5axis",
+   "cnc_machining",
+   "cnc_milling"
+  ],
+  "materials": [
+   "aluminium",
+   "inconel"
+  ],
+  "certs": [],
+  "source": "OpenStreetMap contributors (ODbL)"
+ },
+ {
+  "id": "pl-df9e59aa",
+  "slug": "hi-tech-df9e59",
+  "cc": "PL",
+  "country": "Poland",
+  "name": "Hi-Tech",
+  "city": "Banino",
+  "founded": null,
+  "employees": "",
+  "processes": [
+   "cnc_milling",
+   "cnc_turning"
+  ],
+  "materials": [],
+  "certs": [],
+  "source": "OpenStreetMap contributors (ODbL)"
+ },
+ {
+  "id": "pl-839adaa0",
+  "slug": "skrawit-839ada",
+  "cc": "PL",
+  "country": "Poland",
+  "name": "Skrawit",
+  "city": "Wyszków",
+  "founded": null,
+  "employees": "",
+  "processes": [
+   "cnc_machining",
+   "cnc_milling",
+   "cnc_turning"
+  ],
+  "materials": [
+   "aluminium"
+  ],
+  "certs": [],
+  "source": "OpenStreetMap contributors (ODbL)"
+ },
+ {
+  "id": "sk-54a98a39",
+  "slug": "stakotra-manufacturing-54a98a",
+  "cc": "SK",
+  "country": "Slovakia",
+  "name": "Stakotra manufacturing",
+  "city": "",
+  "founded": null,
+  "employees": "",
+  "processes": [
+   "cnc_machining",
+   "cnc_turning",
+   "welding"
+  ],
+  "materials": [
+   "plastics"
+  ],
+  "certs": [],
+  "source": "OpenStreetMap contributors (ODbL)"
+ },
+ {
+  "id": "es-55e145ca",
+  "slug": "extrusiones-metalicas-55e145",
+  "cc": "ES",
+  "country": "Spain",
+  "name": "Extrusiones Metálicas",
+  "city": "",
+  "founded": null,
+  "employees": "",
+  "processes": [
+   "cnc_machining"
+  ],
+  "materials": [],
+  "certs": [],
+  "source": "OpenStreetMap contributors (ODbL)"
+ },
+ {
+  "id": "es-1beb0881",
+  "slug": "intaf-promecan-1beb08",
+  "cc": "ES",
+  "country": "Spain",
+  "name": "Intaf Promecan",
+  "city": "Narón",
+  "founded": null,
+  "employees": "",
+  "processes": [
+   "cnc_machining",
+   "cnc_milling",
+   "cnc_turning"
+  ],
+  "materials": [],
+  "certs": [
+   "iso14001",
+   "iso9001"
+  ],
+  "source": "OpenStreetMap contributors (ODbL)"
+ },
+ {
+  "id": "es-09769c59",
+  "slug": "mecanizados-emecan-09769c",
+  "cc": "ES",
+  "country": "Spain",
+  "name": "Mecanizados Emecan",
+  "city": "Santander",
+  "founded": null,
+  "employees": "",
+  "processes": [
+   "cnc_machining"
+  ],
+  "materials": [],
+  "certs": [],
+  "source": "OpenStreetMap contributors (ODbL)"
+ },
+ {
+  "id": "es-55b1b1bb",
+  "slug": "mecanizados-kanter-55b1b1",
+  "cc": "ES",
+  "country": "Spain",
+  "name": "Mecanizados Kanter",
+  "city": "Errenteria",
+  "founded": null,
+  "employees": "",
+  "processes": [
+   "cmm_inspection",
+   "cnc_machining",
+   "cnc_milling",
+   "cnc_turning"
+  ],
+  "materials": [
+   "inconel",
+   "titanium"
+  ],
+  "certs": [
+   "as9100",
+   "iso9001"
+  ],
+  "source": "OpenStreetMap contributors (ODbL)"
+ },
+ {
+  "id": "es-db14b6ab",
+  "slug": "mecanizados-osa-db14b6",
+  "cc": "ES",
+  "country": "Spain",
+  "name": "Mecanizados Osa",
+  "city": "Zumaia",
+  "founded": null,
+  "employees": "",
+  "processes": [
+   "cnc_machining"
+  ],
+  "materials": [],
+  "certs": [],
+  "source": "OpenStreetMap contributors (ODbL)"
+ },
+ {
+  "id": "es-897ef0fc",
+  "slug": "mecanizados-palacios-897ef0",
+  "cc": "ES",
+  "country": "Spain",
+  "name": "Mecanizados Palacios",
+  "city": "Alfaro",
+  "founded": null,
+  "employees": "",
+  "processes": [
+   "cnc_machining",
+   "cnc_milling"
+  ],
+  "materials": [],
+  "certs": [],
+  "source": "OpenStreetMap contributors (ODbL)"
+ },
+ {
+  "id": "es-d06caefd",
+  "slug": "mecanizados-pg-d06cae",
+  "cc": "ES",
+  "country": "Spain",
+  "name": "Mecanizados PG",
+  "city": "",
+  "founded": null,
+  "employees": "",
+  "processes": [
+   "cnc_machining"
+  ],
+  "materials": [],
+  "certs": [],
+  "source": "OpenStreetMap contributors (ODbL)"
+ },
+ {
+  "id": "es-bda971fc",
+  "slug": "sidenor-bda971",
+  "cc": "ES",
+  "country": "Spain",
+  "name": "Sidenor",
+  "city": "",
+  "founded": null,
+  "employees": "",
+  "processes": [
+   "cnc_machining",
+   "cnc_turning"
+  ],
+  "materials": [
+   "steel"
+  ],
+  "certs": [],
+  "source": "OpenStreetMap contributors (ODbL)"
+ },
+ {
+  "id": "es-35dac702",
+  "slug": "ucor-troqueles-y-mecanizados-35dac7",
+  "cc": "ES",
+  "country": "Spain",
+  "name": "UCOR Troqueles y Mecanizados",
+  "city": "Corella",
+  "founded": null,
+  "employees": "",
+  "processes": [
+   "cnc_machining"
+  ],
+  "materials": [],
+  "certs": [
+   "iso9001"
+  ],
+  "source": "OpenStreetMap contributors (ODbL)"
+ },
+ {
+  "id": "se-475d9e8f",
+  "slug": "fobe-produktion-475d9e",
+  "cc": "SE",
+  "country": "Sweden",
+  "name": "FoBe Produktion",
+  "city": "",
+  "founded": null,
+  "employees": "",
+  "processes": [
+   "cnc_milling"
+  ],
+  "materials": [],
+  "certs": [],
+  "source": "OpenStreetMap contributors (ODbL)"
+ },
+ {
+  "id": "se-c8ab7f4a",
+  "slug": "matenco-ab-cnc-production-c8ab7f",
+  "cc": "SE",
+  "country": "Sweden",
+  "name": "Matenco AB CNC production",
+  "city": "Skogås",
+  "founded": null,
+  "employees": "",
+  "processes": [
+   "5axis",
+   "cnc_machining",
+   "cnc_milling",
+   "cnc_turning",
+   "edm",
+   "sheet_metal",
+   "welding"
+  ],
+  "materials": [
+   "aluminium",
+   "brass",
+   "stainless",
+   "steel"
+  ],
+  "certs": [],
+  "source": "OpenStreetMap contributors (ODbL)"
+ },
+ {
+  "id": "ch-8a40fcb7",
+  "slug": "cnc-kaelin-gmbh-8a40fc",
+  "cc": "CH",
+  "country": "Switzerland",
+  "name": "Cnc-kaelin GmbH",
+  "city": "",
+  "founded": null,
+  "employees": "",
+  "processes": [
+   "cnc_machining",
+   "cnc_milling",
+   "cnc_turning",
+   "prototyping"
+  ],
+  "materials": [
+   "aluminium",
+   "brass",
+   "plastics",
+   "stainless",
+   "steel",
+   "titanium"
+  ],
+  "certs": [],
+  "source": "OpenStreetMap contributors (ODbL)"
+ },
+ {
+  "id": "ch-d65bc86c",
+  "slug": "mechtec-d65bc8",
+  "cc": "CH",
+  "country": "Switzerland",
+  "name": "Mechtec",
+  "city": "",
+  "founded": null,
+  "employees": "",
+  "processes": [
+   "cnc_turning"
+  ],
+  "materials": [],
+  "certs": [
+   "iso9001"
+  ],
+  "source": "OpenStreetMap contributors (ODbL)"
+ },
+ {
+  "id": "ch-b2b9322c",
+  "slug": "naef-cnc-mechanik-ag-b2b932",
+  "cc": "CH",
+  "country": "Switzerland",
+  "name": "Naef CNC Mechanik AG",
+  "city": "Fischenthal",
+  "founded": null,
+  "employees": "",
+  "processes": [
+   "cnc_machining",
+   "prototyping"
+  ],
+  "materials": [],
+  "certs": [
+   "iso9001"
+  ],
+  "source": "OpenStreetMap contributors (ODbL)"
+ },
+ {
+  "id": "ch-0f44cf79",
+  "slug": "wolfensberger-zerspanungstechnik-0f44cf",
+  "cc": "CH",
+  "country": "Switzerland",
+  "name": "Wolfensberger Zerspanungstechnik",
+  "city": "Bauma",
+  "founded": null,
+  "employees": "",
+  "processes": [
+   "cnc_machining",
+   "cnc_milling",
+   "cnc_turning"
+  ],
+  "materials": [
+   "steel"
+  ],
+  "certs": [],
+  "source": "OpenStreetMap contributors (ODbL)"
+ }
+]
