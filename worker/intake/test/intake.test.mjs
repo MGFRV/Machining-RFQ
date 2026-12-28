@@ -247,3 +247,23 @@ test('admin endpoints for rfqs/claims require the token', async () => {
   assert.equal((await worker.fetch(admin('/api/admin/rfqs', { token: null }), e)).status, 401);
   assert.equal((await worker.fetch(admin('/api/admin/claims', { token: 'wrong' }), e)).status, 401);
 });
+
+// ---------- Directory data: what may be public ----------
+test('directory data: only whitelisted public fields, unique ids and slugs, no contacts, built pages exist', () => {
+  const root = path.join(here, '..', '..', '..', 'directory');
+  const shops = JSON.parse(readFileSync(path.join(root, 'data', 'shops.json'), 'utf8'));
+  const ALLOWED = ['id', 'slug', 'cc', 'country', 'name', 'city', 'founded', 'employees', 'processes', 'materials', 'certs', 'source'];
+  assert.ok(shops.length > 0);
+  const ids = new Set(), slugs = new Set();
+  for (const s of shops) {
+    assert.deepEqual(Object.keys(s).sort(), [...ALLOWED].sort());
+    assert.match(s.id, /^[a-z]{2}-[a-z0-9]{8}$/);
+    assert.ok(!ids.has(s.id) && !slugs.has(`${s.cc}/${s.slug}`), 'duplicate id/slug');
+    ids.add(s.id); slugs.add(`${s.cc}/${s.slug}`);
+    assert.ok(s.processes.length > 0, 'a listed shop must show at least one process');
+    assert.ok(!/@|https?:|www\./i.test(JSON.stringify(s)), `contact-like text in ${s.id}`);
+    readFileSync(path.join(root, s.cc.toLowerCase(), s.slug, 'index.html'), 'utf8'); // throws if page missing
+  }
+  // every shop id used in RFQ/claim validation shape
+  assert.ok(shops.every((s) => S.validateRfq({ ...goodRfq(), shop_id: s.id }).ok));
+});
