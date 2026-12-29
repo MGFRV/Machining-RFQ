@@ -11,7 +11,7 @@ const path = require('path');
 const ROOT = path.resolve(__dirname, '..');
 const SITE_URL = 'https://precisionmachining.co';
 const TEMPLATE = fs.readFileSync(path.join(ROOT, 'scripts', 'templates', 'article.html'), 'utf8');
-const DATE = '2026-12-28';
+const DATE = '2026-12-29';
 const esc = (v) => String(v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
 const jsonLd = (o) => JSON.stringify(o).replace(/</g, '\\u003c');
 
@@ -49,7 +49,7 @@ function page({ title, description, canonical, h1, lead, crumb, body, ld, catego
   let html = TEMPLATE;
   const sub = {
     '{{TITLE}}': esc(title), '{{DESCRIPTION}}': esc(description), '{{CANONICAL}}': esc(canonical), '{{JSONLD}}': ld,
-    '{{CATEGORY}}': esc(category), '{{DATE_LABEL}}': 'Updated Dec 28, 2026', '{{H1}}': h1, '{{PREVIEW}}': esc(lead), '{{BODY}}': body,
+    '{{CATEGORY}}': esc(category), '{{DATE_LABEL}}': 'Updated Dec 29, 2026', '{{H1}}': h1, '{{PREVIEW}}': esc(lead), '{{BODY}}': body,
   };
   html = html.replace(/<div class="breadcrumb">[\s\S]*?<\/div>/, `<div class="breadcrumb"><a href="/">Home</a><span>/</span><a href="/tools/">Tools</a><span>/</span><span>${esc(crumb)}</span></div>`);
   html = html.replace('<a href="/blog/" class="back-link">← Back to Blog</a>', '<a href="/tools/" class="back-link">← All tools</a>');
@@ -143,6 +143,8 @@ async function main() {
   <p class="calc-note">Sizes and deviations: µm = 0.001 mm. Clearance is positive, interference is shown as a positive magnitude. Leave one class empty to see a single class.</p>
   <noscript><p class="calc-warn">The calculator needs JavaScript. The example above and the tables below are plain HTML.</p></noscript>
 </div>
+
+<p class="calc-note">Ready-made tables by size for common fits: ${JSON.parse(fs.readFileSync(path.join(ROOT, 'tools', 'data', 'fits.json'), 'utf8')).map(([a, b]) => `<a class="inline" href="/tools/fits/${a.toLowerCase()}-${b.toLowerCase()}/">${a}/${b}</a>`).join(', ')}.</p>
 
 <h2>How the numbers are calculated</h2>
 <ol>
@@ -393,6 +395,72 @@ ${faqW.map(([q, a]) => `<h3>${esc(q)}</h3><p>${esc(a)}</p>`).join('\n')}
     }));
   }
 
+  // one page per common fit, numbers from the engine for every size range up to 500 mm
+  const FITS = JSON.parse(fs.readFileSync(path.join(ROOT, 'tools', 'data', 'fits.json'), 'utf8'));
+  const fitSlug = (h, sh) => `${h.toLowerCase()}-${sh.toLowerCase()}`;
+  const FIT_RANGES = Object.keys(data.it).map((k) => k.split('-').map(Number)).filter(([, to]) => to <= 500);
+  const TYPE_NAME = { clearance: 'clearance', transition: 'transition', interference: 'interference' };
+  for (const [h, sh] of FITS) {
+    const rows = FIT_RANGES.map(([from, to]) => ({ from, to, f: iso.fit(to, h, sh) }));
+    const ok = rows.filter((r) => !r.f.error);
+    if (!ok.length) continue;
+    const dev = (c) => `${ui.fmtDev(c.es)} / ${ui.fmtDev(c.ei)}`;
+    const span = (f) => (f.type === 'clearance' ? `${f.minClearance} … ${f.maxClearance}` : f.type === 'interference' ? `${f.minInterference} … ${f.maxInterference}` : `+${f.maxClearance} / −${f.maxInterference}`);
+    const tbl = rows.map((r) => (r.f.error
+      ? `<tr><th scope="row">${r.from === 0 ? 'up to 3' : `over ${r.from} to ${r.to}`}</th><td colspan="4" class="calc-note">not tabulated in ISO 286-2</td></tr>`
+      : `<tr><th scope="row">${r.from === 0 ? 'up to 3' : `over ${r.from} to ${r.to}`}</th><td>${dev(r.f.hole)}</td><td>${dev(r.f.shaft)}</td><td>${TYPE_NAME[r.f.type]}</td><td>${span(r.f)}</td></tr>`)).join('');
+    // character of the fit across sizes, from the engine
+    const groups = [];
+    for (const r of ok) { const last = groups[groups.length - 1]; if (last && last.type === r.f.type) last.to = r.to; else groups.push({ type: r.f.type, from: r.from, to: r.to }); }
+    const character = groups.length === 1
+      ? `${h}/${sh} is a ${groups[0].type} fit in every size range up to ${ok[ok.length - 1].to} mm.`
+      : `${h}/${sh} changes character with size: ${groups.map((g) => `${g.type} (${g.from === 0 ? 'up to' : `over ${g.from} to`} ${g.to} mm)`).join(', ')}.`;
+    const f25 = iso.fit(25, h, sh);
+    const name = `${h}/${sh}`;
+    const faqF = [
+      [`What does ${name} mean?`, `${h} is the hole tolerance class (fundamental deviation ${h.replace(/\d+/, '')}, tolerance grade IT${h.replace(/\D+/, '')}) and ${sh} is the shaft class (fundamental deviation ${sh.replace(/\d+/, '')}, grade IT${sh.replace(/\D+/, '')}). Both parts share one nominal size.`],
+      !f25.error && [`What are the limits of ${name} at 25 mm?`, `Hole ${h}: ${ui.fmtDev(f25.hole.es)} / ${ui.fmtDev(f25.hole.ei)} µm, so ${ui.fmtMm(sizeLimits(25, f25.hole).min)} to ${ui.fmtMm(sizeLimits(25, f25.hole).max)} mm. Shaft ${sh}: ${ui.fmtDev(f25.shaft.es)} / ${ui.fmtDev(f25.shaft.ei)} µm, so ${ui.fmtMm(sizeLimits(25, f25.shaft).min)} to ${ui.fmtMm(sizeLimits(25, f25.shaft).max)} mm. ${f25.type === 'clearance' ? `Clearance ${f25.minClearance} to ${f25.maxClearance} µm.` : f25.type === 'interference' ? `Interference ${f25.minInterference} to ${f25.maxInterference} µm.` : `Transition: up to ${f25.maxClearance} µm clearance or ${f25.maxInterference} µm interference.`}`],
+      [`Is ${name} a clearance, transition or interference fit?`, character],
+    ].filter(Boolean);
+    const others = FITS.filter(([a, b]) => !(a === h && b === sh)).slice(0, 12);
+    const fBody = `
+<p>${esc(character)} The table gives the limit deviations of the hole and the shaft in µm and the resulting clearance or interference for every size range up to 500 mm, calculated with the same engine as the <a href="/tools/iso-286-fits-calculator/?d=25&hole=${h}&shaft=${sh}">ISO 286 fits calculator</a> and based on ISO 286-2:2010.</p>
+${f25.error ? '' : `<h2>Worked example: ${esc(name)} at Ø25 mm</h2>${ui.renderFit(f25, sizeLimits)}`}
+<h2>${esc(name)} by size range</h2>
+<div class="tbl-wrap"><table class="calc-table"><thead><tr><th scope="col">Nominal size, mm</th><th scope="col">Hole ${esc(h)}: ES / EI, µm</th><th scope="col">Shaft ${esc(sh)}: es / ei, µm</th><th scope="col">Fit</th><th scope="col">Clearance or interference, µm</th></tr></thead><tbody>${tbl}</tbody></table></div>
+<p class="calc-note">Clearance is shown as minimum … maximum, interference as minimum … maximum magnitude; for a transition fit the maximum clearance and maximum interference are shown. Deviations are in µm (0.001 mm).</p>
+<p><a href="/tools/iso-286-fits-calculator/?d=25&hole=${h}&shaft=${sh}">Calculate ${esc(name)} for your own size →</a></p>
+<h2>Frequently asked questions</h2>
+${faqF.map(([q, a]) => `<h3>${esc(q)}</h3><p>${esc(a)}</p>`).join('\n')}
+<h2>Other common fits</h2>
+<ul>${others.map(([a, b]) => `<li><a href="/tools/fits/${fitSlug(a, b)}/">${esc(a)}/${esc(b)}</a></li>`).join('')}</ul>
+<p>Drawing calls for ${esc(name)}? <a href="/#rfq">Submit an RFQ</a> with the drawing and we will find shops that hold this fit. For the tolerance of a single grade see the <a href="/tools/iso-tolerance-grades-it/">IT grades lookup</a>.</p>
+<h2>Standard used</h2>
+<ul class="std-list"><li>ISO 286-2:2010, Geometrical product specifications (GPS) — ISO code system for tolerances on linear sizes — Part 2: Tables of standard tolerance classes and limit deviations for holes and shafts.</li></ul>
+<p class="calc-note">The values are facts taken from the standard, which remains © ISO. Buy the current edition for contractual use. Whether a fit suits an application depends on the design; this page gives the numbers only.</p>`;
+    const fUrl = `${SITE_URL}/tools/fits/${fitSlug(h, sh)}/`;
+    const fTitle = `${name} Fit: Tolerances and Clearance by Size (ISO 286)`;
+    const fDesc = `${name} fit table to ISO 286: hole and shaft limit deviations and clearance or interference for every size range up to 500 mm, with a worked example at 25 mm.`;
+    const fLd = jsonLd({
+      '@context': 'https://schema.org',
+      '@graph': [
+        { '@type': 'Article', headline: fTitle, description: fDesc, url: fUrl, dateModified: DATE, publisher: { '@type': 'Organization', name: 'Precision Machining Co.', url: SITE_URL } },
+        { '@type': 'FAQPage', mainEntity: faqF.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+        { '@type': 'BreadcrumbList', itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_URL}/` },
+          { '@type': 'ListItem', position: 2, name: 'Tools', item: `${SITE_URL}/tools/` },
+          { '@type': 'ListItem', position: 3, name: `${name} fit`, item: fUrl },
+        ] },
+      ],
+    });
+    const fDir = path.join(ROOT, 'tools', 'fits', fitSlug(h, sh));
+    fs.mkdirSync(fDir, { recursive: true });
+    fs.writeFileSync(path.join(fDir, 'index.html'), page({
+      title: fTitle, description: fDesc, canonical: fUrl, h1: `${esc(name)} <strong>Fit</strong>`, crumb: `${name} fit`, category: 'free tools',
+      lead: `Limit deviations and clearance of ${name} for every size up to 500 mm, from ISO 286-2.`, body: fBody, ld: fLd,
+    }));
+  }
+
   // hub
   const hubUrl = `${SITE_URL}/tools/`;
   const hubBody = `<p>Free reference tools for people who draw, buy and inspect machined parts. Each tool states the standard behind its numbers and ships with automated tests.</p>
@@ -401,7 +469,10 @@ ${faqW.map(([q, a]) => `<h3>${esc(q)}</h3><p>${esc(a)}</p>`).join('\n')}
 <li><a href="/tools/iso-286-fits-calculator/"><strong>ISO 286 fits calculator</strong></a>: hole and shaft tolerance classes, limit deviations, clearance and interference fits up to 3150 mm.</li>
 <li><a href="/tools/iso-tolerance-grades-it/"><strong>ISO tolerance grades (IT) lookup</strong></a>: the standard tolerance of every grade IT01 to IT18 for any size up to 3150 mm.</li>
 <li><a href="/tools/stock-weight-calculator/"><strong>Stock weight calculator</strong></a>: weight of round, square, hex and flat bar and tube in kg and lb, with an RFQ button.</li>
-</ul>`;
+</ul>
+<h2>Common fits</h2>
+<p>Limit deviations and clearance of the most used hole and shaft combinations, for every size up to 500 mm:</p>
+<ul>${FITS.map(([a, b]) => `<li><a href="/tools/fits/${fitSlug(a, b)}/">${esc(a)}/${esc(b)}</a></li>`).join('')}</ul>`;
   fs.writeFileSync(path.join(ROOT, 'tools', 'index.html'), page({
     title: 'Free Machining Tools and Calculators', description: 'Free machining tools: ISO 286 fits calculator and IT tolerance grades lookup, with every step tied to the standard.', canonical: hubUrl,
     h1: 'Free <strong>Tools</strong>', crumb: 'Tools', category: 'free tools', lead: 'Calculators that cite the standard behind every number.', body: hubBody,
