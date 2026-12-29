@@ -20,10 +20,12 @@ const TOOL_CSS = `
     .tool-card { border: 1px solid var(--c200); background: var(--white); padding: 24px; margin: 0 0 32px; }
     .calc-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 16px; }
     .calc-field label { display: block; font-size: 0.65rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.12em; color: var(--c500); margin-bottom: 6px; }
-    .calc-field input { width: 100%; font-family: var(--mono); font-size: 0.95rem; padding: 10px 12px; border: 1px solid var(--c200); background: var(--c50); color: var(--c900); }
-    .calc-field input:focus { outline: 2px solid var(--accent); outline-offset: 0; }
+    .calc-field input, .calc-field select { width: 100%; font-family: var(--mono); font-size: 0.95rem; padding: 10px 12px; border: 1px solid var(--c200); background: var(--c50); color: var(--c900); }
+    .calc-field input:focus, .calc-field select:focus { outline: 2px solid var(--accent); outline-offset: 0; }
     .calc-hint { font-size: 0.7rem; color: var(--c500); margin: 4px 0 0; line-height: 1.5; }
     .calc-quick { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 16px; }
+    .calc-actions a { font-family: var(--mono); font-size: 0.68rem; letter-spacing: 0.08em; border: 1px solid var(--accent); color: var(--accent); padding: 7px 12px; text-decoration: none; }
+    .calc-field[hidden] { display: none; }
     .calc-quick button, .calc-actions button { font-family: var(--mono); font-size: 0.68rem; letter-spacing: 0.08em; border: 1px solid var(--c200); background: transparent; color: var(--c600); padding: 7px 12px; cursor: pointer; }
     .calc-quick button:hover, .calc-actions button:hover { border-color: var(--accent); color: var(--accent); }
     .calc-actions { display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
@@ -295,6 +297,102 @@ ${faqIt.map(([q, a]) => `<h3>${esc(q)}</h3><p>${esc(a)}</p>`).join('\n')}
     }));
   }
 
+  // stock weight calculator
+  {
+    const stock = await import('../tools/assets/stock.js');
+    const wUrl = `${SITE_URL}/tools/stock-weight-calculator/`;
+    const ex = (shape, dims, length, unit, mat) => stock.stockWeight({ shape, dims, length, unit, density: stock.MATERIALS.find((m) => m.id === mat).density });
+    const e1 = ex('round', [50], 100, 'mm', 'al6061');
+    const e2 = ex('round', [2], 12, 'in', 'ss316');
+    const e3 = ex('tube', [60, 5], 1000, 'mm', 'steel');
+    const faqW = [
+      ['How do you calculate the weight of a round bar?', 'Multiply the cross-section area (π × diameter² ÷ 4) by the length to get the volume, then by the density. For a 50 mm diameter 6061 aluminium bar 100 mm long: 1963.5 mm² × 100 mm = 196,350 mm³ = 196.35 cm³, times 2.70 g/cm³ = 530 g.'],
+      ['Which density should I use for steel and stainless steel?', 'Carbon and alloy steels are close to 7.85 g/cm³. Austenitic stainless steels are slightly heavier: 7.93 g/cm³ for 304 and 7.98 g/cm³ for 316. These are typical values; a given heat can differ by 1 to 2 percent.'],
+      ['Is the result the weight I will be charged for?', 'No. It is the theoretical weight of the dimensions you enter. Real bar is sold with mill tolerances, saw kerf and an allowance for facing and machining, and the finished part weighs less than the blank. Use the result to estimate material and shipping, and ask the shop for the exact blank size.'],
+      ['Does the calculator work in inches and pounds?', 'Yes. Choose inches and enter sizes in inches; the answer is shown in both kilograms and pounds, and the optional price is per pound.'],
+    ];
+    const wBody = `
+<p>Enter the shape, size, length and material of a blank. The calculator returns the theoretical weight of one piece and of the whole quantity, in kilograms and pounds, and an optional material cost. Every result has a button that opens an RFQ email with your blank already described.</p>
+
+<div class="tool-card" id="calculator">
+  <form id="calc" class="calc-form" autocomplete="off" novalidate>
+    <div class="calc-grid">
+      <div class="calc-field"><label for="shape">Shape</label><select id="shape" name="shape"><option value="round">Round bar</option></select></div>
+      <div class="calc-field"><label for="material">Material</label><select id="material" name="material"><option value="steel">Carbon and alloy steel</option></select></div>
+      <div class="calc-field"><label for="unit">Units</label><select id="unit" name="unit"><option value="mm">Millimetres</option><option value="in">Inches</option></select></div>
+    </div>
+    <div class="calc-grid">
+      <div class="calc-field"><label for="dim1" id="dim1-label">Diameter, mm</label><input id="dim1" name="a" inputmode="decimal" value="50" /></div>
+      <div class="calc-field" id="dim2-field" hidden><label for="dim2" id="dim2-label">Width, mm</label><input id="dim2" name="b" inputmode="decimal" value="" /></div>
+      <div class="calc-field"><label for="length" id="len-label">Length, mm</label><input id="length" name="l" inputmode="decimal" value="100" /></div>
+    </div>
+    <div class="calc-grid">
+      <div class="calc-field"><label for="qty">Quantity</label><input id="qty" name="q" inputmode="numeric" value="1" /></div>
+      <div class="calc-field"><label for="price" id="price-label">Material price per kg (optional)</label><input id="price" name="p" inputmode="decimal" value="" /></div>
+    </div>
+  </form>
+  <div id="result" aria-live="polite">${stock.renderStock(e1, 'mm')}<p class="calc-note">Example: Ø50 × 100 mm 6061 aluminium round bar. Density used: 2.7 g/cm³ (typical value, ±1–2 % by alloy).</p></div>
+  <div class="calc-actions"><a class="inline" id="rfq-link" href="/#rfq">Request a quote for this blank</a><button type="button" id="copy-link">Copy link to this result</button></div>
+  <noscript><p class="calc-warn">The calculator needs JavaScript. The worked examples below are plain HTML.</p></noscript>
+</div>
+
+<h2>How the weight is calculated</h2>
+<ol>
+<li><strong>Cross-section area.</strong> Round bar: π d² ÷ 4. Square bar: a². Hex bar: (√3 ÷ 2) × s², s being the distance across flats. Flat bar and plate: thickness × width. Tube: π ÷ 4 × (D² − (D − 2t)²).</li>
+<li><strong>Volume.</strong> Area × length.</li>
+<li><strong>Weight.</strong> Volume × density. With area in mm², length in mm and density in g/cm³: kg = area × length × density ÷ 1,000,000.</li>
+</ol>
+
+<h2>Worked examples</h2>
+<ul>
+<li>Ø50 × 100 mm round bar, 6061 aluminium: <strong>${stock.fmtWeight(e1.kg)} kg</strong> (${stock.fmtWeight(e1.lb)} lb).</li>
+<li>Ø2 in × 12 in round bar, 316 stainless steel: <strong>${stock.fmtWeight(e2.lb)} lb</strong> (${stock.fmtWeight(e2.kg)} kg).</li>
+<li>Tube 60 × 5 mm, carbon steel, 1 m: <strong>${stock.fmtWeight(e3.kg)} kg</strong>.</li>
+</ul>
+
+<h2>Densities used</h2>
+<div class="tbl-wrap"><table class="calc-table"><thead><tr><th scope="col">Material</th><th scope="col">Density, g/cm³</th></tr></thead><tbody>${stock.MATERIALS.map((m) => `<tr><th scope="row">${esc(m.name)}</th><td>${m.density}</td></tr>`).join('')}</tbody></table></div>
+<p class="calc-note">Densities are typical nominal values from common alloy datasheets. They are not taken from a standard and not guaranteed for a given heat; the mill certificate decides.</p>
+
+<h2>How this calculator was checked</h2>
+<ul>
+<li>The formulas are plain geometry. The automated tests compare the engine with hand calculations: a Ø100 mm steel bar weighs 61.65 kg per metre, a 30 mm across-flats hex bar 6.12 kg per metre, a 50 × 5 mm steel tube 5.55 kg per metre.</li>
+<li>Inch input is tested against the same part in millimetres, and pounds against kilograms (1 kg = 2.20462 lb).</li>
+<li>The tests are in the site's repository (<code>test/stock.test.mjs</code>).</li>
+</ul>
+<h3>Limits</h3>
+<ul>
+<li>Theoretical weight of the entered size. It ignores mill tolerances, saw kerf, machining allowance and hollow or cored sections.</li>
+<li>Standard stock sizes and the weight of finished parts with pockets and holes need a CAD model; this tool weighs blanks.</li>
+</ul>
+
+<h2>Frequently asked questions</h2>
+${faqW.map(([q, a]) => `<h3>${esc(q)}</h3><p>${esc(a)}</p>`).join('\n')}
+
+<p>Have a drawing? <a href="/#rfq">Submit an RFQ</a> and we will find shops that can quote the part. See also the <a href="/tools/iso-286-fits-calculator/">ISO 286 fits calculator</a> and the <a href="/tools/iso-tolerance-grades-it/">tolerance grades lookup</a>.</p>
+<script type="module" src="/tools/assets/stock-page.js"></script>`;
+    const wTitle = 'Stock Weight Calculator: Bar, Plate, Tube (kg and lb)';
+    const wDesc = 'Free weight calculator for round, square, hex and flat bar and tube in steel, stainless, aluminium, titanium, brass and plastics. Millimetres or inches, kg or lb.';
+    const wLd = jsonLd({
+      '@context': 'https://schema.org',
+      '@graph': [
+        { '@type': 'WebApplication', name: 'Stock weight calculator', url: wUrl, description: wDesc, applicationCategory: 'EngineeringApplication', operatingSystem: 'Any', browserRequirements: 'Requires JavaScript', offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }, publisher: { '@type': 'Organization', name: 'Precision Machining Co.', url: SITE_URL }, dateModified: DATE },
+        { '@type': 'FAQPage', mainEntity: faqW.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+        { '@type': 'BreadcrumbList', itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_URL}/` },
+          { '@type': 'ListItem', position: 2, name: 'Tools', item: `${SITE_URL}/tools/` },
+          { '@type': 'ListItem', position: 3, name: 'Stock weight calculator', item: wUrl },
+        ] },
+      ],
+    });
+    const wDir = path.join(ROOT, 'tools', 'stock-weight-calculator');
+    fs.mkdirSync(wDir, { recursive: true });
+    fs.writeFileSync(path.join(wDir, 'index.html'), page({
+      title: wTitle, description: wDesc, canonical: wUrl, h1: 'Stock <strong>Weight</strong> Calculator', crumb: 'Stock weight', category: 'free tools',
+      lead: 'Weight of a bar, plate or tube blank in kilograms and pounds, with an RFQ button.', body: wBody, ld: wLd,
+    }));
+  }
+
   // hub
   const hubUrl = `${SITE_URL}/tools/`;
   const hubBody = `<p>Free reference tools for people who draw, buy and inspect machined parts. Each tool states the standard behind its numbers and ships with automated tests.</p>
@@ -302,6 +400,7 @@ ${faqIt.map(([q, a]) => `<h3>${esc(q)}</h3><p>${esc(a)}</p>`).join('\n')}
 <ul>
 <li><a href="/tools/iso-286-fits-calculator/"><strong>ISO 286 fits calculator</strong></a>: hole and shaft tolerance classes, limit deviations, clearance and interference fits up to 3150 mm.</li>
 <li><a href="/tools/iso-tolerance-grades-it/"><strong>ISO tolerance grades (IT) lookup</strong></a>: the standard tolerance of every grade IT01 to IT18 for any size up to 3150 mm.</li>
+<li><a href="/tools/stock-weight-calculator/"><strong>Stock weight calculator</strong></a>: weight of round, square, hex and flat bar and tube in kg and lb, with an RFQ button.</li>
 </ul>`;
   fs.writeFileSync(path.join(ROOT, 'tools', 'index.html'), page({
     title: 'Free Machining Tools and Calculators', description: 'Free machining tools: ISO 286 fits calculator and IT tolerance grades lookup, with every step tied to the standard.', canonical: hubUrl,

@@ -89,10 +89,12 @@
     .tool-card { border: 1px solid var(--c200); background: var(--white); padding: 24px; margin: 0 0 32px; }
     .calc-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 16px; }
     .calc-field label { display: block; font-size: 0.65rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.12em; color: var(--c500); margin-bottom: 6px; }
-    .calc-field input { width: 100%; font-family: var(--mono); font-size: 0.95rem; padding: 10px 12px; border: 1px solid var(--c200); background: var(--c50); color: var(--c900); }
-    .calc-field input:focus { outline: 2px solid var(--accent); outline-offset: 0; }
+    .calc-field input, .calc-field select { width: 100%; font-family: var(--mono); font-size: 0.95rem; padding: 10px 12px; border: 1px solid var(--c200); background: var(--c50); color: var(--c900); }
+    .calc-field input:focus, .calc-field select:focus { outline: 2px solid var(--accent); outline-offset: 0; }
     .calc-hint { font-size: 0.7rem; color: var(--c500); margin: 4px 0 0; line-height: 1.5; }
     .calc-quick { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 16px; }
+    .calc-actions a { font-family: var(--mono); font-size: 0.68rem; letter-spacing: 0.08em; border: 1px solid var(--accent); color: var(--accent); padding: 7px 12px; text-decoration: none; }
+    .calc-field[hidden] { display: none; }
     .calc-quick button, .calc-actions button { font-family: var(--mono); font-size: 0.68rem; letter-spacing: 0.08em; border: 1px solid var(--c200); background: transparent; color: var(--c600); padding: 7px 12px; cursor: pointer; }
     .calc-quick button:hover, .calc-actions button:hover { border-color: var(--accent); color: var(--accent); }
     .calc-actions { display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
