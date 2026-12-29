@@ -58,22 +58,29 @@ test('basic profile formulas reproduce 30 printed minimum limits of internal thr
   }
 });
 
-test('every size and pitch of ISO 262 has complete data and sane relations', () => {
-  let n = 0;
+test('every size and pitch of ISO 262: external 6g/6h always available; internal 6H/6G only where ISO 965-1:2013 prints a value', () => {
+  let n = 0, noInternal = 0;
   for (const s of T.sizes) {
     for (const P of T.pitches(s)) {
-      const r = T.limits(s.d, P, 'g', 'H');
-      assert.ok(!r.error, `M${s.d}x${P} ${r.error}`);
+      const r = T.limits(s.d, P, '6g', '6H');
+      const h = T.limits(s.d, P, '6h', '6G');
       n++;
-      assert.ok(r.external.major.max > r.external.major.min);
-      assert.ok(r.external.pitch.max > r.external.pitch.min);
-      assert.ok(r.external.major.max <= s.d);
-      assert.ok(r.internal.pitch.max > r.internal.pitch.min && r.internal.minor.max > r.internal.minor.min);
-      assert.ok(r.internal.pitch.max <= s.d);
-      assert.ok(r.internal.pitch.min < s.d && r.external.pitch.max < s.d);
+      for (const x of [r.external, h.external]) {
+        assert.ok(!x.error, `M${s.d}x${P} external ${x.error}`);
+        assert.ok(x.major.max > x.major.min && x.pitch.max > x.pitch.min && x.major.max <= s.d);
+        assert.ok(x.pitch.max < s.d);
+      }
+      // the standard prints no grade-6 value of T_D1 and T_D2 for pitches 0.2 and 0.25 mm (Tables 2 and 4): internal 6H and 6G do not exist there
+      if (P <= 0.25) { assert.ok(r.internal.error && h.internal.error, `M${s.d}x${P}`); noInternal++; continue; }
+      for (const x of [r.internal, h.internal]) {
+        assert.ok(!x.error, `M${s.d}x${P} internal ${x.error}`);
+        assert.ok(x.pitch.max > x.pitch.min && x.minor.max > x.minor.min);
+        assert.ok(x.pitch.max <= s.d && x.pitch.min < s.d);
+      }
     }
   }
   assert.equal(n, 76);
+  assert.equal(noInternal, 2, 'only M1x0.25 and M1.2x0.25 have no internal 6H/6G in ISO 965-1:2013 (clause 8.4 asks for 5H/6h, 4H/6h or finer up to M1.4)');
 });
 
 test('unknown size and pitch are rejected', () => {
@@ -92,4 +99,136 @@ test('ISO 262 Table 1: sizes, coarse pitches, first/second choice', () => {
   assert.equal(s(3).coarse, 0.5); assert.equal(s(5).coarse, 0.8); assert.equal(s(1).coarse, 0.25);
   assert.equal(s(7).choice, 2); assert.equal(s(6).choice, 1);
   assert.equal(T.sizes.length, 42);
+});
+
+
+// ---------- other classes of ISO 965-1:2013, values by hand from Tables 1-5 ----------
+// M10x1.5: basic d2 9.026, D1 8.376, range 5.6-11.2 mm for T_d2 / T_D2. Table 1 (P 1.5): G +32, e -67, f -45, g -32.
+test('M10x1.5 other external classes: 6e, 4h, 5g6g, 9g8g', () => {
+  const e = T.limits(10, 1.5, '6e', '6H').external; // es -67, T_d(6) 236, T_d2(6) 132
+  eq(e.major.max, 10 - 0.067); eq(e.major.min, 10 - 0.067 - 0.236); eq(e.pitch.max, 9.026 - 0.067); eq(e.pitch.min, 9.026 - 0.067 - 0.132);
+  const h4 = T.limits(10, 1.5, '4h', '6H').external; // es 0, T_d(4) 150, T_d2(4) 85
+  eq(h4.major.max, 10); eq(h4.major.min, 9.85); eq(h4.pitch.max, 9.026); eq(h4.pitch.min, 9.026 - 0.085);
+  const g56 = T.limits(10, 1.5, '5g6g', '6H').external; // pitch grade 5 (106), crest grade 6 (236), es -32
+  eq(g56.pitch.max, 9.026 - 0.032); eq(g56.pitch.min, 9.026 - 0.032 - 0.106); eq(g56.major.max, 9.968); eq(g56.major.min, 9.968 - 0.236);
+  const g98 = T.limits(10, 1.5, '9g8g', '6H').external; // T_d2(9) 265, T_d(8) 375
+  eq(g98.pitch.min, 9.026 - 0.032 - 0.265); eq(g98.major.min, 9.968 - 0.375);
+  assert.equal(g98.pitchGrade, 9); assert.equal(g98.crestGrade, 8);
+});
+
+test('M10x1.5 other internal classes: 5H, 7H, 6G, 5H6H, 4H', () => {
+  const h5 = T.limits(10, 1.5, '6g', '5H').internal; // T_D2(5) 140, T_D1(5) 236
+  eq(h5.pitch.min, 9.026); eq(h5.pitch.max, 9.026 + 0.140); eq(h5.minor.min, 8.376); eq(h5.minor.max, 8.376 + 0.236);
+  const h7 = T.limits(10, 1.5, '6g', '7H').internal; // 224, 375
+  eq(h7.pitch.max, 9.026 + 0.224); eq(h7.minor.max, 8.376 + 0.375);
+  const g6 = T.limits(10, 1.5, '6g', '6G').internal; // EI +32, T_D2(6) 180, T_D1(6) 300
+  eq(g6.pitch.min, 9.058); eq(g6.pitch.max, 9.058 + 0.180); eq(g6.minor.min, 8.408); eq(g6.minor.max, 8.408 + 0.300);
+  const mixed = T.limits(10, 1.5, '6g', '5H6H').internal; // pitch grade 5 (140), minor grade 6 (300)
+  eq(mixed.pitch.max, 9.026 + 0.140); eq(mixed.minor.max, 8.376 + 0.300);
+  const h4 = T.limits(10, 1.5, '6g', '4H').internal; // T_D2(4) 112 (Table 4, 5.6-11.2 mm, P 1.5), T_D1(4) 190
+  eq(h4.pitch.max, 9.026 + 0.112); eq(h4.minor.max, 8.376 + 0.190);
+});
+
+test('the old two-letter calls (g/h, H/G) still mean grade 6', () => {
+  const a = T.limits(10, 1.5, 'g', 'H'), b = T.limits(10, 1.5, '6g', '6H');
+  assert.deepEqual(a.external, b.external); assert.deepEqual(a.internal, b.internal);
+});
+
+test('positions e and f exist only for the pitches printed in Table 1', () => {
+  assert.ok(T.limits(3, 0.5, '6e', '6H').external.pitch, 'e exists from P 0.5');
+  assert.match(T.limits(2, 0.4, '6e', '6H').external.error, /position e is not defined for pitch 0.4/);
+  assert.match(T.limits(1.4, 0.3, '6f', '6H').external.error, /position f is not defined for pitch 0.3/);
+  assert.ok(T.limits(2, 0.4, '6f', '6H').external.pitch, 'f exists from P 0.35');
+  eq(T.limits(2, 0.4, '6g', '6H').external.es / 1000, -0.019, 'g at P 0.4 is -19');
+});
+
+test('dashes of the standard are reported, not filled in: M1x0.25', () => {
+  const r = T.limits(1, 0.25, '6g', '6H');
+  eq(r.external.major.max, 0.982); eq(r.external.major.min, 0.982 - 0.067); eq(r.external.pitch.max, 0.838 - 0.018); eq(r.external.pitch.min, 0.838 - 0.018 - 0.053);
+  assert.match(r.internal.error, /gives no minor diameter tolerance T_D1 of grade 6 for pitch 0.25/);
+  const h5 = T.limits(1, 0.25, '6g', '5H').internal; // T_D2(5) 56, T_D1(5) 56
+  eq(h5.pitch.min, 0.838); eq(h5.pitch.max, 0.838 + 0.056); eq(h5.minor.min, 0.729); eq(h5.minor.max, 0.729 + 0.056);
+  assert.ok(!T.limits(10, 1.5, '8g8g', '6H').external.error, '8g8g is defined at P 1.5');
+  assert.match(T.limits(1, 0.25, '7g6g', '6H').external.error, /pitch diameter tolerance T_d2 of grade 7 for pitch 0.25/);
+});
+
+test('class names are checked: a single grade 5 or 7 external needs its crest grade written out', () => {
+  assert.match(T.limits(10, 1.5, '5g', '6H').external.error, /crest \(major\) diameter has grades 4, 6 and 8 only/);
+  assert.match(T.limits(10, 1.5, '6x', '6H').external.error, /not an external tolerance class/);
+  assert.match(T.limits(10, 1.5, '6g', '3H').internal.error, /not an internal tolerance class/);
+  assert.ok(T.limits(10, 1.5, '3h4h', '6H').external.pitch);
+});
+
+test('length groups (Table 6): M10x1.5 S to 5, N 5-15, L over 15; M1x0.25 S to 0.6; M64x6 S to 32', () => {
+  const g = T.lengthGroups(10, 1.5);
+  assert.equal(g.S.max, 5); assert.equal(g.N.min, 5); assert.equal(g.N.max, 15); assert.equal(g.L.min, 15);
+  assert.equal(T.groupOf(10, 1.5, 4), 'S'); assert.equal(T.groupOf(10, 1.5, 5), 'S'); assert.equal(T.groupOf(10, 1.5, 10), 'N'); assert.equal(T.groupOf(10, 1.5, 15), 'N'); assert.equal(T.groupOf(10, 1.5, 16), 'L');
+  assert.equal(T.lengthGroups(1, 0.25).S.max, 0.6); assert.equal(T.lengthGroups(1, 0.25).N.max, 1.7);
+  assert.equal(T.lengthGroups(64, 6).S.max, 32); assert.equal(T.lengthGroups(8, 1.25).N.max, 12);
+  assert.equal(T.groupOf(10, 1.5, 0), null);
+});
+
+test('recommended classes (Tables 7 and 8)', () => {
+  const ext = (q, g) => T.recommended('external', q, g).map((x) => `${x.cls}:${x.rank}`);
+  const int = (q, g) => T.recommended('internal', q, g).map((x) => `${x.cls}:${x.rank}`);
+  assert.deepEqual(ext('medium', 'N'), ['6e:1', '6f:1', '6g:1', '6h:2']);
+  assert.deepEqual(int('medium', 'N'), ['6H:1', '6G:1']);
+  assert.deepEqual(int('fine', 'N'), ['5H:2']);
+  assert.deepEqual(int('coarse', 'S'), []);
+  assert.deepEqual(ext('fine', 'N'), ['4h:1', '4g:3']);
+  assert.deepEqual(int('medium', 'L'), ['7H:1', '7G:3']);
+  assert.deepEqual(T.listedClasses('internal'), ['4H', '5G', '5H', '6G', '6H', '7G', '7H', '8G', '8H']);
+  assert.equal(T.listedClasses('external').length, 18);
+  assert.ok(T.listedClasses('external').includes('5g6g') && T.listedClasses('external').includes('9g8g'));
+  // every recommended class can be parsed
+  for (const k of ['internal', 'external']) for (const c of T.listedClasses(k)) assert.ok(!(k === 'internal' ? T.parseInternal(c) : T.parseExternal(c)).error, c);
+});
+
+// ---------- guards on the data file: the rules printed in the standard itself ----------
+test('data file: no positions a-d, version 2, ISO 965-1:2013', () => {
+  assert.equal(data.meta.version, 2); assert.match(data.meta.standard, /ISO 965-1:2013/);
+  for (const r of Object.values(data.fd)) assert.deepEqual(Object.keys(r).sort(), ['G', 'e', 'f', 'g']);
+});
+
+const R40 = new Set([100, 106, 112, 118, 125, 132, 140, 150, 160, 170, 180, 190, 200, 212, 224, 236, 250, 265, 280, 300, 315, 335, 355, 375, 400, 425, 450, 475, 500, 530, 560, 600, 630, 670, 710, 750, 800, 850, 900, 950, 1000, 1060, 1120, 1180, 1250, 1320, 1400, 1500, 1600]);
+function allRows() {
+  const out = [];
+  for (const [P, r] of Object.entries(data.TD1)) out.push({ t: 'TD1', P, r });
+  for (const [P, r] of Object.entries(data.Td)) out.push({ t: 'Td', P, r });
+  for (const k of ['TD2', 'Td2']) for (const b of data[k]) for (const [P, r] of Object.entries(b.by_P)) out.push({ t: k, P, r, from: b.from, to: b.to });
+  return out;
+}
+test('data file: values of 100 um and above are R40 numbers, increase with the grade, dashes only at the top grades', () => {
+  for (const { t, P, r, from } of allRows()) {
+    const v = Object.keys(r).sort().map((g) => r[g]);
+    let dashed = false, prev = 0;
+    for (const x of v) {
+      if (x === null) { dashed = true; continue; }
+      assert.ok(!dashed, `${t} P${P} ${from ?? ''}: value after a dash`);
+      assert.ok(x > prev, `${t} P${P} ${from ?? ''}: not increasing ${v}`); prev = x;
+      if (x >= 100) assert.ok(R40.has(x), `${t} P${P}: ${x} is not an R40 number`);
+    }
+  }
+});
+test('data file: grade factors of Tables 10 to 13 hold within the R40 rounding (7.5 %)', () => {
+  const near = (a, b) => Math.abs(a / b - 1) <= 0.075;
+  for (const { t, P, r, from, to } of allRows()) {
+    if (t === 'TD1') for (const [g, f] of Object.entries({ 4: 0.63, 5: 0.8, 7: 1.25, 8: 1.6 })) if (r[g] !== null && r['6'] !== null) assert.ok(near(r[g], f * r['6']), `TD1 P${P} g${g}`);
+    if (t === 'Td') for (const [g, f] of Object.entries({ 4: 0.63, 8: 1.6 })) if (r[g] !== null) assert.ok(near(r[g], f * r['6']), `Td P${P} g${g}`);
+    if (t === 'Td2') for (const [g, f] of Object.entries({ 3: 0.5, 4: 0.63, 5: 0.8, 7: 1.25, 8: 1.6, 9: 2 })) if (r[g] !== null) assert.ok(near(r[g], f * r['6']), `Td2 ${from}-${to} P${P} g${g}`);
+    if (t === 'TD2') {
+      const d2 = data.Td2.find((b) => b.from === from).by_P[P];
+      for (const [g, f] of Object.entries({ 4: 0.85, 5: 1.06, 6: 1.32, 7: 1.7, 8: 2.12 })) if (r[g] !== null && d2 && d2['6'] !== null) assert.ok(near(r[g], f * d2['6']), `TD2 ${from}-${to} P${P} g${g}`);
+    }
+  }
+});
+test('data file: the standard\'s own formulas for T_d2(6), fundamental deviations g/e/f/G agree within rounding', () => {
+  for (const b of data.Td2) {
+    const dm = Math.sqrt(b.from * b.to);
+    for (const [P, r] of Object.entries(b.by_P)) assert.ok(Math.abs(r['6'] / (90 * Number(P) ** 0.4 * dm ** 0.1) - 1) <= 0.06, `Td2(6) ${b.from}-${b.to} P${P}`);
+  }
+  for (const [P, r] of Object.entries(data.fd)) {
+    const p = Number(P);
+    for (const [pos, f] of Object.entries({ G: 15 + 11 * p, g: -(15 + 11 * p), f: -(30 + 11 * p) })) if (r[pos] !== null) assert.ok(Math.abs(r[pos] - f) <= Math.max(2, Math.abs(f) * 0.045), `${pos} P${P}`);
+  }
 });
