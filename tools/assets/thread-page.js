@@ -12,6 +12,7 @@ async function main() {
   $('ext-list').innerHTML = T.listedClasses('external').map((c) => `<option value="${c}">`).join('');
   $('int-list').innerHTML = T.listedClasses('internal').map((c) => `<option value="${c}">`).join('');
   const p = new URLSearchParams(location.search);
+  sizeEl.value = '10'; // the default of the static page (M10x1.5); a link can override it
   if (p.has('d') && T.sizes.some((s) => String(s.d) === p.get('d'))) sizeEl.value = p.get('d');
   function fillPitch(keep) {
     const s = T.sizes.find((x) => String(x.d) === sizeEl.value);
@@ -19,7 +20,7 @@ async function main() {
     pitchEl.value = String(T.pitches(s)[0]);
     if (keep && T.pitches(s).map(String).includes(keep)) pitchEl.value = keep;
   }
-  fillPitch(p.get('p'));
+  fillPitch(p.has('p') ? p.get('p') : '1.5');
   // the old links use ext=g|h and int=H|G (grade 6); any class of the standard is accepted
   extEl.value = p.get('ext') ? (['g', 'h'].includes(p.get('ext')) ? `6${p.get('ext')}` : p.get('ext')) : '6g';
   intEl.value = p.get('int') ? (['H', 'G'].includes(p.get('int')) ? `6${p.get('int')}` : p.get('int')) : '6H';
