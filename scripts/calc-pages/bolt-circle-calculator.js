@@ -24,7 +24,7 @@ module.exports = async ({ esc, field, grid, table }) => {
     ${grid(field('dir', 'Direction', { options: [['ccw', 'Counter-clockwise'], ['cw', 'Clockwise']], value: 'ccw' }), field('cycle', 'Drilling cycle', { options: [['G81', 'G81 drill'], ['G83', 'G83 peck drill']], value: 'G81' }), field('peck', 'Peck depth Q', { value: '3', hidden: true }))}
     ${grid(field('depth', 'Hole depth (Z, positive number)', { value: '12' }), field('retract', 'Retract plane R', { value: '2' }), field('feed', 'Feed F', { value: '120' }))}
   </form>`,
-    result: `${b.renderBolt(r)}<h3>G-code (drilling cycle)</h3><pre class="code">${esc(code)}</pre><p class="calc-note">Generic absolute-mode program. Controllers differ: add your tool call, work offset and spindle start, and prove it out in the simulator before cutting.</p>`,
+    result: `${b.renderBolt(r)}<h3>G-code (drilling cycle)</h3><pre class="code" id="gcode">${esc(code)}</pre><div class="calc-actions"><button type="button" data-copy="gcode">Copy G-code</button><button type="button" data-copy="csv">Copy coordinates (CSV)</button></div><p class="calc-note">Generic absolute-mode program. Controllers differ: add your tool call, work offset and spindle start, and prove it out in the simulator before cutting.</p>`,
     sections: `
 <h2>Formulas</h2>
 <p>For N holes on a circle of diameter D, centre (X₀, Y₀) and first hole at angle α:</p>

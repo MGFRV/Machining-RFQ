@@ -8,6 +8,7 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SLUGS = [
   'stl-volume-calculator', 'machining-cost-estimator', 'cutting-speed-feed-calculator', 'bolt-circle-calculator', 'true-position-calculator',
   'tolerance-stack-up-calculator', 'taper-and-sine-bar-calculator', 'turning-surface-finish-calculator', 'inch-fraction-to-mm-chart',
+  'sheet-metal-bend-allowance-calculator', 'thread-measuring-wires-calculator', 'drill-point-depth-calculator',
 ];
 const read = (p) => fs.readFileSync(path.join(ROOT, p), 'utf8');
 
