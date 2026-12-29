@@ -89,10 +89,12 @@
     .tool-card { border: 1px solid var(--c200); background: var(--white); padding: 24px; margin: 0 0 32px; }
     .calc-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 16px; }
     .calc-field label { display: block; font-size: 0.65rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.12em; color: var(--c500); margin-bottom: 6px; }
-    .calc-field input { width: 100%; font-family: var(--mono); font-size: 0.95rem; padding: 10px 12px; border: 1px solid var(--c200); background: var(--c50); color: var(--c900); }
-    .calc-field input:focus { outline: 2px solid var(--accent); outline-offset: 0; }
+    .calc-field input, .calc-field select { width: 100%; font-family: var(--mono); font-size: 0.95rem; padding: 10px 12px; border: 1px solid var(--c200); background: var(--c50); color: var(--c900); }
+    .calc-field input:focus, .calc-field select:focus { outline: 2px solid var(--accent); outline-offset: 0; }
     .calc-hint { font-size: 0.7rem; color: var(--c500); margin: 4px 0 0; line-height: 1.5; }
     .calc-quick { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 16px; }
+    .calc-actions a { font-family: var(--mono); font-size: 0.68rem; letter-spacing: 0.08em; border: 1px solid var(--accent); color: var(--accent); padding: 7px 12px; text-decoration: none; }
+    .calc-field[hidden] { display: none; }
     .calc-quick button, .calc-actions button { font-family: var(--mono); font-size: 0.68rem; letter-spacing: 0.08em; border: 1px solid var(--c200); background: transparent; color: var(--c600); padding: 7px 12px; cursor: pointer; }
     .calc-quick button:hover, .calc-actions button:hover { border-color: var(--accent); color: var(--accent); }
     .calc-actions { display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
@@ -133,7 +135,7 @@
     <div class="breadcrumb"><a href="/">Home</a><span>/</span><a href="/tools/">Tools</a><span>/</span><span>Tools</span></div>
     <div class="article-meta-row">
       <span class="section-label">// category: free tools</span>
-      <span class="article-date">Updated Dec 28, 2026</span>
+      <span class="article-date">Updated Dec 29, 2026</span>
     </div>
     <h1 class="article-h1"><strong>Free <strong>Tools</strong></strong></h1>
     <p class="article-lead">Calculators that cite the standard behind every number.</p>
@@ -148,7 +150,13 @@
 <ul>
 <li><a href="/tools/iso-286-fits-calculator/"><strong>ISO 286 fits calculator</strong></a>: hole and shaft tolerance classes, limit deviations, clearance and interference fits up to 3150 mm.</li>
 <li><a href="/tools/iso-tolerance-grades-it/"><strong>ISO tolerance grades (IT) lookup</strong></a>: the standard tolerance of every grade IT01 to IT18 for any size up to 3150 mm.</li>
+<li><a href="/tools/stock-weight-calculator/"><strong>Stock weight calculator</strong></a>: weight of round, square, hex and flat bar and tube in kg and lb, with an RFQ button.</li>
+<li><a href="/tools/iso-2768-general-tolerances/"><strong>ISO 2768 general tolerances</strong></a>: tables and calculator for classes f, m, c, v and H, K, L (for example ISO 2768-mK).</li>
+<li><a href="/tools/metric-thread-calculator/"><strong>Metric thread calculator</strong></a>: pitch, pitch diameter, 6g/6H limits and the hole size before tapping for every ISO 262 size M1 to M100, with a page per size.</li>
 </ul>
+<h2>Common fits</h2>
+<p>Limit deviations and clearance of the most used hole and shaft combinations, for every size up to 500 mm:</p>
+<ul><li><a href="/tools/fits/h7-f6/">H7/f6</a></li><li><a href="/tools/fits/h7-g6/">H7/g6</a></li><li><a href="/tools/fits/h7-h6/">H7/h6</a></li><li><a href="/tools/fits/h7-js6/">H7/js6</a></li><li><a href="/tools/fits/h7-k6/">H7/k6</a></li><li><a href="/tools/fits/h7-m6/">H7/m6</a></li><li><a href="/tools/fits/h7-n6/">H7/n6</a></li><li><a href="/tools/fits/h7-p6/">H7/p6</a></li><li><a href="/tools/fits/h7-r6/">H7/r6</a></li><li><a href="/tools/fits/h7-s6/">H7/s6</a></li><li><a href="/tools/fits/h8-f7/">H8/f7</a></li><li><a href="/tools/fits/h8-h7/">H8/h7</a></li><li><a href="/tools/fits/h9-e8/">H9/e8</a></li><li><a href="/tools/fits/h11-c11/">H11/c11</a></li><li><a href="/tools/fits/g7-h6/">G7/h6</a></li><li><a href="/tools/fits/f8-h7/">F8/h7</a></li><li><a href="/tools/fits/k7-h6/">K7/h6</a></li><li><a href="/tools/fits/n7-h6/">N7/h6</a></li><li><a href="/tools/fits/p7-h6/">P7/h6</a></li><li><a href="/tools/fits/h6-g5/">H6/g5</a></li></ul>
     </article>
     <aside class="article-sidebar">
       <div class="sidebar-block">

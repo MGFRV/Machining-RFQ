@@ -14,5 +14,5 @@ Page: `/tools/iso-286-fits-calculator/` (built by `scripts/build-tools.js`).
 - Full check against every printed value (6,884 pairs) needs the licensed ISO 286-2 PDF: extract it with `scripts/parse_iso286_2.py`, then `ISO286_PARSED=/path/parsed_um.json npm test`. Without it, CI runs Table 1 and a sample of 639 values.
 
 ## Sources
-ISO 286-1:2010 (rules, Table 1, worked examples) and ISO 286-2:2010 (Tables 1-32).
+ISO 286-1:2010 (rules, Table 1, worked examples, Figures 12 and 13; compared with the licensed PDF on 29.12.2026: 404 Table 1 values, six worked examples, preferred-fit figures) and ISO 286-2:2010 (Tables 1-32).
 Known problems in the source copies: 12 printed values in ISO 286-2 contradict the table's own IT (see `print_typos` in the data file). Numbers were taken from the ISO 286-2 digital copy and cross-checked by rule (the base deviation of a letter must be constant across all grades, otherwise the generator fails).
