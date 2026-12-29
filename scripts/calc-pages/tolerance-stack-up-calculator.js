@@ -12,7 +12,7 @@ module.exports = async ({ esc, field, grid, table }) => {
   return {
     name: 'Tolerance stack-up calculator',
     title: 'Tolerance Stack-Up Calculator: Worst Case and RSS',
-    desc: 'Free 1D tolerance stack-up calculator: add dimensions with plus and minus tolerances, get the gap range by worst case and RSS (statistical) methods and see which dimension contributes most.',
+    desc: "Free tolerance stack-up calculator: worst case and RSS gap of a chain of dimensions with plus and minus tolerances, and each dimension's share.",
     h1: 'Tolerance <strong>Stack-Up</strong> Calculator',
     crumb: 'Tolerance stack-up',
     lead: 'Worst-case and RSS gap of a chain of dimensions, with the contribution of each one.',

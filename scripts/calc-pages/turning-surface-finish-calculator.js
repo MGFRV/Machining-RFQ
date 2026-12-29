@@ -11,8 +11,8 @@ module.exports = async ({ esc, field, grid, table }) => {
 
   return {
     name: 'Turning surface finish calculator',
-    title: 'Turning Surface Finish Calculator: Theoretical Ra from Feed and Nose Radius',
-    desc: 'Free calculator for the theoretical surface roughness of a turned surface (Ra and Rz) from feed and insert nose radius, and the maximum feed for a target Ra, with tables.',
+    title: 'Turning Surface Finish Calculator: Ra from Feed',
+    desc: 'Free calculator for the theoretical Ra and Rz of a turned surface from feed and nose radius, and the largest feed for a target Ra.',
     h1: 'Turning <strong>Surface Finish</strong>',
     crumb: 'Turning surface finish',
     lead: 'Theoretical Ra and Rz from feed and nose radius, and the largest feed for a target Ra.',

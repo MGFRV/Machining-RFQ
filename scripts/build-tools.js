@@ -386,7 +386,7 @@ ${faqW.map(([q, a]) => `<h3>${esc(q)}</h3><p>${esc(a)}</p>`).join('\n')}
 <p>Have a drawing? <a href="/#rfq">Submit an RFQ</a> and we will find shops that can quote the part. See also the <a href="/tools/iso-286-fits-calculator/">ISO 286 fits calculator</a> and the <a href="/tools/iso-tolerance-grades-it/">tolerance grades lookup</a>.</p>
 <script type="module" src="/tools/assets/stock-page.js"></script>`;
     const wTitle = 'Stock Weight Calculator: Bar, Plate, Tube (kg and lb)';
-    const wDesc = 'Free weight calculator for round, square, hex and flat bar and tube in steel, stainless, aluminium, titanium, brass and plastics. Millimetres or inches, kg or lb.';
+    const wDesc = 'Free weight calculator for round, square, hex and flat bar and tube in steel, stainless, aluminium, titanium, brass and plastics. mm or inch, kg or lb.';
     const wLd = jsonLd({
       '@context': 'https://schema.org',
       '@graph': [
@@ -584,15 +584,157 @@ ${faqG.map(([q, a]) => `<h3>${esc(q)}</h3><p>${esc(a)}</p>`).join('\n')}
     }));
   }
 
-  // metric threads: calculator page and one page per ISO 262 size (scripts/threads-build.js)
-  await require('./threads-build.js')({ page, esc, jsonLd, SITE_URL, ROOT, DATE });
+  // metric threads: calculator page and one page per ISO 262 size
+  const thr = await import('../tools/assets/thread.js');
+  const THREAD_DATA = JSON.parse(fs.readFileSync(path.join(ROOT, 'tools', 'data', 'thread-metric.json'), 'utf8'));
+  const TH = thr.createThread(THREAD_DATA);
+  const f3 = (v) => v.toFixed(3);
+  const tSlug = (d) => `m${String(d).replace('.', '-')}`;
+  const tStd = [
+    'ISO 262:2023, ISO general purpose metric screw threads — Selected sizes for bolts, screws, studs and nuts.',
+    'ISO 965-1, ISO general purpose metric screw threads — Tolerances — Part 1: Principles and basic data.',
+    'ISO 68-1, ISO general purpose screw threads — Basic and design profiles — Part 1: Metric screw threads.',
+  ];
+  const tStdHtml = `<h2>Standards used</h2><ul class="std-list">${tStd.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
+<p class="calc-note">The numerical values are facts taken from these standards; the standards remain © ISO. Buy the current edition for contractual use. Limits are for tolerance grade 6 and the normal length of engagement.</p>`;
+  const tChecked = `<h2>How this was checked</h2>
+<ul>
+<li>Sizes and pitches were compared with the page images of ISO 262:2023 Table 1. Tolerances and fundamental deviations (grade 6, positions g, h, G, H, all of which exist in ISO 965-1) were transcribed by the author from a licensed copy of a national edition based on ISO 965-1 and checked for consistency: each tolerance follows the grade ratios and the printed formulas to rounding, and the fundamental deviations were compared with the page image.</li>
+<li>The basic-profile formulas (ISO 68-1) reproduce 35 printed limits of internal threads to 0.001 mm; the automated tests (<code>test/thread.test.mjs</code>) repeat 30 of them, M10 6g/6H and M8 6g.</li>
+</ul>
+<h3>Limits</h3>
+<ul>
+<li>Only the medium tolerance classes 6g, 6h (external) and 6H, 6G (internal) are calculated, for the normal length of engagement. Other classes, short and long engagement, and coated threads are not covered.</li>
+<li>Only the sizes of ISO 262:2023 Table 1 are offered. Limits before coating apply unless the drawing says otherwise.</li>
+</ul>`;
+
+  // main page
+  {
+    const tUrl = `${SITE_URL}/tools/metric-thread-calculator/`;
+    const faqT = [
+      ['What is the pitch of an M10 thread?', 'The coarse pitch of M10 is 1.5 mm. ISO 262 also lists the fine pitches 1.25 mm and 1 mm. If the drawing says only M10, the coarse pitch is meant.'],
+      ['What do 6g and 6H mean?', 'The number is the tolerance grade (6, the medium class) and the letter is the position of the tolerance interval: lower-case for external threads (g leaves a small allowance below the nominal size, h has none) and capital for internal threads (H starts at the nominal size, G adds an allowance). 6H/6g is the common medium fit of a nut and a bolt.'],
+      ['What is the pitch diameter?', 'The diameter of an imaginary cylinder that cuts the thread so that the width of the groove equals the width of the ridge. It decides how tight the thread fits. For an M10 thread with a 1.5 mm pitch the basic pitch diameter is 9.026 mm.'],
+      ['What hole size do I drill before tapping?', 'The hole is the minor diameter of the internal thread, so it must lie between the minimum and maximum minor diameter D1 of the tolerance class. The calculator gives that range for 6H; for M10 it is 8.376 to 8.676 mm.'],
+    ];
+    const rows = TH.sizes.filter((x) => x.coarse).map((x) => { const r = TH.limits(x.d, x.coarse, 'g', 'H'); return `<tr><th scope="row"><a href="/tools/threads/${tSlug(x.d)}/">M${x.d}</a></th><td>${x.coarse}</td><td>${f3(r.basic.D2)}</td><td>${f3(r.basic.D1)}</td><td>${f3(r.external.major.max)} / ${f3(r.external.major.min)}</td><td>${f3(r.internal.minor.min)} / ${f3(r.internal.minor.max)}</td></tr>`; }).join('');
+    const body = `
+<p>Choose a thread size from ISO 262, the pitch, and the tolerance classes. The calculator returns the basic dimensions and the limits of size of the external thread (class 6g or 6h) and of the internal thread (class 6H or 6G), including the hole size before tapping.</p>
+<div class="tool-card" id="calculator">
+  <form id="calc" class="calc-form" autocomplete="off" novalidate>
+    <div class="calc-grid">
+      <div class="calc-field"><label for="size">Thread size</label><select id="size" name="d"><option value="10">M10</option></select></div>
+      <div class="calc-field"><label for="pitch">Pitch, mm</label><select id="pitch" name="p"><option value="1.5">1.5 (coarse)</option></select></div>
+      <div class="calc-field"><label for="ext">External class (bolt)</label><select id="ext" name="ext"><option value="g">6g</option><option value="h">6h</option></select></div>
+    </div>
+    <div class="calc-grid">
+      <div class="calc-field"><label for="int">Internal class (nut, tapped hole)</label><select id="int" name="int"><option value="H">6H</option><option value="G">6G</option></select></div>
+    </div>
+  </form>
+  <div id="result" aria-live="polite">${(() => { const r = TH.limits(10, 1.5, 'g', 'H'); return `<p class="calc-note">Example: M10×1.5, 6g / 6H. Pitch diameter ${f3(r.basic.D2)} mm basic; external major diameter ${f3(r.external.major.max)} to ${f3(r.external.major.min)} mm; hole before tapping ${f3(r.internal.minor.min)} to ${f3(r.internal.minor.max)} mm.</p>`; })()}</div>
+  <div class="calc-actions"><a class="inline" id="rfq-link" href="/#rfq">Request a quote for this thread</a><button type="button" id="copy-link">Copy link to this result</button></div>
+  <noscript><p class="calc-warn">The calculator needs JavaScript. The table below is plain HTML.</p></noscript>
+</div>
+<h2>Coarse-pitch sizes, 6g / 6H</h2>
+<div class="tbl-wrap"><table class="calc-table"><thead><tr><th scope="col">Size</th><th scope="col">Pitch</th><th scope="col">Pitch diameter</th><th scope="col">Minor diameter D1</th><th scope="col">Major diameter 6g, max / min</th><th scope="col">Hole before tapping 6H, min / max</th></tr></thead><tbody>${rows}</tbody></table></div>
+<p class="calc-note">All values in mm. Click a size for the fine pitches and the full table.</p>
+<h2>How the numbers are calculated</h2>
+<ol>
+<li><strong>Basic profile.</strong> Pitch diameter = d − 0.649519 P; minor diameter of the internal thread D1 = d − 1.082532 P (ISO 68-1).</li>
+<li><strong>Tolerance and position.</strong> The tolerance grade 6 gives the width of the tolerance interval for the major diameter (external), the pitch diameter and the minor diameter (internal); the letter gives its position (ISO 965-1).</li>
+<li><strong>Limits.</strong> External: maximum = basic + es, minimum = maximum − tolerance. Internal: minimum = basic + EI, maximum = minimum + tolerance.</li>
+</ol>
+${tChecked}
+<h2>Frequently asked questions</h2>
+${faqT.map(([q, a]) => `<h3>${esc(q)}</h3><p>${esc(a)}</p>`).join('\n')}
+${tStdHtml}
+<p>Need threaded parts? <a href="/#rfq">Submit an RFQ</a>. See also the <a href="/tools/iso-2768-general-tolerances/">ISO 2768 general tolerances</a> and the <a href="/tools/iso-286-fits-calculator/">ISO 286 fits calculator</a>.</p>
+<script type="module" src="/tools/assets/thread-page.js"></script>`;
+    const title = 'Metric Thread Calculator: Pitch, 6g/6H Limits, Hole Size';
+    const desc = 'Free ISO metric thread calculator: pitch diameter and limits for 6g, 6h, 6H and 6G, and the hole size before tapping, for every size M1 to M100.';
+    const ld = jsonLd({
+      '@context': 'https://schema.org',
+      '@graph': [
+        { '@type': 'WebApplication', name: 'Metric thread calculator', url: tUrl, description: desc, applicationCategory: 'EngineeringApplication', operatingSystem: 'Any', browserRequirements: 'Requires JavaScript', offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }, publisher: { '@type': 'Organization', name: 'Precision Machining Co.', url: SITE_URL }, dateModified: DATE },
+        { '@type': 'FAQPage', mainEntity: faqT.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+        { '@type': 'BreadcrumbList', itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_URL}/` },
+          { '@type': 'ListItem', position: 2, name: 'Tools', item: `${SITE_URL}/tools/` },
+          { '@type': 'ListItem', position: 3, name: 'Metric thread calculator', item: tUrl },
+        ] },
+      ],
+    });
+    const dir = path.join(ROOT, 'tools', 'metric-thread-calculator');
+    fs.mkdirSync(dir, { recursive: true });
+    fs.writeFileSync(path.join(dir, 'index.html'), page({ title, description: desc, canonical: tUrl, h1: 'Metric Thread <strong>Calculator</strong>', crumb: 'Metric threads', category: 'free tools', lead: 'ISO metric threads M1 to M100: basic dimensions, 6g/6H limits and the hole size before tapping.', body, ld }));
+  }
+
+  // one page per size
+  for (const sz of TH.sizes) {
+    const ps = TH.pitches(sz);
+    const name = `M${sz.d}`;
+    const url = `${SITE_URL}/tools/threads/${tSlug(sz.d)}/`;
+    const blocks = ps.map((P) => {
+      const r = TH.limits(sz.d, P, 'g', 'H'); const rh = TH.limits(sz.d, P, 'h', 'G');
+      const kind = P === sz.coarse ? 'coarse pitch' : 'fine pitch';
+      return `<h2>${esc(name)}×${P} (${kind})</h2>
+<div class="tbl-wrap"><table class="calc-table"><thead><tr><th scope="col">Basic dimension</th><th scope="col">mm</th></tr></thead><tbody>
+<tr><th scope="row">Major diameter d, D</th><td>${sz.d}</td></tr>
+<tr><th scope="row">Pitch diameter d2, D2</th><td>${f3(r.basic.D2)}</td></tr>
+<tr><th scope="row">Minor diameter D1 (internal)</th><td>${f3(r.basic.D1)}</td></tr>
+<tr><th scope="row">Thread depth, external h3 / internal H1</th><td>${f3(r.basic.h3)} / ${f3(r.basic.H1)}</td></tr></tbody></table></div>
+<div class="tbl-wrap"><table class="calc-table"><thead><tr><th scope="col">Limits of size, mm</th><th scope="col">Max</th><th scope="col">Min</th></tr></thead><tbody>
+<tr><th scope="row">External 6g: major diameter</th><td>${f3(r.external.major.max)}</td><td>${f3(r.external.major.min)}</td></tr>
+<tr><th scope="row">External 6g: pitch diameter</th><td>${f3(r.external.pitch.max)}</td><td>${f3(r.external.pitch.min)}</td></tr>
+<tr><th scope="row">External 6h: major diameter</th><td>${f3(rh.external.major.max)}</td><td>${f3(rh.external.major.min)}</td></tr>
+<tr><th scope="row">External 6h: pitch diameter</th><td>${f3(rh.external.pitch.max)}</td><td>${f3(rh.external.pitch.min)}</td></tr>
+<tr><th scope="row">Internal 6H: pitch diameter</th><td>${f3(r.internal.pitch.max)}</td><td>${f3(r.internal.pitch.min)}</td></tr>
+<tr><th scope="row">Internal 6H: minor diameter (hole before tapping)</th><td>${f3(r.internal.minor.max)}</td><td>${f3(r.internal.minor.min)}</td></tr>
+<tr><th scope="row">Internal 6G: pitch diameter</th><td>${f3(rh.internal.pitch.max)}</td><td>${f3(rh.internal.pitch.min)}</td></tr>
+<tr><th scope="row">Internal 6G: minor diameter</th><td>${f3(rh.internal.minor.max)}</td><td>${f3(rh.internal.minor.min)}</td></tr></tbody></table></div>
+<p><a href="/tools/metric-thread-calculator/?d=${sz.d}&p=${P}">Open ${esc(name)}×${P} in the calculator →</a></p>`;
+    }).join('\n');
+    const first = ps[0];
+    const rr = TH.limits(sz.d, first, 'g', 'H');
+    const faq = [
+      [`What is the pitch of ${name}?`, sz.coarse ? `The coarse pitch of ${name} is ${sz.coarse} mm.${sz.fine.length ? ` ISO 262 also lists the fine pitch${sz.fine.length > 1 ? 'es' : ''} ${sz.fine.join(' mm and ')} mm.` : ' ISO 262 lists no fine pitch for this size.'}` : `${name} has no coarse pitch in ISO 262; the listed pitches are ${sz.fine.join(' mm and ')} mm.`],
+      [`What is the pitch diameter of ${name}×${first}?`, `The basic pitch diameter is ${f3(rr.basic.D2)} mm. For the external thread 6g it lies between ${f3(rr.external.pitch.min)} and ${f3(rr.external.pitch.max)} mm; for the internal thread 6H between ${f3(rr.internal.pitch.min)} and ${f3(rr.internal.pitch.max)} mm.`],
+      [`What hole is drilled before tapping ${name}×${first}?`, `The minor diameter of the internal thread 6H must be between ${f3(rr.internal.minor.min)} and ${f3(rr.internal.minor.max)} mm, so the hole is drilled within that range.`],
+      [`Is ${name} a first-choice size?`, `${name} is a ${sz.choice === 1 ? 'first' : 'second'}-choice diameter in ISO 262:2023, Table 1.`],
+    ];
+    const body = `
+<p>${name} in ISO 262:2023: ${sz.choice === 1 ? 'first-choice' : 'second-choice'} nominal diameter ${sz.d} mm, ${ps.length === 1 ? `pitch ${ps[0]} mm` : `pitches ${ps.join(', ')} mm`}. The tables give the basic dimensions and the limits of size for the medium tolerance classes of external (6g, 6h) and internal (6H, 6G) threads at normal length of engagement, computed with the same engine as the <a href="/tools/metric-thread-calculator/?d=${sz.d}&p=${first}">metric thread calculator</a>.</p>
+${blocks}
+${tChecked}
+<h2>Frequently asked questions</h2>
+${faq.map(([q, a]) => `<h3>${esc(q)}</h3><p>${esc(a)}</p>`).join('\n')}
+${tStdHtml}
+<p>Parts with ${esc(name)} threads? <a href="/#rfq">Submit an RFQ</a>. Other sizes: ${TH.sizes.filter((x) => x.d !== sz.d && x.choice === 1).slice(0, 14).map((x) => `<a href="/tools/threads/${tSlug(x.d)}/">M${x.d}</a>`).join(', ')}.</p>`;
+    const title = `${name} Thread: Pitch, Pitch Diameter and Tolerances (6g/6H)`;
+    const desc = `${name} metric thread data to ISO 262 and ISO 965-1: ${ps.length === 1 ? `pitch ${ps[0]} mm` : `pitches ${ps.join(', ')} mm`}, pitch diameter, 6g/6H limits of size and the hole size before tapping.`;
+    const ld = jsonLd({
+      '@context': 'https://schema.org',
+      '@graph': [
+        { '@type': 'Article', headline: title, description: desc, url, dateModified: DATE, publisher: { '@type': 'Organization', name: 'Precision Machining Co.', url: SITE_URL } },
+        { '@type': 'FAQPage', mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+        { '@type': 'BreadcrumbList', itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_URL}/` },
+          { '@type': 'ListItem', position: 2, name: 'Tools', item: `${SITE_URL}/tools/` },
+          { '@type': 'ListItem', position: 3, name: `${name} thread`, item: url },
+        ] },
+      ],
+    });
+    const dir = path.join(ROOT, 'tools', 'threads', tSlug(sz.d));
+    fs.mkdirSync(dir, { recursive: true });
+    fs.writeFileSync(path.join(dir, 'index.html'), page({ title, description: desc, canonical: url, h1: `${esc(name)} <strong>Thread</strong>`, crumb: `${name} thread`, category: 'free tools', lead: `Pitch, pitch diameter and 6g/6H limits of ${name} from ISO 262 and ISO 965-1.`, body, ld }));
+  }
 
   // calculators without a standard behind them: description files in scripts/calc-pages/
   const calcSpecs = await require('./tools-calc.js').buildAll({ page, esc, jsonLd, SITE_URL, ROOT, DATE });
 
   // hub
   const hubUrl = `${SITE_URL}/tools/`;
-  const hubBody = `<p>Free reference tools for people who draw, buy and inspect machined parts. Each tool states the standard behind its numbers and ships with automated tests.</p>
+  const hubBody = `<p>Free reference tools for people who draw, buy and inspect machined parts. Each tool says where its numbers come from, a standard or plain geometry, and ships with automated tests.</p>
 <h2>Available now</h2>
 <ul>
 <li><a href="/tools/iso-286-fits-calculator/"><strong>ISO 286 fits calculator</strong></a>: hole and shaft tolerance classes, limit deviations, clearance and interference fits up to 3150 mm.</li>
@@ -604,14 +746,19 @@ ${faqG.map(([q, a]) => `<h3>${esc(q)}</h3><p>${esc(a)}</p>`).join('\n')}
 <h2>Calculators for the shop floor and the buyer</h2>
 <p>Arithmetic and geometry that need no standard: you enter the numbers, the tool does the maths and shows its formulas.</p>
 <ul>
-${calcSpecs.map((s) => `<li>${s.hub}</li>`).join('\n')}
+${calcSpecs.filter((s) => !s.slug.endsWith('-converter')).map((s) => `<li>${s.hub}</li>`).join('\n')}
+</ul>
+<h2>Unit converters</h2>
+<p>Exact conversions from the definitions of the units, with tables of common values:</p>
+<ul>
+${calcSpecs.filter((s) => s.slug.endsWith('-converter')).map((s) => `<li>${s.hub}</li>`).join('\n')}
 </ul>
 <h2>Common fits</h2>
 <p>Limit deviations and clearance of the most used hole and shaft combinations, for every size up to 500 mm:</p>
 <ul>${FITS.map(([a, b]) => `<li><a href="/tools/fits/${fitSlug(a, b)}/">${esc(a)}/${esc(b)}</a></li>`).join('')}</ul>`;
   fs.writeFileSync(path.join(ROOT, 'tools', 'index.html'), page({
-    title: 'Free Machining Tools and Calculators', description: 'Free machining tools: ISO 286 fits calculator and IT tolerance grades lookup, with every step tied to the standard.', canonical: hubUrl,
-    h1: 'Free <strong>Tools</strong>', crumb: 'Tools', category: 'free tools', lead: 'Calculators that cite the standard behind every number.', body: hubBody,
+    title: 'Free Machining Tools and Calculators', description: 'Free machining tools: ISO 286 fits, ISO 2768, metric threads, weight, STL volume, cost, speeds and feeds, bolt circle, true position and more.', canonical: hubUrl,
+    h1: 'Free <strong>Tools</strong>', crumb: 'Tools', category: 'free tools', lead: 'Calculators that show where every number comes from.', body: hubBody,
     ld: jsonLd({ '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'Free machining tools', url: hubUrl }),
   }));
   console.log('Built tools hub, ISO 286 fits calculator and IT grades pages.');

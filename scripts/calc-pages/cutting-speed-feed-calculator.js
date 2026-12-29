@@ -15,8 +15,8 @@ module.exports = async ({ esc, field, grid, table }) => {
 
   return {
     name: 'Cutting speed, feed and RPM calculator',
-    title: 'Cutting Speed, Feed and RPM Calculator: Milling, Turning, Drilling',
-    desc: 'Free calculator for spindle speed (RPM), feed rate, material removal rate, cutting power and torque for milling, turning and drilling, in metric and inch units, with chip thinning correction.',
+    title: 'Speed and Feed Calculator: RPM, Feed Rate, MRR, Power',
+    desc: 'Free speed and feed calculator: RPM, feed rate, material removal rate, power and torque for milling, turning and drilling, metric and inch.',
     h1: 'Cutting <strong>Speed</strong> and Feed',
     crumb: 'Speed and feed',
     lead: 'RPM, feed rate, removal rate, power and torque from the cutting speed and feed you choose.',

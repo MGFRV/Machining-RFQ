@@ -15,8 +15,8 @@ module.exports = async ({ esc, field, grid, table, ROOT }) => {
 
   return {
     name: 'Three-wire thread measurement calculator',
-    title: 'Three-Wire Thread Measurement Calculator: M Over Wires and Best Wire Size',
-    desc: 'Free three-wire thread measurement calculator: dimension over the wires M from the pitch diameter and back, best wire size for 60°, 55° and 29° threads, with ISO metric 6g/6h limits.',
+    title: 'Three-Wire Thread Measurement Calculator',
+    desc: 'Free three-wire thread measurement calculator: M over the wires from the pitch diameter, best wire size for 60°, 55° and 29°, ISO metric 6g/6h limits.',
     h1: 'Three-Wire <strong>Thread</strong> Measurement',
     crumb: 'Three-wire measurement',
     lead: 'The micrometer reading over three wires for a given pitch diameter, the best wire size and the pitch diameter from a reading.',
