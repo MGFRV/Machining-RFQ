@@ -18,7 +18,7 @@ It never contains website, phone, email, street, registry id or coordinates.
 ## Front end
 
 - Hub `/directory/`: country list, client-side search (name/city) and filters (country, process, material, certification) over `data/index.json`.
-- Country pages and shop profiles are static HTML (indexable, in sitemap, BreadcrumbList + Organization JSON-LD without contacts).
+- Country pages and shop profiles are static HTML (currently `noindex`, not in the sitemap, see the last section; BreadcrumbList + Organization JSON-LD without contacts).
 - Each profile has an RFQ form (`POST /api/rfq`, `shop_id` = profile id) and links to `/directory/claim/` (claim / correct / remove, `POST /api/claim`).
 - ITAR/EAR notice on the hub and in every RFQ form; the form has an export-control field.
 

@@ -16,7 +16,7 @@ test('Table 1: spot values for standard tolerance grades', () => {
   for (const [d, g, v] of spots) near(iso.it(d, g), v, `IT${g} at ${d}`);
 });
 
-test('ISO 286-1 4.1.2.3 note 2: IT12..IT18 are exactly 10x IT7..IT13 (the table is built that way)', () => {
+test('Table 1: IT12..IT18 are exactly 10x IT7..IT13 (the table is built that way)', () => {
   for (const d of [3, 6, 10, 18, 30, 50, 80, 120, 180, 250, 315, 400, 500, 630, 800, 1000, 1250, 1600, 2000, 2500, 3150]) {
     for (let g = 7; g <= 13; g++) {
       const a = iso.it(d, g);
@@ -38,12 +38,12 @@ const L = (d, c) => {
   return r;
 };
 
-test('ISO 286-1 4.3.2.2: IT7 for over 80 to 120 mm = 35 um; IT9 for over 18 to 30 mm = 52 um', () => {
+test('Table 1 values: IT7 for over 80 to 120 mm = 35 um; IT9 for over 18 to 30 mm = 52 um', () => {
   near(iso.it(90, '7'), 35, 'IT7 at 90');
   near(iso.it(28, '9'), 52, 'IT9 at 28');
 });
 
-test('ISO 286-1 4.3.2.4 examples: 90F7, 90f7, 28P9', () => {
+test('worked examples: 90F7, 90f7, 28P9', () => {
   const F7 = L(90, 'F7');
   near(F7.ei, 36, '90F7 EI'); near(F7.es, 71, '90F7 ES');
   const f7 = L(90, 'f7');
@@ -52,45 +52,45 @@ test('ISO 286-1 4.3.2.4 examples: 90F7, 90f7, 28P9', () => {
   near(P9.es, -22, '28P9 ES'); near(P9.ei, -74, '28P9 EI');
 });
 
-test('ISO 286-1 4.3.2.5 examples with the delta correction: 20K7, 40U6', () => {
+test('worked examples with the delta correction: 20K7, 40U6', () => {
   const K7 = L(20, 'K7');
   near(K7.es, 6, '20K7 ES'); near(K7.ei, -15, '20K7 EI');
   const U6 = L(40, 'U6');
   near(U6.es, -55, '40U6 ES'); near(U6.ei, -71, '40U6 EI');
 });
 
-test('ISO 286-1 4.3.3 example: 60M6 -> ES -5, EI -24', () => {
+test('worked example: 60M6 -> ES -5, EI -24', () => {
   const M6 = L(60, 'M6');
   near(M6.es, -5, 'ES'); near(M6.ei, -24, 'EI');
 });
 
-test('ISO 286-1 Annex B.2 example 1: 36 H8/f7 clearance fit, min 25, max 89, span 64', () => {
+test('method check 1: 36 H8/f7 clearance fit, min 25, max 89, span 64', () => {
   const f = iso.fit(36, 'H8', 'f7');
   near(f.hole.es, 39, 'H8 ES'); near(f.shaft.es, -25, 'f7 es'); near(f.shaft.ei, -50, 'f7 ei');
   assert.equal(f.type, 'clearance');
   near(f.minClearance, 25, 'min'); near(f.maxClearance, 89, 'max'); near(f.span, 64, 'span');
 });
 
-test('ISO 286-1 Annex B.2 example 2: 36 H7/n6 transition fit, max clearance 8, max interference 33, span 41', () => {
+test('method check 2: 36 H7/n6 transition fit, max clearance 8, max interference 33, span 41', () => {
   const f = iso.fit(36, 'H7', 'n6');
   near(f.shaft.es, 33, 'n6 es'); near(f.shaft.ei, 17, 'n6 ei');
   assert.equal(f.type, 'transition');
   near(f.maxClearance, 8, 'max clearance'); near(f.maxInterference, 33, 'max interference'); near(f.span, 41, 'span');
 });
 
-test('ISO 286-1 Annex B.2 example 3: 36 H7/s6 interference fit, max 59, min 18, span 41', () => {
+test('method check 3: 36 H7/s6 interference fit, max 59, min 18, span 41', () => {
   const f = iso.fit(36, 'H7', 's6');
   near(f.shaft.es, 59, 's6 es'); near(f.shaft.ei, 43, 's6 ei');
   assert.equal(f.type, 'interference');
   near(f.maxInterference, 59, 'max'); near(f.minInterference, 18, 'min'); near(f.span, 41, 'span');
 });
 
-test('ISO 286-1 Annex B.4: 40 H8/f7 gives min clearance 25 and max clearance 89', () => {
+test('method check 4: 40 H8/f7 gives min clearance 25 and max clearance 89', () => {
   const f = iso.fit(40, 'H8', 'f7');
   near(f.minClearance, 25, 'min'); near(f.maxClearance, 89, 'max');
 });
 
-test('ISO 286-2 special case: M6 over 250 to 315 mm has ES = -9 (Table 2 note b of ISO 286-1)', () => {
+test('ISO 286-2 special case: M6 over 250 to 315 mm has ES = -9 (printed in ISO 286-2, class-M table)', () => {
   near(L(300, 'M6').es, -9, 'M6 ES');
   near(L(300, 'M7').es, 0, 'M7 ES');
 });
@@ -219,4 +219,22 @@ test('IT lookup rendering: full row, single grade, errors', () => {
   assert.match(renderItTable(600, iso.it, '01'), /does not exist/);
   assert.match(renderItTable(0, iso.it), /calc-error/);
   assert.match(renderItTable(1, iso.it), /not for sizes up to 1 mm/);
+});
+
+test('IT01 and IT0 classes are refused, not silently turned into IT1', () => {
+  for (const c of ['H01', 'h01', 'H0', 'js00']) {
+    const r = iso.limits(25, c);
+    assert.ok(r.error, c);
+    assert.match(r.error, /IT01 and IT0/);
+  }
+  assert.equal(iso.limits(25, 'H1').it, 1.5);
+});
+
+test('size restrictions up to 1 mm follow the footnotes of ISO 286-2', () => {
+  assert.match(iso.limits(0.8, 'H15').warning, /IT14 to IT18.*Table 6/);
+  assert.match(iso.limits(0.8, 'JS15').warning, /IT14 to IT16.*Table 7/);
+  assert.match(iso.limits(0.8, 'h15').warning, /IT14 to IT16.*Table 22/);
+  assert.match(iso.limits(0.8, 'js15').warning, /IT14 to IT16.*Table 23/);
+  assert.match(iso.limits(0.8, 'a11').warning, /Table 17/);
+  assert.equal(iso.limits(0.8, 'h17').warning ?? null, null);
 });

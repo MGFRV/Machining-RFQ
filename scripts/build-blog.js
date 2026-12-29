@@ -3,9 +3,17 @@ const fs = require('fs');
 const path = require('path');
 let matter;
 let marked;
+// Without dependencies the build would silently rewrite every blog page as unrendered markdown. Fail loudly instead
+// (`npm ci` first); set ALLOW_BUILD_WITHOUT_DEPS=1 only for a deliberate dry run.
+const needDeps = (name) => {
+  if (process.env.ALLOW_BUILD_WITHOUT_DEPS === '1') return;
+  console.error(`Missing dependency "${name}". Run \`npm ci\` before \`npm run build\`.`);
+  process.exit(1);
+};
 try {
   matter = require('gray-matter');
 } catch {
+  needDeps('gray-matter');
   matter = (input) => {
     const match = input.match(/^---\n([\s\S]*?)\n---\n?([\s\S]*)$/);
     if (!match) return { data: {}, content: input };
@@ -23,6 +31,7 @@ try {
 try {
   ({ marked } = require('marked'));
 } catch {
+  needDeps('marked');
   marked = { parse: (md) => md };
 }
 
