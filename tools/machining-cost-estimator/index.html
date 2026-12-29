@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Machining Cost Estimator: Price per Part from Your Own Rates — Precision Machining Co.</title>
+  <meta name="description" content="Free machined part cost estimator: material, machining time, set-up, inspection, outside processes and margin, with a price-per-part table by quantity. You enter the rates; nothing is assumed." />
+  <link rel="canonical" href="https://precisionmachining.co/tools/machining-cost-estimator/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Machining Cost Estimator: Price per Part from Your Own Rates" />
+  <meta property="og:description" content="Free machined part cost estimator: material, machining time, set-up, inspection, outside processes and margin, with a price-per-part table by quantity. You enter the rates; nothing is assumed." />
+  <meta property="og:url" content="https://precisionmachining.co/tools/machining-cost-estimator/" />
+  <meta property="og:site_name" content="Precision Machining Co." />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Machining cost estimator","url":"https://precisionmachining.co/tools/machining-cost-estimator/","description":"Free machined part cost estimator: material, machining time, set-up, inspection, outside processes and margin, with a price-per-part table by quantity. You enter the rates; nothing is assumed.","applicationCategory":"EngineeringApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"Precision Machining Co.","url":"https://precisionmachining.co"},"dateModified":"2026-12-29"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do I estimate the cost of a CNC machined part?","acceptedAnswer":{"@type":"Answer","text":"Split it into material, machine time, one-off set-up and programming, inspection and outside processes. Material and machine time scale with the quantity, set-up is shared by the batch. The estimator above does exactly this with your own rates."}},{"@type":"Question","name":"What shop rate should I use?","acceptedAnswer":{"@type":"Answer","text":"Use what the machine and operator really cost you per hour, including overhead. Rates differ widely between countries, machine types and 3-axis versus 5-axis work, which is why the tool does not suggest one."}},{"@type":"Question","name":"Why is one prototype so much more expensive than a batch?","acceptedAnswer":{"@type":"Answer","text":"Set-up, programming and first-article inspection take about the same time for one part as for one hundred. Dividing that time over a bigger batch is what lowers the price per part."}},{"@type":"Question","name":"Can I trust the result as a quote?","acceptedAnswer":{"@type":"Answer","text":"No. It is an estimate to compare options and to sanity-check a quote you received. A real quotation depends on the shop, the machine, the tooling and the market. Use the RFQ button to get real prices."}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://precisionmachining.co/"},{"@type":"ListItem","position":2,"name":"Tools","item":"https://precisionmachining.co/tools/"},{"@type":"ListItem","position":3,"name":"Machining cost estimator","item":"https://precisionmachining.co/tools/machining-cost-estimator/"}]}]}</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    :root {
+      --c50: #F5F4F0; --c100: #ECEAE6; --c200: #D5D1CB;
+      --c400: #9E978D; --c500: #857F77; --c600: #665F57;
+      --c900: #1C1917; --white: #FFFFFF; --accent: #0A1930;
+      --mono: 'IBM Plex Mono', monospace;
+    }
+    body { font-family: var(--mono); background: var(--c50); color: var(--c900); line-height: 1.6; -webkit-font-smoothing: antialiased; }
+    .grid-bg { background-image: linear-gradient(rgba(28,25,23,.04) 1px, transparent 1px), linear-gradient(90deg, rgba(28,25,23,.04) 1px, transparent 1px); background-size: 44px 44px; }
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 48px; }
+    .section-label { display: inline-flex; align-items: center; gap: 8px; font-size: 0.68rem; font-weight: 500; color: var(--accent); text-transform: uppercase; letter-spacing: 0.18em; border-bottom: 1px solid var(--accent); padding-bottom: 2px; }
+    nav { position: fixed; top: 0; left: 0; right: 0; z-index: 200; background: rgba(245,244,240,.96); backdrop-filter: blur(10px); border-bottom: 1px solid var(--c200); height: 64px; }
+    .nav-inner { max-width: 1200px; margin: 0 auto; padding: 0 48px; height: 100%; display: flex; align-items: center; justify-content: space-between; }
+    .logo { font-size: 0.82rem; font-weight: 600; color: var(--c900); text-decoration: none; letter-spacing: 0.16em; text-transform: uppercase; }
+    .nav-links { display: flex; align-items: center; gap: 36px; }
+    .nav-links a:not(.nav-cta) { font-size: 0.68rem; font-weight: 500; color: var(--c600); text-decoration: none; text-transform: uppercase; letter-spacing: 0.14em; transition: color .15s; }
+    .nav-links a:not(.nav-cta):hover { color: var(--c900); }
+    .nav-cta { font-size: 0.68rem; font-weight: 600; background: var(--accent); color: var(--white); padding: 10px 22px; text-decoration: none; text-transform: uppercase; letter-spacing: 0.12em; border: 1px solid var(--accent); transition: background .15s; display: flex; align-items: center; gap: 8px; }
+    .nav-cta:hover { background: #162840; border-color: #162840; }
+    .article-header { padding: 112px 0 56px; border-bottom: 1px solid var(--c200); }
+    .article-header .breadcrumb { display: flex; align-items: center; gap: 8px; font-size: 0.65rem; color: var(--c400); text-transform: uppercase; letter-spacing: 0.12em; margin-bottom: 24px; }
+    .article-header .breadcrumb a { color: var(--c400); text-decoration: none; transition: color .15s; }
+    .article-header .breadcrumb a:hover { color: var(--accent); }
+    .article-header .breadcrumb span { color: var(--c200); }
+    .article-meta-row { display: flex; align-items: center; gap: 16px; margin-bottom: 20px; flex-wrap: wrap; }
+    .article-date { font-size: 0.65rem; color: var(--c400); text-transform: uppercase; letter-spacing: 0.12em; }
+    .article-h1 { font-size: clamp(1.6rem, 3.5vw, 2.8rem); font-weight: 300; line-height: 1.15; letter-spacing: -0.02em; max-width: 800px; margin-bottom: 20px; }
+    .article-h1 strong { font-weight: 500; }
+    .article-lead { font-size: 0.9rem; color: var(--c500); max-width: 640px; line-height: 1.7; }
+    .article-wrap { padding: 56px 0 80px; display: grid; grid-template-columns: 1fr 280px; gap: 80px; align-items: start; }
+    .article-content h2 { font-size: 1rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.12em; margin: 40px 0 14px; padding-top: 40px; border-top: 1px solid var(--c200); }
+    .article-content h2:first-child { margin-top: 0; padding-top: 0; border-top: none; }
+    .article-content h3 { font-size: 0.85rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.12em; margin: 28px 0 10px; }
+    .article-content p { font-size: 0.85rem; color: var(--c600); line-height: 1.8; margin-bottom: 16px; }
+    .article-content ul, .article-content ol { padding-left: 20px; margin-bottom: 16px; }
+    .article-content li { font-size: 0.85rem; color: var(--c600); line-height: 1.8; margin-bottom: 6px; }
+    .article-content strong { color: var(--c900); font-weight: 500; }
+    .article-content table { width: 100%; border-collapse: collapse; margin-bottom: 16px; }
+    .article-content th { font-size: 0.65rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.12em; color: var(--c500); text-align: left; padding: 10px 16px; background: var(--c100); border: 1px solid var(--c200); }
+    .article-content td { font-size: 0.8rem; color: var(--c600); padding: 10px 16px; border: 1px solid var(--c200); line-height: 1.5; }
+    .article-content tr:nth-child(even) td { background: var(--c50); }
+    .article-sidebar { position: sticky; top: 88px; }
+    .sidebar-block { border: 1px solid var(--c200); padding: 24px; margin-bottom: 24px; }
+    .sidebar-block-head { font-size: 0.65rem; font-weight: 600; color: var(--c500); text-transform: uppercase; letter-spacing: 0.14em; margin-bottom: 16px; }
+    .sidebar-cta { display: inline-flex; align-items: center; gap: 8px; font-size: 0.68rem; font-weight: 600; background: var(--accent); color: var(--white); padding: 12px 20px; text-decoration: none; text-transform: uppercase; letter-spacing: 0.12em; border: 1px solid var(--accent); transition: background .15s; width: 100%; justify-content: center; }
+    .sidebar-cta:hover { background: #162840; }
+    .sidebar-p { font-size: 0.75rem; color: var(--c500); line-height: 1.65; margin-bottom: 16px; }
+    .back-link { display: inline-flex; align-items: center; gap: 6px; font-size: 0.68rem; font-weight: 500; color: var(--c500); text-decoration: none; text-transform: uppercase; letter-spacing: 0.12em; transition: color .15s; margin-bottom: 40px; }
+    .back-link:hover { color: var(--accent); }
+    footer { background: var(--c900); padding: 56px 0 32px; }
+    .footer-top { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 0; padding-bottom: 48px; border-bottom: 1px solid rgba(255,255,255,.08); margin-bottom: 28px; }
+    .footer-col { padding-right: 40px; }
+    .footer-col:last-child { padding-right: 0; }
+    .footer-logo { font-size: 0.82rem; font-weight: 600; color: var(--white); letter-spacing: 0.16em; text-transform: uppercase; margin-bottom: 10px; display: block; }
+    .footer-tagline { font-size: 0.75rem; color: var(--c500); line-height: 1.65; max-width: 220px; }
+    .footer-col-head { font-size: 0.65rem; font-weight: 600; color: var(--c500); text-transform: uppercase; letter-spacing: 0.14em; margin-bottom: 14px; }
+    .footer-col a, .footer-col p { font-size: 0.75rem; color: var(--c400); display: block; text-decoration: none; margin-bottom: 7px; line-height: 1.5; }
+    .footer-col a:hover { color: var(--white); }
+    .footer-bottom { display: flex; justify-content: space-between; align-items: center; font-size: 0.65rem; color: var(--c600); flex-wrap: wrap; gap: 8px; letter-spacing: 0.06em; }
+    @media (max-width: 960px) {
+      .container { padding: 0 28px; } .nav-inner { padding: 0 28px; }
+      .nav-links a { display: none; }
+      .article-wrap { grid-template-columns: 1fr; gap: 48px; }
+      .article-sidebar { position: static; }
+      .footer-top { grid-template-columns: 1fr 1fr; gap: 32px; }
+    }
+    @media (max-width: 640px) { .footer-top { grid-template-columns: 1fr; } }
+  
+    .article-content { min-width: 0; }
+    .tool-card { border: 1px solid var(--c200); background: var(--white); padding: 24px; margin: 0 0 32px; }
+    .calc-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 16px; }
+    .calc-field label { display: block; font-size: 0.65rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.12em; color: var(--c500); margin-bottom: 6px; }
+    .calc-field input, .calc-field select { width: 100%; font-family: var(--mono); font-size: 0.95rem; padding: 10px 12px; border: 1px solid var(--c200); background: var(--c50); color: var(--c900); }
+    .calc-field input:focus, .calc-field select:focus { outline: 2px solid var(--accent); outline-offset: 0; }
+    .calc-hint { font-size: 0.7rem; color: var(--c500); margin: 4px 0 0; line-height: 1.5; }
+    .calc-quick { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 16px; }
+    .calc-actions a { font-family: var(--mono); font-size: 0.68rem; letter-spacing: 0.08em; border: 1px solid var(--accent); color: var(--accent); padding: 7px 12px; text-decoration: none; }
+    .calc-field[hidden] { display: none; }
+    .calc-quick button, .calc-actions button { font-family: var(--mono); font-size: 0.68rem; letter-spacing: 0.08em; border: 1px solid var(--c200); background: transparent; color: var(--c600); padding: 7px 12px; cursor: pointer; }
+    .calc-quick button:hover, .calc-actions button:hover { border-color: var(--accent); color: var(--accent); }
+    .calc-actions { display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
+    .calc-fit { font-size: 1.05rem !important; text-transform: none !important; letter-spacing: 0 !important; margin: 4px 0 12px !important; }
+    .tbl-wrap { overflow-x: auto; margin-bottom: 12px; position: relative; }
+    .calc-table th, .calc-table td { white-space: nowrap; padding: 8px 10px; }
+    .calc-table thead th { text-transform: none; letter-spacing: 0.02em; font-size: 0.68rem; white-space: normal; }
+    .tool-card .calc-note { margin-top: 14px; }
+    .calc-table tbody th { background: var(--c100); text-transform: none; letter-spacing: 0; font-size: 0.78rem; color: var(--c900); }
+    .calc-error { color: #8a1c1c; font-size: 0.85rem; border-left: 3px solid #8a1c1c; padding: 8px 12px; background: #fbeeee; }
+    .calc-warn { color: #7a5a00; font-size: 0.78rem; border-left: 3px solid #c9a227; padding: 8px 12px; background: #fdf7e3; margin: 8px 0; }
+    .calc-note { font-size: 0.72rem; color: var(--c500); }
+    #result { min-width: 0; overflow-x: auto; }
+    #result > table.calc-table th, #result > table.calc-table td { white-space: normal; overflow-wrap: anywhere; }
+    .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+    .code { background: var(--c900); color: #e8e8e8; padding: 14px 16px; font-family: var(--mono); font-size: 0.78rem; line-height: 1.55; overflow-x: auto; white-space: pre; margin: 0 0 12px; }
+    .dropzone { border: 2px dashed var(--c300, #b9b9b9); background: var(--c50); padding: 24px; text-align: center; margin-bottom: 16px; }
+    .dropzone.over { border-color: var(--accent); background: #eef3fa; }
+    .dropzone label { display: block; font-size: 0.9rem; margin-bottom: 10px; }
+    .su-table input, .su-table select { width: 100%; min-width: 90px; font-family: var(--mono); font-size: 0.85rem; padding: 6px 8px; border: 1px solid var(--c200); background: var(--c50); }
+    .su-table .su-name { min-width: 170px; }
+    .su-del { border: 1px solid var(--c200); background: transparent; cursor: pointer; padding: 4px 9px; font-size: 1rem; line-height: 1; color: var(--c600); }
+    .calc-form h3 { margin: 18px 0 8px; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--c500); }
+    .pref td.c { background: #eef3fa; } .pref td.t { background: #f3f1e6; } .pref td.i { background: #f6ebe7; }
+    .pref b { color: var(--accent); }
+    .std-list li { font-size: 0.8rem; }
+    @media (max-width: 640px) { .calc-grid { grid-template-columns: 1fr; } }
+    @media print { nav, footer, .article-sidebar, .calc-actions, .calc-quick { display: none !important; } .article-wrap { display: block; } }
+      .rel { font-size: 0.75rem; color: var(--c500); display: block; text-decoration: none; padding: 6px 0; } .rel:hover { color: var(--accent); }
+  </style>
+</head>
+<body>
+<nav>
+  <div class="nav-inner">
+    <a href="/" class="logo">Precision Machining Co.</a>
+    <div class="nav-links">
+      <a href="/#process">Process</a>
+      <a href="/#capabilities">Capabilities</a>
+      <a href="/#why">Why Us</a>
+      <a href="/blog/">Blog</a>
+      <a href="/tools/">Tools</a>
+  <a href="/about/">About</a>
+      <a href="/#rfq" class="nav-cta">Contact Us →</a>
+    </div>
+  </div>
+</nav>
+<div class="article-header grid-bg">
+  <div class="container">
+    <div class="breadcrumb"><a href="/">Home</a><span>/</span><a href="/tools/">Tools</a><span>/</span><span>Cost estimator</span></div>
+    <div class="article-meta-row">
+      <span class="section-label">// category: free tools</span>
+      <span class="article-date">Updated Dec 29, 2026</span>
+    </div>
+    <h1 class="article-h1"><strong>Machining <strong>Cost</strong> Estimator</strong></h1>
+    <p class="article-lead">A transparent price-per-part estimate built from your own rates, with the effect of quantity.</p>
+  </div>
+</div>
+<div class="container">
+  <div class="article-wrap">
+    <article class="article-content">
+      <a href="/tools/" class="back-link">← All tools</a>
+
+<p>Enter the blank and part volume, the material price, how fast your process removes material, the shop rate and the one-off set-up time. The estimator shows what each part costs, where the money goes, and how the price per part falls as the batch grows. It contains no built-in prices or rates: every number comes from you, which is why you can trust the arithmetic and should not mistake the result for a quotation.</p>
+
+<div class="tool-card" id="calculator">
+  <form id="calc" class="calc-form" autocomplete="off" novalidate>
+    <p class="calc-warn">The numbers below are an <strong>example</strong> to show how the tool works. Replace every value with your own.</p>
+    <div class="calc-grid"><div class="calc-field" id="qty-field"><label for="qty" id="l-qty">Quantity</label><input id="qty" name="qty" inputmode="numeric" value="10" autocomplete="off" /></div><div class="calc-field" id="cur-field"><label for="cur" id="l-cur">Currency</label><select id="cur" name="cur"><option value="$" selected>US dollar $</option><option value="€">Euro €</option><option value="£">Pound £</option></select></div><div class="calc-field" id="rate-field"><label for="rate" id="l-rate">Shop rate per hour</label><input id="rate" name="rate" inputmode="decimal" value="60" autocomplete="off" /><p class="calc-hint">Machine plus operator, as you cost it.</p></div></div>
+    <div class="calc-grid"><div class="calc-field" id="blank-field"><label for="blank" id="l-blank">Blank volume, cm³</label><input id="blank" name="blank" inputmode="decimal" value="100" autocomplete="off" /><p class="calc-hint">From the stock weight calculator or your CAD model.</p></div><div class="calc-field" id="part-field"><label for="part" id="l-part">Finished part volume, cm³</label><input id="part" name="part" inputmode="decimal" value="40" autocomplete="off" /><p class="calc-hint">From the STL tool or CAD mass properties.</p></div><div class="calc-field" id="density-field"><label for="density" id="l-density">Density, g/cm³</label><input id="density" name="density" inputmode="decimal" value="7.85" autocomplete="off" /></div></div>
+    <div class="calc-grid"><div class="calc-field" id="price-field"><label for="price" id="l-price">Material price per kg</label><input id="price" name="price" inputmode="decimal" value="2" autocomplete="off" /><p class="calc-hint">0 if the customer supplies the material.</p></div><div class="calc-field" id="scrap-field"><label for="scrap" id="l-scrap">Scrap and kerf allowance, %</label><input id="scrap" name="scrap" inputmode="decimal" value="0" autocomplete="off" /></div><div class="calc-field" id="mrr-field"><label for="mrr" id="l-mrr">Average removal rate, cm³/min</label><input id="mrr" name="mrr" inputmode="decimal" value="10" autocomplete="off" /><p class="calc-hint">Your real average including light cuts, not the tool maker maximum.</p></div></div>
+    <div class="calc-grid"><div class="calc-field" id="farea-field"><label for="farea" id="l-farea">Finishing area, cm² (optional)</label><input id="farea" name="farea" inputmode="decimal" value="200" autocomplete="off" /></div><div class="calc-field" id="frate-field"><label for="frate" id="l-frate">Finishing rate, cm²/min</label><input id="frate" name="frate" inputmode="decimal" value="20" autocomplete="off" /></div><div class="calc-field" id="handling-field"><label for="handling" id="l-handling">Load, unload and tool changes, min/part</label><input id="handling" name="handling" inputmode="decimal" value="2" autocomplete="off" /></div></div>
+    <div class="calc-grid"><div class="calc-field" id="inspect-field"><label for="inspect" id="l-inspect">Inspection, min/part</label><input id="inspect" name="inspect" inputmode="decimal" value="3" autocomplete="off" /></div><div class="calc-field" id="setup-field"><label for="setup" id="l-setup">Set-up, hours per batch</label><input id="setup" name="setup" inputmode="decimal" value="2" autocomplete="off" /></div><div class="calc-field" id="prog-field"><label for="prog" id="l-prog">Programming, hours per batch</label><input id="prog" name="prog" inputmode="decimal" value="1" autocomplete="off" /></div></div>
+    <div class="calc-grid"><div class="calc-field" id="outside-field"><label for="outside" id="l-outside">Outside processes per part</label><input id="outside" name="outside" inputmode="decimal" value="5" autocomplete="off" /><p class="calc-hint">Plating, anodizing, heat treatment.</p></div><div class="calc-field" id="margin-field"><label for="margin" id="l-margin">Margin, %</label><input id="margin" name="margin" inputmode="decimal" value="20" autocomplete="off" /></div></div>
+  </form>
+  <div id="result" aria-live="polite"><p class="calc-fit"><strong>$54.68 per part</strong>, $546.84 for 10</p>
+<table class="calc-table"><tbody><tr><th scope="row">Material</th><td>$1.57</td></tr><tr><th scope="row">Machining</th><td>$18.00</td></tr><tr><th scope="row">Inspection</th><td>$3.00</td></tr><tr><th scope="row">Set-up and programming ($180.00 ÷ 10)</th><td>$18.00</td></tr><tr><th scope="row">Outside processes</th><td>$5.00</td></tr><tr><th scope="row">Margin</th><td>$9.11</td></tr></tbody></table>
+<p class="calc-note">Machine time per part: 18.0 min (roughing 6.0 min, finishing 10.0 min, handling 2.0 min). Material removed: 60.0 cm³, 60 % of the blank.</p><h3>Price per part by quantity</h3><div class="tbl-wrap"><table class="calc-table"><thead><tr><th scope="col">Quantity</th><th scope="col">1</th><th scope="col">5</th><th scope="col">10</th><th scope="col">25</th><th scope="col">50</th><th scope="col">100</th><th scope="col">250</th></tr></thead><tbody><tr><th scope="row">Per part</th><td>$249.08</td><td>$76.28</td><td>$54.68</td><td>$41.72</td><td>$37.40</td><td>$35.24</td><td>$33.95</td></tr><tr><th scope="row">Batch total</th><td>$249.08</td><td>$381.42</td><td>$546.84</td><td>$1,043.10</td><td>$1,870.20</td><td>$3,524.40</td><td>$8,487.00</td></tr></tbody></table></div></div>
+  <div class="calc-actions"><a class="inline" id="rfq-link" href="/#rfq">Compare with a real price: request a quote</a><button type="button" id="copy-link">Copy link to this result</button></div>
+  <noscript><p class="calc-warn">The calculator needs JavaScript. The worked examples below are plain HTML.</p></noscript>
+</div>
+
+
+<h2>How the price is built</h2>
+<ol>
+<li><strong>Material.</strong> Blank volume × density ÷ 1000 gives kilograms; add the scrap allowance and multiply by the price per kg.</li>
+<li><strong>Machining time.</strong> Material to remove (blank minus finished part) ÷ removal rate, plus finishing area ÷ finishing rate, plus the time to load, unload and change tools. Multiply by the shop rate.</li>
+<li><strong>Inspection.</strong> Minutes per part × the same rate.</li>
+<li><strong>Set-up and programming.</strong> This is paid once per batch, so each part carries its share: hours × rate ÷ quantity. It is why a single prototype costs many times more than a part in a batch of one hundred.</li>
+<li><strong>Outside processes</strong> are added as they are, <strong>margin</strong> on top of the sum.</li>
+</ol>
+
+<h2>Worked example</h2>
+<p>Blank 100 cm³ of steel (7.85 g/cm³) at 2 per kg, finished part 40 cm³, so 60 cm³ is removed. At an average removal rate of 10 cm³/min roughing takes 6 minutes, finishing 200 cm² at 20 cm²/min takes 10 minutes and handling 2 minutes: 18 minutes, which at 60 per hour is <strong>18.00</strong>. Material is <strong>1.57</strong>, inspection <strong>3.00</strong>, set-up and programming (3 hours × 60 ÷ 10 parts) <strong>18.00</strong>, outside processes <strong>5.00</strong>. The sum is 45.57; with a 20 % margin the price is <strong>54.68 per part</strong>, 546.84 for the batch.</p>
+
+<h2>What usually moves the price most</h2>
+<ul>
+<li><strong>Quantity.</strong> Look at the table above: one-off cost is divided by the quantity, everything else stays per part.</li>
+<li><strong>Material removed.</strong> A block that is 60 % chips costs machine time in proportion. Near-net-shape stock or a smaller blank cuts both time and material.</li>
+<li><strong>Tolerance and finish.</strong> Tight tolerances and fine finishes slow the finishing cuts and add inspection time. Check what your drawing needs with the <a href="/tools/iso-2768-general-tolerances/">general tolerances</a> and <a href="/tools/iso-tolerance-grades-it/">IT grades</a> tools before specifying more than the function requires.</li>
+<li><strong>Set-ups.</strong> Every extra clamping adds set-up time and a chance of error. Features that can be machined in one set-up are cheaper.</li>
+</ul>
+
+<h2>How this calculator was checked</h2>
+<ul><li>Every line of the worked example is recomputed by hand in the automated tests: material 1.57, machining 18.00, inspection 3.00, set-up 18.00, price 54.684 for 10 parts.</li>
+<li>The quantity table is tested: at quantity 1 the price is 249.084 and only the one-off share changes between quantities.</li>
+<li>Input checks refuse a part larger than the blank, a zero removal rate, a zero quantity and negative values.</li><li>The tests are in the site's repository (<code>test/calc-tools2.test.mjs</code>).</li></ul>
+<h3>Limits</h3>
+<ul><li>It is an estimate built from your numbers. It does not know your machine, tooling, fixtures or the real removal rate of your material, so the result is only as good as the inputs.</li>
+<li>Removal rate is one average number. Deep pockets, thin walls, long tool reach and difficult materials make the real rate much lower than a tool maker maximum.</li>
+<li>No tax, shipping, packaging, certificates or tooling wear are included unless you put them into the outside-process line.</li></ul>
+
+<h2>Frequently asked questions</h2>
+<h3>How do I estimate the cost of a CNC machined part?</h3><p>Split it into material, machine time, one-off set-up and programming, inspection and outside processes. Material and machine time scale with the quantity, set-up is shared by the batch. The estimator above does exactly this with your own rates.</p>
+<h3>What shop rate should I use?</h3><p>Use what the machine and operator really cost you per hour, including overhead. Rates differ widely between countries, machine types and 3-axis versus 5-axis work, which is why the tool does not suggest one.</p>
+<h3>Why is one prototype so much more expensive than a batch?</h3><p>Set-up, programming and first-article inspection take about the same time for one part as for one hundred. Dividing that time over a bigger batch is what lowers the price per part.</p>
+<h3>Can I trust the result as a quote?</h3><p>No. It is an estimate to compare options and to sanity-check a quote you received. A real quotation depends on the shop, the machine, the tooling and the market. Use the RFQ button to get real prices.</p>
+
+<p>Get the numbers it needs from the <a href="/tools/stock-weight-calculator/">stock weight calculator</a> and the <a href="/tools/stl-volume-calculator/">STL volume tool</a>; see the <a href="/tools/cutting-speed-feed-calculator/">cutting speed and feed calculator</a> for removal rates. Have a drawing? <a href="/#rfq">Submit an RFQ</a> and we will find shops that can quote the part.</p>
+<script type="module" src="/tools/assets/cost-page.js"></script>
+    </article>
+    <aside class="article-sidebar">
+      <div class="sidebar-block">
+        <div class="sidebar-block-head">Need a Quote?</div>
+        <p class="sidebar-p">Submit your RFQ and get quotes from vetted US manufacturers within 24 hours.</p>
+        <a href="/#rfq" class="sidebar-cta">Submit RFQ →</a>
+      </div>
+      <div class="sidebar-block">
+        <div class="sidebar-block-head">Related</div>
+        <a href="/blog/cmm-inspection-explained-what-procurement-teams-need-to-know/" class="rel">CMM inspection explained</a>
+        <a href="/blog/cnc-machining-for-aerospace-materials-tolerances-and-as9100-explained/" class="rel">Aerospace tolerances and AS9100</a>
+        <a href="/blog/" class="rel">← All articles</a>
+      </div>
+    </aside>
+  </div>
+</div>
+<footer>
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-col"><span class="footer-logo">Precision Machining Co.</span><p class="footer-tagline">US machined &amp; turned parts sourcing. RFQ to delivery, handled.</p></div>
+      <div class="footer-col"><div class="footer-col-head">Processes</div><a href="/#capabilities">CNC Milling</a><a href="/#capabilities">CNC Turning</a><a href="/#capabilities">Mill-Turn</a><a href="/#capabilities">Swiss Machining</a></div>
+      <div class="footer-col"><div class="footer-col-head">Industries</div><a href="/#capabilities">Aerospace</a><a href="/#capabilities">Defense / ITAR</a><a href="/#capabilities">Medical Devices</a><a href="/#capabilities">Robotics</a></div>
+      <div class="footer-col"><div class="footer-col-head">Contact</div><a href="mailto:rfq@precisionmachining.co">rfq@precisionmachining.co</a><p>+1 312-579-0808</p><p>Wilmington, DE</p><p>United States</p></div>
+    </div>
+    <div class="footer-bottom"><span>© <span class="copyright-year"></span> Advanced Tech Solutions LLC. All rights reserved.</span><span>Privacy Policy · Terms of Service</span></div>
+  </div>
+</footer>
+<script>
+  document.querySelectorAll('.copyright-year').forEach(el => {
+    el.textContent = new Date().getFullYear();
+  });
+</script>
+</body>
+</html>

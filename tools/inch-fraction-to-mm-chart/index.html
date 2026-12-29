@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fraction to Decimal to mm Chart and Converter (1/64 inch) — Precision Machining Co.</title>
+  <meta name="description" content="Free inch fraction chart and converter: every 1/64 inch as a decimal and in millimetres, a converter for fractions, decimals and mm with the nearest fraction, and tables to 4 inches." />
+  <link rel="canonical" href="https://precisionmachining.co/tools/inch-fraction-to-mm-chart/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Fraction to Decimal to mm Chart and Converter (1/64 inch)" />
+  <meta property="og:description" content="Free inch fraction chart and converter: every 1/64 inch as a decimal and in millimetres, a converter for fractions, decimals and mm with the nearest fraction, and tables to 4 inches." />
+  <meta property="og:url" content="https://precisionmachining.co/tools/inch-fraction-to-mm-chart/" />
+  <meta property="og:site_name" content="Precision Machining Co." />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Inch fraction to decimal to mm converter","url":"https://precisionmachining.co/tools/inch-fraction-to-mm-chart/","description":"Free inch fraction chart and converter: every 1/64 inch as a decimal and in millimetres, a converter for fractions, decimals and mm with the nearest fraction, and tables to 4 inches.","applicationCategory":"EngineeringApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"Precision Machining Co.","url":"https://precisionmachining.co"},"dateModified":"2026-12-29"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is 1/64 inch in mm?","acceptedAnswer":{"@type":"Answer","text":"0.396875 mm. Every 1/64 inch adds that amount: 1/32 is 0.79375 mm, 1/16 is 1.5875 mm, 1/8 is 3.175 mm."}},{"@type":"Question","name":"How many mm is 1/4, 3/8 and 1/2 inch?","acceptedAnswer":{"@type":"Answer","text":"6.35 mm, 9.525 mm and 12.7 mm."}},{"@type":"Question","name":"How do I convert a decimal inch such as 0.375 to a fraction?","acceptedAnswer":{"@type":"Answer","text":"Multiply by 64 (24), put that over 64 (24/64) and reduce: 3/8."}},{"@type":"Question","name":"Is the inch exactly 25.4 mm?","acceptedAnswer":{"@type":"Answer","text":"Yes. Since the international yard and pound agreement of 1959 the inch is defined as exactly 25.4 millimetres, so the conversion has no rounding error."}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://precisionmachining.co/"},{"@type":"ListItem","position":2,"name":"Tools","item":"https://precisionmachining.co/tools/"},{"@type":"ListItem","position":3,"name":"Inch fraction to decimal to mm converter","item":"https://precisionmachining.co/tools/inch-fraction-to-mm-chart/"}]}]}</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    :root {
+      --c50: #F5F4F0; --c100: #ECEAE6; --c200: #D5D1CB;
+      --c400: #9E978D; --c500: #857F77; --c600: #665F57;
+      --c900: #1C1917; --white: #FFFFFF; --accent: #0A1930;
+      --mono: 'IBM Plex Mono', monospace;
+    }
+    body { font-family: var(--mono); background: var(--c50); color: var(--c900); line-height: 1.6; -webkit-font-smoothing: antialiased; }
+    .grid-bg { background-image: linear-gradient(rgba(28,25,23,.04) 1px, transparent 1px), linear-gradient(90deg, rgba(28,25,23,.04) 1px, transparent 1px); background-size: 44px 44px; }
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 48px; }
+    .section-label { display: inline-flex; align-items: center; gap: 8px; font-size: 0.68rem; font-weight: 500; color: var(--accent); text-transform: uppercase; letter-spacing: 0.18em; border-bottom: 1px solid var(--accent); padding-bottom: 2px; }
+    nav { position: fixed; top: 0; left: 0; right: 0; z-index: 200; background: rgba(245,244,240,.96); backdrop-filter: blur(10px); border-bottom: 1px solid var(--c200); height: 64px; }
+    .nav-inner { max-width: 1200px; margin: 0 auto; padding: 0 48px; height: 100%; display: flex; align-items: center; justify-content: space-between; }
+    .logo { font-size: 0.82rem; font-weight: 600; color: var(--c900); text-decoration: none; letter-spacing: 0.16em; text-transform: uppercase; }
+    .nav-links { display: flex; align-items: center; gap: 36px; }
+    .nav-links a:not(.nav-cta) { font-size: 0.68rem; font-weight: 500; color: var(--c600); text-decoration: none; text-transform: uppercase; letter-spacing: 0.14em; transition: color .15s; }
+    .nav-links a:not(.nav-cta):hover { color: var(--c900); }
+    .nav-cta { font-size: 0.68rem; font-weight: 600; background: var(--accent); color: var(--white); padding: 10px 22px; text-decoration: none; text-transform: uppercase; letter-spacing: 0.12em; border: 1px solid var(--accent); transition: background .15s; display: flex; align-items: center; gap: 8px; }
+    .nav-cta:hover { background: #162840; border-color: #162840; }
+    .article-header { padding: 112px 0 56px; border-bottom: 1px solid var(--c200); }
+    .article-header .breadcrumb { display: flex; align-items: center; gap: 8px; font-size: 0.65rem; color: var(--c400); text-transform: uppercase; letter-spacing: 0.12em; margin-bottom: 24px; }
+    .article-header .breadcrumb a { color: var(--c400); text-decoration: none; transition: color .15s; }
+    .article-header .breadcrumb a:hover { color: var(--accent); }
+    .article-header .breadcrumb span { color: var(--c200); }
+    .article-meta-row { display: flex; align-items: center; gap: 16px; margin-bottom: 20px; flex-wrap: wrap; }
+    .article-date { font-size: 0.65rem; color: var(--c400); text-transform: uppercase; letter-spacing: 0.12em; }
+    .article-h1 { font-size: clamp(1.6rem, 3.5vw, 2.8rem); font-weight: 300; line-height: 1.15; letter-spacing: -0.02em; max-width: 800px; margin-bottom: 20px; }
+    .article-h1 strong { font-weight: 500; }
+    .article-lead { font-size: 0.9rem; color: var(--c500); max-width: 640px; line-height: 1.7; }
+    .article-wrap { padding: 56px 0 80px; display: grid; grid-template-columns: 1fr 280px; gap: 80px; align-items: start; }
+    .article-content h2 { font-size: 1rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.12em; margin: 40px 0 14px; padding-top: 40px; border-top: 1px solid var(--c200); }
+    .article-content h2:first-child { margin-top: 0; padding-top: 0; border-top: none; }
+    .article-content h3 { font-size: 0.85rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.12em; margin: 28px 0 10px; }
+    .article-content p { font-size: 0.85rem; color: var(--c600); line-height: 1.8; margin-bottom: 16px; }
+    .article-content ul, .article-content ol { padding-left: 20px; margin-bottom: 16px; }
+    .article-content li { font-size: 0.85rem; color: var(--c600); line-height: 1.8; margin-bottom: 6px; }
+    .article-content strong { color: var(--c900); font-weight: 500; }
+    .article-content table { width: 100%; border-collapse: collapse; margin-bottom: 16px; }
+    .article-content th { font-size: 0.65rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.12em; color: var(--c500); text-align: left; padding: 10px 16px; background: var(--c100); border: 1px solid var(--c200); }
+    .article-content td { font-size: 0.8rem; color: var(--c600); padding: 10px 16px; border: 1px solid var(--c200); line-height: 1.5; }
+    .article-content tr:nth-child(even) td { background: var(--c50); }
+    .article-sidebar { position: sticky; top: 88px; }
+    .sidebar-block { border: 1px solid var(--c200); padding: 24px; margin-bottom: 24px; }
+    .sidebar-block-head { font-size: 0.65rem; font-weight: 600; color: var(--c500); text-transform: uppercase; letter-spacing: 0.14em; margin-bottom: 16px; }
+    .sidebar-cta { display: inline-flex; align-items: center; gap: 8px; font-size: 0.68rem; font-weight: 600; background: var(--accent); color: var(--white); padding: 12px 20px; text-decoration: none; text-transform: uppercase; letter-spacing: 0.12em; border: 1px solid var(--accent); transition: background .15s; width: 100%; justify-content: center; }
+    .sidebar-cta:hover { background: #162840; }
+    .sidebar-p { font-size: 0.75rem; color: var(--c500); line-height: 1.65; margin-bottom: 16px; }
+    .back-link { display: inline-flex; align-items: center; gap: 6px; font-size: 0.68rem; font-weight: 500; color: var(--c500); text-decoration: none; text-transform: uppercase; letter-spacing: 0.12em; transition: color .15s; margin-bottom: 40px; }
+    .back-link:hover { color: var(--accent); }
+    footer { background: var(--c900); padding: 56px 0 32px; }
+    .footer-top { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 0; padding-bottom: 48px; border-bottom: 1px solid rgba(255,255,255,.08); margin-bottom: 28px; }
+    .footer-col { padding-right: 40px; }
+    .footer-col:last-child { padding-right: 0; }
+    .footer-logo { font-size: 0.82rem; font-weight: 600; color: var(--white); letter-spacing: 0.16em; text-transform: uppercase; margin-bottom: 10px; display: block; }
+    .footer-tagline { font-size: 0.75rem; color: var(--c500); line-height: 1.65; max-width: 220px; }
+    .footer-col-head { font-size: 0.65rem; font-weight: 600; color: var(--c500); text-transform: uppercase; letter-spacing: 0.14em; margin-bottom: 14px; }
+    .footer-col a, .footer-col p { font-size: 0.75rem; color: var(--c400); display: block; text-decoration: none; margin-bottom: 7px; line-height: 1.5; }
+    .footer-col a:hover { color: var(--white); }
+    .footer-bottom { display: flex; justify-content: space-between; align-items: center; font-size: 0.65rem; color: var(--c600); flex-wrap: wrap; gap: 8px; letter-spacing: 0.06em; }
+    @media (max-width: 960px) {
+      .container { padding: 0 28px; } .nav-inner { padding: 0 28px; }
+      .nav-links a { display: none; }
+      .article-wrap { grid-template-columns: 1fr; gap: 48px; }
+      .article-sidebar { position: static; }
+      .footer-top { grid-template-columns: 1fr 1fr; gap: 32px; }
+    }
+    @media (max-width: 640px) { .footer-top { grid-template-columns: 1fr; } }
+  
+    .article-content { min-width: 0; }
+    .tool-card { border: 1px solid var(--c200); background: var(--white); padding: 24px; margin: 0 0 32px; }
+    .calc-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 16px; }
+    .calc-field label { display: block; font-size: 0.65rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.12em; color: var(--c500); margin-bottom: 6px; }
+    .calc-field input, .calc-field select { width: 100%; font-family: var(--mono); font-size: 0.95rem; padding: 10px 12px; border: 1px solid var(--c200); background: var(--c50); color: var(--c900); }
+    .calc-field input:focus, .calc-field select:focus { outline: 2px solid var(--accent); outline-offset: 0; }
+    .calc-hint { font-size: 0.7rem; color: var(--c500); margin: 4px 0 0; line-height: 1.5; }
+    .calc-quick { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 16px; }
+    .calc-actions a { font-family: var(--mono); font-size: 0.68rem; letter-spacing: 0.08em; border: 1px solid var(--accent); color: var(--accent); padding: 7px 12px; text-decoration: none; }
+    .calc-field[hidden] { display: none; }
+    .calc-quick button, .calc-actions button { font-family: var(--mono); font-size: 0.68rem; letter-spacing: 0.08em; border: 1px solid var(--c200); background: transparent; color: var(--c600); padding: 7px 12px; cursor: pointer; }
+    .calc-quick button:hover, .calc-actions button:hover { border-color: var(--accent); color: var(--accent); }
+    .calc-actions { display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
+    .calc-fit { font-size: 1.05rem !important; text-transform: none !important; letter-spacing: 0 !important; margin: 4px 0 12px !important; }
+    .tbl-wrap { overflow-x: auto; margin-bottom: 12px; position: relative; }
+    .calc-table th, .calc-table td { white-space: nowrap; padding: 8px 10px; }
+    .calc-table thead th { text-transform: none; letter-spacing: 0.02em; font-size: 0.68rem; white-space: normal; }
+    .tool-card .calc-note { margin-top: 14px; }
+    .calc-table tbody th { background: var(--c100); text-transform: none; letter-spacing: 0; font-size: 0.78rem; color: var(--c900); }
+    .calc-error { color: #8a1c1c; font-size: 0.85rem; border-left: 3px solid #8a1c1c; padding: 8px 12px; background: #fbeeee; }
+    .calc-warn { color: #7a5a00; font-size: 0.78rem; border-left: 3px solid #c9a227; padding: 8px 12px; background: #fdf7e3; margin: 8px 0; }
+    .calc-note { font-size: 0.72rem; color: var(--c500); }
+    #result { min-width: 0; overflow-x: auto; }
+    #result > table.calc-table th, #result > table.calc-table td { white-space: normal; overflow-wrap: anywhere; }
+    .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+    .code { background: var(--c900); color: #e8e8e8; padding: 14px 16px; font-family: var(--mono); font-size: 0.78rem; line-height: 1.55; overflow-x: auto; white-space: pre; margin: 0 0 12px; }
+    .dropzone { border: 2px dashed var(--c300, #b9b9b9); background: var(--c50); padding: 24px; text-align: center; margin-bottom: 16px; }
+    .dropzone.over { border-color: var(--accent); background: #eef3fa; }
+    .dropzone label { display: block; font-size: 0.9rem; margin-bottom: 10px; }
+    .su-table input, .su-table select { width: 100%; min-width: 90px; font-family: var(--mono); font-size: 0.85rem; padding: 6px 8px; border: 1px solid var(--c200); background: var(--c50); }
+    .su-table .su-name { min-width: 170px; }
+    .su-del { border: 1px solid var(--c200); background: transparent; cursor: pointer; padding: 4px 9px; font-size: 1rem; line-height: 1; color: var(--c600); }
+    .calc-form h3 { margin: 18px 0 8px; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--c500); }
+    .pref td.c { background: #eef3fa; } .pref td.t { background: #f3f1e6; } .pref td.i { background: #f6ebe7; }
+    .pref b { color: var(--accent); }
+    .std-list li { font-size: 0.8rem; }
+    @media (max-width: 640px) { .calc-grid { grid-template-columns: 1fr; } }
+    @media print { nav, footer, .article-sidebar, .calc-actions, .calc-quick { display: none !important; } .article-wrap { display: block; } }
+      .rel { font-size: 0.75rem; color: var(--c500); display: block; text-decoration: none; padding: 6px 0; } .rel:hover { color: var(--accent); }
+  </style>
+</head>
+<body>
+<nav>
+  <div class="nav-inner">
+    <a href="/" class="logo">Precision Machining Co.</a>
+    <div class="nav-links">
+      <a href="/#process">Process</a>
+      <a href="/#capabilities">Capabilities</a>
+      <a href="/#why">Why Us</a>
+      <a href="/blog/">Blog</a>
+      <a href="/tools/">Tools</a>
+  <a href="/about/">About</a>
+      <a href="/#rfq" class="nav-cta">Contact Us →</a>
+    </div>
+  </div>
+</nav>
+<div class="article-header grid-bg">
+  <div class="container">
+    <div class="breadcrumb"><a href="/">Home</a><span>/</span><a href="/tools/">Tools</a><span>/</span><span>Fraction to decimal to mm</span></div>
+    <div class="article-meta-row">
+      <span class="section-label">// category: free tools</span>
+      <span class="article-date">Updated Dec 29, 2026</span>
+    </div>
+    <h1 class="article-h1"><strong>Fraction to Decimal to <strong>mm</strong></strong></h1>
+    <p class="article-lead">Every 1/64 inch as a decimal and in millimetres, with a converter that finds the nearest fraction.</p>
+  </div>
+</div>
+<div class="container">
+  <div class="article-wrap">
+    <article class="article-content">
+      <a href="/tools/" class="back-link">← All tools</a>
+
+<p>Type a fraction (7/16), a mixed number (1 3/16), a decimal inch (0.4375) or millimetres (11.1125 mm). The converter shows the value in decimal inches and millimetres, the nearest fraction with the denominator you choose, and how far that fraction is from your value. The tables below list every 1/64 inch to 1 inch and every 1/16 inch up to 4 inches. The inch is defined as exactly 25.4 mm, so every number is exact arithmetic.</p>
+
+<div class="tool-card" id="calculator">
+  <form id="calc" class="calc-form" autocomplete="off" novalidate>
+    <div class="calc-grid"><div class="calc-field" id="val-field"><label for="val" id="l-val">Value</label><input id="val" name="val" inputmode="text" value="7/16" autocomplete="off" /><p class="calc-hint">For example 7/16, 1 3/16, 0.4375 or 11.1125 mm.</p></div><div class="calc-field" id="unit-field"><label for="unit" id="l-unit">Unit when none is typed</label><select id="unit" name="unit"><option value="in" selected>Inches</option><option value="mm">Millimetres</option></select></div><div class="calc-field" id="den-field"><label for="den" id="l-den">Nearest fraction of</label><select id="den" name="den"><option value="8">1/8</option><option value="16">1/16</option><option value="32">1/32</option><option value="64" selected>1/64</option><option value="128">1/128</option></select></div></div>
+  </form>
+  <div id="result" aria-live="polite"><table class="calc-table"><tbody>
+<tr><th scope="row">Decimal inches</th><td><strong>0.4375 in</strong></td></tr>
+<tr><th scope="row">Millimetres</th><td><strong>11.1125 mm</strong></td></tr>
+<tr><th scope="row">Nearest 1/64 in</th><td>7/16 in = 0.4375 in = 11.1125 mm</td></tr>
+<tr><th scope="row">Difference to nearest 1/64</th><td>+0.000000 in (+0.0000 mm)</td></tr>
+</tbody></table></div>
+  <div class="calc-actions"><button type="button" id="copy-link">Copy link to this result</button></div>
+  <noscript><p class="calc-warn">The calculator needs JavaScript. The worked examples below are plain HTML.</p></noscript>
+</div>
+
+
+<h2>How to convert</h2>
+<ul>
+<li><strong>Fraction to decimal:</strong> divide the top by the bottom. 7 ÷ 16 = 0.4375 in.</li>
+<li><strong>Inches to millimetres:</strong> multiply by 25.4. 0.4375 × 25.4 = <strong>11.1125 mm</strong>.</li>
+<li><strong>Millimetres to inches:</strong> divide by 25.4.</li>
+<li><strong>Decimal to the nearest fraction:</strong> multiply by the denominator (64), round to a whole number, put it over the denominator and reduce. 0.254 in × 64 = 16.256, rounds to 16, so 16/64 = 1/4 in, which is 0.004 in (0.1016 mm) below the original value.</li>
+</ul>
+
+<h2>Every 1/64 inch to 1 inch</h2>
+<div class="tbl-wrap"><table class="calc-table"><thead><tr><th scope="col">Fraction</th><th scope="col">Decimal inch</th><th scope="col">Millimetres</th></tr></thead><tbody><tr><th scope="row">1/64</th><td>0.015625</td><td>0.3969</td></tr><tr><th scope="row">1/32</th><td>0.03125</td><td>0.7937</td></tr><tr><th scope="row">3/64</th><td>0.046875</td><td>1.1906</td></tr><tr><th scope="row">1/16</th><td>0.0625</td><td>1.5875</td></tr><tr><th scope="row">5/64</th><td>0.078125</td><td>1.9844</td></tr><tr><th scope="row">3/32</th><td>0.09375</td><td>2.3812</td></tr><tr><th scope="row">7/64</th><td>0.109375</td><td>2.7781</td></tr><tr><th scope="row">1/8</th><td>0.125</td><td>3.175</td></tr><tr><th scope="row">9/64</th><td>0.140625</td><td>3.5719</td></tr><tr><th scope="row">5/32</th><td>0.15625</td><td>3.9688</td></tr><tr><th scope="row">11/64</th><td>0.171875</td><td>4.3656</td></tr><tr><th scope="row">3/16</th><td>0.1875</td><td>4.7625</td></tr><tr><th scope="row">13/64</th><td>0.203125</td><td>5.1594</td></tr><tr><th scope="row">7/32</th><td>0.21875</td><td>5.5562</td></tr><tr><th scope="row">15/64</th><td>0.234375</td><td>5.9531</td></tr><tr><th scope="row">1/4</th><td>0.25</td><td>6.35</td></tr><tr><th scope="row">17/64</th><td>0.265625</td><td>6.7469</td></tr><tr><th scope="row">9/32</th><td>0.28125</td><td>7.1437</td></tr><tr><th scope="row">19/64</th><td>0.296875</td><td>7.5406</td></tr><tr><th scope="row">5/16</th><td>0.3125</td><td>7.9375</td></tr><tr><th scope="row">21/64</th><td>0.328125</td><td>8.3344</td></tr><tr><th scope="row">11/32</th><td>0.34375</td><td>8.7312</td></tr><tr><th scope="row">23/64</th><td>0.359375</td><td>9.1281</td></tr><tr><th scope="row">3/8</th><td>0.375</td><td>9.525</td></tr><tr><th scope="row">25/64</th><td>0.390625</td><td>9.9219</td></tr><tr><th scope="row">13/32</th><td>0.40625</td><td>10.3187</td></tr><tr><th scope="row">27/64</th><td>0.421875</td><td>10.7156</td></tr><tr><th scope="row">7/16</th><td>0.4375</td><td>11.1125</td></tr><tr><th scope="row">29/64</th><td>0.453125</td><td>11.5094</td></tr><tr><th scope="row">15/32</th><td>0.46875</td><td>11.9063</td></tr><tr><th scope="row">31/64</th><td>0.484375</td><td>12.3031</td></tr><tr><th scope="row">1/2</th><td>0.5</td><td>12.7</td></tr><tr><th scope="row">33/64</th><td>0.515625</td><td>13.0969</td></tr><tr><th scope="row">17/32</th><td>0.53125</td><td>13.4937</td></tr><tr><th scope="row">35/64</th><td>0.546875</td><td>13.8906</td></tr><tr><th scope="row">9/16</th><td>0.5625</td><td>14.2875</td></tr><tr><th scope="row">37/64</th><td>0.578125</td><td>14.6844</td></tr><tr><th scope="row">19/32</th><td>0.59375</td><td>15.0812</td></tr><tr><th scope="row">39/64</th><td>0.609375</td><td>15.4781</td></tr><tr><th scope="row">5/8</th><td>0.625</td><td>15.875</td></tr><tr><th scope="row">41/64</th><td>0.640625</td><td>16.2719</td></tr><tr><th scope="row">21/32</th><td>0.65625</td><td>16.6687</td></tr><tr><th scope="row">43/64</th><td>0.671875</td><td>17.0656</td></tr><tr><th scope="row">11/16</th><td>0.6875</td><td>17.4625</td></tr><tr><th scope="row">45/64</th><td>0.703125</td><td>17.8594</td></tr><tr><th scope="row">23/32</th><td>0.71875</td><td>18.2562</td></tr><tr><th scope="row">47/64</th><td>0.734375</td><td>18.6531</td></tr><tr><th scope="row">3/4</th><td>0.75</td><td>19.05</td></tr><tr><th scope="row">49/64</th><td>0.765625</td><td>19.4469</td></tr><tr><th scope="row">25/32</th><td>0.78125</td><td>19.8438</td></tr><tr><th scope="row">51/64</th><td>0.796875</td><td>20.2406</td></tr><tr><th scope="row">13/16</th><td>0.8125</td><td>20.6375</td></tr><tr><th scope="row">53/64</th><td>0.828125</td><td>21.0344</td></tr><tr><th scope="row">27/32</th><td>0.84375</td><td>21.4312</td></tr><tr><th scope="row">55/64</th><td>0.859375</td><td>21.8281</td></tr><tr><th scope="row">7/8</th><td>0.875</td><td>22.225</td></tr><tr><th scope="row">57/64</th><td>0.890625</td><td>22.6219</td></tr><tr><th scope="row">29/32</th><td>0.90625</td><td>23.0187</td></tr><tr><th scope="row">59/64</th><td>0.921875</td><td>23.4156</td></tr><tr><th scope="row">15/16</th><td>0.9375</td><td>23.8125</td></tr><tr><th scope="row">61/64</th><td>0.953125</td><td>24.2094</td></tr><tr><th scope="row">31/32</th><td>0.96875</td><td>24.6062</td></tr><tr><th scope="row">63/64</th><td>0.984375</td><td>25.0031</td></tr><tr><th scope="row">1</th><td>1</td><td>25.4</td></tr></tbody></table></div>
+
+<h2>1 to 4 inches in 1/16 steps</h2>
+<div class="tbl-wrap"><table class="calc-table"><thead><tr><th scope="col">Fraction</th><th scope="col">Decimal inch</th><th scope="col">Millimetres</th></tr></thead><tbody><tr><th scope="row">1 1/16</th><td>1.0625</td><td>26.987</td></tr><tr><th scope="row">1 1/8</th><td>1.125</td><td>28.575</td></tr><tr><th scope="row">1 3/16</th><td>1.1875</td><td>30.162</td></tr><tr><th scope="row">1 1/4</th><td>1.25</td><td>31.75</td></tr><tr><th scope="row">1 5/16</th><td>1.3125</td><td>33.337</td></tr><tr><th scope="row">1 3/8</th><td>1.375</td><td>34.925</td></tr><tr><th scope="row">1 7/16</th><td>1.4375</td><td>36.512</td></tr><tr><th scope="row">1 1/2</th><td>1.5</td><td>38.1</td></tr><tr><th scope="row">1 9/16</th><td>1.5625</td><td>39.688</td></tr><tr><th scope="row">1 5/8</th><td>1.625</td><td>41.275</td></tr><tr><th scope="row">1 11/16</th><td>1.6875</td><td>42.862</td></tr><tr><th scope="row">1 3/4</th><td>1.75</td><td>44.45</td></tr><tr><th scope="row">1 13/16</th><td>1.8125</td><td>46.037</td></tr><tr><th scope="row">1 7/8</th><td>1.875</td><td>47.625</td></tr><tr><th scope="row">1 15/16</th><td>1.9375</td><td>49.212</td></tr><tr><th scope="row">2</th><td>2</td><td>50.8</td></tr><tr><th scope="row">2 1/16</th><td>2.0625</td><td>52.387</td></tr><tr><th scope="row">2 1/8</th><td>2.125</td><td>53.975</td></tr><tr><th scope="row">2 3/16</th><td>2.1875</td><td>55.563</td></tr><tr><th scope="row">2 1/4</th><td>2.25</td><td>57.15</td></tr><tr><th scope="row">2 5/16</th><td>2.3125</td><td>58.737</td></tr><tr><th scope="row">2 3/8</th><td>2.375</td><td>60.325</td></tr><tr><th scope="row">2 7/16</th><td>2.4375</td><td>61.912</td></tr><tr><th scope="row">2 1/2</th><td>2.5</td><td>63.5</td></tr><tr><th scope="row">2 9/16</th><td>2.5625</td><td>65.087</td></tr><tr><th scope="row">2 5/8</th><td>2.625</td><td>66.675</td></tr><tr><th scope="row">2 11/16</th><td>2.6875</td><td>68.263</td></tr><tr><th scope="row">2 3/4</th><td>2.75</td><td>69.85</td></tr><tr><th scope="row">2 13/16</th><td>2.8125</td><td>71.438</td></tr><tr><th scope="row">2 7/8</th><td>2.875</td><td>73.025</td></tr><tr><th scope="row">2 15/16</th><td>2.9375</td><td>74.612</td></tr><tr><th scope="row">3</th><td>3</td><td>76.2</td></tr><tr><th scope="row">3 1/16</th><td>3.0625</td><td>77.787</td></tr><tr><th scope="row">3 1/8</th><td>3.125</td><td>79.375</td></tr><tr><th scope="row">3 3/16</th><td>3.1875</td><td>80.962</td></tr><tr><th scope="row">3 1/4</th><td>3.25</td><td>82.55</td></tr><tr><th scope="row">3 5/16</th><td>3.3125</td><td>84.137</td></tr><tr><th scope="row">3 3/8</th><td>3.375</td><td>85.725</td></tr><tr><th scope="row">3 7/16</th><td>3.4375</td><td>87.313</td></tr><tr><th scope="row">3 1/2</th><td>3.5</td><td>88.9</td></tr><tr><th scope="row">3 9/16</th><td>3.5625</td><td>90.487</td></tr><tr><th scope="row">3 5/8</th><td>3.625</td><td>92.075</td></tr><tr><th scope="row">3 11/16</th><td>3.6875</td><td>93.662</td></tr><tr><th scope="row">3 3/4</th><td>3.75</td><td>95.25</td></tr><tr><th scope="row">3 13/16</th><td>3.8125</td><td>96.837</td></tr><tr><th scope="row">3 7/8</th><td>3.875</td><td>98.425</td></tr><tr><th scope="row">3 15/16</th><td>3.9375</td><td>100.012</td></tr><tr><th scope="row">4</th><td>4</td><td>101.6</td></tr></tbody></table></div>
+
+<h2>Whole inches in millimetres</h2>
+<div class="tbl-wrap"><table class="calc-table"><thead><tr><th scope="col">Inches</th><th scope="col">Millimetres</th></tr></thead><tbody><tr><th scope="row">1</th><td>25.4</td></tr><tr><th scope="row">2</th><td>50.8</td></tr><tr><th scope="row">3</th><td>76.2</td></tr><tr><th scope="row">4</th><td>101.6</td></tr><tr><th scope="row">5</th><td>127</td></tr><tr><th scope="row">6</th><td>152.4</td></tr><tr><th scope="row">7</th><td>177.8</td></tr><tr><th scope="row">8</th><td>203.2</td></tr><tr><th scope="row">9</th><td>228.6</td></tr><tr><th scope="row">10</th><td>254</td></tr><tr><th scope="row">11</th><td>279.4</td></tr><tr><th scope="row">12</th><td>304.8</td></tr></tbody></table></div>
+
+<h2>How this calculator was checked</h2>
+<ul><li>The inch is 25.4 mm by definition (the international yard and pound agreement of 1959), so the conversion is exact; the tests check 7/16 = 0.4375 in = 11.1125 mm, 3/8 = 9.525 mm, 1/64 = 0.396875 mm and 1 in = 25.4 mm.</li>
+<li>Mixed numbers, fractions, decimals with a comma or a point, and values in millimetres are parsed in the tests; empty text, letters and a zero denominator are refused.</li>
+<li>The nearest fraction and its error are tested at 0.5 in (exact 1/2) and 0.254 in (1/4, error −0.1016 mm).</li><li>The tests are in the site's repository (<code>test/calc-tools.test.mjs</code>).</li></ul>
+<h3>Limits</h3>
+<ul><li>Converts lengths only. Drill sizes (numbered, lettered) and thread sizes are separate tables in their own standards and are not listed here.</li>
+<li>Decimals are shown to 6 decimal places for inches and 4 for millimetres; round them to the tolerance of your drawing.</li></ul>
+
+<h2>Frequently asked questions</h2>
+<h3>What is 1/64 inch in mm?</h3><p>0.396875 mm. Every 1/64 inch adds that amount: 1/32 is 0.79375 mm, 1/16 is 1.5875 mm, 1/8 is 3.175 mm.</p>
+<h3>How many mm is 1/4, 3/8 and 1/2 inch?</h3><p>6.35 mm, 9.525 mm and 12.7 mm.</p>
+<h3>How do I convert a decimal inch such as 0.375 to a fraction?</h3><p>Multiply by 64 (24), put that over 64 (24/64) and reduce: 3/8.</p>
+<h3>Is the inch exactly 25.4 mm?</h3><p>Yes. Since the international yard and pound agreement of 1959 the inch is defined as exactly 25.4 millimetres, so the conversion has no rounding error.</p>
+
+<p>See also the <a href="/tools/stock-weight-calculator/">stock weight calculator</a>, which works in inches and pounds, and the <a href="/tools/metric-thread-calculator/">metric thread calculator</a>. Have a drawing? <a href="/#rfq">Submit an RFQ</a> and we will find shops that can quote the part.</p>
+<script type="module" src="/tools/assets/fractions-page.js"></script>
+    </article>
+    <aside class="article-sidebar">
+      <div class="sidebar-block">
+        <div class="sidebar-block-head">Need a Quote?</div>
+        <p class="sidebar-p">Submit your RFQ and get quotes from vetted US manufacturers within 24 hours.</p>
+        <a href="/#rfq" class="sidebar-cta">Submit RFQ →</a>
+      </div>
+      <div class="sidebar-block">
+        <div class="sidebar-block-head">Related</div>
+        <a href="/blog/cmm-inspection-explained-what-procurement-teams-need-to-know/" class="rel">CMM inspection explained</a>
+        <a href="/blog/cnc-machining-for-aerospace-materials-tolerances-and-as9100-explained/" class="rel">Aerospace tolerances and AS9100</a>
+        <a href="/blog/" class="rel">← All articles</a>
+      </div>
+    </aside>
+  </div>
+</div>
+<footer>
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-col"><span class="footer-logo">Precision Machining Co.</span><p class="footer-tagline">US machined &amp; turned parts sourcing. RFQ to delivery, handled.</p></div>
+      <div class="footer-col"><div class="footer-col-head">Processes</div><a href="/#capabilities">CNC Milling</a><a href="/#capabilities">CNC Turning</a><a href="/#capabilities">Mill-Turn</a><a href="/#capabilities">Swiss Machining</a></div>
+      <div class="footer-col"><div class="footer-col-head">Industries</div><a href="/#capabilities">Aerospace</a><a href="/#capabilities">Defense / ITAR</a><a href="/#capabilities">Medical Devices</a><a href="/#capabilities">Robotics</a></div>
+      <div class="footer-col"><div class="footer-col-head">Contact</div><a href="mailto:rfq@precisionmachining.co">rfq@precisionmachining.co</a><p>+1 312-579-0808</p><p>Wilmington, DE</p><p>United States</p></div>
+    </div>
+    <div class="footer-bottom"><span>© <span class="copyright-year"></span> Advanced Tech Solutions LLC. All rights reserved.</span><span>Privacy Policy · Terms of Service</span></div>
+  </div>
+</footer>
+<script>
+  document.querySelectorAll('.copyright-year').forEach(el => {
+    el.textContent = new Date().getFullYear();
+  });
+</script>
+</body>
+</html>
