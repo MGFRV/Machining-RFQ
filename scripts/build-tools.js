@@ -30,7 +30,7 @@ const TOOL_CSS = `
     .calc-quick button:hover, .calc-actions button:hover { border-color: var(--accent); color: var(--accent); }
     .calc-actions { display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
     .calc-fit { font-size: 1.05rem !important; text-transform: none !important; letter-spacing: 0 !important; margin: 4px 0 12px !important; }
-    .tbl-wrap { overflow-x: auto; margin-bottom: 12px; }
+    .tbl-wrap { overflow-x: auto; margin-bottom: 12px; position: relative; }
     .calc-table th, .calc-table td { white-space: nowrap; padding: 8px 10px; }
     .calc-table thead th { text-transform: none; letter-spacing: 0.02em; font-size: 0.68rem; white-space: normal; }
     .tool-card .calc-note { margin-top: 14px; }
@@ -38,6 +38,17 @@ const TOOL_CSS = `
     .calc-error { color: #8a1c1c; font-size: 0.85rem; border-left: 3px solid #8a1c1c; padding: 8px 12px; background: #fbeeee; }
     .calc-warn { color: #7a5a00; font-size: 0.78rem; border-left: 3px solid #c9a227; padding: 8px 12px; background: #fdf7e3; margin: 8px 0; }
     .calc-note { font-size: 0.72rem; color: var(--c500); }
+    #result { min-width: 0; overflow-x: auto; }
+    #result > table.calc-table th, #result > table.calc-table td { white-space: normal; overflow-wrap: anywhere; }
+    .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+    .code { background: var(--c900); color: #e8e8e8; padding: 14px 16px; font-family: var(--mono); font-size: 0.78rem; line-height: 1.55; overflow-x: auto; white-space: pre; margin: 0 0 12px; }
+    .dropzone { border: 2px dashed var(--c300, #b9b9b9); background: var(--c50); padding: 24px; text-align: center; margin-bottom: 16px; }
+    .dropzone.over { border-color: var(--accent); background: #eef3fa; }
+    .dropzone label { display: block; font-size: 0.9rem; margin-bottom: 10px; }
+    .su-table input, .su-table select { width: 100%; min-width: 90px; font-family: var(--mono); font-size: 0.85rem; padding: 6px 8px; border: 1px solid var(--c200); background: var(--c50); }
+    .su-table .su-name { min-width: 170px; }
+    .su-del { border: 1px solid var(--c200); background: transparent; cursor: pointer; padding: 4px 9px; font-size: 1rem; line-height: 1; color: var(--c600); }
+    .calc-form h3 { margin: 18px 0 8px; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--c500); }
     .pref td.c { background: #eef3fa; } .pref td.t { background: #f3f1e6; } .pref td.i { background: #f6ebe7; }
     .pref b { color: var(--accent); }
     .std-list li { font-size: 0.8rem; }
@@ -718,6 +729,9 @@ ${tStdHtml}
     fs.writeFileSync(path.join(dir, 'index.html'), page({ title, description: desc, canonical: url, h1: `${esc(name)} <strong>Thread</strong>`, crumb: `${name} thread`, category: 'free tools', lead: `Pitch, pitch diameter and 6g/6H limits of ${name} from ISO 262 and ISO 965-1.`, body, ld }));
   }
 
+  // calculators without a standard behind them: description files in scripts/calc-pages/
+  const calcSpecs = await require('./tools-calc.js').buildAll({ page, esc, jsonLd, SITE_URL, ROOT, DATE });
+
   // hub
   const hubUrl = `${SITE_URL}/tools/`;
   const hubBody = `<p>Free reference tools for people who draw, buy and inspect machined parts. Each tool states the standard behind its numbers and ships with automated tests.</p>
@@ -728,6 +742,11 @@ ${tStdHtml}
 <li><a href="/tools/stock-weight-calculator/"><strong>Stock weight calculator</strong></a>: weight of round, square, hex and flat bar and tube in kg and lb, with an RFQ button.</li>
 <li><a href="/tools/iso-2768-general-tolerances/"><strong>ISO 2768 general tolerances</strong></a>: tables and calculator for classes f, m, c, v and H, K, L (for example ISO 2768-mK).</li>
 <li><a href="/tools/metric-thread-calculator/"><strong>Metric thread calculator</strong></a>: pitch, pitch diameter, 6g/6H limits and the hole size before tapping for every ISO 262 size M1 to M100, with a page per size.</li>
+</ul>
+<h2>Calculators for the shop floor and the buyer</h2>
+<p>Arithmetic and geometry that need no standard: you enter the numbers, the tool does the maths and shows its formulas.</p>
+<ul>
+${calcSpecs.map((s) => `<li>${s.hub}</li>`).join('\n')}
 </ul>
 <h2>Common fits</h2>
 <p>Limit deviations and clearance of the most used hole and shaft combinations, for every size up to 500 mm:</p>
