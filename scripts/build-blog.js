@@ -47,7 +47,7 @@ const REQUIRED_FIELDS = ['title', 'date', 'preview', 'category', 'slug'];
 const SITE_URL = 'https://precisionmachining.co';
 const SITE_NAME = 'Precision Machining Co.';
 const FIT_PAGES = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'tools', 'data', 'fits.json'), 'utf8')).map(([h, s]) => `/tools/fits/${h.toLowerCase()}-${s.toLowerCase()}/`);
-const STATIC_PAGES = ['/', '/about/', '/blog/', '/tools/', '/tools/iso-286-fits-calculator/', '/tools/iso-tolerance-grades-it/', '/tools/stock-weight-calculator/', ...FIT_PAGES, '/privacy/', '/terms/'];
+const STATIC_PAGES = ['/', '/about/', '/blog/', '/tools/', '/tools/iso-286-fits-calculator/', '/tools/iso-tolerance-grades-it/', '/tools/stock-weight-calculator/', '/tools/iso-2768-general-tolerances/', ...FIT_PAGES, '/privacy/', '/terms/'];
 const ROOT = path.resolve(__dirname, '..');
 const CONTENT_DIR = path.join(ROOT, 'content', 'articles');
 const BLOG_DIR = path.join(ROOT, 'blog');

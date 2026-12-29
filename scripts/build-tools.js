@@ -461,6 +461,117 @@ ${faqF.map(([q, a]) => `<h3>${esc(q)}</h3><p>${esc(a)}</p>`).join('\n')}
     }));
   }
 
+  // general tolerances ISO 2768
+  {
+    const gt = await import('../tools/assets/general-tol.js');
+    const gUrl = `${SITE_URL}/tools/iso-2768-general-tolerances/`;
+    const th = (arr) => arr.map((r) => `<th scope="col">${gt.fmtRange(r)}</th>`).join('');
+    const rowsLin = ['f', 'm', 'c', 'v'].map((c) => `<tr><th scope="row">${c} (${gt.CLASSES_1[c]})</th>${gt.LINEAR[c].map((v) => `<td>${gt.fmtTol(v)}</td>`).join('')}</tr>`).join('');
+    const rowsEdge = ['f', 'm', 'c', 'v'].map((c) => `<tr><th scope="row">${c}</th>${gt.EDGE[c].map((v) => `<td>±${v}</td>`).join('')}</tr>`).join('');
+    const rowsAng = ['f', 'm', 'c', 'v'].map((c) => `<tr><th scope="row">${c}</th>${gt.ANGLE[c].map((a) => `<td>±${gt.fmtAngle({ degrees: a[0], minutes: a[1] })}</td>`).join('')}</tr>`).join('');
+    const rowsForm = gt.CLASSES_2.map((c) => `<tr><th scope="row">${c}</th>${gt.STRAIGHTNESS[c].map((v) => `<td>${v}</td>`).join('')}</tr>`).join('');
+    const rowsPerp = gt.CLASSES_2.map((c) => `<tr><th scope="row">${c}</th>${gt.PERPENDICULARITY[c].map((v) => `<td>${v}</td>`).join('')}</tr>`).join('');
+    const rowsSym = gt.CLASSES_2.map((c) => `<tr><th scope="row">${c}</th>${gt.SYMMETRY[c].map((v) => `<td>${v}</td>`).join('')}</tr>`).join('');
+    const faqG = [
+      ['What does ISO 2768-mK mean?', 'The note on a drawing refers to two parts of the standard. The letter m is the class of general tolerance for linear and angular dimensions (medium, part 1). The capital K is the class for form and position (part 2). Dimensions and features without their own tolerance are then held to those classes.'],
+      ['What is the ISO 2768-m tolerance for a 50 mm dimension?', 'For a nominal size over 30 up to 120 mm, class m gives ±0.3 mm. Class f gives ±0.15 mm, class c ±0.8 mm and class v ±1.5 mm.'],
+      ['Which class should a drawing use?', 'Part 1 asks you to choose the class from the ordinary accuracy of the workshop that will make the part. Medium (m) is the most common note on machined parts. A tolerance that matters for function should be written next to the dimension instead of left to the general note.'],
+      ['Do general tolerances apply below 0.5 mm?', 'No. For nominal sizes below 0.5 mm the limit deviations have to be written next to the dimension.'],
+      ['Where do the general tolerances not apply?', 'They do not apply to dimensions that have their own tolerance, to auxiliary (reference) dimensions, or to theoretically exact dimensions in a frame, and they apply only when the drawing refers to the standard.'],
+    ];
+    const gBody = `
+<p>Pick the class from your drawing note (for example <strong>ISO 2768-mK</strong>) and enter the size. The calculator returns the general tolerance for linear dimensions, broken edges and angles (part 1) and for straightness, flatness, perpendicularity, symmetry and run-out (part 2).</p>
+
+<div class="tool-card" id="calculator">
+  <form id="calc" class="calc-form" autocomplete="off" novalidate>
+    <div class="calc-grid">
+      <div class="calc-field"><label for="cls1">Class, part 1 (size)</label><select id="cls1" name="c1"><option value="f">f, fine</option><option value="m" selected>m, medium</option><option value="c">c, coarse</option><option value="v">v, very coarse</option></select></div>
+      <div class="calc-field"><label for="cls2">Class, part 2 (form, position)</label><select id="cls2" name="c2"><option value="H">H</option><option value="K" selected>K</option><option value="L">L</option></select></div>
+      <div class="calc-field"><label for="size">Nominal size, mm</label><input id="size" name="size" inputmode="decimal" value="50" /></div>
+    </div>
+    <div class="calc-grid">
+      <div class="calc-field"><label for="side">Shorter side of the angle, mm</label><input id="side" name="side" inputmode="decimal" value="30" /></div>
+      <div class="calc-field"><label for="len">Length of the feature, mm</label><input id="len" name="len" inputmode="decimal" value="80" /></div>
+    </div>
+  </form>
+  <div id="result" aria-live="polite"><p class="calc-note">Example: ISO 2768-mK, size 50 mm: linear ±0.3 mm.</p></div>
+  <div class="calc-actions"><a class="inline" href="/#rfq">Request a quote for this drawing</a><button type="button" id="copy-link">Copy link to this result</button></div>
+  <noscript><p class="calc-warn">The calculator needs JavaScript. The tables below are plain HTML.</p></noscript>
+</div>
+
+<h2>Part 1: linear and angular dimensions</h2>
+<h3>Limit deviations for linear dimensions, mm</h3>
+<div class="tbl-wrap"><table class="calc-table"><thead><tr><th scope="col">Class</th>${th(gt.LINEAR_RANGES)}</tr></thead><tbody>${rowsLin}</tbody></table></div>
+<p class="calc-note">Intervals: over the lower value, up to and including the upper value; the first interval includes 0.5 mm. Below 0.5 mm the deviations are written next to the dimension. A dash means there is no general tolerance in that cell.</p>
+<h3>External radii and chamfer heights (broken edges), mm</h3>
+<div class="tbl-wrap"><table class="calc-table"><thead><tr><th scope="col">Class</th>${th(gt.EDGE_RANGES)}</tr></thead><tbody>${rowsEdge}</tbody></table></div>
+<h3>Angular dimensions, by length of the shorter side of the angle, mm</h3>
+<div class="tbl-wrap"><table class="calc-table"><thead><tr><th scope="col">Class</th>${th(gt.ANGLE_RANGES)}</tr></thead><tbody>${rowsAng}</tbody></table></div>
+<p class="calc-note">Classes f and m share one row of the angle table.</p>
+
+<h2>Part 2: form and position</h2>
+<h3>Straightness and flatness, mm, by nominal length</h3>
+<div class="tbl-wrap"><table class="calc-table"><thead><tr><th scope="col">Class</th>${th(gt.FORM_RANGES)}</tr></thead><tbody>${rowsForm}</tbody></table></div>
+<p class="calc-note">Straightness is chosen from the length of the feature, flatness from the longer side of the surface or from its diameter.</p>
+<h3>Perpendicularity, mm, by length of the shorter side of the angle</h3>
+<div class="tbl-wrap"><table class="calc-table"><thead><tr><th scope="col">Class</th>${th(gt.POS_RANGES)}</tr></thead><tbody>${rowsPerp}</tbody></table></div>
+<h3>Symmetry, mm (diametral), by length of the shorter side</h3>
+<div class="tbl-wrap"><table class="calc-table"><thead><tr><th scope="col">Class</th>${th(gt.POS_RANGES)}</tr></thead><tbody>${rowsSym}</tbody></table></div>
+<h3>Circular run-out, mm</h3>
+<div class="tbl-wrap"><table class="calc-table"><thead><tr><th scope="col">Class H</th><th scope="col">Class K</th><th scope="col">Class L</th></tr></thead><tbody><tr><td>${gt.RUNOUT.H}</td><td>${gt.RUNOUT.K}</td><td>${gt.RUNOUT.L}</td></tr></tbody></table></div>
+<p class="calc-note">Parallelism equals the size tolerance between the two features, and roundness equals the diameter tolerance but not more than the run-out tolerance. Cylindricity, profile, angularity, position, total run-out and similar tolerances have no general tolerance in part 2.</p>
+
+<h2>How to write it on a drawing</h2>
+<ul>
+<li>Part 1 only: <code>ISO 2768-m</code>.</li>
+<li>Parts 1 and 2: <code>ISO 2768-mK</code>, the part 1 letter first, then the part 2 letter.</li>
+<li>Where a casting or forging meets a machined surface, the larger of the two general tolerances applies.</li>
+</ul>
+
+<h2>How this page was checked</h2>
+<ul>
+<li>Every number was transcribed from a licensed copy of the standard text and compared cell by cell with the page images, not with extracted text. The automated tests (<code>test/general-tol.test.mjs</code>) repeat each cell and check that tolerances never shrink with size or with a coarser class.</li>
+<li>Part 1 intervals above 4000 mm that appear in some national editions are not reproduced here because they are not part of the ISO table.</li>
+</ul>
+<h3>Limits</h3>
+<ul>
+<li>The tolerances apply only if the drawing refers to the standard. Standards are revised and replaced; check the current status with your standards body before citing it in a contract.</li>
+<li>General tolerances are an ordinary workshop accuracy, not a promise for every process. For a tight feature, write the tolerance next to the dimension.</li>
+</ul>
+
+<h2>Frequently asked questions</h2>
+${faqG.map(([q, a]) => `<h3>${esc(q)}</h3><p>${esc(a)}</p>`).join('\n')}
+
+<h2>Standards used</h2>
+<ul class="std-list">
+<li>ISO 2768-1:1989, General tolerances — Part 1: Tolerances for linear and angular dimensions without individual tolerance indications.</li>
+<li>ISO 2768-2:1989, General tolerances — Part 2: Geometrical tolerances for features without individual tolerance indications.</li>
+</ul>
+<p class="calc-note">The numerical values are facts taken from these standards; the standards remain © ISO. Buy the current edition for contractual use.</p>
+<p>Drawing with ISO 2768 on it? <a href="/#rfq">Submit an RFQ</a>. See also the <a href="/tools/iso-286-fits-calculator/">ISO 286 fits calculator</a> and the <a href="/tools/stock-weight-calculator/">stock weight calculator</a>.</p>
+<script type="module" src="/tools/assets/general-tol-page.js"></script>`;
+    const gTitle = 'ISO 2768 General Tolerances Table and Calculator (m, K)';
+    const gDesc = 'ISO 2768-1 and -2 tables and a free calculator: general tolerances for linear and angular dimensions (f, m, c, v) and form and position (H, K, L).';
+    const gLd = jsonLd({
+      '@context': 'https://schema.org',
+      '@graph': [
+        { '@type': 'WebApplication', name: 'ISO 2768 general tolerances calculator', url: gUrl, description: gDesc, applicationCategory: 'EngineeringApplication', operatingSystem: 'Any', browserRequirements: 'Requires JavaScript', offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }, publisher: { '@type': 'Organization', name: 'Precision Machining Co.', url: SITE_URL }, dateModified: DATE },
+        { '@type': 'FAQPage', mainEntity: faqG.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+        { '@type': 'BreadcrumbList', itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_URL}/` },
+          { '@type': 'ListItem', position: 2, name: 'Tools', item: `${SITE_URL}/tools/` },
+          { '@type': 'ListItem', position: 3, name: 'ISO 2768 general tolerances', item: gUrl },
+        ] },
+      ],
+    });
+    const gDir = path.join(ROOT, 'tools', 'iso-2768-general-tolerances');
+    fs.mkdirSync(gDir, { recursive: true });
+    fs.writeFileSync(path.join(gDir, 'index.html'), page({
+      title: gTitle, description: gDesc, canonical: gUrl, h1: 'ISO 2768 <strong>General Tolerances</strong>', crumb: 'ISO 2768', category: 'free tools',
+      lead: 'Tolerances for dimensions without their own tolerance: classes f, m, c, v and H, K, L.', body: gBody, ld: gLd,
+    }));
+  }
+
   // hub
   const hubUrl = `${SITE_URL}/tools/`;
   const hubBody = `<p>Free reference tools for people who draw, buy and inspect machined parts. Each tool states the standard behind its numbers and ships with automated tests.</p>
@@ -469,6 +580,7 @@ ${faqF.map(([q, a]) => `<h3>${esc(q)}</h3><p>${esc(a)}</p>`).join('\n')}
 <li><a href="/tools/iso-286-fits-calculator/"><strong>ISO 286 fits calculator</strong></a>: hole and shaft tolerance classes, limit deviations, clearance and interference fits up to 3150 mm.</li>
 <li><a href="/tools/iso-tolerance-grades-it/"><strong>ISO tolerance grades (IT) lookup</strong></a>: the standard tolerance of every grade IT01 to IT18 for any size up to 3150 mm.</li>
 <li><a href="/tools/stock-weight-calculator/"><strong>Stock weight calculator</strong></a>: weight of round, square, hex and flat bar and tube in kg and lb, with an RFQ button.</li>
+<li><a href="/tools/iso-2768-general-tolerances/"><strong>ISO 2768 general tolerances</strong></a>: tables and calculator for classes f, m, c, v and H, K, L (for example ISO 2768-mK).</li>
 </ul>
 <h2>Common fits</h2>
 <p>Limit deviations and clearance of the most used hole and shaft combinations, for every size up to 500 mm:</p>
