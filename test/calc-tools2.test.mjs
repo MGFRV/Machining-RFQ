@@ -79,3 +79,9 @@ test('turned roughness: f 0.2, r 0.8 -> Rz 6.25 um, Ra 1.5625 um; feed for Ra 1.
   near(feedForRa({ RaUm: 1.6, noseRadius: 0.8 }).feed, 0.202386, 1e-5);
   assert.ok(turnedRoughness({ feed: 1, noseRadius: 0.4 }).warn);
 });
+
+test('cost: a missing part volume asks for it instead of being read as zero', () => {
+  const e = estimate({ ...base, partCm3: NaN });
+  assert.match(e.error, /Enter the finished part volume/);
+  assert.match(estimate({ ...base, partCm3: 101 }).error, /cannot be larger/);
+});

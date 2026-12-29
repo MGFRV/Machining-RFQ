@@ -64,3 +64,11 @@ test('rendering escapes nothing dangerous and shows total only for qty > 1', () 
   const many = renderStock(stockWeight({ shape: 'round', dims: [10], length: 100, unit: 'mm', density: 7.85, qty: 5 }), 'mm');
   assert.ok(/Total for 5 pieces/.test(many));
 });
+
+test('volume of one piece in cm3 (handed to the cost estimator): round bar 50 x 100 mm = 196.35 cm3, 2 in x 12 in = 617.78 cm3', () => {
+  close(stockWeight({ shape: 'round', dims: [50], length: 100, unit: 'mm', density: 2.7 }).volumeCm3, 196.3495, 1e-3);
+  close(stockWeight({ shape: 'round', dims: [2], length: 12, unit: 'in', density: 7.98 }).volumeCm3, (Math.PI / 4) * 50.8 * 50.8 * 304.8 / 1000, 1e-6);
+  // consistency: volume x density = weight
+  const r = stockWeight({ shape: 'hex', dims: [30], length: 1000, unit: 'mm', density: 7.85 });
+  close(r.volumeCm3 * 7.85 / 1000, r.kg, 1e-9);
+});

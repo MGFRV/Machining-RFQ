@@ -21,7 +21,7 @@ function show() {
   const rfq = $('rfq-link'), cost = $('cost-link');
   rfq.href = rfqHref(`RFQ — ${name} part`, ['Part description:', `Material: ${name}`, `Volume ${fmtNum(m.volume / 1000, 3)} cm³, weight ${fmtNum(w.kg, 4)} kg, bounding box ${m.size.map((v) => fmtNum(v, 1)).join(' × ')} mm (precisionmachining.co STL tool; the file itself was not uploaded)`, 'Quantity:']);
   rfq.hidden = false;
-  cost.href = `/tools/machining-cost-estimator/?part=${encodeURIComponent((m.volume / 1000).toFixed(3))}&density=${density}`;
+  cost.href = `/tools/machining-cost-estimator/?blank=&part=${encodeURIComponent((m.volume / 1000).toFixed(3))}&density=${density}`;
   cost.hidden = false;
 }
 
