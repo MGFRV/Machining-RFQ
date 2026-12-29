@@ -15,8 +15,8 @@ module.exports = async ({ esc, field, grid, table }) => {
 
   return {
     name: 'STL volume and weight calculator',
-    title: 'STL Volume and Weight Calculator: Part Weight in Your Browser',
-    desc: 'Free STL volume, surface area and weight calculator for machined parts. Drop a binary or ASCII STL file, pick the material, read the weight. The file never leaves your browser.',
+    title: 'STL Volume and Weight Calculator (in Your Browser)',
+    desc: 'Free STL volume and weight calculator: drop a binary or ASCII STL, pick the material, read the weight. The file never leaves your browser.',
     h1: 'STL <strong>Volume</strong> and Weight',
     crumb: 'STL volume and weight',
     lead: 'Volume, surface area and weight of a part from its STL file. Runs in your browser; the file is not uploaded.',

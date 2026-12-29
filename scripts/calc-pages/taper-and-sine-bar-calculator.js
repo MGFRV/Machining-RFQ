@@ -10,7 +10,7 @@ module.exports = async ({ esc, field, grid, table }) => {
   return {
     name: 'Taper and sine bar calculator',
     title: 'Taper Calculator: Ratio, Angle and Sine Bar Height',
-    desc: 'Free taper calculator for turning and grinding: taper ratio, half angle and included angle from two diameters and a length, taper per foot, and sine bar gauge block height for an angle.',
+    desc: 'Free taper calculator: ratio, half and included angle from two diameters and a length, taper per foot, and sine bar gauge block height.',
     h1: 'Taper and <strong>Sine Bar</strong> Calculator',
     crumb: 'Taper and sine bar',
     lead: 'Taper ratio, half angle and included angle from two diameters, and the gauge block stack for a sine bar.',

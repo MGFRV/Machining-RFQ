@@ -10,7 +10,7 @@ module.exports = async ({ esc, field, grid, table }) => {
   return {
     name: 'Machining cost estimator',
     title: 'Machining Cost Estimator: Price per Part from Your Own Rates',
-    desc: 'Free machined part cost estimator: material, machining time, set-up, inspection, outside processes and margin, with a price-per-part table by quantity. You enter the rates; nothing is assumed.',
+    desc: 'Free machined part cost estimator: material, machine time, set-up, inspection and margin from your own rates, with a price table by quantity.',
     h1: 'Machining <strong>Cost</strong> Estimator',
     crumb: 'Cost estimator',
     lead: 'A transparent price-per-part estimate built from your own rates, with the effect of quantity.',

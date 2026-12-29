@@ -13,8 +13,8 @@ module.exports = async ({ esc, field, grid, table }) => {
 
   return {
     name: 'Drill point and hole depth calculator',
-    title: 'Drill Point Length and Hole Depth Calculator (118°, 135°, Countersink Depth)',
-    desc: 'Free drill point calculator: length of the drill point cone for any point angle, programmed depth for a full-diameter blind hole, hole volume, and countersink or chamfer depth.',
+    title: 'Drill Point Length and Hole Depth Calculator',
+    desc: 'Free drill point calculator: point length for any angle, programmed depth for a full-diameter blind hole, hole volume and countersink depth.',
     h1: 'Drill <strong>Point</strong> and Hole Depth',
     crumb: 'Drill point and depth',
     lead: 'Length of the drill point, the depth to program for a full-diameter hole, and the depth of a countersink or chamfer.',
