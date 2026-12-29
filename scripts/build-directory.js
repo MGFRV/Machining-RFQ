@@ -16,7 +16,7 @@ const SITE = 'https://precisionmachining.co';
 const API = 'https://pm-intake.pmrfq.workers.dev';
 const NAME = 'Precision Machining Co.';
 
-const PROC = { cnc_machining: 'Machining (general)', cnc_milling: 'CNC milling', cnc_turning: 'CNC turning', swiss: 'Swiss-type turning', '5axis': '5-axis machining', grinding: 'Grinding', edm: 'EDM', sheet_metal: 'Sheet metal', welding: 'Welding', prototyping: 'Prototyping', cmm_inspection: 'Inspection / CMM' };
+const PROC = { machining: 'Machining', cnc_machining: 'CNC machining', milling: 'Milling', turning: 'Turning', cnc_milling: 'CNC milling', cnc_turning: 'CNC turning', swiss: 'Swiss-type turning', '5axis': '5-axis machining', grinding: 'Grinding', edm: 'EDM', sheet_metal: 'Sheet metal', welding: 'Welding', prototyping: 'Prototyping', cmm_inspection: 'Inspection / CMM', cmm: 'CMM measuring', inspection: 'Inspection / quality control' };
 const MAT = { aluminium: 'Aluminium', stainless: 'Stainless steel', steel: 'Steel', titanium: 'Titanium', brass: 'Brass / copper alloys', plastics: 'Plastics', inconel: 'Nickel alloys' };
 const IND = { aerospace: 'Aerospace', medical: 'Medical', automotive: 'Automotive', defence: 'Defence', energy: 'Energy / oil and gas', marine: 'Marine', robotics: 'Robotics', semiconductor: 'Semiconductor', rail: 'Rail', food: 'Food industry', mining: 'Mining' };
 const CERT = { iso9001: 'ISO 9001', as9100: 'AS9100 / EN 9100', iso13485: 'ISO 13485', iatf16949: 'IATF 16949', iso14001: 'ISO 14001', iso45001: 'ISO 45001', nadcap: 'Nadcap', iso3834: 'ISO 3834 (welding)', en1090: 'EN 1090', iso17025: 'ISO/IEC 17025', iso50001: 'ISO 50001', iso27001: 'ISO/IEC 27001', itar: 'ITAR mentioned on website' };
@@ -177,7 +177,7 @@ pmForm(document.getElementById('rfq-form'), '/api/rfq', function () { return { s
 function shopPage(s, peers) {
   const url = `${SITE}/directory/${ccLower(s.cc)}/${s.slug}/`;
   const p = labels(s.processes, PROC);
-  const title = `${s.name}, ${s.city ? s.city + ', ' : ''}${s.country} | CNC machine shop`;
+  const title = `${s.name}, ${s.city ? s.city + ', ' : ''}${s.country} | Machine shop`;
   const desc = `${s.name}${s.city ? ' in ' + s.city : ''}, ${s.country}: ${p.slice(0, 4).join(', ') || 'machining'}. Request a quote through Precision Machining Co.`;
   const tags = (arr) => `<div class="tags">${arr.map((t) => `<span class="tag">${esc(t)}</span>`).join('')}</div>`;
   return head({
@@ -210,38 +210,39 @@ function countryPage(cc, name, shops) {
   const url = `${SITE}/directory/${ccLower(cc)}/`;
   const count = {}; shops.forEach((s) => s.processes.forEach((p) => { count[p] = (count[p] || 0) + 1; }));
   const top = Object.entries(count).filter(([k]) => PROC[k]).sort((a, b) => b[1] - a[1]).slice(0, 5);
-  const title = `CNC machine shops in ${name} | Shop directory`;
-  const desc = `${shops.length} machine shop${shops.length === 1 ? '' : 's'} in ${name} with CNC milling, turning and related capabilities. Request a quote without exposing your drawings publicly.`;
+  const title = `Machine shops in ${name} | Shop directory`;
+  const desc = `${shops.length} machine shop${shops.length === 1 ? '' : 's'} in ${name} whose own websites show machining capability. Request a quote without exposing your drawings publicly.`;
   return head({ title, desc, canonical: url, jsonld: [crumbsLd([['Shop directory', '/directory/'], [name, `/directory/${ccLower(cc)}/`]])] }) +
     `<div class="crumbs"><a href="/directory/">Shop directory</a> / ${esc(name)}</div>
-<div class="label">Country</div><h1>CNC machine shops in ${esc(name)}</h1>
+<div class="label">Country</div><h1>Machine shops in ${esc(name)}</h1>
 <p>${shops.length} shop${shops.length === 1 ? '' : 's'} whose own websites show machining capability.${top.length ? ` Most mentioned: ${esc(top.map(([k, n]) => `${PROC[k].toLowerCase().replace('cnc', 'CNC').replace('edm', 'EDM').replace('cmm', 'CMM')} (${n})`).join(', '))}.` : ''} Contact details are not published; send an RFQ from any profile.</p>
 <div class="section"><div class="grid">${shops.map((s) => `<div class="card"><a href="/directory/${ccLower(cc)}/${s.slug}/"><b>${esc(s.name)}</b>${esc(s.city)}${s.processes.length ? '<br>' + esc(labels(s.processes, PROC).slice(0, 3).join(' · ')) : ''}</a></div>`).join('')}</div></div>
 ` + tail;
 }
 
 function hubPage(shops, countries) {
-  const title = 'Machine shop directory: CNC shops by country | Precision Machining Co.';
-  const desc = `Browse ${shops.length} CNC machine shops in ${countries.length} countries. Filter by process, material and certification and send an RFQ without publishing your drawings.`;
-  const opt = (o) => Object.entries(o).map(([k, v]) => `<option value="${k}">${esc(v)}</option>`).join('');
+  const title = 'Machine shop directory by country | Precision Machining Co.';
+  const desc = `Browse ${shops.length} machine shops in ${countries.length} countries. Filter by process, material and certification and send an RFQ without publishing your drawings.`;
+  const used = (key) => new Set(shops.flatMap((s) => s[key] || []));
+  const opt = (o, key) => Object.entries(o).filter(([k]) => used(key).has(k)).map(([k, v]) => `<option value="${k}">${esc(v)}</option>`).join('');
   return head({ title, desc, canonical: `${SITE}/directory/`, jsonld: [crumbsLd([['Shop directory', '/directory/']])] }) + `
 <div class="label">Directory</div><h1>Machine shop directory</h1>
-<p>Machine shops around the world, found in public company registers and on their own websites. Company contact details are not published: describe your part and the request comes to us; we distribute it to suitable shops ourselves.</p>
+<p>Machine shops in ${esc(list(countries.slice().sort((a, b) => b.n - a.n).slice(0, 3).map((c) => c.name)))}${countries.length > 3 ? ' and a few other countries' : ''}, found in public company registers and on their own websites. Company contact details are not published: describe your part and the request comes to us; we distribute it to suitable shops ourselves.</p>
 <div class="stats"><div><b>${shops.length}</b>shops</div><div><b>${countries.length}</b>countries</div></div>
 <div class="section"><div class="kicker">Search</div>
 <div class="filters">
 <input type="text" id="q" placeholder="Shop name or city" aria-label="Search by name or city" />
 <select id="f-cc" aria-label="Country"><option value="">All countries</option>${countries.map((c) => `<option value="${c.cc}">${esc(c.name)} (${c.n})</option>`).join('')}</select>
-<select id="f-p" aria-label="Process"><option value="">Any process</option>${opt(PROC)}</select>
-<select id="f-m" aria-label="Material"><option value="">Any material</option>${opt(MAT)}</select>
-<select id="f-c" aria-label="Certification"><option value="">Any certification</option>${opt(CERT)}</select>
+<select id="f-p" aria-label="Process"><option value="">Any process</option>${opt(PROC, 'processes')}</select>
+<select id="f-m" aria-label="Material"><option value="">Any material</option>${opt(MAT, 'materials')}</select>
+<select id="f-c" aria-label="Certification"><option value="">Any certification</option>${opt(CERT, 'certs')}</select>
 </div>
 <p class="small" id="count"></p><div class="grid" id="results"></div><p><button class="cta" id="more" style="display:none">Show more</button></p>
 <noscript><p>JavaScript is needed for search. Browse by country below.</p></noscript></div>
 <div class="section"><div class="kicker">Countries</div><div class="grid">${countries.map((c) => `<div class="card"><a href="/directory/${ccLower(c.cc)}/"><b>${esc(c.name)}</b>${c.n} shop${c.n === 1 ? '' : 's'}</a></div>`).join('')}</div></div>
 <div class="section"><h2>How this directory works</h2>
 <p>Each profile comes from a public company register or OpenStreetMap, combined with what the shop's own website says it does. A shop is listed only if its website shows machining and at least ${META.min_facts} of these ${META.fact_types} facts are known: city, year of registration, employee band, processes, materials, certifications, industries mentioned, machine or inspection equipment makers named. Registry facts come from the register named on the profile; processes, materials and certifications are read automatically from the shop's own website and are not verified by us. Shops that do not reach ${META.min_facts} facts are not listed.</p>
-<p>No phone numbers, emails or websites are shown. Requests come to us and we distribute them to suitable shops. Shops can <a class="inline" href="/directory/claim/">claim, correct or remove</a> their listing at any time.</p>
+<p>These profiles are part of our sourcing service: you send one request to us and we choose the shops best suited to quote it. Each fact is labelled with its source (public company registers, OpenStreetMap, the shop's own website). No phone numbers, emails or websites are shown. Shops can <a class="inline" href="/directory/claim/">claim, correct or remove</a> their listing at any time.</p>
 ${EXPORT_NOTICE}
 <p class="small">Data sources: Brønnøysund Register Centre (NLOD 2.0), Finnish Patent and Registration Office (CC BY 4.0), © OpenStreetMap contributors (ODbL). Only legal entities are listed.</p>
 <p><a class="cta" href="/#rfq">Send a general RFQ</a></p></div>

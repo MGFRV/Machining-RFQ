@@ -11,7 +11,7 @@ Page: `/tools/iso-286-fits-calculator/` (built by `scripts/build-tools.js`).
 
 ## Verification
 - `npm test` runs `test/iso286.test.mjs` (golden sample of 639 printed values, worked examples printed in ISO 286-1:2010, invariants over every tabulated class).
-- Full check against every printed value (6,884 pairs): `ISO286_PARSED=/path/parsed_um.json npm test`.
+- Full check against every printed value (6,884 pairs) needs the licensed ISO 286-2 PDF: extract it with `scripts/parse_iso286_2.py`, then `ISO286_PARSED=/path/parsed_um.json npm test`. Without it, CI runs Table 1 and a sample of 639 values.
 
 ## Sources
 ISO 286-1:2010 (rules, Table 1, worked examples) and ISO 286-2:2010 (Tables 1-32).

@@ -65,7 +65,8 @@ function page({ title, description, canonical, h1, lead, crumb, body, ld, catego
   return html;
 }
 
-// Preferred fits: ISO 286-1:2010 Figure 12, read from the printed figure.
+// Commonly used fits (hole basis). The selection follows the preferred-fit figure of ISO 286-1 as transcribed by the author;
+// it is NOT checked against ISO 286-1 (only Part 2 was available). Numbers in every cell are computed by the engine.
 // k: c clearance group, t transition group, i interference group (the columns of the figure); p = framed (first choice)
 const HOLE_BASIS = [
   ['H6', [['g5', 'c'], ['h5', 'c'], ['js5', 't'], ['k5', 't'], ['m5', 't'], ['n5', 'i'], ['p5', 'i']]],
@@ -76,7 +77,7 @@ const HOLE_BASIS = [
   ['H10', [['b9', 'c'], ['c9', 'c'], ['d9', 'c', 1], ['e9', 'c'], ['h9', 'c', 1]]],
   ['H11', [['b11', 'c', 1], ['c11', 'c', 1], ['d10', 'c'], ['h10', 'c']]],
 ];
-// ISO 286-1:2010 Figure 13 (shaft basis)
+// Shaft basis, same status as above.
 const SHAFT_BASIS = [
   ['h5', [['G6', 'c'], ['H6', 'c'], ['JS6', 't'], ['K6', 't'], ['M6', 't'], ['N6', 'i'], ['P6', 'i']]],
   ['h6', [['F7', 'c'], ['G7', 'c'], ['H7', 'c'], ['JS7', 't'], ['K7', 't'], ['M7', 't'], ['N7', 't'], ['P7', 'i'], ['R7', 'i'], ['S7', 'i'], ['T7', 'i'], ['U7', 'i'], ['X7', 'i']]],
@@ -117,14 +118,14 @@ async function main() {
 
   const faq = [
     ['What does H7/g6 mean?', 'The capital letter H is the fundamental deviation of the hole and the number 7 is its tolerance grade IT7. The lower-case letter g and the number 6 describe the shaft. Both parts share one nominal size. H7/g6 is a hole-basis clearance fit: the hole has a lower deviation of zero and the shaft always ends below the nominal size.'],
-    ['How do I know whether a fit has clearance, interference or is a transition fit?', 'Compare the limits of size. If the smallest hole is not smaller than the largest shaft the fit always has clearance. If the largest hole is not larger than the smallest shaft the fit always has interference. In every other case both are possible and the fit is a transition fit (ISO 286-1:2010, 3.3.3).'],
-    ['What is the difference between the hole-basis and the shaft-basis system?', 'In the hole-basis system the hole has a lower deviation of zero (class H) and the fit is set by choosing the shaft class. In the shaft-basis system the shaft has an upper deviation of zero (class h) and the fit is set by choosing the hole class. The standard recommends hole-basis for general use because it needs fewer tools and gauges (ISO 286-1:2010, 5.3.3).'],
+    ['How do I know whether a fit has clearance, interference or is a transition fit?', 'Compare the limits of size. If the smallest hole is not smaller than the largest shaft the fit always has clearance. If the largest hole is not larger than the smallest shaft the fit always has interference. In every other case both are possible and the fit is a transition fit (ISO 286-1:2010).'],
+    ['What is the difference between the hole-basis and the shaft-basis system?', 'In the hole-basis system the hole has a lower deviation of zero (class H) and the fit is set by choosing the shaft class. In the shaft-basis system the shaft has an upper deviation of zero (class h) and the fit is set by choosing the hole class. The standard recommends hole-basis for general use because it needs fewer tools and gauges (ISO 286-1:2010).'],
     ['Up to which size does the calculator work?', 'From over 0 up to 3150 mm, the full range of ISO 286-1 Table 1. Not every class exists in every size range: the calculator accepts the classes that ISO 286-2 tabulates for the size you enter and tells you when a class is not tabulated.'],
     ['Can I rely on these numbers for a drawing?', 'The values reproduce the printed tables of ISO 286-2:2010, but this page is a reference tool and not a substitute for the standard. For a drawing or a contract, check the class against the current edition of the standard and your own quality system.'],
   ];
 
   const body = `
-<p>Enter a nominal size and a hole class, a shaft class, or both. The calculator returns the limit deviations, the limits of size and, for a fit, the minimum and maximum clearance or interference, using the ISO 286 system of limits and fits (tolerance grades IT01 to IT18, fundamental deviations A–ZC and a–zc, sizes up to 3150 mm).</p>
+<p>Enter a nominal size and a hole class, a shaft class, or both. The calculator returns the limit deviations, the limits of size and, for a fit, the minimum and maximum clearance or interference, using the ISO 286 system of limits and fits (tolerance grades IT1 to IT18, fundamental deviations A–ZC and a–zc, sizes up to 3150 mm).</p>
 
 <div class="tool-card" id="calculator">
   <form id="calc" class="calc-form" autocomplete="off" novalidate>
@@ -143,19 +144,19 @@ async function main() {
 
 <h2>How the numbers are calculated</h2>
 <ol>
-<li><strong>Tolerance IT.</strong> The grade number in the class (7 in H7) and the nominal size select the standard tolerance from Table 1 of ISO 286-1:2010 (clause 4.1.2.3; repeated as Table 1 of ISO 286-2:2010). Size ranges are "over lower, up to and including upper".</li>
-<li><strong>Fundamental deviation.</strong> The letter gives the deviation closest to the nominal size: EI for holes A–H, ES for holes J–ZC, es for shafts a–h and ei for shafts j–zc (Tables 2 to 5 of ISO 286-1:2010, clause 4.1.2.5). JS and js are placed symmetrically, ±IT/2.</li>
-<li><strong>Other deviation.</strong> It follows from the first two: ES = EI + IT for holes, ei = es − IT for shafts (ISO 286-1:2010, 4.3.2.4).</li>
-<li><strong>Delta correction.</strong> For holes K, M, N up to IT8 and P to ZC up to IT7 the tabulated value is increased by Δ = IT<sub>n</sub> − IT<sub>n−1</sub> between 3 and 500 mm (Table 3 and clause 4.3.2.5 of ISO 286-1:2010). One special case is built in: M6 over 250 to 315 mm uses ES = −9 µm instead of the computed −11 µm (ISO 286-1:2010, Table 2, note b).</li>
-<li><strong>Fit.</strong> Minimum clearance = lower limit of the hole − upper limit of the shaft; maximum clearance = upper limit of the hole − lower limit of the shaft. A negative result is interference. The span of a fit is the sum of the two tolerances (ISO 286-1:2010, 3.3.1–3.3.4).</li>
+<li><strong>Tolerance IT.</strong> The grade number in the class (7 in H7) and the nominal size select the standard tolerance from Table 1 of ISO 286-1:2010 (repeated as Table 1 of ISO 286-2:2010). Size ranges are "over lower, up to and including upper".</li>
+<li><strong>Fundamental deviation.</strong> The letter gives the deviation closest to the nominal size: EI for holes A–H, ES for holes J–ZC, es for shafts a–h and ei for shafts j–zc (ISO 286-1:2010; the resulting limit deviations are printed in ISO 286-2:2010, Tables 2 to 32). JS and js are placed symmetrically, ±IT/2.</li>
+<li><strong>Other deviation.</strong> It follows from the first two: ES = EI + IT for holes, ei = es − IT for shafts (ISO 286-1:2010).</li>
+<li><strong>Delta correction.</strong> For holes K, M, N up to IT8 and P to ZC up to IT7 the tabulated value is increased by Δ = IT<sub>n</sub> − IT<sub>n−1</sub> between 3 and 500 mm (Table 3 of ISO 286-1:2010). One special case is built in: M6 over 250 to 315 mm uses ES = −9 µm instead of the computed −11 µm, the value printed in the class-M table of ISO 286-2:2010.</li>
+<li><strong>Fit.</strong> Minimum clearance = lower limit of the hole − upper limit of the shaft; maximum clearance = upper limit of the hole − lower limit of the shaft. A negative result is interference. The span of a fit is the sum of the two tolerances (ISO 286-1:2010).</li>
 </ol>
 
-<h2>Worked examples from the standard</h2>
-<p>ISO 286-1:2010, Annex B.2, works three fits at a nominal size of 36 mm. This page reproduces them with the same engine as the calculator.</p>
+<h2>Worked examples</h2>
+<p>Three fits at a nominal size of 36 mm: a clearance fit, a transition fit and an interference fit, calculated with the same engine as the calculator above.</p>
 ${ex1}${ex2}${ex3}
 
 <h2>Preferred fits</h2>
-<p>Figures 12 and 13 of ISO 286-1:2010 list the fits recommended for general use. The tables below recompute them at Ø25 mm; in the hole-basis table, fits printed in bold are the ones the standard frames as first choice. Values in µm: clearance range, interference range, or maximum clearance / maximum interference for transition fits. Colours: blue clearance group, yellow transition group, red interference group, as arranged in the standard's figure.</p>
+<p>Commonly used fits, recomputed at Ø25 mm. The selection and the bold first-choice marking follow the preferred-fit figures of ISO 286-1:2010 as transcribed by the author; we did not have Part 1 to compare against, so treat the selection as a guide and check it in the standard. The numbers in every cell are computed by the calculator. Values in µm: clearance range, interference range, or maximum clearance / maximum interference for transition fits. Colours: blue clearance group, yellow transition group, red interference group.</p>
 <h3>Hole-basis fits at Ø25 mm</h3>
 <div class="tbl-wrap"><table class="calc-table pref"><tbody>${prefTable(HOLE_BASIS, false, 25)}</tbody></table></div>
 <h3>Shaft-basis fits at Ø25 mm</h3>
@@ -163,8 +164,8 @@ ${ex1}${ex2}${ex3}
 
 <h2>How this calculator was checked</h2>
 <ul>
-<li>The 6,896 limit-deviation pairs printed in ISO 286-2:2010 Tables 2 to 32 were extracted from the standard (every numeric cell). The engine reproduces 6,884 of them exactly. The other twelve contradict their own table's tolerance (upper minus lower deviation does not equal IT); the engine follows the rule of the standard there (listed below).</li>
-<li>The numeric examples printed in ISO 286-1:2010 (clauses 4.3.2.2 to 4.3.3 and Annex B) are reproduced exactly.</li>
+<li>The 6,896 limit-deviation pairs printed in ISO 286-2:2010 Tables 2 to 32 were extracted by the author from a licensed copy of the standard (every numeric cell). The engine reproduces 6,884 of them exactly. An independent review of 46 sampled pairs and all 404 values of Table 1 found no mismatch. The automated test in the repository covers Table 1 and a sample of 639 values; the full comparison needs the licensed PDF and cannot be re-run by readers. The other twelve contradict their own table's tolerance (upper minus lower deviation does not equal IT); the engine follows the rule of the standard there (listed below).</li>
+<li>ISO 286-1:2010 itself was not available when this page was written. Standard and table numbers are quoted only where ISO 286-2 states them; clause numbers of Part 1 are deliberately not quoted.</li>
 <li>The automated test suite and the generator scripts are in the site's repository (<code>tools/</code> and <code>test/iso286.test.mjs</code>). The ISO 286-2 tables themselves are not republished here.</li>
 </ul>
 <h3>Printed values that disagree with the standard's own rule</h3>
@@ -192,8 +193,8 @@ ${faq.map(([q, a]) => `<h3>${esc(q)}</h3><p>${esc(a)}</p>`).join('\n')}
 <script type="module" src="/tools/assets/iso286-page.js"></script>`;
 
   const url = `${SITE_URL}/tools/iso-286-fits-calculator/`;
-  const title = 'ISO 286 Fits Calculator: H7/g6, IT Grades and Limit Deviations up to 3150 mm';
-  const description = 'Free ISO 286 calculator for hole and shaft tolerance classes (H7, g6, p6 …): limit deviations, limits of size, clearance or interference, with the standard clause behind every step.';
+  const title = 'ISO 286 Fits Calculator (H7/g6, up to 3150 mm)';
+  const description = 'Free ISO 286 calculator: limit deviations, limits of size and clearance or interference for hole and shaft classes such as H7/g6, up to 3150 mm.';
   const ld = jsonLd({
     '@context': 'https://schema.org',
     '@graph': [
@@ -211,7 +212,7 @@ ${faq.map(([q, a]) => `<h3>${esc(q)}</h3><p>${esc(a)}</p>`).join('\n')}
   fs.mkdirSync(outDir, { recursive: true });
   fs.writeFileSync(path.join(outDir, 'index.html'), page({
     title, description, canonical: url, h1: 'ISO 286 <strong>Fits</strong> Calculator', crumb: 'ISO 286 fits calculator', category: 'free tools',
-    lead: 'Hole and shaft tolerance classes, limit deviations and fits from ISO 286-1 and ISO 286-2, up to 3150 mm. Every step names the clause it comes from.',
+    lead: 'Hole and shaft tolerance classes, limit deviations and fits from ISO 286-1 and ISO 286-2, up to 3150 mm. Every step names the standard it comes from.',
     body, ld,
   }));
 
@@ -224,7 +225,7 @@ ${faq.map(([q, a]) => `<h3>${esc(q)}</h3><p>${esc(a)}</p>`).join('\n')}
       ['What does a higher IT number mean?', 'A larger tolerance: the part may deviate more. IT1 is the tightest grade in the table above 500 mm, IT01 the tightest up to 500 mm, IT18 the coarsest. For one grade the tolerance also grows with the nominal size range.'],
       ['Is the IT grade the same as the class H7 or g6?', 'No. The class combines a letter (position of the interval relative to the nominal size) and the IT grade (its width). H7 is an interval of width IT7 starting at the nominal size; g6 is an interval of width IT6 lying just below it. The fits calculator turns classes into limit deviations.'],
       ['Which IT grade can a machine or process hold?', 'ISO 286 does not say. It defines the grades, not process capability. Capability depends on machine, tooling, material, part size and inspection method, so ask the shop for its capability data rather than relying on a general chart.'],
-      ['Which sizes and grades are covered?', 'Nominal sizes over 0 up to 3150 mm. IT01 and IT0 exist only up to 500 mm; above 500 mm the table starts at IT1. Grades IT14 to IT18 shall not be used for sizes up to and including 1 mm (notes to ISO 286-2 Tables 6 and 7).'],
+      ['Which sizes and grades are covered?', 'Nominal sizes over 0 up to 3150 mm. IT01 and IT0 exist only up to 500 mm; above 500 mm the table starts at IT1. For sizes up to and including 1 mm the notes to the ISO 286-2 tables exclude some high grades (IT14 to IT18 for class H, IT14 to IT16 for JS, h and js).'],
     ];
     const itBody = `
 <p>Enter a nominal size to see the standard tolerance of every grade IT01 to IT18 for that size range, or type one grade to see only that value. The numbers are the standard tolerances of ISO 286-1:2010 (Table 1, repeated as Table 1 of ISO 286-2:2010).</p>
@@ -242,9 +243,9 @@ ${faq.map(([q, a]) => `<h3>${esc(q)}</h3><p>${esc(a)}</p>`).join('\n')}
 
 <h2>How to read a standard tolerance</h2>
 <ol>
-<li><strong>Find the size range.</strong> Ranges are "over lower, up to and including upper": 30 mm belongs to the range over 18 up to 30, 30.1 mm to over 30 up to 50. The tolerance is the same for every size inside one range (ISO 286-1:2010, 4.1.2.3).</li>
+<li><strong>Find the size range.</strong> Ranges are "over lower, up to and including upper": 30 mm belongs to the range over 18 up to 30, 30.1 mm to over 30 up to 50. The tolerance is the same for every size inside one range.</li>
 <li><strong>Pick the grade.</strong> The number after IT. A larger number is a larger, cheaper tolerance. Inside Table 1, IT12 to IT18 are exactly ten times IT7 to IT13 for every size range.</li>
-<li><strong>Use it as a width.</strong> IT is the difference between the upper and the lower limit of size. Where the interval sits relative to the nominal size is decided by the fundamental deviation, the letter in the class designation (ISO 286-1:2010, 4.1.2.4–4.1.2.5). To get limit deviations and fits, use the <a href="/tools/iso-286-fits-calculator/">ISO 286 fits calculator</a>.</li>
+<li><strong>Use it as a width.</strong> IT is the difference between the upper and the lower limit of size. Where the interval sits relative to the nominal size is decided by the fundamental deviation, the letter in the class designation (ISO 286-1:2010). To get limit deviations and fits, use the <a href="/tools/iso-286-fits-calculator/">ISO 286 fits calculator</a>.</li>
 </ol>
 
 <h2>What this page does not claim</h2>
@@ -272,8 +273,8 @@ ${faqIt.map(([q, a]) => `<h3>${esc(q)}</h3><p>${esc(a)}</p>`).join('\n')}
 <p class="calc-note">The numerical values are facts taken from these standards; the standards remain © ISO. Buy the current edition for contractual use.</p>
 <p>Need parts to a specific grade? <a href="/#rfq">Submit an RFQ</a> with the drawing and tolerance callouts.</p>
 <script type="module" src="/tools/assets/iso286-it-page.js"></script>`;
-    const itTitle = 'ISO Tolerance Grades IT01–IT18: Standard Tolerance for Any Size up to 3150 mm';
-    const itDesc = 'Look up the ISO 286 standard tolerance (IT grade) for any nominal size up to 3150 mm: IT7 for 25 mm, IT6, IT8 and every other grade, with the standard clause behind each value.';
+    const itTitle = 'ISO Tolerance Grades IT01–IT18 by Nominal Size';
+    const itDesc = 'Look up the ISO 286 standard tolerance (IT grade) for any nominal size up to 3150 mm: IT7 for 25 mm, IT6, IT8 and every other grade.';
     const itLd = jsonLd({
       '@context': 'https://schema.org',
       '@graph': [

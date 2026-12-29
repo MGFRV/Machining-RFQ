@@ -148,7 +148,7 @@ data = {
             'ISO 286-1:2010 Geometrical product specifications (GPS) - ISO code system for tolerances on linear sizes - Part 1: Basis of tolerances, deviations and fits',
             'ISO 286-2:2010 ... Part 2: Tables of standard tolerance classes and limit deviations for holes and shafts',
         ],
-        'generated_from': 'ISO 286-2:2010 Tables 1-32 (digital copy), rules of ISO 286-1:2010 clause 4.3 / Tables 1-5',
+        'generated_from': 'ISO 286-2:2010 Tables 1-32 (digital copy), rules of ISO 286-1:2010',
         'unit': 'micrometre',
         'rows': 'size row (lo, hi]: lo < D <= hi, millimetres',
     },
