@@ -167,7 +167,7 @@
     <div class="calc-grid"><div class="calc-field" id="depth-field"><label for="depth" id="l-depth">Hole depth (Z, positive number)</label><input id="depth" name="depth" inputmode="decimal" value="12" autocomplete="off" /></div><div class="calc-field" id="retract-field"><label for="retract" id="l-retract">Retract plane R</label><input id="retract" name="retract" inputmode="decimal" value="2" autocomplete="off" /></div><div class="calc-field" id="feed-field"><label for="feed" id="l-feed">Feed F</label><input id="feed" name="feed" inputmode="decimal" value="120" autocomplete="off" /></div></div>
   </form>
   <div id="result" aria-live="polite"><p class="calc-fit"><strong>6 holes</strong> on Ø100 mm: 60° apart, chord between neighbouring holes <strong>50.0000 mm</strong></p>
-<div class="tbl-wrap"><table class="calc-table"><thead><tr><th scope="col">Hole</th><th scope="col">Angle, °</th><th scope="col">X, mm</th><th scope="col">Y, mm</th></tr></thead><tbody><tr><th scope="row">1</th><td>0</td><td>50.0000</td><td>0.0000</td></tr><tr><th scope="row">2</th><td>60</td><td>25.0000</td><td>43.3013</td></tr><tr><th scope="row">3</th><td>120</td><td>-25.0000</td><td>43.3013</td></tr><tr><th scope="row">4</th><td>180</td><td>-50.0000</td><td>0.0000</td></tr><tr><th scope="row">5</th><td>240</td><td>-25.0000</td><td>-43.3013</td></tr><tr><th scope="row">6</th><td>300</td><td>25.0000</td><td>-43.3013</td></tr></tbody></table></div><h3>G-code (drilling cycle)</h3><pre class="code">O1001 (BOLT CIRCLE 6 X PCD 100)
+<div class="tbl-wrap"><table class="calc-table"><thead><tr><th scope="col">Hole</th><th scope="col">Angle, °</th><th scope="col">X, mm</th><th scope="col">Y, mm</th></tr></thead><tbody><tr><th scope="row">1</th><td>0</td><td>50.0000</td><td>0.0000</td></tr><tr><th scope="row">2</th><td>60</td><td>25.0000</td><td>43.3013</td></tr><tr><th scope="row">3</th><td>120</td><td>-25.0000</td><td>43.3013</td></tr><tr><th scope="row">4</th><td>180</td><td>-50.0000</td><td>0.0000</td></tr><tr><th scope="row">5</th><td>240</td><td>-25.0000</td><td>-43.3013</td></tr><tr><th scope="row">6</th><td>300</td><td>25.0000</td><td>-43.3013</td></tr></tbody></table></div><h3>G-code (drilling cycle)</h3><pre class="code" id="gcode">O1001 (BOLT CIRCLE 6 X PCD 100)
 G21 G90 G17 G40 G80
 (ADD TOOL CALL, WORK OFFSET AND SPINDLE START HERE)
 G00 X50.0000 Y0.0000
@@ -179,7 +179,7 @@ X-25.0000 Y-43.3013
 X25.0000 Y-43.3013
 G80
 G00 Z50.
-M30</pre><p class="calc-note">Generic absolute-mode program. Controllers differ: add your tool call, work offset and spindle start, and prove it out in the simulator before cutting.</p></div>
+M30</pre><div class="calc-actions"><button type="button" data-copy="gcode">Copy G-code</button><button type="button" data-copy="csv">Copy coordinates (CSV)</button></div><p class="calc-note">Generic absolute-mode program. Controllers differ: add your tool call, work offset and spindle start, and prove it out in the simulator before cutting.</p></div>
   <div class="calc-actions"><a class="inline" id="rfq-link" href="/#rfq">Request a quote for this pattern</a><button type="button" id="copy-link">Copy link to this result</button></div>
   <noscript><p class="calc-warn">The calculator needs JavaScript. The worked examples below are plain HTML.</p></noscript>
 </div>

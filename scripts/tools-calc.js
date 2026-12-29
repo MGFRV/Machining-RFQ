@@ -10,6 +10,7 @@ const path = require('path');
 const ORDER = [
   'stl-volume-calculator', 'machining-cost-estimator', 'cutting-speed-feed-calculator', 'bolt-circle-calculator', 'true-position-calculator',
   'tolerance-stack-up-calculator', 'taper-and-sine-bar-calculator', 'turning-surface-finish-calculator', 'inch-fraction-to-mm-chart',
+  'sheet-metal-bend-allowance-calculator', 'thread-measuring-wires-calculator', 'drill-point-depth-calculator',
 ];
 
 function helpers(esc) {
