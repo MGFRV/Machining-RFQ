@@ -12,8 +12,8 @@ module.exports = async ({ esc, field, grid, table }) => {
 
   return {
     name: 'Sheet metal bend allowance calculator',
-    title: 'Sheet Metal Bend Allowance and K-Factor Calculator: Flat Length',
-    desc: 'Free sheet metal bend allowance, bend deduction, setback and flat length calculator, with K-factor from a test bend. Metric and inch, any bend angle, outside or inside dimensions.',
+    title: 'Sheet Metal Bend Allowance and K-Factor Calculator',
+    desc: 'Free sheet metal bend allowance calculator: bend deduction, setback, flat length and K-factor from a test bend. Metric and inch, any angle.',
     h1: 'Bend <strong>Allowance</strong> and Flat Length',
     crumb: 'Bend allowance',
     lead: 'Bend allowance, bend deduction, setbacks and the flat length of a bent part, with the K-factor from a test bend.',

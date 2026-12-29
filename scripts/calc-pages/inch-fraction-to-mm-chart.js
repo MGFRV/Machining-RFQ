@@ -9,7 +9,7 @@ module.exports = async ({ esc, field, grid, table }) => {
   return {
     name: 'Inch fraction to decimal to mm converter',
     title: 'Fraction to Decimal to mm Chart and Converter (1/64 inch)',
-    desc: 'Free inch fraction chart and converter: every 1/64 inch as a decimal and in millimetres, a converter for fractions, decimals and mm with the nearest fraction, and tables to 4 inches.',
+    desc: 'Free inch fraction chart: every 1/64 inch in decimals and millimetres, plus a converter that finds the nearest fraction. Tables to 4 inches.',
     h1: 'Fraction to Decimal to <strong>mm</strong>',
     crumb: 'Fraction to decimal to mm',
     lead: 'Every 1/64 inch as a decimal and in millimetres, with a converter that finds the nearest fraction.',

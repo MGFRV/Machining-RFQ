@@ -10,7 +10,7 @@ module.exports = async ({ esc, field, grid, table }) => {
   return {
     name: 'Bolt circle calculator',
     title: 'Bolt Circle Calculator: Hole Coordinates and G-code',
-    desc: 'Free bolt circle (pitch circle) calculator: X/Y coordinates of 2 to 360 equally spaced holes, chord spacing, start angle, centre offset, CSV and a G81/G83 drilling program to copy.',
+    desc: 'Free bolt circle calculator: X/Y of 2 to 360 equally spaced holes, chord spacing, start angle, centre offset, CSV and a G81/G83 drilling program.',
     h1: 'Bolt <strong>Circle</strong> Calculator',
     crumb: 'Bolt circle',
     lead: 'X and Y of every hole on a bolt circle, the distance between holes and a G-code drilling block.',

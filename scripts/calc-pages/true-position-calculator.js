@@ -11,8 +11,8 @@ module.exports = async ({ esc, field, grid, table }) => {
 
   return {
     name: 'True position and bonus tolerance calculator',
-    title: 'True Position Calculator: Bonus Tolerance, MMC and Virtual Condition',
-    desc: 'Free true position calculator for holes and pins: position deviation from X/Y, bonus tolerance at MMC and LMC, virtual condition, ± to diameter zone conversion and fastener clearance holes.',
+    title: 'True Position Calculator: Bonus Tolerance and MMC',
+    desc: 'Free true position calculator: deviation from X/Y, bonus tolerance at MMC and LMC, virtual condition, ± to diameter zone and fastener holes.',
     h1: 'True <strong>Position</strong> Calculator',
     crumb: 'True position',
     lead: 'Position deviation, bonus tolerance at MMC and LMC, virtual condition and fastener hole size.',
