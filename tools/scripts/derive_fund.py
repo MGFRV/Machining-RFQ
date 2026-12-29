@@ -29,7 +29,7 @@ def it_row(lo, hi):
 
 
 def delta(lo, hi, n):
-    """Delta of ISO 286-1 Table 3: IT_n - IT_(n-1) for 3 < D <= 500, otherwise 0."""
+    """Delta of ISO 286-1 Table 3 (clause 4.3.2.5): IT_n - IT_(n-1) for 3 < D <= 500, otherwise 0."""
     if lo < 3 or hi > 500:
         return D(0)
     r = IT[it_row(lo, hi)]
