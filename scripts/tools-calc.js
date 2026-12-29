@@ -11,7 +11,7 @@ const ORDER = [
   'stl-volume-calculator', 'machining-cost-estimator', 'cutting-speed-feed-calculator', 'bolt-circle-calculator', 'true-position-calculator',
   'tolerance-stack-up-calculator', 'taper-and-sine-bar-calculator', 'turning-surface-finish-calculator', 'inch-fraction-to-mm-chart',
   'sheet-metal-bend-allowance-calculator', 'thread-measuring-wires-calculator', 'drill-point-depth-calculator',
-  'spur-gear-calculator', 'drill-size-chart', 'nm-to-ft-lb-converter', 'kw-to-hp-converter', 'psi-to-bar-converter', 'sfm-to-m-min-converter', 'ipm-to-mm-min-converter', 'lb-to-kg-converter', 'thou-to-mm-converter',
+  'spur-gear-calculator', 'drill-size-chart', 'unified-inch-thread-chart', 'nm-to-ft-lb-converter', 'kw-to-hp-converter', 'psi-to-bar-converter', 'sfm-to-m-min-converter', 'ipm-to-mm-min-converter', 'lb-to-kg-converter', 'thou-to-mm-converter',
 ];
 
 function helpers(esc) {
