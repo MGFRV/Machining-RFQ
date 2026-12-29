@@ -70,6 +70,7 @@ export function stockWeight(p) {
   const qty = positive(p.qty) ? Math.floor(p.qty) : 1;
   const out = {
     areaMm2: a.area,
+    volumeCm3: (a.area * lengthMm) / 1000, // mm2 x mm = mm3; 1 cm3 = 1000 mm3
     kg, lb: kg * LB_PER_KG,
     kgPerM: (a.area * 1000 * p.density) / 1e6,
     qty, totalKg: kg * qty, totalLb: kg * qty * LB_PER_KG,

@@ -1,4 +1,4 @@
-import { MATERIALS, SHAPES, stockWeight, renderStock, fmtWeight } from './stock.js';
+import { MATERIALS, SHAPES, stockWeight, renderStock, fmtWeight, LB_PER_KG } from './stock.js';
 
 const $ = (id) => document.getElementById(id);
 const num = (v) => {
@@ -18,6 +18,7 @@ function main() {
   if (p.get('unit') === 'in') unitEl.value = 'in';
   for (const [el, key] of [[d1, 'a'], [d2, 'b'], [len, 'l'], [qty, 'q'], [price, 'p']]) if (p.has(key)) el.value = p.get(key);
 
+  const u0 = () => unitEl.value;
   function layout() {
     const dims = SHAPES[shapeEl.value].dims;
     $('dim1-label').textContent = `${dims[0]}, ${unitEl.value}`;
@@ -41,8 +42,16 @@ function main() {
     if (price.value.trim()) q.set('p', price.value.trim());
     history.replaceState(null, '', `${location.pathname}?${q}`);
 
-    const rfq = $('rfq-link');
-    if (r.error) { rfq.hidden = true; return; }
+    const rfq = $('rfq-link'), cost = $('cost-link');
+    if (r.error) { rfq.hidden = true; if (cost) cost.hidden = true; return; }
+    if (cost) {
+      // hand the blank over to the cost estimator; the finished part volume is left empty on purpose (STL tool or CAD gives it)
+      const pricePerKg = num(price.value) > 0 ? (u0() === 'in' ? num(price.value) * LB_PER_KG : num(price.value)) : NaN;
+      const cq = new URLSearchParams({ blank: r.volumeCm3.toFixed(3), part: '', density: String(mat.density), qty: String(r.qty) });
+      if (Number.isFinite(pricePerKg)) cq.set('price', String(Number(pricePerKg.toFixed(4))));
+      cost.href = `/tools/machining-cost-estimator/?${cq}`;
+      cost.hidden = false;
+    }
     const u = unitEl.value;
     const dimText = SHAPES[shape].dims.map((n, i) => `${n} ${dims[i]} ${u}`).join(', ');
     const body = [

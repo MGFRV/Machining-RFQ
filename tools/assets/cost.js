@@ -23,7 +23,8 @@ export function estimate(i) {
   const e =
     need(Number.isInteger(i.qty) && i.qty >= 1 && i.qty <= 1_000_000, 'Quantity must be a whole number of 1 or more.') ||
     need(pos(i.blankCm3), 'Enter the blank volume in cm³ (the stock weight calculator or the STL tool gives it).') ||
-    need(nn(i.partCm3) && i.partCm3 <= i.blankCm3, 'The finished part volume cannot be larger than the blank.') ||
+    need(nn(i.partCm3), 'Enter the finished part volume in cm³ (the STL volume tool or your CAD mass properties give it).') ||
+    need(i.partCm3 <= i.blankCm3, 'The finished part volume cannot be larger than the blank.') ||
     need(pos(i.density), 'Enter the density.') ||
     need(nn(i.pricePerKg), 'Enter the material price per kg (0 if the customer supplies the material).') ||
     need(pos(i.mrr), 'Enter the average removal rate in cm³/min, greater than zero.') ||

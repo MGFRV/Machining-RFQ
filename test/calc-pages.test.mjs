@@ -43,3 +43,10 @@ test('the sample STL is the 40 x 25 x 10 block and is a valid binary file', () =
   assert.equal(buf.length, 84 + 50 * 12);
   assert.equal(buf.readUInt32LE(80), 12);
 });
+
+test('stock weight page offers the cost estimator and the script hands the blank over', () => {
+  const html = read('tools/stock-weight-calculator/index.html');
+  assert.ok(html.includes('id="cost-link"') && html.includes('/tools/machining-cost-estimator/'));
+  const js = read('tools/assets/stock-page.js');
+  assert.ok(js.includes('volumeCm3') && js.includes("part: ''"));
+});

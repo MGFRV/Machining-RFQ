@@ -346,7 +346,7 @@ ${faqIt.map(([q, a]) => `<h3>${esc(q)}</h3><p>${esc(a)}</p>`).join('\n')}
     </div>
   </form>
   <div id="result" aria-live="polite">${stock.renderStock(e1, 'mm')}<p class="calc-note">Example: Ø50 × 100 mm 6061 aluminium round bar. Density used: 2.7 g/cm³ (typical value, ±1–2 % by alloy).</p></div>
-  <div class="calc-actions"><a class="inline" id="rfq-link" href="/#rfq">Request a quote for this blank</a><button type="button" id="copy-link">Copy link to this result</button></div>
+  <div class="calc-actions"><a class="inline" id="rfq-link" href="/#rfq">Request a quote for this blank</a><a class="inline" id="cost-link" href="/tools/machining-cost-estimator/">Estimate machining cost from this blank</a><button type="button" id="copy-link">Copy link to this result</button></div>
   <noscript><p class="calc-warn">The calculator needs JavaScript. The worked examples below are plain HTML.</p></noscript>
 </div>
 
