@@ -2,8 +2,8 @@
  * General tolerances (tolerances for features without individual tolerance indications).
  *   Part 1 (linear and angular dimensions): classes f (fine), m (medium), c (coarse), v (very coarse).
  *   Part 2 (form and position): classes H, K, L.
- * The tables were transcribed by the author from a licensed copy of the standard text and compared cell by cell
- * with the printed pages. The standards remain (c) ISO. Pure functions, no DOM.
+ * Part 1 was transcribed by the author from a licensed copy of the standard text; Part 2 (Tables 1 to 4) was read from
+ * the page images of ISO 2768-2:1989. Both were compared cell by cell with the printed pages. The standards remain (c) ISO. Pure functions, no DOM.
  *
  * Interval convention: "over a up to and including b"; the first interval of Part 1 starts at 0.5 mm inclusive.
  */

@@ -84,3 +84,14 @@ test('invariants: tolerance never decreases with size or with a coarser class', 
     for (const [a, b] of [['H', 'K'], ['K', 'L']]) t[a].forEach((v, i) => assert.ok(t[b][i] >= v));
   }
 });
+
+test('ISO 2768-2:1989 interval boundaries: "over a up to and including b"', () => {
+  assert.deepEqual(g.FORM_RANGES, [[0, 10], [10, 30], [30, 100], [100, 300], [300, 1000], [1000, 3000]]);
+  assert.deepEqual(g.POS_RANGES, [[0, 100], [100, 300], [300, 1000], [1000, 3000]]);
+  assert.equal(g.straightnessFlatness('H', 10).tol, 0.02);
+  assert.equal(g.straightnessFlatness('H', 10.01).tol, 0.05);
+  assert.equal(g.straightnessFlatness('L', 3000).tol, 1.6);
+  assert.equal(g.perpendicularity('K', 100).tol, 0.4);
+  assert.equal(g.perpendicularity('K', 100.5).tol, 0.6);
+  assert.equal(g.perpendicularity('L', 3000).tol, 2);
+});
