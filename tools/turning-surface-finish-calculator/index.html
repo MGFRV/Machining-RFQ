@@ -12,9 +12,6 @@
   <meta property="og:url" content="https://precisionmachining.co/tools/turning-surface-finish-calculator/" />
   <meta property="og:site_name" content="Precision Machining Co." />
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Turning surface finish calculator","url":"https://precisionmachining.co/tools/turning-surface-finish-calculator/","description":"Free calculator for the theoretical Ra and Rz of a turned surface from feed and nose radius, and the largest feed for a target Ra.","applicationCategory":"EngineeringApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"Precision Machining Co.","url":"https://precisionmachining.co"},"dateModified":"2026-12-29"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do I calculate the surface finish of a turned part?","acceptedAnswer":{"@type":"Answer","text":"Divide the square of the feed per revolution by 32 times the nose radius of the insert to get the theoretical Ra, in the same length unit as the inputs. With 0.2 mm/rev and 0.8 mm that is 0.0015625 mm, or 1.5625 µm."}},{"@type":"Question","name":"What feed do I need for Ra 1.6?","acceptedAnswer":{"@type":"Answer","text":"About 0.2 mm/rev with a 0.8 mm nose radius, 0.14 mm/rev with 0.4 mm, from f = √(32 · r · Ra). Use the table above for other combinations."}},{"@type":"Question","name":"Why is my real finish worse than the calculation?","acceptedAnswer":{"@type":"Answer","text":"The formula is only the geometry of the ridges. Tool wear, chatter, a long overhang, a poorly clamped part, or a material that tears (soft aluminium, some stainless steels) all add roughness."}},{"@type":"Question","name":"Does a larger nose radius always help?","acceptedAnswer":{"@type":"Answer","text":"It lowers the theoretical roughness, but it also raises the cutting forces and the tendency to chatter on slender parts, so a larger radius is not always usable."}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://precisionmachining.co/"},{"@type":"ListItem","position":2,"name":"Tools","item":"https://precisionmachining.co/tools/"},{"@type":"ListItem","position":3,"name":"Turning surface finish calculator","item":"https://precisionmachining.co/tools/turning-surface-finish-calculator/"}]}]}</script>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
@@ -125,6 +122,8 @@
     @media print { nav, footer, .article-sidebar, .calc-actions, .calc-quick { display: none !important; } .article-wrap { display: block; } }
       .rel { font-size: 0.75rem; color: var(--c500); display: block; text-decoration: none; padding: 6px 0; } .rel:hover { color: var(--accent); }
   </style>
+  <link rel="stylesheet" href="/assets/site.css" />
+  <script src="/assets/site.js" defer></script>
 </head>
 <body>
 <nav>

@@ -12,9 +12,6 @@
   <meta property="og:url" content="https://precisionmachining.co/tools/true-position-calculator/" />
   <meta property="og:site_name" content="Precision Machining Co." />
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"True position and bonus tolerance calculator","url":"https://precisionmachining.co/tools/true-position-calculator/","description":"Free true position calculator: deviation from X/Y, bonus tolerance at MMC and LMC, virtual condition, ± to diameter zone and fastener holes.","applicationCategory":"EngineeringApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"Precision Machining Co.","url":"https://precisionmachining.co"},"dateModified":"2026-12-29"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is bonus tolerance?","acceptedAnswer":{"@type":"Answer","text":"Extra position tolerance you get when a feature is made away from its maximum material size. At MMC a hole larger than its minimum size has room to move without hurting a mating pin, so the position tolerance grows by exactly that difference."}},{"@type":"Question","name":"How do I calculate true position from X and Y measurements?","acceptedAnswer":{"@type":"Answer","text":"Take the offsets dx and dy from the true position, compute 2 times the square root of dx squared plus dy squared. That diameter is compared with the position tolerance, plus the bonus if the drawing uses the MMC or LMC modifier."}},{"@type":"Question","name":"What is virtual condition?","acceptedAnswer":{"@type":"Answer","text":"The worst-case boundary created by the size and the geometric tolerance together. A hole with MMC size 10.0 and position Ø0.2 at MMC behaves like a Ø9.8 hole in the worst case, and a Ø9.8 gauge pin must be able to enter."}},{"@type":"Question","name":"Why is a diameter zone bigger than ± coordinates?","acceptedAnswer":{"@type":"Answer","text":"A ±0.1 tolerance in X and Y allows a centre anywhere in a 0.2 mm square. The farthest corner is 0.1414 mm from the centre, so the circle that contains the square has a diameter of 0.2828 mm. The circular zone is 57 % larger in area."}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://precisionmachining.co/"},{"@type":"ListItem","position":2,"name":"Tools","item":"https://precisionmachining.co/tools/"},{"@type":"ListItem","position":3,"name":"True position and bonus tolerance calculator","item":"https://precisionmachining.co/tools/true-position-calculator/"}]}]}</script>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
@@ -125,6 +122,8 @@
     @media print { nav, footer, .article-sidebar, .calc-actions, .calc-quick { display: none !important; } .article-wrap { display: block; } }
       .rel { font-size: 0.75rem; color: var(--c500); display: block; text-decoration: none; padding: 6px 0; } .rel:hover { color: var(--accent); }
   </style>
+  <link rel="stylesheet" href="/assets/site.css" />
+  <script src="/assets/site.js" defer></script>
 </head>
 <body>
 <nav>
