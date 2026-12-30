@@ -599,6 +599,9 @@ ${relatedBlock('iso-2768-general-tolerances')}
   // unified inch threads: one page per standard size (scripts/inch-threads-build.js)
   await require('./inch-threads-build.js')({ page, esc, jsonLd, SITE_URL, ROOT, DATE });
 
+  // steel pipe: one page per NPS size and per schedule (scripts/pipe-build.js); the calculator and the chart are in scripts/calc-pages/
+  await require('./pipe-build.js')({ page, esc, jsonLd, SITE_URL, ROOT, DATE });
+
   // calculators without a standard behind them: description files in scripts/calc-pages/
   const calcSpecs = await require('./tools-calc.js').buildAll({ page, esc, jsonLd, SITE_URL, ROOT, DATE });
 

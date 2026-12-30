@@ -29,6 +29,8 @@
   <url><loc>https://precisionmachining.co/tools/thread-percentage-calculator/</loc></url>
   <url><loc>https://precisionmachining.co/tools/bolt-torque-calculator/</loc></url>
   <url><loc>https://precisionmachining.co/tools/interference-fit-calculator/</loc></url>
+  <url><loc>https://precisionmachining.co/tools/pipe-weight-calculator/</loc></url>
+  <url><loc>https://precisionmachining.co/tools/pipe-schedule-chart/</loc></url>
   <url><loc>https://precisionmachining.co/tools/nm-to-ft-lb-converter/</loc></url>
   <url><loc>https://precisionmachining.co/tools/kw-to-hp-converter/</loc></url>
   <url><loc>https://precisionmachining.co/tools/psi-to-bar-converter/</loc></url>
@@ -149,6 +151,64 @@
   <url><loc>https://precisionmachining.co/tools/inch-threads/5-3-4-in/</loc></url>
   <url><loc>https://precisionmachining.co/tools/inch-threads/5-7-8-in/</loc></url>
   <url><loc>https://precisionmachining.co/tools/inch-threads/6-in/</loc></url>
+  <url><loc>https://precisionmachining.co/tools/pipe-sizes/nps-1-8/</loc></url>
+  <url><loc>https://precisionmachining.co/tools/pipe-sizes/nps-1-4/</loc></url>
+  <url><loc>https://precisionmachining.co/tools/pipe-sizes/nps-3-8/</loc></url>
+  <url><loc>https://precisionmachining.co/tools/pipe-sizes/nps-1-2/</loc></url>
+  <url><loc>https://precisionmachining.co/tools/pipe-sizes/nps-3-4/</loc></url>
+  <url><loc>https://precisionmachining.co/tools/pipe-sizes/nps-1/</loc></url>
+  <url><loc>https://precisionmachining.co/tools/pipe-sizes/nps-1-1-4/</loc></url>
+  <url><loc>https://precisionmachining.co/tools/pipe-sizes/nps-1-1-2/</loc></url>
+  <url><loc>https://precisionmachining.co/tools/pipe-sizes/nps-2/</loc></url>
+  <url><loc>https://precisionmachining.co/tools/pipe-sizes/nps-2-1-2/</loc></url>
+  <url><loc>https://precisionmachining.co/tools/pipe-sizes/nps-3/</loc></url>
+  <url><loc>https://precisionmachining.co/tools/pipe-sizes/nps-3-1-2/</loc></url>
+  <url><loc>https://precisionmachining.co/tools/pipe-sizes/nps-4/</loc></url>
+  <url><loc>https://precisionmachining.co/tools/pipe-sizes/nps-5/</loc></url>
+  <url><loc>https://precisionmachining.co/tools/pipe-sizes/nps-6/</loc></url>
+  <url><loc>https://precisionmachining.co/tools/pipe-sizes/nps-8/</loc></url>
+  <url><loc>https://precisionmachining.co/tools/pipe-sizes/nps-10/</loc></url>
+  <url><loc>https://precisionmachining.co/tools/pipe-sizes/nps-12/</loc></url>
+  <url><loc>https://precisionmachining.co/tools/pipe-sizes/nps-14/</loc></url>
+  <url><loc>https://precisionmachining.co/tools/pipe-sizes/nps-16/</loc></url>
+  <url><loc>https://precisionmachining.co/tools/pipe-sizes/nps-18/</loc></url>
+  <url><loc>https://precisionmachining.co/tools/pipe-sizes/nps-20/</loc></url>
+  <url><loc>https://precisionmachining.co/tools/pipe-sizes/nps-22/</loc></url>
+  <url><loc>https://precisionmachining.co/tools/pipe-sizes/nps-24/</loc></url>
+  <url><loc>https://precisionmachining.co/tools/pipe-sizes/nps-26/</loc></url>
+  <url><loc>https://precisionmachining.co/tools/pipe-sizes/nps-28/</loc></url>
+  <url><loc>https://precisionmachining.co/tools/pipe-sizes/nps-30/</loc></url>
+  <url><loc>https://precisionmachining.co/tools/pipe-sizes/nps-32/</loc></url>
+  <url><loc>https://precisionmachining.co/tools/pipe-sizes/nps-34/</loc></url>
+  <url><loc>https://precisionmachining.co/tools/pipe-sizes/nps-36/</loc></url>
+  <url><loc>https://precisionmachining.co/tools/pipe-sizes/nps-38/</loc></url>
+  <url><loc>https://precisionmachining.co/tools/pipe-sizes/nps-40/</loc></url>
+  <url><loc>https://precisionmachining.co/tools/pipe-sizes/nps-42/</loc></url>
+  <url><loc>https://precisionmachining.co/tools/pipe-sizes/nps-44/</loc></url>
+  <url><loc>https://precisionmachining.co/tools/pipe-sizes/nps-46/</loc></url>
+  <url><loc>https://precisionmachining.co/tools/pipe-sizes/nps-48/</loc></url>
+  <url><loc>https://precisionmachining.co/tools/pipe-sizes/nps-52/</loc></url>
+  <url><loc>https://precisionmachining.co/tools/pipe-sizes/nps-56/</loc></url>
+  <url><loc>https://precisionmachining.co/tools/pipe-sizes/nps-60/</loc></url>
+  <url><loc>https://precisionmachining.co/tools/pipe-sizes/nps-64/</loc></url>
+  <url><loc>https://precisionmachining.co/tools/pipe-sizes/nps-68/</loc></url>
+  <url><loc>https://precisionmachining.co/tools/pipe-sizes/nps-72/</loc></url>
+  <url><loc>https://precisionmachining.co/tools/pipe-sizes/nps-76/</loc></url>
+  <url><loc>https://precisionmachining.co/tools/pipe-sizes/nps-80/</loc></url>
+  <url><loc>https://precisionmachining.co/tools/pipe-schedules/schedule-5/</loc></url>
+  <url><loc>https://precisionmachining.co/tools/pipe-schedules/schedule-10/</loc></url>
+  <url><loc>https://precisionmachining.co/tools/pipe-schedules/schedule-20/</loc></url>
+  <url><loc>https://precisionmachining.co/tools/pipe-schedules/schedule-30/</loc></url>
+  <url><loc>https://precisionmachining.co/tools/pipe-schedules/schedule-40/</loc></url>
+  <url><loc>https://precisionmachining.co/tools/pipe-schedules/schedule-60/</loc></url>
+  <url><loc>https://precisionmachining.co/tools/pipe-schedules/schedule-80/</loc></url>
+  <url><loc>https://precisionmachining.co/tools/pipe-schedules/schedule-100/</loc></url>
+  <url><loc>https://precisionmachining.co/tools/pipe-schedules/schedule-120/</loc></url>
+  <url><loc>https://precisionmachining.co/tools/pipe-schedules/schedule-140/</loc></url>
+  <url><loc>https://precisionmachining.co/tools/pipe-schedules/schedule-160/</loc></url>
+  <url><loc>https://precisionmachining.co/tools/pipe-schedules/standard-weight-std/</loc></url>
+  <url><loc>https://precisionmachining.co/tools/pipe-schedules/extra-strong-xs/</loc></url>
+  <url><loc>https://precisionmachining.co/tools/pipe-schedules/double-extra-strong-xxs/</loc></url>
   <url><loc>https://precisionmachining.co/tools/fits/h7-f6/</loc></url>
   <url><loc>https://precisionmachining.co/tools/fits/h7-g6/</loc></url>
   <url><loc>https://precisionmachining.co/tools/fits/h7-h6/</loc></url>
