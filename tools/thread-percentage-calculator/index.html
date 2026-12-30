@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Thread Percentage Calculator: Drill Size to % of Full Thread — Precision Machining Co.</title>
+  <meta name="description" content="Free thread percentage calculator: percent of full thread from the drill diameter for metric and unified inch threads, drill size for 60, 75 or 80 percent, two conventions." />
+  <link rel="canonical" href="https://precisionmachining.co/tools/thread-percentage-calculator/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Thread Percentage Calculator: Drill Size to % of Full Thread" />
+  <meta property="og:description" content="Free thread percentage calculator: percent of full thread from the drill diameter for metric and unified inch threads, drill size for 60, 75 or 80 percent, two conventions." />
+  <meta property="og:url" content="https://precisionmachining.co/tools/thread-percentage-calculator/" />
+  <meta property="og:site_name" content="Precision Machining Co." />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Thread percentage calculator","url":"https://precisionmachining.co/tools/thread-percentage-calculator/","description":"Free thread percentage calculator: percent of full thread from the drill diameter for metric and unified inch threads, drill size for 60, 75 or 80 percent, two conventions.","applicationCategory":"EngineeringApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"Precision Machining Co.","url":"https://precisionmachining.co"},"dateModified":"2026-12-29"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do I calculate the percent of thread?","acceptedAnswer":{"@type":"Answer","text":"percent = (D − drill) / (1.0825 P) × 100 with D the major diameter and P the pitch. For M10 with an 8.5 mm drill: (10 − 8.5) / (1.0825 × 1.5) = 92.4 %."}},{"@type":"Question","name":"Why do two charts give different percentages for the same drill?","acceptedAnswer":{"@type":"Answer","text":"They use different conventions. On the ISO / unified basis 100 % is a hole at D − 1.0825 P; many tap charts take D − 1.299 P. The 8.5 mm drill in M10 is 92.4 % on the first and 77.0 % on the second."}},{"@type":"Question","name":"What drill gives 75 % thread in M10?","acceptedAnswer":{"@type":"Answer","text":"8.539 mm on the older 1.299 P basis (the 8.5 mm drill of the charts), 8.782 mm on the ISO basis."}},{"@type":"Question","name":"Is 100 % thread the goal?","acceptedAnswer":{"@type":"Answer","text":"A hole at the basic minor diameter is the lower limit of the minor diameter in classes 6H and 2B (the H and B positions). A smaller hole leaves more than the full thread height of the basic profile and is outside the class; a larger one is allowed up to the maximum of the class."}},{"@type":"Question","name":"Does the calculator work for inch threads?","acceptedAnswer":{"@type":"Answer","text":"Yes: type 1/4-20, #10-32 or 1 1/8-7 and the drill in inches or as a designation (#7, Q, 7/16). Bare numbers mean millimetres for a metric thread and inches for an inch thread."}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://precisionmachining.co/"},{"@type":"ListItem","position":2,"name":"Tools","item":"https://precisionmachining.co/tools/"},{"@type":"ListItem","position":3,"name":"Thread percentage calculator","item":"https://precisionmachining.co/tools/thread-percentage-calculator/"}]}]}</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    :root {
+      --c50: #F5F4F0; --c100: #ECEAE6; --c200: #D5D1CB;
+      --c400: #9E978D; --c500: #857F77; --c600: #665F57;
+      --c900: #1C1917; --white: #FFFFFF; --accent: #0A1930;
+      --mono: 'IBM Plex Mono', monospace;
+    }
+    body { font-family: var(--mono); background: var(--c50); color: var(--c900); line-height: 1.6; -webkit-font-smoothing: antialiased; }
+    .grid-bg { background-image: linear-gradient(rgba(28,25,23,.04) 1px, transparent 1px), linear-gradient(90deg, rgba(28,25,23,.04) 1px, transparent 1px); background-size: 44px 44px; }
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 48px; }
+    .section-label { display: inline-flex; align-items: center; gap: 8px; font-size: 0.68rem; font-weight: 500; color: var(--accent); text-transform: uppercase; letter-spacing: 0.18em; border-bottom: 1px solid var(--accent); padding-bottom: 2px; }
+    nav { position: fixed; top: 0; left: 0; right: 0; z-index: 200; background: rgba(245,244,240,.96); backdrop-filter: blur(10px); border-bottom: 1px solid var(--c200); height: 64px; }
+    .nav-inner { max-width: 1200px; margin: 0 auto; padding: 0 48px; height: 100%; display: flex; align-items: center; justify-content: space-between; }
+    .logo { font-size: 0.82rem; font-weight: 600; color: var(--c900); text-decoration: none; letter-spacing: 0.16em; text-transform: uppercase; }
+    .nav-links { display: flex; align-items: center; gap: 36px; }
+    .nav-links a:not(.nav-cta) { font-size: 0.68rem; font-weight: 500; color: var(--c600); text-decoration: none; text-transform: uppercase; letter-spacing: 0.14em; transition: color .15s; }
+    .nav-links a:not(.nav-cta):hover { color: var(--c900); }
+    .nav-cta { font-size: 0.68rem; font-weight: 600; background: var(--accent); color: var(--white); padding: 10px 22px; text-decoration: none; text-transform: uppercase; letter-spacing: 0.12em; border: 1px solid var(--accent); transition: background .15s; display: flex; align-items: center; gap: 8px; }
+    .nav-cta:hover { background: #162840; border-color: #162840; }
+    .article-header { padding: 112px 0 56px; border-bottom: 1px solid var(--c200); }
+    .article-header .breadcrumb { display: flex; align-items: center; gap: 8px; font-size: 0.65rem; color: var(--c400); text-transform: uppercase; letter-spacing: 0.12em; margin-bottom: 24px; }
+    .article-header .breadcrumb a { color: var(--c400); text-decoration: none; transition: color .15s; }
+    .article-header .breadcrumb a:hover { color: var(--accent); }
+    .article-header .breadcrumb span { color: var(--c200); }
+    .article-meta-row { display: flex; align-items: center; gap: 16px; margin-bottom: 20px; flex-wrap: wrap; }
+    .article-date { font-size: 0.65rem; color: var(--c400); text-transform: uppercase; letter-spacing: 0.12em; }
+    .article-h1 { font-size: clamp(1.6rem, 3.5vw, 2.8rem); font-weight: 300; line-height: 1.15; letter-spacing: -0.02em; max-width: 800px; margin-bottom: 20px; }
+    .article-h1 strong { font-weight: 500; }
+    .article-lead { font-size: 0.9rem; color: var(--c500); max-width: 640px; line-height: 1.7; }
+    .article-wrap { padding: 56px 0 80px; display: grid; grid-template-columns: 1fr 280px; gap: 80px; align-items: start; }
+    .article-content h2 { font-size: 1rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.12em; margin: 40px 0 14px; padding-top: 40px; border-top: 1px solid var(--c200); }
+    .article-content h2:first-child { margin-top: 0; padding-top: 0; border-top: none; }
+    .article-content h3 { font-size: 0.85rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.12em; margin: 28px 0 10px; }
+    .article-content p { font-size: 0.85rem; color: var(--c600); line-height: 1.8; margin-bottom: 16px; }
+    .article-content ul, .article-content ol { padding-left: 20px; margin-bottom: 16px; }
+    .article-content li { font-size: 0.85rem; color: var(--c600); line-height: 1.8; margin-bottom: 6px; }
+    .article-content strong { color: var(--c900); font-weight: 500; }
+    .article-content table { width: 100%; border-collapse: collapse; margin-bottom: 16px; }
+    .article-content th { font-size: 0.65rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.12em; color: var(--c500); text-align: left; padding: 10px 16px; background: var(--c100); border: 1px solid var(--c200); }
+    .article-content td { font-size: 0.8rem; color: var(--c600); padding: 10px 16px; border: 1px solid var(--c200); line-height: 1.5; }
+    .article-content tr:nth-child(even) td { background: var(--c50); }
+    .article-sidebar { position: sticky; top: 88px; }
+    .sidebar-block { border: 1px solid var(--c200); padding: 24px; margin-bottom: 24px; }
+    .sidebar-block-head { font-size: 0.65rem; font-weight: 600; color: var(--c500); text-transform: uppercase; letter-spacing: 0.14em; margin-bottom: 16px; }
+    .sidebar-cta { display: inline-flex; align-items: center; gap: 8px; font-size: 0.68rem; font-weight: 600; background: var(--accent); color: var(--white); padding: 12px 20px; text-decoration: none; text-transform: uppercase; letter-spacing: 0.12em; border: 1px solid var(--accent); transition: background .15s; width: 100%; justify-content: center; }
+    .sidebar-cta:hover { background: #162840; }
+    .sidebar-p { font-size: 0.75rem; color: var(--c500); line-height: 1.65; margin-bottom: 16px; }
+    .back-link { display: inline-flex; align-items: center; gap: 6px; font-size: 0.68rem; font-weight: 500; color: var(--c500); text-decoration: none; text-transform: uppercase; letter-spacing: 0.12em; transition: color .15s; margin-bottom: 40px; }
+    .back-link:hover { color: var(--accent); }
+    footer { background: var(--c900); padding: 56px 0 32px; }
+    .footer-top { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 0; padding-bottom: 48px; border-bottom: 1px solid rgba(255,255,255,.08); margin-bottom: 28px; }
+    .footer-col { padding-right: 40px; }
+    .footer-col:last-child { padding-right: 0; }
+    .footer-logo { font-size: 0.82rem; font-weight: 600; color: var(--white); letter-spacing: 0.16em; text-transform: uppercase; margin-bottom: 10px; display: block; }
+    .footer-tagline { font-size: 0.75rem; color: var(--c500); line-height: 1.65; max-width: 220px; }
+    .footer-col-head { font-size: 0.65rem; font-weight: 600; color: var(--c500); text-transform: uppercase; letter-spacing: 0.14em; margin-bottom: 14px; }
+    .footer-col a, .footer-col p { font-size: 0.75rem; color: var(--c400); display: block; text-decoration: none; margin-bottom: 7px; line-height: 1.5; }
+    .footer-col a:hover { color: var(--white); }
+    .footer-bottom { display: flex; justify-content: space-between; align-items: center; font-size: 0.65rem; color: var(--c600); flex-wrap: wrap; gap: 8px; letter-spacing: 0.06em; }
+    @media (max-width: 960px) {
+      .container { padding: 0 28px; } .nav-inner { padding: 0 28px; }
+      .nav-links a { display: none; }
+      .article-wrap { grid-template-columns: 1fr; gap: 48px; }
+      .article-sidebar { position: static; }
+      .footer-top { grid-template-columns: 1fr 1fr; gap: 32px; }
+    }
+    @media (max-width: 640px) { .footer-top { grid-template-columns: 1fr; } }
+  
+    .article-content { min-width: 0; }
+    .tool-card { border: 1px solid var(--c200); background: var(--white); padding: 24px; margin: 0 0 32px; }
+    .calc-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 16px; }
+    .calc-field label { display: block; font-size: 0.65rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.12em; color: var(--c500); margin-bottom: 6px; }
+    .calc-field input, .calc-field select { width: 100%; font-family: var(--mono); font-size: 0.95rem; padding: 10px 12px; border: 1px solid var(--c200); background: var(--c50); color: var(--c900); }
+    .calc-field input:focus, .calc-field select:focus { outline: 2px solid var(--accent); outline-offset: 0; }
+    .calc-hint { font-size: 0.7rem; color: var(--c500); margin: 4px 0 0; line-height: 1.5; }
+    .calc-quick { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 16px; }
+    .calc-actions a { font-family: var(--mono); font-size: 0.68rem; letter-spacing: 0.08em; border: 1px solid var(--accent); color: var(--accent); padding: 7px 12px; text-decoration: none; }
+    .calc-field[hidden] { display: none; }
+    .calc-quick button, .calc-actions button { font-family: var(--mono); font-size: 0.68rem; letter-spacing: 0.08em; border: 1px solid var(--c200); background: transparent; color: var(--c600); padding: 7px 12px; cursor: pointer; }
+    .calc-quick button:hover, .calc-actions button:hover { border-color: var(--accent); color: var(--accent); }
+    .calc-actions { display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
+    .calc-fit { font-size: 1.05rem !important; text-transform: none !important; letter-spacing: 0 !important; margin: 4px 0 12px !important; }
+    .tbl-wrap { overflow-x: auto; margin-bottom: 12px; position: relative; }
+    .calc-table th, .calc-table td { white-space: nowrap; padding: 8px 10px; }
+    .calc-table thead th { text-transform: none; letter-spacing: 0.02em; font-size: 0.68rem; white-space: normal; }
+    .tool-card .calc-note { margin-top: 14px; }
+    .calc-table tbody th { background: var(--c100); text-transform: none; letter-spacing: 0; font-size: 0.78rem; color: var(--c900); }
+    .calc-error { color: #8a1c1c; font-size: 0.85rem; border-left: 3px solid #8a1c1c; padding: 8px 12px; background: #fbeeee; }
+    .calc-warn { color: #7a5a00; font-size: 0.78rem; border-left: 3px solid #c9a227; padding: 8px 12px; background: #fdf7e3; margin: 8px 0; }
+    .calc-note { font-size: 0.72rem; color: var(--c500); }
+    #result { min-width: 0; overflow-x: auto; }
+    #result > table.calc-table th, #result > table.calc-table td { white-space: normal; overflow-wrap: anywhere; }
+    .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+    .code { background: var(--c900); color: #e8e8e8; padding: 14px 16px; font-family: var(--mono); font-size: 0.78rem; line-height: 1.55; overflow-x: auto; white-space: pre; margin: 0 0 12px; }
+    .dropzone { border: 2px dashed var(--c300, #b9b9b9); background: var(--c50); padding: 24px; text-align: center; margin-bottom: 16px; }
+    .dropzone.over { border-color: var(--accent); background: #eef3fa; }
+    .dropzone label { display: block; font-size: 0.9rem; margin-bottom: 10px; }
+    .su-table input, .su-table select { width: 100%; min-width: 90px; font-family: var(--mono); font-size: 0.85rem; padding: 6px 8px; border: 1px solid var(--c200); background: var(--c50); }
+    .su-table .su-name { min-width: 170px; }
+    .su-del { border: 1px solid var(--c200); background: transparent; cursor: pointer; padding: 4px 9px; font-size: 1rem; line-height: 1; color: var(--c600); }
+    .calc-form h3 { margin: 18px 0 8px; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--c500); }
+    .pref td.c { background: #eef3fa; } .pref td.t { background: #f3f1e6; } .pref td.i { background: #f6ebe7; }
+    .pref b { color: var(--accent); }
+    .std-list li { font-size: 0.8rem; }
+    @media (max-width: 640px) { .calc-grid { grid-template-columns: 1fr; } }
+    @media print { nav, footer, .article-sidebar, .calc-actions, .calc-quick { display: none !important; } .article-wrap { display: block; } }
+      .rel { font-size: 0.75rem; color: var(--c500); display: block; text-decoration: none; padding: 6px 0; } .rel:hover { color: var(--accent); }
+  </style>
+</head>
+<body>
+<nav>
+  <div class="nav-inner">
+    <a href="/" class="logo">Precision Machining Co.</a>
+    <div class="nav-links">
+      <a href="/#process">Process</a>
+      <a href="/#capabilities">Capabilities</a>
+      <a href="/#why">Why Us</a>
+      <a href="/blog/">Blog</a>
+      <a href="/tools/">Tools</a>
+  <a href="/about/">About</a>
+      <a href="/#rfq" class="nav-cta">Contact Us →</a>
+    </div>
+  </div>
+</nav>
+<div class="article-header grid-bg">
+  <div class="container">
+    <div class="breadcrumb"><a href="/">Home</a><span>/</span><a href="/tools/">Tools</a><span>/</span><span>Thread percentage calculator</span></div>
+    <div class="article-meta-row">
+      <span class="section-label">// category: free tools</span>
+      <span class="article-date">Updated Dec 29, 2026</span>
+    </div>
+    <h1 class="article-h1"><strong>Thread <strong>Percentage</strong> Calculator</strong></h1>
+    <p class="article-lead">The percent of full thread that a drilled hole leaves, and the hole for a wanted percent, for ISO metric and unified inch threads, on both conventions in use.</p>
+  </div>
+</div>
+<div class="container">
+  <div class="article-wrap">
+    <article class="article-content">
+      <a href="/tools/" class="back-link">← All tools</a>
+
+<p>Type a thread (<strong>M10</strong>, <strong>M10x1.25</strong>, <strong>1/4-20</strong>, <strong>#10-32</strong>) and the drill: a size (<strong>8.5</strong> is millimetres for a metric thread and inches for an inch thread; add <strong>mm</strong> or <strong>in</strong> to be explicit) or a designation (<strong>#7</strong>, <strong>Q</strong>, <strong>7/16</strong>). The result gives the percent of full thread on the ISO and unified basis and on the older tap-chart basis, the thread height left in the hole, whether the drill is inside the minor-diameter limits of the class, and the nearest standard drills for a wanted percent. For the full list of drills inside the limits see the <a href="/tools/metric-tap-drill-chart/">metric</a> and <a href="/tools/tap-drill-size-chart/">inch</a> tap drill charts.</p>
+
+<div class="tool-card" id="calculator">
+  <form id="calc" class="calc-form" autocomplete="off" novalidate>
+    <div class="calc-grid"><div class="calc-field" id="val-field"><label for="val" id="l-val">Thread</label><input id="val" name="val" inputmode="text" value="M10" autocomplete="off" /><p class="calc-hint">For example M10, M10x1.25, 1/4-20 or #10-32.</p></div><div class="calc-field" id="drill-field"><label for="drill" id="l-drill">Drill or hole diameter</label><input id="drill" name="drill" inputmode="text" value="8.5" autocomplete="off" /><p class="calc-hint">For example 8.5, 8.5 mm, #7, Q, 7/16 or 0.201 in.</p></div><div class="calc-field" id="target-field"><label for="target" id="l-target">Wanted percent of full thread</label><input id="target" name="target" inputmode="decimal" value="75" autocomplete="off" /><p class="calc-hint">From 1 to 100.</p></div><div class="calc-field" id="basis-field"><label for="basis" id="l-basis">Convention for the wanted percent</label><select id="basis" name="basis"><option value="unified" selected>1.0825 P (ISO 68-1, ASME B1.1)</option><option value="older">1.299 P (older tap charts)</option></select></div><div class="calc-field" id="cls-field"><label for="cls" id="l-cls">Class of the tapped hole (optional)</label><input id="cls" name="cls" inputmode="text" value="" autocomplete="off" /><p class="calc-hint">6H unless you write another (7H, 5H, 6G); 2B for inch threads (1B, 3B).</p></div></div>
+  </form>
+  <div id="result" aria-live="polite"><p class="calc-hint">Coarse pitch assumed; write M10x1.25 for a fine pitch.</p><div class="tbl-wrap"><table class="calc-table"><tbody>
+<tr><th scope="row">Thread</th><td>M10: major diameter 10.000 mm (0.3937 in), pitch 1.5 mm</td></tr>
+<tr><th scope="row">Drill</th><td>8.500 mm (0.3346 in)</td></tr>
+<tr><th scope="row">Full thread, 1.0825 P basis</th><td><strong>92.4 %</strong></td></tr>
+<tr><th scope="row">Full thread, older 1.299 P basis</th><td><strong>77.0 %</strong></td></tr>
+<tr><th scope="row">Thread height left in the hole</th><td>0.750 mm of 0.812 mm</td></tr>
+<tr><th scope="row">Basic minor diameter (100 %)</th><td>8.376 mm (0.3298 in)</td></tr>
+</tbody></table></div><p class="calc-note" role="status">The drill is inside the minor-diameter limits of class 6H: 8.376 to 8.676 mm.</p><p>For <strong>75 %</strong> of full thread on the 1.0825 P basis the hole is <strong>8.782 mm (0.3458 in)</strong>.</p><div class="tbl-wrap"><table class="calc-table"><caption>Nearest standard drills (the largest not over, the smallest not under)</caption><thead><tr><th scope="col">Drill</th><th scope="col">Diameter, mm</th><th scope="col">Diameter, in</th><th scope="col">Full thread, 1.0825 P basis</th><th scope="col">Full thread, older 1.299 P basis</th></tr></thead><tbody><tr><th scope="row">11/32 in</th><td>8.731</td><td>0.3438</td><td>78.2 %</td><td>65.1 %</td></tr><tr><th scope="row">8.8 mm</th><td>8.8</td><td>0.3465</td><td>73.9 %</td><td>61.6 %</td></tr></tbody></table></div><div class="tbl-wrap"><table class="calc-table"><caption>Hole diameter for a wanted percent of full thread, M10</caption><thead><tr><th scope="col">Full thread</th><th scope="col">1.0825 P basis, mm</th><th scope="col">1.0825 P basis, in</th><th scope="col">Older 1.299 P basis, mm</th><th scope="col">Older 1.299 P basis, in</th></tr></thead><tbody><tr><th scope="row">50 %</th><td>9.188</td><td>0.3617</td><td>9.026</td><td>0.3553</td></tr><tr><th scope="row">60 %</th><td>9.026</td><td>0.3553</td><td>8.831</td><td>0.3477</td></tr><tr><th scope="row">65 %</th><td>8.945</td><td>0.3521</td><td>8.733</td><td>0.3438</td></tr><tr><th scope="row">70 %</th><td>8.863</td><td>0.3490</td><td>8.636</td><td>0.3400</td></tr><tr><th scope="row">75 %</th><td>8.782</td><td>0.3458</td><td>8.539</td><td>0.3362</td></tr><tr><th scope="row">80 %</th><td>8.701</td><td>0.3426</td><td>8.441</td><td>0.3323</td></tr><tr><th scope="row">85 %</th><td>8.620</td><td>0.3394</td><td>8.344</td><td>0.3285</td></tr><tr><th scope="row">90 %</th><td>8.539</td><td>0.3362</td><td>8.246</td><td>0.3247</td></tr><tr><th scope="row">100 %</th><td>8.376</td><td>0.3298</td><td>8.051</td><td>0.3170</td></tr></tbody></table></div></div>
+  <div class="calc-actions"><button type="button" id="copy-link">Copy link to this result</button></div>
+  <noscript><p class="calc-warn">The calculator needs JavaScript. The worked examples below are plain HTML.</p></noscript>
+</div>
+
+
+<h2>Formulas</h2>
+<ul>
+<li><strong>Full thread.</strong> The basic profile of both metric (ISO 68-1) and unified inch (ASME B1.1) threads has an internal-thread depth of 5/8 H = 0.5413 P, where H = 0.8660 P is the height of the sharp V. A hole at the basic minor diameter D<sub>1</sub> = D − 1.0825 P therefore leaves 100 % of the thread height.</li>
+<li><strong>Percent from the drill.</strong> percent = (D − drill) / (1.0825 P) × 100, with D the major diameter and P the pitch. The thread height left in the hole is (D − drill) / 2.</li>
+<li><strong>Drill from the percent.</strong> drill = D − percent / 100 × 1.0825 P.</li>
+<li><strong>The older convention.</strong> Many tap charts take 100 % at D − 1.299 P (1.5 H). The same drill then gives a lower percentage: 92.4 % against 77.0 % for an M10 hole of 8.5 mm. A chart that says "75 %" and a calculator on the ISO basis can both be right and still differ by 15 points. This calculator shows both.</li>
+</ul>
+
+<h2>Worked examples</h2>
+<div class="tbl-wrap"><table class="calc-table"><tbody>
+<tr><th scope="row">M10 with an 8.5 mm drill</th><td>92.4 % (1.0825 P basis), 77.0 % (1.299 P basis); minor diameter limits of 6H 8.376 to 8.676 mm, so the drill is inside.</td></tr>
+<tr><th scope="row">M10 with an 8.8 mm drill</th><td>73.9 % on the 1.0825 P basis, 61.6 % on the 1.299 P basis; 8.8 mm is above the 6H maximum of 8.676 mm.</td></tr>
+<tr><th scope="row">1/4-20 UNC with a #7 drill</th><td>90.5 % and 75.4 %; class 2B limits 0.1960 to 0.2070 in, so the drill (0.2010 in) is inside.</td></tr>
+<tr><th scope="row">3/8-16 UNC with a 5/16 in drill</th><td>92.4 % and 77.0 %; the same as a diameter minus pitch hole in metric (the drill is D − P for 16 threads per inch: 0.375 − 0.0625 = 0.3125 in).</td></tr>
+</tbody></table></div>
+
+<h2>What the class limits mean in percent</h2>
+<p>The minor diameter of a tapped hole is allowed to lie between the basic minor diameter (100 % on the 1.0825 P basis) and the maximum of its class. At the maximum the hole leaves the least thread the class allows. For the coarse metric threads below, a class 6H hole leaves no less than 74 to 85 % of the thread on the ISO basis (61 to 71 % on the 1.299 P basis); for the UNC threads in class 2B the figures are 63 to 86 % (53 to 72 % on the 1.299 P basis). The last two columns compare the holes for 75 %: on the ISO basis the hole is larger than the 6H maximum in 14 of the 19 metric rows, on the 1.299 P basis never, @@</p>
+<h3>ISO metric coarse threads, class 6H</h3>
+<div class="tbl-wrap"><table class="calc-table"><thead><tr><th scope="col">Thread</th><th scope="col">Pitch</th><th scope="col">Minor D<sub>1</sub> min (100 %)</th><th scope="col">Minor D<sub>1</sub> max</th><th scope="col">Full thread at D<sub>1</sub> max, 1.0825 P</th><th scope="col">Full thread at D<sub>1</sub> max, 1.299 P</th><th scope="col">Hole for 75 %, 1.299 P basis</th><th scope="col">Hole for 75 %, 1.0825 P basis</th></tr></thead><tbody><tr><th scope="row">M1.6</th><td>0.35</td><td>1.221</td><td>1.321</td><td>73.6 %</td><td>61.4 %</td><td>1.259</td><td>1.316</td></tr><tr><th scope="row">M1.8</th><td>0.35</td><td>1.421</td><td>1.521</td><td>73.6 %</td><td>61.4 %</td><td>1.459</td><td>1.516</td></tr><tr><th scope="row">M2</th><td>0.4</td><td>1.567</td><td>1.679</td><td>74.1 %</td><td>61.8 %</td><td>1.610</td><td>1.675</td></tr><tr><th scope="row">M2.5</th><td>0.45</td><td>2.013</td><td>2.138</td><td>74.3 %</td><td>61.9 %</td><td>2.062</td><td>2.135</td></tr><tr><th scope="row">M3</th><td>0.5</td><td>2.459</td><td>2.599</td><td>74.1 %</td><td>61.7 %</td><td>2.513</td><td>2.594</td></tr><tr><th scope="row">M3.5</th><td>0.6</td><td>2.850</td><td>3.010</td><td>75.4 %</td><td>62.9 %</td><td>2.915</td><td>3.013</td></tr><tr><th scope="row">M4</th><td>0.7</td><td>3.242</td><td>3.422</td><td>76.3 %</td><td>63.6 %</td><td>3.318</td><td>3.432</td></tr><tr><th scope="row">M5</th><td>0.8</td><td>4.134</td><td>4.334</td><td>76.9 %</td><td>64.1 %</td><td>4.221</td><td>4.350</td></tr><tr><th scope="row">M6</th><td>1</td><td>4.917</td><td>5.153</td><td>78.2 %</td><td>65.2 %</td><td>5.026</td><td>5.188</td></tr><tr><th scope="row">M7</th><td>1</td><td>5.917</td><td>6.153</td><td>78.2 %</td><td>65.2 %</td><td>6.026</td><td>6.188</td></tr><tr><th scope="row">M8</th><td>1.25</td><td>6.647</td><td>6.912</td><td>80.4 %</td><td>67.0 %</td><td>6.782</td><td>6.985</td></tr><tr><th scope="row">M10</th><td>1.5</td><td>8.376</td><td>8.676</td><td>81.5 %</td><td>67.9 %</td><td>8.539</td><td>8.782</td></tr><tr><th scope="row">M12</th><td>1.75</td><td>10.106</td><td>10.441</td><td>82.3 %</td><td>68.6 %</td><td>10.295</td><td>10.579</td></tr><tr><th scope="row">M14</th><td>2</td><td>11.835</td><td>12.210</td><td>82.7 %</td><td>68.9 %</td><td>12.051</td><td>12.376</td></tr><tr><th scope="row">M16</th><td>2</td><td>13.835</td><td>14.210</td><td>82.7 %</td><td>68.9 %</td><td>14.051</td><td>14.376</td></tr><tr><th scope="row">M18</th><td>2.5</td><td>15.294</td><td>15.744</td><td>83.4 %</td><td>69.5 %</td><td>15.564</td><td>15.970</td></tr><tr><th scope="row">M20</th><td>2.5</td><td>17.294</td><td>17.744</td><td>83.4 %</td><td>69.5 %</td><td>17.564</td><td>17.970</td></tr><tr><th scope="row">M22</th><td>2.5</td><td>19.294</td><td>19.744</td><td>83.4 %</td><td>69.5 %</td><td>19.564</td><td>19.970</td></tr><tr><th scope="row">M24</th><td>3</td><td>20.752</td><td>21.252</td><td>84.6 %</td><td>70.5 %</td><td>21.077</td><td>21.564</td></tr></tbody></table></div>
+<h3>Unified inch UNC threads, class 2B (inches)</h3>
+<div class="tbl-wrap"><table class="calc-table"><thead><tr><th scope="col">Thread</th><th scope="col">Threads per inch</th><th scope="col">Minor D<sub>1</sub> min (100 %)</th><th scope="col">Minor D<sub>1</sub> max</th><th scope="col">Full thread at D<sub>1</sub> max, 1.0825 P</th><th scope="col">Full thread at D<sub>1</sub> max, 1.299 P</th><th scope="col">Hole for 75 %, 1.299 P basis</th><th scope="col">Hole for 75 %, 1.0825 P basis</th></tr></thead><tbody><tr><th scope="row">#1</th><td>64</td><td>0.0561</td><td>0.0623</td><td>63.3 %</td><td>52.7 %</td><td>0.0578</td><td>0.0603</td></tr><tr><th scope="row">#2</th><td>56</td><td>0.0667</td><td>0.0737</td><td>63.6 %</td><td>53.0 %</td><td>0.0686</td><td>0.0715</td></tr><tr><th scope="row">#3</th><td>48</td><td>0.0764</td><td>0.0845</td><td>64.3 %</td><td>53.6 %</td><td>0.0787</td><td>0.0821</td></tr><tr><th scope="row">#4</th><td>40</td><td>0.0849</td><td>0.0939</td><td>66.9 %</td><td>55.7 %</td><td>0.0876</td><td>0.0917</td></tr><tr><th scope="row">#5</th><td>40</td><td>0.0979</td><td>0.1062</td><td>69.5 %</td><td>57.9 %</td><td>0.1006</td><td>0.1047</td></tr><tr><th scope="row">#6</th><td>32</td><td>0.1040</td><td>0.1140</td><td>70.9 %</td><td>59.1 %</td><td>0.1076</td><td>0.1126</td></tr><tr><th scope="row">#8</th><td>32</td><td>0.1300</td><td>0.1390</td><td>73.9 %</td><td>61.6 %</td><td>0.1336</td><td>0.1386</td></tr><tr><th scope="row">#10</th><td>24</td><td>0.1450</td><td>0.1560</td><td>75.4 %</td><td>62.8 %</td><td>0.1494</td><td>0.1562</td></tr><tr><th scope="row">#12</th><td>24</td><td>0.1710</td><td>0.1810</td><td>77.6 %</td><td>64.7 %</td><td>0.1754</td><td>0.1822</td></tr><tr><th scope="row">1/4</th><td>20</td><td>0.1960</td><td>0.2070</td><td>79.4 %</td><td>66.2 %</td><td>0.2013</td><td>0.2094</td></tr><tr><th scope="row">5/16</th><td>18</td><td>0.2520</td><td>0.2650</td><td>79.0 %</td><td>65.8 %</td><td>0.2584</td><td>0.2674</td></tr><tr><th scope="row">3/8</th><td>16</td><td>0.3070</td><td>0.3210</td><td>79.8 %</td><td>66.5 %</td><td>0.3141</td><td>0.3243</td></tr><tr><th scope="row">7/16</th><td>14</td><td>0.3600</td><td>0.3760</td><td>79.5 %</td><td>66.3 %</td><td>0.3679</td><td>0.3795</td></tr><tr><th scope="row">1/2</th><td>13</td><td>0.4170</td><td>0.4340</td><td>79.3 %</td><td>66.0 %</td><td>0.4251</td><td>0.4375</td></tr><tr><th scope="row">9/16</th><td>12</td><td>0.4720</td><td>0.4900</td><td>80.4 %</td><td>67.0 %</td><td>0.4813</td><td>0.4948</td></tr><tr><th scope="row">5/8</th><td>11</td><td>0.5270</td><td>0.5460</td><td>80.3 %</td><td>66.9 %</td><td>0.5364</td><td>0.5512</td></tr><tr><th scope="row">3/4</th><td>10</td><td>0.6420</td><td>0.6630</td><td>80.4 %</td><td>67.0 %</td><td>0.6526</td><td>0.6688</td></tr><tr><th scope="row">7/8</th><td>9</td><td>0.7550</td><td>0.7780</td><td>80.6 %</td><td>67.2 %</td><td>0.7667</td><td>0.7848</td></tr><tr><th scope="row">1</th><td>8</td><td>0.8650</td><td>0.8900</td><td>81.3 %</td><td>67.7 %</td><td>0.8782</td><td>0.8985</td></tr><tr><th scope="row">1 1/8</th><td>7</td><td>0.9700</td><td>0.9980</td><td>82.1 %</td><td>68.4 %</td><td>0.9858</td><td>1.0090</td></tr><tr><th scope="row">1 1/4</th><td>7</td><td>1.0950</td><td>1.1230</td><td>82.1 %</td><td>68.4 %</td><td>1.1108</td><td>1.1340</td></tr><tr><th scope="row">1 3/8</th><td>6</td><td>1.1950</td><td>1.2250</td><td>83.1 %</td><td>69.3 %</td><td>1.2126</td><td>1.2397</td></tr><tr><th scope="row">1 1/2</th><td>6</td><td>1.3200</td><td>1.3500</td><td>83.1 %</td><td>69.3 %</td><td>1.3376</td><td>1.3647</td></tr><tr><th scope="row">1 3/4</th><td>5</td><td>1.5340</td><td>1.5680</td><td>84.1 %</td><td>70.1 %</td><td>1.5551</td><td>1.5876</td></tr><tr><th scope="row">2</th><td>4.5</td><td>1.7590</td><td>1.7950</td><td>85.2 %</td><td>71.0 %</td><td>1.7835</td><td>1.8196</td></tr><tr><th scope="row">2 1/4</th><td>4.5</td><td>2.0090</td><td>2.0450</td><td>85.2 %</td><td>71.0 %</td><td>2.0335</td><td>2.0696</td></tr><tr><th scope="row">2 1/2</th><td>4</td><td>2.2290</td><td>2.2670</td><td>86.1 %</td><td>71.7 %</td><td>2.2564</td><td>2.2970</td></tr><tr><th scope="row">2 3/4</th><td>4</td><td>2.4790</td><td>2.5170</td><td>86.1 %</td><td>71.7 %</td><td>2.5064</td><td>2.5470</td></tr><tr><th scope="row">3</th><td>4</td><td>2.7290</td><td>2.7670</td><td>86.1 %</td><td>71.7 %</td><td>2.7564</td><td>2.7970</td></tr><tr><th scope="row">3 1/4</th><td>4</td><td>2.9790</td><td>3.0170</td><td>86.1 %</td><td>71.7 %</td><td>3.0064</td><td>3.0470</td></tr><tr><th scope="row">3 1/2</th><td>4</td><td>3.2290</td><td>3.2670</td><td>86.1 %</td><td>71.7 %</td><td>3.2564</td><td>3.2970</td></tr><tr><th scope="row">3 3/4</th><td>4</td><td>3.4790</td><td>3.5170</td><td>86.1 %</td><td>71.7 %</td><td>3.5064</td><td>3.5470</td></tr><tr><th scope="row">4</th><td>4</td><td>3.7290</td><td>3.7670</td><td>86.1 %</td><td>71.7 %</td><td>3.7564</td><td>3.7970</td></tr></tbody></table></div>
+
+<h2>How this calculator was checked</h2>
+<ul><li>Nothing is copied from a chart: the percent follows from the basic profile of ISO 68-1 and ASME B1.1 (internal thread depth 5/8 H, so D − D<sub>1</sub> = 1.0825 P), and the class limits come from the ISO 965-1:2013 engine of the <a href="/tools/metric-thread-calculator/">metric thread calculator</a> and from the printed Table 3A of ASME B1.1 used on the <a href="/tools/tap-drill-size-chart/">UNC / UNF tap drill chart</a>.</li>
+<li>The calculator and the two tap drill charts use the same formulas, and the tests compare them: for every thread of the charts the percent of every listed drill is identical to the percent computed here, and a drill taken from the wanted-percent formula returns the same percent when put back (<code>test/engagement.test.mjs</code>).</li>
+<li>A hole at the basic minor diameter gives exactly 100 % on the ISO basis and 83.3 % on the 1.299 P basis for every thread (1.0825 / 1.299 = 5/6).</li><li>The tests are in the site's repository (<code>test/engagement.test.mjs</code>).</li></ul>
+<h3>Limits</h3>
+<ul><li>Geometry only. The page says nothing about the strength of a thread or about how much engagement a joint needs; that depends on the material, the length of engagement and the load, and is outside this calculator.</li>
+<li>The hole drilled is usually a little larger than the drill, and the minor diameter of a tapped thread depends on the tap and the material, so the real percent can be lower than the figure for the drill. Gauge the thread.</li>
+<li>Cutting taps and standard series only: metric threads of ISO 262 (M1 to M100) and the standard unified inch series. For a rolled (forming) tap the hole size follows from the material displacement and is not computed here.</li>
+<li>Drills in the table are those of ASME B94.11M, up to 25 mm.</li></ul>
+
+<h2>Frequently asked questions</h2>
+<h3>How do I calculate the percent of thread?</h3><p>percent = (D − drill) / (1.0825 P) × 100 with D the major diameter and P the pitch. For M10 with an 8.5 mm drill: (10 − 8.5) / (1.0825 × 1.5) = 92.4 %.</p>
+<h3>Why do two charts give different percentages for the same drill?</h3><p>They use different conventions. On the ISO / unified basis 100 % is a hole at D − 1.0825 P; many tap charts take D − 1.299 P. The 8.5 mm drill in M10 is 92.4 % on the first and 77.0 % on the second.</p>
+<h3>What drill gives 75 % thread in M10?</h3><p>8.539 mm on the older 1.299 P basis (the 8.5 mm drill of the charts), 8.782 mm on the ISO basis.</p>
+<h3>Is 100 % thread the goal?</h3><p>A hole at the basic minor diameter is the lower limit of the minor diameter in classes 6H and 2B (the H and B positions). A smaller hole leaves more than the full thread height of the basic profile and is outside the class; a larger one is allowed up to the maximum of the class.</p>
+<h3>Does the calculator work for inch threads?</h3><p>Yes: type 1/4-20, #10-32 or 1 1/8-7 and the drill in inches or as a designation (#7, Q, 7/16). Bare numbers mean millimetres for a metric thread and inches for an inch thread.</p>
+
+<p>See also the <a href="/tools/metric-tap-drill-chart/">metric tap drill chart</a>, the <a href="/tools/tap-drill-size-chart/">UNC / UNF tap drill chart</a>, the <a href="/tools/drill-size-chart/">drill size chart</a>, the <a href="/tools/metric-thread-calculator/">metric thread calculator</a> and the <a href="/tools/unified-inch-thread-chart/">unified inch thread chart</a>. Have a drawing? <a href="/#rfq">Submit an RFQ</a> and we will find shops that can quote the part.</p>
+<script type="module" src="/tools/assets/engagement-page.js"></script>
+    </article>
+    <aside class="article-sidebar">
+      <div class="sidebar-block">
+        <div class="sidebar-block-head">Need a Quote?</div>
+        <p class="sidebar-p">Submit your RFQ and get quotes from vetted US manufacturers within 24 hours.</p>
+        <a href="/#rfq" class="sidebar-cta">Submit RFQ →</a>
+      </div>
+      <div class="sidebar-block">
+        <div class="sidebar-block-head">Related</div>
+        <a href="/blog/cmm-inspection-explained-what-procurement-teams-need-to-know/" class="rel">CMM inspection explained</a>
+        <a href="/blog/cnc-machining-for-aerospace-materials-tolerances-and-as9100-explained/" class="rel">Aerospace tolerances and AS9100</a>
+        <a href="/blog/" class="rel">← All articles</a>
+      </div>
+    </aside>
+  </div>
+</div>
+<footer>
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-col"><span class="footer-logo">Precision Machining Co.</span><p class="footer-tagline">US machined &amp; turned parts sourcing. RFQ to delivery, handled.</p></div>
+      <div class="footer-col"><div class="footer-col-head">Processes</div><a href="/#capabilities">CNC Milling</a><a href="/#capabilities">CNC Turning</a><a href="/#capabilities">Mill-Turn</a><a href="/#capabilities">Swiss Machining</a></div>
+      <div class="footer-col"><div class="footer-col-head">Industries</div><a href="/#capabilities">Aerospace</a><a href="/#capabilities">Defense / ITAR</a><a href="/#capabilities">Medical Devices</a><a href="/#capabilities">Robotics</a></div>
+      <div class="footer-col"><div class="footer-col-head">Contact</div><a href="mailto:rfq@precisionmachining.co">rfq@precisionmachining.co</a><p>+1 312-579-0808</p><p>Wilmington, DE</p><p>United States</p></div>
+    </div>
+    <div class="footer-bottom"><span>© <span class="copyright-year"></span> Advanced Tech Solutions LLC. All rights reserved.</span><span>Privacy Policy · Terms of Service</span></div>
+  </div>
+</footer>
+<script>
+  document.querySelectorAll('.copyright-year').forEach(el => {
+    el.textContent = new Date().getFullYear();
+  });
+</script>
+</body>
+</html>
