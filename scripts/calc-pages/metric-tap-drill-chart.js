@@ -89,7 +89,7 @@ ${table(head, rows.map((r) => r.cells))}`,
       ['What does 75 % thread mean?', 'It is the share of the full thread height left in the hole. Many tap charts quote 75 % with the older 1.299 P convention; on the ISO basis (1.0825 P) the same drill leaves a higher figure. Both are shown for each drill.'],
       ['Where do these numbers come from?', 'The limits from ISO 965-1:2013 (with the ISO 68-1 basic profile and the sizes of ISO 262), computed; the drill diameters from ASME B94.11M.'],
     ],
-    related: 'See also the <a href="/tools/metric-thread-calculator/">metric thread calculator</a>, the <a href="/tools/tap-drill-size-chart/">UNC / UNF tap drill chart</a>, the <a href="/tools/drill-size-chart/">drill size chart</a> and the <a href="/tools/thread-measuring-wires-calculator/">thread measuring wires calculator</a>.',
+    related: 'See also the <a href="/tools/metric-thread-calculator/">metric thread calculator</a>, the <a href="/tools/tap-drill-size-chart/">UNC / UNF tap drill chart</a>, the <a href="/tools/thread-percentage-calculator/">thread percentage calculator</a>, the <a href="/tools/drill-size-chart/">drill size chart</a> and the <a href="/tools/thread-measuring-wires-calculator/">thread measuring wires calculator</a>.',
     hub: '<a href="/tools/metric-tap-drill-chart/"><strong>Metric tap drill chart</strong></a>: drills inside the ISO 965-1 minor-diameter limits of M1 to M27 tapped holes, any internal class, with the share of full thread.',
     teaser: { mark: '// Tap drills', title: 'Metric tap drill chart', body: 'Drills inside the ISO 965-1 minor-diameter limits of tapped metric holes, any class.', cta: 'Open chart →' },
   };
