@@ -125,7 +125,7 @@
   <link rel="stylesheet" href="/assets/site.css" />
   <script src="/assets/site.js" defer></script>
 </head>
-<body>
+<body class="tool-page">
 <nav>
   <div class="nav-inner">
     <a href="/" class="logo">Precision Machining Co.</a>
@@ -156,9 +156,6 @@
   <div class="article-wrap">
     <article class="article-content">
       <a href="/tools/" class="back-link">← All tools</a>
-
-<p>Tool catalogues give cutting speed in surface feet per minute (SFM) or metres per minute. Enter a speed to convert it; use the result in the <a href="/tools/cutting-speed-feed-calculator/">cutting speed and feed calculator</a> to get the spindle speed.</p>
-
 <div class="tool-card" id="calculator">
   <form id="calc" class="calc-form" autocomplete="off" novalidate data-cat="speed" data-from="sfm" data-to="mmin">
     <div class="calc-grid"><div class="calc-field" id="value-field"><label for="value" id="l-value">Value</label><input id="value" name="value" inputmode="decimal" value="300" autocomplete="off" /></div><div class="calc-field" id="from-field"><label for="from" id="l-from">From</label><select id="from" name="from"><option value="mmin">metres per minute</option><option value="sfm" selected>surface feet per minute</option></select></div><div class="calc-field" id="to-field"><label for="to" id="l-to">To</label><select id="to" name="to"><option value="mmin" selected>metres per minute</option><option value="sfm">surface feet per minute</option></select></div></div>
@@ -169,6 +166,7 @@
 </div>
 
 
+<details class="fold"><summary><h2>About this tool</h2></summary><div class="fold-body"><p>Tool catalogues give cutting speed in surface feet per minute (SFM) or metres per minute. Enter a speed to convert it; use the result in the <a href="/tools/cutting-speed-feed-calculator/">cutting speed and feed calculator</a> to get the spindle speed.</p></div></details>
 <h2>Conversion factor</h2>
 <p>1 SFM = <strong>0.3048</strong> m/min, and 1 m/min = <strong>3.280839895</strong> SFM.</p>
 <p>A surface foot per minute is one foot of cutting edge travel per minute, and the foot is exactly 0.3048 m, so 1 SFM = 0.3048 m/min exactly.</p>

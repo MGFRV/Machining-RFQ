@@ -125,7 +125,7 @@
   <link rel="stylesheet" href="/assets/site.css" />
   <script src="/assets/site.js" defer></script>
 </head>
-<body>
+<body class="tool-page">
 <nav>
   <div class="nav-inner">
     <a href="/" class="logo">Precision Machining Co.</a>
@@ -156,9 +156,6 @@
   <div class="article-wrap">
     <article class="article-content">
       <a href="/tools/" class="back-link">← All tools</a>
-
-<p>Enter a nominal pipe size (<strong>2</strong>, <strong>1 1/2</strong>, <strong>DN 50</strong>) and a schedule (<strong>40</strong>, <strong>80</strong>, <strong>STD</strong>, <strong>XS</strong>, <strong>XXS</strong>), or a wall thickness such as <strong>0.154 in</strong>. For a pipe that is not in the table switch to <em>Custom diameter and wall</em>. Add a length to get the weight of the run, and a density to weigh the same pipe in another material. The numbers for the standard sizes are those of Table 2-1 of ASME B36.10M-2022; everything else is computed with the equation of section 6 of the same standard. Nothing is sent anywhere: the calculation runs in your browser.</p>
-
 <div class="tool-card" id="calculator">
   <form id="calc" class="calc-form" autocomplete="off" novalidate>
     <div class="calc-grid"><div class="calc-field" id="mode-field"><label for="mode" id="l-mode">Pipe</label><select id="mode" name="mode"><option value="std" selected>Standard size (ASME B36.10M)</option><option value="custom">Custom diameter and wall</option></select></div><div class="calc-field" id="val-field"><label for="val" id="l-val">Nominal pipe size</label><input id="val" name="val" inputmode="text" value="2" autocomplete="off" /><p class="calc-hint">NPS: 2, 1 1/2, 3/4, NPS 6. Or DN 50. From NPS 1/8 to NPS 80.</p></div><div class="calc-field" id="sched-field"><label for="sched" id="l-sched">Schedule or wall</label><input id="sched" name="sched" inputmode="text" value="40" autocomplete="off" /><p class="calc-hint">5, 10, 20, 30, 40, 60, 80, 100, 120, 140, 160, STD, XS, XXS, or a wall such as 0.154 in or 3.91 mm. Empty = list the walls of the size.</p></div><div class="calc-field" hidden id="od-field"><label for="od" id="l-od">Outside diameter</label><input id="od" name="od" inputmode="decimal" value="" autocomplete="off" /><p class="calc-hint">In the unit chosen below.</p></div><div class="calc-field" hidden id="wall-field"><label for="wall" id="l-wall">Wall thickness</label><input id="wall" name="wall" inputmode="decimal" value="" autocomplete="off" /><p class="calc-hint">In the same unit.</p></div><div class="calc-field" hidden id="unit-field"><label for="unit" id="l-unit">Unit of the diameter and wall</label><select id="unit" name="unit"><option value="mm" selected>mm</option><option value="in">inch</option></select></div><div class="calc-field" id="length-field"><label for="length" id="l-length">Length (optional)</label><input id="length" name="length" inputmode="decimal" value="6" autocomplete="off" /><p class="calc-hint">For the weight of a run.</p></div><div class="calc-field" id="lunit-field"><label for="lunit" id="l-lunit">Unit of the length</label><select id="lunit" name="lunit"><option value="m" selected>metres</option><option value="ft">feet</option></select></div><div class="calc-field" id="rho-field"><label for="rho" id="l-rho">Density, kg/m³ (optional)</label><input id="rho" name="rho" inputmode="decimal" value="" autocomplete="off" /><p class="calc-hint">Empty = steel as in the standard (7850). Enter the density of your material to scale the weight.</p></div></div>
@@ -180,6 +177,7 @@
 </div>
 
 
+<details class="fold"><summary><h2>About this tool</h2></summary><div class="fold-body"><p>Enter a nominal pipe size (<strong>2</strong>, <strong>1 1/2</strong>, <strong>DN 50</strong>) and a schedule (<strong>40</strong>, <strong>80</strong>, <strong>STD</strong>, <strong>XS</strong>, <strong>XXS</strong>), or a wall thickness such as <strong>0.154 in</strong>. For a pipe that is not in the table switch to <em>Custom diameter and wall</em>. Add a length to get the weight of the run, and a density to weigh the same pipe in another material. The numbers for the standard sizes are those of Table 2-1 of ASME B36.10M-2022; everything else is computed with the equation of section 6 of the same standard. Nothing is sent anywhere: the calculation runs in your browser.</p></div></details>
 <details class="fold"><summary><h2>The equations of the standard</h2></summary><div class="fold-body">
 <ul>
 <li><strong>Plain end weight, inch.</strong> W = 10.69 (D − t) t in lb/ft, D and t in inches. 2-inch Sch 40: D = 2.375, t = 0.154, W = 3.66 lb/ft.</li>

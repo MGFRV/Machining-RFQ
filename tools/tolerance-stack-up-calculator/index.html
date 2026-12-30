@@ -125,7 +125,7 @@
   <link rel="stylesheet" href="/assets/site.css" />
   <script src="/assets/site.js" defer></script>
 </head>
-<body>
+<body class="tool-page">
 <nav>
   <div class="nav-inner">
     <a href="/" class="logo">Precision Machining Co.</a>
@@ -156,9 +156,6 @@
   <div class="article-wrap">
     <article class="article-content">
       <a href="/tools/" class="back-link">← All tools</a>
-
-<p>List the dimensions that make up a gap or a fit, with their nominal, plus and minus tolerance, and say whether each one adds to or subtracts from the gap. The calculator returns the smallest and largest possible gap by the worst-case method and by the statistical RSS method, and shows which dimension uses up most of the tolerance budget. Asymmetric tolerances are supported.</p>
-
 <div class="tool-card" id="calculator">
   <form id="calc" class="calc-form" autocomplete="off" novalidate>
     <div class="calc-grid"><div class="calc-field" id="unit-field"><label for="unit" id="l-unit">Units</label><select id="unit" name="unit"><option value="mm" selected>Millimetres</option><option value="in">Inches</option></select></div></div>
@@ -176,6 +173,7 @@
 </div>
 
 
+<details class="fold"><summary><h2>About this tool</h2></summary><div class="fold-body"><p>List the dimensions that make up a gap or a fit, with their nominal, plus and minus tolerance, and say whether each one adds to or subtracts from the gap. The calculator returns the smallest and largest possible gap by the worst-case method and by the statistical RSS method, and shows which dimension uses up most of the tolerance budget. Asymmetric tolerances are supported.</p></div></details>
 <details class="fold"><summary><h2>How the stack is calculated</h2></summary><div class="fold-body">
 <ol>
 <li><strong>Direction.</strong> Each dimension either adds to the gap (+) or subtracts from it (−). A closed chain starts at one face of the gap and goes around to the other face; going against the direction of travel makes a dimension negative.</li>

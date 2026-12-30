@@ -125,7 +125,7 @@
   <link rel="stylesheet" href="/assets/site.css" />
   <script src="/assets/site.js" defer></script>
 </head>
-<body>
+<body class="tool-page">
 <nav>
   <div class="nav-inner">
     <a href="/" class="logo">Precision Machining Co.</a>
@@ -156,9 +156,6 @@
   <div class="article-wrap">
     <article class="article-content">
       <a href="/tools/" class="back-link">← All tools</a>
-
-<p>Spindle and motor power is quoted in kilowatts or horsepower depending on the maker. Enter a value and read it in kilowatts, watts, mechanical horsepower and metric horsepower (PS). The tables list common sizes in both directions.</p>
-
 <div class="tool-card" id="calculator">
   <form id="calc" class="calc-form" autocomplete="off" novalidate data-cat="power" data-from="kW" data-to="hp">
     <div class="calc-grid"><div class="calc-field" id="value-field"><label for="value" id="l-value">Value</label><input id="value" name="value" inputmode="decimal" value="10" autocomplete="off" /></div><div class="calc-field" id="from-field"><label for="from" id="l-from">From</label><select id="from" name="from"><option value="kW" selected>kilowatt</option><option value="W">watt</option><option value="hp">horsepower (mechanical)</option><option value="PS">metric horsepower</option></select></div><div class="calc-field" id="to-field"><label for="to" id="l-to">To</label><select id="to" name="to"><option value="kW">kilowatt</option><option value="W">watt</option><option value="hp" selected>horsepower (mechanical)</option><option value="PS">metric horsepower</option></select></div></div>
@@ -169,6 +166,7 @@
 </div>
 
 
+<details class="fold"><summary><h2>About this tool</h2></summary><div class="fold-body"><p>Spindle and motor power is quoted in kilowatts or horsepower depending on the maker. Enter a value and read it in kilowatts, watts, mechanical horsepower and metric horsepower (PS). The tables list common sizes in both directions.</p></div></details>
 <h2>Conversion factor</h2>
 <p>1 kW = <strong>1.34102209</strong> hp, and 1 hp = <strong>0.7456998716</strong> kW.</p>
 <p>A mechanical horsepower is 550 foot-pounds-force per second: 550 × 4.4482216152605 N × 0.3048 m = 745.69987158 W. A metric horsepower (PS) is 75 kilogram-force metres per second: 75 × 9.80665 = 735.49875 W.</p>

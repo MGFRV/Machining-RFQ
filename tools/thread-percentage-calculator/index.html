@@ -125,7 +125,7 @@
   <link rel="stylesheet" href="/assets/site.css" />
   <script src="/assets/site.js" defer></script>
 </head>
-<body>
+<body class="tool-page">
 <nav>
   <div class="nav-inner">
     <a href="/" class="logo">Precision Machining Co.</a>
@@ -156,9 +156,6 @@
   <div class="article-wrap">
     <article class="article-content">
       <a href="/tools/" class="back-link">← All tools</a>
-
-<p>Type a thread (<strong>M10</strong>, <strong>M10x1.25</strong>, <strong>1/4-20</strong>, <strong>#10-32</strong>) and the drill: a size (<strong>8.5</strong> is millimetres for a metric thread and inches for an inch thread; add <strong>mm</strong> or <strong>in</strong> to be explicit) or a designation (<strong>#7</strong>, <strong>Q</strong>, <strong>7/16</strong>). The result gives the percent of full thread on the ISO and unified basis and on the older tap-chart basis, the thread height left in the hole, whether the drill is inside the minor-diameter limits of the class, and the nearest standard drills for a wanted percent. For the full list of drills inside the limits see the <a href="/tools/metric-tap-drill-chart/">metric</a> and <a href="/tools/tap-drill-size-chart/">inch</a> tap drill charts.</p>
-
 <div class="tool-card" id="calculator">
   <form id="calc" class="calc-form" autocomplete="off" novalidate>
     <div class="calc-grid"><div class="calc-field" id="val-field"><label for="val" id="l-val">Thread</label><input id="val" name="val" inputmode="text" value="M10" autocomplete="off" /><p class="calc-hint">For example M10, M10x1.25, 1/4-20 or #10-32.</p></div><div class="calc-field" id="drill-field"><label for="drill" id="l-drill">Drill or hole diameter</label><input id="drill" name="drill" inputmode="text" value="8.5" autocomplete="off" /><p class="calc-hint">For example 8.5, 8.5 mm, #7, Q, 7/16 or 0.201 in.</p></div><div class="calc-field" id="target-field"><label for="target" id="l-target">Wanted percent of full thread</label><input id="target" name="target" inputmode="decimal" value="75" autocomplete="off" /><p class="calc-hint">From 1 to 100.</p></div><div class="calc-field" id="basis-field"><label for="basis" id="l-basis">Convention for the wanted percent</label><select id="basis" name="basis"><option value="unified" selected>1.0825 P (ISO 68-1, ASME B1.1)</option><option value="older">1.299 P (older tap charts)</option></select></div><div class="calc-field" id="cls-field"><label for="cls" id="l-cls">Class of the tapped hole (optional)</label><input id="cls" name="cls" inputmode="text" value="" autocomplete="off" /><p class="calc-hint">6H unless you write another (7H, 5H, 6G); 2B for inch threads (1B, 3B).</p></div></div>
@@ -176,6 +173,7 @@
 </div>
 
 
+<details class="fold"><summary><h2>About this tool</h2></summary><div class="fold-body"><p>Type a thread (<strong>M10</strong>, <strong>M10x1.25</strong>, <strong>1/4-20</strong>, <strong>#10-32</strong>) and the drill: a size (<strong>8.5</strong> is millimetres for a metric thread and inches for an inch thread; add <strong>mm</strong> or <strong>in</strong> to be explicit) or a designation (<strong>#7</strong>, <strong>Q</strong>, <strong>7/16</strong>). The result gives the percent of full thread on the ISO and unified basis and on the older tap-chart basis, the thread height left in the hole, whether the drill is inside the minor-diameter limits of the class, and the nearest standard drills for a wanted percent. For the full list of drills inside the limits see the <a href="/tools/metric-tap-drill-chart/">metric</a> and <a href="/tools/tap-drill-size-chart/">inch</a> tap drill charts.</p></div></details>
 <details class="fold"><summary><h2>Formulas</h2></summary><div class="fold-body">
 <ul>
 <li><strong>Full thread.</strong> The basic profile of both metric (ISO 68-1) and unified inch (ASME B1.1) threads has an internal-thread depth of 5/8 H = 0.5413 P, where H = 0.8660 P is the height of the sharp V. A hole at the basic minor diameter D<sub>1</sub> = D − 1.0825 P therefore leaves 100 % of the thread height.</li>

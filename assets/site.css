@@ -130,3 +130,35 @@ details.faq > p { padding: 0 0 12px; }
 .metal-chart { width: 100%; max-width: 640px; height: auto; display: block; background: #fff; border: 1px solid #ECEAE6; }
 .metal-fig figcaption { font-size: .78rem; color: #4a453d; margin-top: 6px; line-height: 1.55; }
 @media (min-width: 700px) { .metal-summary { grid-template-columns: 1fr 1.3fr; align-items: start; } .metal-facts { grid-template-columns: 1fr 1fr; } }
+
+
+/* UX audit, round 1 (31.12): readable text, tap targets, contrast, wide facts tables, compact tool-page header */
+.sla-label { color: #b9b2a8; }
+footer a, .footer-col a, .footer-bottom a { color: #b9b2a8; }
+.footer-col p, .footer-bottom span { color: #b9b2a8; }
+.footer-col a:hover, .footer-bottom a:hover { color: #fff; }
+/* nothing below 12 px (labels were 9.9 to 11.9 px), on every screen */
+.stat-label, .section-label, .step-num-inner, .step-n, .spec-head, .why-mark, .tool-teaser-cta, .mailto-tag, .checklist-label, .ci-num, .ci-sub, .sla-label,
+.footer-col-head, .copyright-year, .nav-back, .crumbs, .breadcrumb, .label, .tag, .kicker, .article-date, .back-link, .sidebar-block-head, .sidebar-cta,
+.calc-table th, .calc-field label, .calc-note, .filter-btn, .article-meta, .article-cta, legend, .rel, p.small, .notice, .hint, .rf-note, .req, .page-label, .page-date,
+.doc-section-num, .hero-live-dot, .nav-cta, .btn-primary, .btn-ghost, .btn-copy, .footer-col a, .footer-col p, .footer-bottom, .footer-bottom span, .footer-bottom a { font-size: max(12px, 0.75rem); }
+button, .btn-primary, .btn-ghost, .nav-cta, .sidebar-cta { min-height: 40px; }
+@media (max-width: 760px) {
+  /* footer and back links: a finger-sized target without changing the look */
+  .footer-col a, .footer-bottom a, .nav-back, .back-link, .crumbs a, .breadcrumb a { display: inline-block; padding: 12px 0; min-height: 44px; }
+  .footer-col a { display: block; margin-bottom: 0; }
+  .filter-btn { min-height: 44px; padding-left: 14px; padding-right: 14px; }
+  .rel { padding: 12px 0; min-height: 44px; }
+  /* directory profile: the three-column facts table becomes stacked rows */
+  table.facts, table.facts tbody, table.facts tr, table.facts th, table.facts td { display: block; width: auto; }
+  table.facts tr { padding: 10px 0; border-bottom: 1px solid #D5D1CB; }
+  table.facts th, table.facts td { border: 0; padding: 2px 0; }
+  table.facts th { font-weight: 600; }
+  /* tool pages: calculator on the first screen */
+  .tool-page .article-meta-row { display: none; }
+  .tool-page .article-header { padding: 84px 0 22px; }
+  .tool-page .breadcrumb { margin-bottom: 12px; }
+  .tool-page .article-h1 { margin-bottom: 10px; }
+  .tool-page .article-lead { font-size: .88rem; line-height: 1.55; margin-bottom: 0; }
+  .tool-page .back-link { display: none; }
+}

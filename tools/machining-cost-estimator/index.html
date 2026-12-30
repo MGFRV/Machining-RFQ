@@ -125,7 +125,7 @@
   <link rel="stylesheet" href="/assets/site.css" />
   <script src="/assets/site.js" defer></script>
 </head>
-<body>
+<body class="tool-page">
 <nav>
   <div class="nav-inner">
     <a href="/" class="logo">Precision Machining Co.</a>
@@ -156,9 +156,6 @@
   <div class="article-wrap">
     <article class="article-content">
       <a href="/tools/" class="back-link">← All tools</a>
-
-<p>Enter the blank and part volume, the material price, how fast your process removes material, the shop rate and the one-off set-up time. The estimator shows what each part costs, where the money goes, and how the price per part falls as the batch grows. It contains no built-in prices or rates (the wage next to the rate field is a reference only): every number comes from you, which is why you can trust the arithmetic and should not mistake the result for a quotation.</p>
-
 <div class="tool-card" id="calculator">
   <form id="calc" class="calc-form" autocomplete="off" novalidate>
     <p class="calc-warn">The numbers below are an <strong>example</strong> to show how the tool works. Replace every value with your own.</p>
@@ -178,6 +175,7 @@
 </div>
 
 
+<details class="fold"><summary><h2>About this tool</h2></summary><div class="fold-body"><p>Enter the blank and part volume, the material price, how fast your process removes material, the shop rate and the one-off set-up time. The estimator shows what each part costs, where the money goes, and how the price per part falls as the batch grows. It contains no built-in prices or rates (the wage next to the rate field is a reference only): every number comes from you, which is why you can trust the arithmetic and should not mistake the result for a quotation.</p></div></details>
 <details class="fold"><summary><h2>How the price is built</h2></summary><div class="fold-body">
 <ol>
 <li><strong>Material.</strong> Blank volume × density ÷ 1000 gives kilograms; add the scrap allowance and multiply by the price per kg.</li>

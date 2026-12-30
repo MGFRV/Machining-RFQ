@@ -125,7 +125,7 @@
   <link rel="stylesheet" href="/assets/site.css" />
   <script src="/assets/site.js" defer></script>
 </head>
-<body>
+<body class="tool-page">
 <nav>
   <div class="nav-inner">
     <a href="/" class="logo">Precision Machining Co.</a>
@@ -156,9 +156,6 @@
   <div class="article-wrap">
     <article class="article-content">
       <a href="/tools/" class="back-link">← All tools</a>
-
-<p>Pick a metal to see its latest monthly price, how it moved against last month and last year, and a chart for the period you choose. Copper, aluminium, nickel, zinc and tin are monthly averages of London Metal Exchange prices published by the World Bank; steel is the US producer price index of iron and steel from the Bureau of Labor Statistics. The latest month shown here is <strong>Nov 2026</strong>. These are raw-metal benchmarks: use them to see the direction of material cost, not as the price of the bar or plate you buy.</p>
-
 <div class="tool-card" id="calculator">
   <form id="calc" class="calc-form" autocomplete="off" novalidate>
     <div class="calc-grid"><div class="calc-field" id="metal-field"><label for="metal" id="l-metal">Metal</label><select id="metal" name="metal"><option value="copper" selected>Copper</option><option value="aluminum">Aluminium</option><option value="nickel">Nickel</option><option value="zinc">Zinc</option><option value="tin">Tin</option><option value="steel">Steel (US producer price index)</option></select></div><div class="calc-field" id="unit-field"><label for="unit" id="l-unit">Unit</label><select id="unit" name="unit"><option value="tonne" selected>US$ per tonne</option><option value="kg">US$ per kg</option><option value="lb">US$ per lb</option></select></div><div class="calc-field" id="years-field"><label for="years" id="l-years">Period</label><select id="years" name="years"><option value="1">1 year</option><option value="3">3 years</option><option value="5">5 years</option><option value="10" selected>10 years</option><option value="20">20 years</option><option value="all">Since 2000</option></select></div></div>
@@ -181,6 +178,7 @@
 </div>
 
 
+<details class="fold"><summary><h2>About this tool</h2></summary><div class="fold-body"><p>Pick a metal to see its latest monthly price, how it moved against last month and last year, and a chart for the period you choose. Copper, aluminium, nickel, zinc and tin are monthly averages of London Metal Exchange prices published by the World Bank; steel is the US producer price index of iron and steel from the Bureau of Labor Statistics. The latest month shown here is <strong>Nov 2026</strong>. These are raw-metal benchmarks: use them to see the direction of material cost, not as the price of the bar or plate you buy.</p></div></details>
 <h2>All metals, latest month</h2>
 <div id="metals-overview"><div class="tbl-wrap"><table class="calc-table"><thead><tr><th scope="col">Metal</th><th scope="col">Month</th><th scope="col">US$ per tonne</th><th scope="col">US$ per kg</th><th scope="col">US$ per lb</th><th scope="col">vs previous month</th><th scope="col">vs a year ago</th></tr></thead><tbody><tr><th scope="row">Copper</th><td>Nov 2026</td><td>$13,109</td><td>$13.11</td><td>$5.946</td><td class="down">−9.6 %</td><td class="up">+21.2 %</td></tr><tr><th scope="row">Aluminium</th><td>Nov 2026</td><td>$3,093</td><td>$3.09</td><td>$1.403</td><td class="up">+1.0 %</td><td class="up">+9.7 %</td></tr><tr><th scope="row">Nickel</th><td>Nov 2026</td><td>$15,646</td><td>$15.65</td><td>$7.097</td><td class="up">+1.4 %</td><td class="up">+6.6 %</td></tr><tr><th scope="row">Zinc</th><td>Nov 2026</td><td>$3,735</td><td>$3.73</td><td>$1.694</td><td class="down">−2.2 %</td><td class="up">+17.6 %</td></tr><tr><th scope="row">Tin</th><td>Nov 2026</td><td>$44,151</td><td>$44.15</td><td>$20.027</td><td class="down">−14.6 %</td><td class="up">+19.4 %</td></tr><tr><th scope="row">Steel (US producer price index)</th><td>Nov 2026</td><td colspan="3">index 399.5 (1982 = 100)</td><td class="up">+1.8 %</td><td class="up">+29.7 %</td></tr></tbody></table></div></div>
 <p>Prices are monthly averages in nominal US dollars. Steel is an index, so it has no price per ton here.</p>

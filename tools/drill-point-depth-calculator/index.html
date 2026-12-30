@@ -125,7 +125,7 @@
   <link rel="stylesheet" href="/assets/site.css" />
   <script src="/assets/site.js" defer></script>
 </head>
-<body>
+<body class="tool-page">
 <nav>
   <div class="nav-inner">
     <a href="/" class="logo">Precision Machining Co.</a>
@@ -156,9 +156,6 @@
   <div class="article-wrap">
     <article class="article-content">
       <a href="/tools/" class="back-link">← All tools</a>
-
-<p>The point of a drill is a cone, so a hole drilled to a given depth is only full diameter above the cone. Enter the drill diameter, the point angle and the depth you need at full diameter to get the point length, the depth to program and the volume of the hole. A second block gives the depth of a countersink or chamfer from the diameter at the surface.</p>
-
 <div class="tool-card" id="calculator">
   <form id="calc" class="calc-form" autocomplete="off" novalidate>
     <div class="calc-grid"><div class="calc-field" id="D-field"><label for="D" id="l-D">Drill or hole diameter D</label><input id="D" name="D" inputmode="decimal" value="10" autocomplete="off" /></div><div class="calc-field" id="point-field"><label for="point" id="l-point">Point angle, °</label><input id="point" name="point" inputmode="decimal" value="118" autocomplete="off" /><p class="calc-hint">Included angle of the drill point.</p></div><div class="calc-field" id="depth-field"><label for="depth" id="l-depth">Depth at full diameter L (optional)</label><input id="depth" name="depth" inputmode="decimal" value="20" autocomplete="off" /></div></div>
@@ -176,6 +173,7 @@
 </div>
 
 
+<details class="fold"><summary><h2>About this tool</h2></summary><div class="fold-body"><p>The point of a drill is a cone, so a hole drilled to a given depth is only full diameter above the cone. Enter the drill diameter, the point angle and the depth you need at full diameter to get the point length, the depth to program and the volume of the hole. A second block gives the depth of a countersink or chamfer from the diameter at the surface.</p></div></details>
 <details class="fold"><summary><h2>Formulas</h2></summary><div class="fold-body">
 <ul>
 <li><strong>Point length:</strong> h = (D ÷ 2) ÷ tan(point angle ÷ 2). For 118° that is 0.3004 · D, for 135° it is 0.2071 · D.</li>

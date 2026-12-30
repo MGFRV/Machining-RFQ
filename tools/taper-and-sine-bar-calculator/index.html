@@ -125,7 +125,7 @@
   <link rel="stylesheet" href="/assets/site.css" />
   <script src="/assets/site.js" defer></script>
 </head>
-<body>
+<body class="tool-page">
 <nav>
   <div class="nav-inner">
     <a href="/" class="logo">Precision Machining Co.</a>
@@ -156,9 +156,6 @@
   <div class="article-wrap">
     <article class="article-content">
       <a href="/tools/" class="back-link">← All tools</a>
-
-<p>Enter the large diameter, the small diameter and the length of a taper. The calculator returns the taper ratio (1:x), the half angle (the angle to set on a compound slide or a taper attachment), the included angle and the taper per foot. Below, find the small diameter for a given angle and the gauge block stack that sets a sine bar to an angle, or the angle given by a stack.</p>
-
 <div class="tool-card" id="calculator">
   <form id="calc" class="calc-form" autocomplete="off" novalidate>
     <div class="calc-grid"><div class="calc-field" id="D-field"><label for="D" id="l-D">Large diameter D</label><input id="D" name="D" inputmode="decimal" value="30" autocomplete="off" /></div><div class="calc-field" id="d-field"><label for="d" id="l-d">Small diameter d</label><input id="d" name="d" inputmode="decimal" value="20" autocomplete="off" /></div><div class="calc-field" id="L-field"><label for="L" id="l-L">Length of the taper L</label><input id="L" name="L" inputmode="decimal" value="50" autocomplete="off" /></div></div>
@@ -178,6 +175,7 @@
 </div>
 
 
+<details class="fold"><summary><h2>About this tool</h2></summary><div class="fold-body"><p>Enter the large diameter, the small diameter and the length of a taper. The calculator returns the taper ratio (1:x), the half angle (the angle to set on a compound slide or a taper attachment), the included angle and the taper per foot. Below, find the small diameter for a given angle and the gauge block stack that sets a sine bar to an angle, or the angle given by a stack.</p></div></details>
 <details class="fold"><summary><h2>Formulas</h2></summary><div class="fold-body">
 <ul>
 <li><strong>Taper ratio:</strong> (D − d) ÷ L. A 1:5 taper changes the diameter by 1 mm for every 5 mm of length.</li>
