@@ -609,31 +609,41 @@ ${relatedBlock('iso-2768-general-tolerances')}
 
   // hub
   const hubUrl = `${SITE_URL}/tools/`;
-  const hubBody = `<p>Free reference tools for people who draw, buy and inspect machined parts. Each tool says where its numbers come from, a standard or plain geometry, and ships with automated tests.</p>
-<h2>Available now</h2>
-<ul>
-<li><a href="/tools/iso-286-fits-calculator/"><strong>ISO 286 fits calculator</strong></a>: hole and shaft tolerance classes, limit deviations, clearance and interference fits up to 3150 mm.</li>
-<li><a href="/tools/iso-tolerance-grades-it/"><strong>ISO tolerance grades (IT) lookup</strong></a>: the standard tolerance of every grade IT01 to IT18 for any size up to 3150 mm.</li>
-<li><a href="/tools/stock-weight-calculator/"><strong>Stock weight calculator</strong></a>: weight of round, square, hex and flat bar and tube in kg and lb, with an RFQ button.</li>
-<li><a href="/tools/iso-2768-general-tolerances/"><strong>ISO 2768 general tolerances</strong></a>: tables and calculator for classes f, m, c, v and H, K, L (for example ISO 2768-mK).</li>
-<li><a href="/tools/metric-thread-calculator/"><strong>Metric thread calculator</strong></a>: pitch, pitch diameter, 6g/6H limits and the hole size before tapping for every ISO 262 size M1 to M100, with a page per size.</li>
+  const { TOOLS: TOOL_MAP, CATEGORIES, KEYWORDS } = require('./tools-related.js');
+  // one line of text per tool: the hand-written lines of the five standard tools, the spec's own line for the others
+  const hubLine = {
+    'iso-286-fits-calculator': '<a href="/tools/iso-286-fits-calculator/"><strong>ISO 286 fits calculator</strong></a>: hole and shaft tolerance classes, limit deviations, clearance and interference fits up to 3150 mm.',
+    'iso-tolerance-grades-it': '<a href="/tools/iso-tolerance-grades-it/"><strong>ISO tolerance grades (IT) lookup</strong></a>: the standard tolerance of every grade IT01 to IT18 for any size up to 3150 mm.',
+    'iso-2768-general-tolerances': '<a href="/tools/iso-2768-general-tolerances/"><strong>ISO 2768 general tolerances</strong></a>: tables and calculator for classes f, m, c, v and H, K, L (for example ISO 2768-mK).',
+    'metric-thread-calculator': '<a href="/tools/metric-thread-calculator/"><strong>Metric thread calculator</strong></a>: pitch, pitch diameter, 6g/6H limits and the hole size before tapping for every ISO 262 size M1 to M100, with a page per size.',
+  };
+  for (const sp of calcSpecs) if (sp.hub) hubLine[sp.slug] = sp.hub;
+  const lineOf = (slug) => hubLine[slug] || `<a href="/tools/${slug}/"><strong>${esc(TOOL_MAP[slug][0])}</strong></a>: ${esc(TOOL_MAP[slug][1])}.`;
+  const plainOf = (h) => h.replace(/<[^>]+>/g, ' ').replace(/&[a-z]+;/g, ' ');
+  const sections = CATEGORIES.map((c) => `<section class="tool-cat" data-cat>
+<h2>${esc(c.title)}</h2>
+<p>${esc(c.blurb)}</p>
+<ul class="tool-list">
+${c.slugs.map((sl) => `<li data-tool data-text="${esc(`${TOOL_MAP[sl][0]} ${plainOf(lineOf(sl))} ${sl.replace(/-/g, ' ')} ${KEYWORDS[sl] || ''}`.toLowerCase().replace(/\s+/g, ' '))}">${lineOf(sl)}</li>`).join('\n')}
 </ul>
-<h2>Calculators for the shop floor and the buyer</h2>
-<p>Arithmetic and geometry that need no standard: you enter the numbers, the tool does the maths and shows its formulas.</p>
-<ul>
-${calcSpecs.filter((s) => !s.slug.endsWith('-converter')).map((s) => `<li>${s.hub}</li>`).join('\n')}
-</ul>
-<h2>Unit converters</h2>
-<p>Exact conversions from the definitions of the units, with tables of common values:</p>
-<ul>
-${calcSpecs.filter((s) => s.slug.endsWith('-converter')).map((s) => `<li>${s.hub}</li>`).join('\n')}
-</ul>
+</section>`).join('\n');
+  const hubBody = `<div class="tool-finder" role="search">
+  <label for="tool-search">Find a tool</label>
+  <input id="tool-search" type="search" data-tool-search placeholder="e.g. M10 thread, H7/g6" autocomplete="off" enterkeyhint="search" />
+  <p class="tool-status" id="tool-search-status" aria-live="polite"></p>
+</div>
+<p>Free reference tools for people who draw, buy and inspect machined parts. Each tool says where its numbers come from, a standard or plain geometry, and ships with automated tests.</p>
+${sections}
+<p id="tool-empty" class="tool-status" hidden>No tool matches. Try one word, for example &ldquo;thread&rdquo;, &ldquo;weight&rdquo; or &ldquo;fit&rdquo;.</p>
+<section class="tool-cat" data-cat data-always>
 <h2>Common fits</h2>
 <p>Limit deviations and clearance of the most used hole and shaft combinations, for every size up to 500 mm:</p>
-<ul>${FITS.map(([a, b]) => `<li><a href="/tools/fits/${fitSlug(a, b)}/">${esc(a)}/${esc(b)}</a></li>`).join('')}</ul>`;
+<ul class="fit-links">${FITS.map(([a, b]) => `<li><a href="/tools/fits/${fitSlug(a, b)}/">${esc(a)}/${esc(b)}</a></li>`).join('')}</ul>
+</section>
+<script src="/assets/tool-search.js" defer></script>`;
   fs.writeFileSync(path.join(ROOT, 'tools', 'index.html'), page({
     title: 'Free Machining Tools and Calculators', description: 'Free machining tools: ISO 286 fits, ISO 2768, metric threads, weight, STL volume, cost, speeds and feeds, bolt circle, true position and more.', canonical: hubUrl,
-    h1: 'Free <strong>Tools</strong>', crumb: 'Tools', category: 'free tools', lead: 'Calculators that show where every number comes from.', body: hubBody,
+    h1: 'Free <strong>Tools</strong>', crumb: 'All tools', category: 'free tools', lead: 'Calculators that show where every number comes from.', body: hubBody,
     ld: jsonLd({ '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'Free machining tools', url: hubUrl }),
   }));
   console.log('Built tools hub, ISO 286 fits calculator and IT grades pages.');

@@ -162,3 +162,42 @@ button, .btn-primary, .btn-ghost, .nav-cta, .sidebar-cta { min-height: 40px; }
   .tool-page .article-lead { font-size: .88rem; line-height: 1.55; margin-bottom: 0; }
   .tool-page .back-link { display: none; }
 }
+
+/* Tools hub: finder and sections */
+.tool-finder { margin: 4px 0 18px; }
+.tool-finder label { display: block; font-size: .78rem; font-weight: 600; margin-bottom: 6px; }
+.tool-finder input[type=search] { width: 100%; max-width: 560px; font: inherit; font-size: 16px; min-height: 48px; padding: 10px 12px; border: 1px solid #9E978D; border-radius: 0; background: #fff; color: #1C1917; -webkit-appearance: none; appearance: none; }
+.tool-finder input:focus { outline: 2px solid #0A1930; outline-offset: 1px; }
+.tool-status { font-size: .8rem; color: #4a453d; margin: 6px 0 0; min-height: 1em; }
+.tool-cat { margin: 26px 0 0; }
+.tool-cat h2 { margin-bottom: 4px; }
+.tool-cat > p { margin-bottom: 8px; }
+ul.tool-list { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: 1fr; }
+ul.tool-list li { padding: 12px 0; border-top: 1px solid #ECEAE6; font-size: .86rem; line-height: 1.6; }
+ul.tool-list li[hidden], .tool-cat[hidden] { display: none; }
+ul.fit-links { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+ul.fit-links a { display: inline-block; padding: 10px 12px; min-height: 44px; border: 1px solid #D5D1CB; background: #fff; text-decoration: none; }
+@media (min-width: 900px) { ul.tool-list { grid-template-columns: 1fr 1fr; column-gap: 40px; } }
+
+/* Home: tool search under the hero buttons */
+.hero-search { margin: 28px 0 0; max-width: 620px; }
+.hero-search label { display: block; font-size: .8rem; font-weight: 600; margin-bottom: 6px; }
+.hero-search .row { display: flex; gap: 8px; }
+.hero-search input { flex: 1; min-width: 0; font: inherit; font-size: 16px; min-height: 48px; padding: 10px 12px; border: 1px solid #9E978D; border-radius: 0; background: #fff; color: #1C1917; -webkit-appearance: none; appearance: none; }
+.hero-search button { font: inherit; font-size: .8rem; font-weight: 600; text-transform: uppercase; letter-spacing: .1em; min-height: 48px; padding: 0 18px; border: 1px solid #0A1930; background: #0A1930; color: #fff; cursor: pointer; }
+.hero-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 0; padding: 0; list-style: none; }
+.hero-chips a { display: inline-block; padding: 10px 12px; min-height: 44px; font-size: .8rem; border: 1px solid #D5D1CB; background: #fff; color: #1C1917; text-decoration: none; }
+.hero-chips a:hover { border-color: #0A1930; }
+
+/* Home hero on a phone: actions and the tool search on the first screen */
+@media (max-width: 760px) {
+  #hero { padding-top: 84px; }
+  #hero .hero-content-wrap .container { display: flex; flex-direction: column; }
+  #hero .hero-live-dot { margin-bottom: 16px; }
+  #hero .hero-h1 { font-size: 2.15rem; margin-bottom: 14px; }
+  #hero .hero-sub { font-size: .92rem; line-height: 1.6; margin-bottom: 6px; }
+  #hero .hero-actions { margin: 16px 0 0; flex-wrap: nowrap; }
+  #hero .hero-actions .btn-primary, #hero .hero-actions .btn-ghost { flex: 1; text-align: center; padding-left: 8px; padding-right: 8px; }
+  #hero .hero-search { margin-top: 20px; }
+  #hero .hero-caption { order: 9; margin: 22px 0 36px; }
+}
