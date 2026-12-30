@@ -125,7 +125,7 @@
   <link rel="stylesheet" href="/assets/site.css" />
   <script src="/assets/site.js" defer></script>
 </head>
-<body>
+<body class="tool-page">
 <nav>
   <div class="nav-inner">
     <a href="/" class="logo">Precision Machining Co.</a>
@@ -156,9 +156,6 @@
   <div class="article-wrap">
     <article class="article-content">
       <a href="/tools/" class="back-link">← All tools</a>
-
-<p>Type a thread (<strong>1/4-20</strong>, <strong>#10-32</strong>, <strong>1 1/8-7</strong>, <strong>1/2 UNC</strong>). The result lists the drills of the <a href="/tools/drill-size-chart/">drill size chart</a> whose diameter lies inside the printed minor-diameter limits of the internal thread, how much of a full thread each one leaves, and the limits of size of the classes 1A, 2A, 3A, 1B, 2B and 3B. The tables below give the same for every UNC, UNF and UNEF size.</p>
-
 <div class="tool-card" id="calculator">
   <form id="calc" class="calc-form" autocomplete="off" novalidate>
     <div class="calc-grid"><div class="calc-field" id="val-field"><label for="val" id="l-val">Thread</label><input id="val" name="val" inputmode="text" value="1/4-20" autocomplete="off" /><p class="calc-hint">For example 1/4-20, #10-32, 1 1/8-7, 1/2 UNC or just 9/16 to list its pitches.</p></div></div>
@@ -169,6 +166,7 @@
 </div>
 
 
+<details class="fold"><summary><h2>About this tool</h2></summary><div class="fold-body"><p>Type a thread (<strong>1/4-20</strong>, <strong>#10-32</strong>, <strong>1 1/8-7</strong>, <strong>1/2 UNC</strong>). The result lists the drills of the <a href="/tools/drill-size-chart/">drill size chart</a> whose diameter lies inside the printed minor-diameter limits of the internal thread, how much of a full thread each one leaves, and the limits of size of the classes 1A, 2A, 3A, 1B, 2B and 3B. The tables below give the same for every UNC, UNF and UNEF size.</p></div></details>
 <details class="fold"><summary><h2>How the drills are chosen</h2></summary><div class="fold-body">
 <ul>
 <li><strong>The limits.</strong> The minor diameter of a tapped hole must lie between the minimum and the maximum printed for the thread (Table 3A of ASME B1.1). The minimum is the same for classes 1B, 2B and 3B; the maximum of class 3B is smaller. A drill is listed when its diameter is inside these limits.</li>

@@ -125,7 +125,7 @@
   <link rel="stylesheet" href="/assets/site.css" />
   <script src="/assets/site.js" defer></script>
 </head>
-<body>
+<body class="tool-page">
 <nav>
   <div class="nav-inner">
     <a href="/" class="logo">Precision Machining Co.</a>
@@ -156,8 +156,6 @@
   <div class="article-wrap">
     <article class="article-content">
       <a href="/tools/" class="back-link">← All tools</a>
-
-<p>Enter a nominal size to see the standard tolerance of every grade IT01 to IT18 for that size range, or type one grade to see only that value. The numbers are the standard tolerances of ISO 286-1:2010 (Table 1, repeated as Table 1 of ISO 286-2:2010).</p>
 <div class="tool-card" id="calculator">
   <form id="calc" class="calc-form" autocomplete="off" novalidate>
     <div class="calc-grid">
@@ -170,6 +168,7 @@
   <noscript><p class="calc-warn">The lookup needs JavaScript. The example above is plain HTML.</p></noscript>
 </div>
 
+<details class="fold"><summary><h2>About this tool</h2></summary><div class="fold-body"><p>Enter a nominal size to see the standard tolerance of every grade IT01 to IT18 for that size range, or type one grade to see only that value. The numbers are the standard tolerances of ISO 286-1:2010 (Table 1, repeated as Table 1 of ISO 286-2:2010).</p></div></details>
 <details class="fold"><summary><h2>How to read a standard tolerance</h2></summary><div class="fold-body">
 <ol>
 <li><strong>Find the size range.</strong> Ranges are "over lower, up to and including upper": 30 mm belongs to the range over 18 up to 30, 30.1 mm to over 30 up to 50. The tolerance is the same for every size inside one range.</li>

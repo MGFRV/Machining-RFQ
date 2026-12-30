@@ -125,7 +125,7 @@
   <link rel="stylesheet" href="/assets/site.css" />
   <script src="/assets/site.js" defer></script>
 </head>
-<body>
+<body class="tool-page">
 <nav>
   <div class="nav-inner">
     <a href="/" class="logo">Precision Machining Co.</a>
@@ -156,9 +156,6 @@
   <div class="article-wrap">
     <article class="article-content">
       <a href="/tools/" class="back-link">← All tools</a>
-
-<p>Coolant, hydraulic and compressed air pressures are quoted in psi, bar and MPa. Enter a pressure, choose the units and read it in every pressure unit. Material strengths in ksi and MPa are included.</p>
-
 <div class="tool-card" id="calculator">
   <form id="calc" class="calc-form" autocomplete="off" novalidate data-cat="pressure" data-from="psi" data-to="bar">
     <div class="calc-grid"><div class="calc-field" id="value-field"><label for="value" id="l-value">Value</label><input id="value" name="value" inputmode="decimal" value="100" autocomplete="off" /></div><div class="calc-field" id="from-field"><label for="from" id="l-from">From</label><select id="from" name="from"><option value="bar">bar</option><option value="MPa">megapascal</option><option value="kPa">kilopascal</option><option value="psi" selected>pound-force per square inch</option><option value="ksi">kilopound per square inch</option><option value="kgfcm2">kilogram-force per cm²</option></select></div><div class="calc-field" id="to-field"><label for="to" id="l-to">To</label><select id="to" name="to"><option value="bar" selected>bar</option><option value="MPa">megapascal</option><option value="kPa">kilopascal</option><option value="psi">pound-force per square inch</option><option value="ksi">kilopound per square inch</option><option value="kgfcm2">kilogram-force per cm²</option></select></div></div>
@@ -169,6 +166,7 @@
 </div>
 
 
+<details class="fold"><summary><h2>About this tool</h2></summary><div class="fold-body"><p>Coolant, hydraulic and compressed air pressures are quoted in psi, bar and MPa. Enter a pressure, choose the units and read it in every pressure unit. Material strengths in ksi and MPa are included.</p></div></details>
 <h2>Conversion factor</h2>
 <p>1 psi = <strong>0.06894757293</strong> bar, and 1 bar = <strong>14.50377377</strong> psi.</p>
 <p>One psi is one pound-force on one square inch: 4.4482216152605 N ÷ 0.00064516 m² = 6894.757293168 Pa. One bar is exactly 100,000 Pa, one MPa 1,000,000 Pa.</p>

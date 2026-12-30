@@ -67,6 +67,7 @@ function page({ title, description, canonical, h1, lead, crumb, body, ld, catego
   html = html.replace(/<div class="breadcrumb">[\s\S]*?<\/div>/, `<div class="breadcrumb"><a href="/">Home</a><span>/</span><a href="/tools/">Tools</a><span>/</span><span>${esc(crumb)}</span></div>`);
   html = html.replace('<a href="/blog/" class="back-link">← Back to Blog</a>', '<a href="/tools/" class="back-link">← All tools</a>');
   html = html.replace('content="article"', 'content="website"');
+  html = html.replace('<body>', '<body class="tool-page">');
   for (const [k, v] of Object.entries(sub)) html = html.split(k).join(v);
   html = html.replace('</style>', `${TOOL_CSS}  </style>`);
   html = html.replace(/<div class="sidebar-block">\s*<div class="sidebar-block-head">Related<\/div>[\s\S]*?<\/div>\s*<\/aside>/, `<div class="sidebar-block">

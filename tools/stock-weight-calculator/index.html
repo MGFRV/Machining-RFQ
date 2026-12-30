@@ -125,7 +125,7 @@
   <link rel="stylesheet" href="/assets/site.css" />
   <script src="/assets/site.js" defer></script>
 </head>
-<body>
+<body class="tool-page">
 <nav>
   <div class="nav-inner">
     <a href="/" class="logo">Precision Machining Co.</a>
@@ -156,9 +156,6 @@
   <div class="article-wrap">
     <article class="article-content">
       <a href="/tools/" class="back-link">← All tools</a>
-
-<p>Enter the shape, size, length and material of a blank. The calculator returns the theoretical weight of one piece and of the whole quantity, in kilograms and pounds, and an optional material cost. Every result has a button that opens an RFQ email with your blank already described.</p>
-
 <div class="tool-card" id="calculator">
   <form id="calc" class="calc-form" autocomplete="off" novalidate>
     <div class="calc-grid">
@@ -181,6 +178,7 @@
   <noscript><p class="calc-warn">The calculator needs JavaScript. The worked examples below are plain HTML.</p></noscript>
 </div>
 
+<details class="fold"><summary><h2>About this tool</h2></summary><div class="fold-body"><p>Enter the shape, size, length and material of a blank. The calculator returns the theoretical weight of one piece and of the whole quantity, in kilograms and pounds, and an optional material cost. Every result has a button that opens an RFQ email with your blank already described.</p></div></details>
 <details class="fold"><summary><h2>How the weight is calculated</h2></summary><div class="fold-body">
 <ol>
 <li><strong>Cross-section area.</strong> Round bar: π d² ÷ 4. Square bar: a². Hex bar: (√3 ÷ 2) × s², s being the distance across flats. Flat bar and plate: thickness × width. Tube: π ÷ 4 × (D² − (D − 2t)²).</li>

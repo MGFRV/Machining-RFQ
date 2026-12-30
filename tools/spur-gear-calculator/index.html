@@ -125,7 +125,7 @@
   <link rel="stylesheet" href="/assets/site.css" />
   <script src="/assets/site.js" defer></script>
 </head>
-<body>
+<body class="tool-page">
 <nav>
   <div class="nav-inner">
     <a href="/" class="logo">Precision Machining Co.</a>
@@ -156,9 +156,6 @@
   <div class="article-wrap">
     <article class="article-content">
       <a href="/tools/" class="back-link">← All tools</a>
-
-<p>Enter the module (or the diametral pitch of an inch gear), the number of teeth and the pressure angle. The calculator returns the diameters you need to turn the blank and cut the teeth, the circular pitch and the tooth thickness. Add the teeth of a mating gear to get the centre distance and the ratio. It warns when the tooth count is so low that a standard cutter undercuts the root.</p>
-
 <div class="tool-card" id="calculator">
   <form id="calc" class="calc-form" autocomplete="off" novalidate>
     <div class="calc-grid"><div class="calc-field" id="mode-field"><label for="mode" id="l-mode">Pitch system</label><select id="mode" name="mode"><option value="module" selected>Module (metric)</option><option value="dp">Diametral pitch (inch)</option></select></div><div class="calc-field" id="size-field"><label for="size" id="l-size">Module m, mm</label><input id="size" name="size" inputmode="decimal" value="2" autocomplete="off" /></div><div class="calc-field" id="z-field"><label for="z" id="l-z">Number of teeth z</label><input id="z" name="z" inputmode="numeric" value="20" autocomplete="off" /></div></div>
@@ -170,6 +167,7 @@
 </div>
 
 
+<details class="fold"><summary><h2>About this tool</h2></summary><div class="fold-body"><p>Enter the module (or the diametral pitch of an inch gear), the number of teeth and the pressure angle. The calculator returns the diameters you need to turn the blank and cut the teeth, the circular pitch and the tooth thickness. Add the teeth of a mating gear to get the centre distance and the ratio. It warns when the tooth count is so low that a standard cutter undercuts the root.</p></div></details>
 <details class="fold"><summary><h2>Formulas (full-depth system, no profile shift)</h2></summary><div class="fold-body">
 <ul>
 <li><strong>Pitch diameter:</strong> d = m · z.</li>

@@ -125,7 +125,7 @@
   <link rel="stylesheet" href="/assets/site.css" />
   <script src="/assets/site.js" defer></script>
 </head>
-<body>
+<body class="tool-page">
 <nav>
   <div class="nav-inner">
     <a href="/" class="logo">Precision Machining Co.</a>
@@ -156,9 +156,6 @@
   <div class="article-wrap">
     <article class="article-content">
       <a href="/tools/" class="back-link">← All tools</a>
-
-<p>Enter the number of holes and the diameter of the bolt circle (the pitch circle diameter). The calculator lists the X and Y coordinate and the angle of every hole, the distance between neighbouring holes, and a ready drilling program with G81 or G83 that you can copy. You can set the angle of the first hole and move the centre of the circle.</p>
-
 <div class="tool-card" id="calculator">
   <form id="calc" class="calc-form" autocomplete="off" novalidate>
     <div class="calc-grid"><div class="calc-field" id="holes-field"><label for="holes" id="l-holes">Number of holes</label><input id="holes" name="holes" inputmode="numeric" value="6" autocomplete="off" /></div><div class="calc-field" id="pcd-field"><label for="pcd" id="l-pcd">Bolt circle diameter (PCD)</label><input id="pcd" name="pcd" inputmode="decimal" value="100" autocomplete="off" /></div><div class="calc-field" id="unit-field"><label for="unit" id="l-unit">Units</label><select id="unit" name="unit"><option value="mm" selected>Millimetres</option><option value="in">Inches</option></select></div></div>
@@ -185,6 +182,7 @@ M30</pre><div class="calc-actions"><button type="button" data-copy="gcode">Copy 
 </div>
 
 
+<details class="fold"><summary><h2>About this tool</h2></summary><div class="fold-body"><p>Enter the number of holes and the diameter of the bolt circle (the pitch circle diameter). The calculator lists the X and Y coordinate and the angle of every hole, the distance between neighbouring holes, and a ready drilling program with G81 or G83 that you can copy. You can set the angle of the first hole and move the centre of the circle.</p></div></details>
 <details class="fold"><summary><h2>Formulas</h2></summary><div class="fold-body">
 <p>For N holes on a circle of diameter D, centre (X₀, Y₀) and first hole at angle α:</p>
 <ul>

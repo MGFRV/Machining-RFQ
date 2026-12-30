@@ -125,7 +125,7 @@
   <link rel="stylesheet" href="/assets/site.css" />
   <script src="/assets/site.js" defer></script>
 </head>
-<body>
+<body class="tool-page">
 <nav>
   <div class="nav-inner">
     <a href="/" class="logo">Precision Machining Co.</a>
@@ -156,9 +156,6 @@
   <div class="article-wrap">
     <article class="article-content">
       <a href="/tools/" class="back-link">← All tools</a>
-
-<p>The finish of a turned surface has a geometric floor set by the feed and the nose radius of the insert: the tool leaves a row of tiny ridges. Enter the feed per revolution and the nose radius to see the theoretical Ra and Rz, or enter the Ra you need to see the largest feed that can reach it. Real roughness is higher when the tool is worn, the set-up vibrates or the material tears, so treat the result as a lower bound.</p>
-
 <div class="tool-card" id="calculator">
   <form id="calc" class="calc-form" autocomplete="off" novalidate>
     <div class="calc-grid"><div class="calc-field" id="feed-field"><label for="feed" id="l-feed">Feed per revolution f, mm/rev</label><input id="feed" name="feed" inputmode="decimal" value="0.2" autocomplete="off" /></div><div class="calc-field" id="nose-field"><label for="nose" id="l-nose">Insert nose radius r, mm</label><input id="nose" name="nose" inputmode="decimal" value="0.8" autocomplete="off" /></div><div class="calc-field" id="target-field"><label for="target" id="l-target">Target Ra, µm (optional)</label><input id="target" name="target" inputmode="decimal" value="1.6" autocomplete="off" /></div></div>
@@ -172,6 +169,7 @@
 </div>
 
 
+<details class="fold"><summary><h2>About this tool</h2></summary><div class="fold-body"><p>The finish of a turned surface has a geometric floor set by the feed and the nose radius of the insert: the tool leaves a row of tiny ridges. Enter the feed per revolution and the nose radius to see the theoretical Ra and Rz, or enter the Ra you need to see the largest feed that can reach it. Real roughness is higher when the tool is worn, the set-up vibrates or the material tears, so treat the result as a lower bound.</p></div></details>
 <details class="fold"><summary><h2>Formulas</h2></summary><div class="fold-body">
 <ul>
 <li><strong>Peak-to-valley height:</strong> Rz ≈ f² ÷ (8 r), from the geometry of a circular nose of radius r moving f per revolution.</li>

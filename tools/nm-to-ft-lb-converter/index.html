@@ -125,7 +125,7 @@
   <link rel="stylesheet" href="/assets/site.css" />
   <script src="/assets/site.js" defer></script>
 </head>
-<body>
+<body class="tool-page">
 <nav>
   <div class="nav-inner">
     <a href="/" class="logo">Precision Machining Co.</a>
@@ -156,9 +156,6 @@
   <div class="article-wrap">
     <article class="article-content">
       <a href="/tools/" class="back-link">← All tools</a>
-
-<p>Type a torque in newton metres to get pound-force feet, or change the units to convert the other way. The same value is shown in every torque unit below. Fastener and spindle torque is quoted in both systems, so both directions are in the tables.</p>
-
 <div class="tool-card" id="calculator">
   <form id="calc" class="calc-form" autocomplete="off" novalidate data-cat="torque" data-from="Nm" data-to="lbfft">
     <div class="calc-grid"><div class="calc-field" id="value-field"><label for="value" id="l-value">Value</label><input id="value" name="value" inputmode="decimal" value="100" autocomplete="off" /></div><div class="calc-field" id="from-field"><label for="from" id="l-from">From</label><select id="from" name="from"><option value="Nm" selected>newton metre</option><option value="lbfft">pound-force foot</option><option value="lbfin">pound-force inch</option><option value="kgfm">kilogram-force metre</option><option value="Nmm">newton millimetre</option></select></div><div class="calc-field" id="to-field"><label for="to" id="l-to">To</label><select id="to" name="to"><option value="Nm">newton metre</option><option value="lbfft" selected>pound-force foot</option><option value="lbfin">pound-force inch</option><option value="kgfm">kilogram-force metre</option><option value="Nmm">newton millimetre</option></select></div></div>
@@ -169,6 +166,7 @@
 </div>
 
 
+<details class="fold"><summary><h2>About this tool</h2></summary><div class="fold-body"><p>Type a torque in newton metres to get pound-force feet, or change the units to convert the other way. The same value is shown in every torque unit below. Fastener and spindle torque is quoted in both systems, so both directions are in the tables.</p></div></details>
 <h2>Conversion factor</h2>
 <p>1 N·m = <strong>0.7375621493</strong> lbf·ft, and 1 lbf·ft = <strong>1.355817948</strong> N·m.</p>
 <p>One pound-force is 0.45359237 kg × 9.80665 m/s² = 4.4482216152605 N, and one foot is 0.3048 m, so 1 lbf·ft = 4.4482216152605 × 0.3048 = 1.3558179483314 N·m. A pound-force inch is one twelfth of that.</p>

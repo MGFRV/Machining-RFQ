@@ -125,7 +125,7 @@
   <link rel="stylesheet" href="/assets/site.css" />
   <script src="/assets/site.js" defer></script>
 </head>
-<body>
+<body class="tool-page">
 <nav>
   <div class="nav-inner">
     <a href="/" class="logo">Precision Machining Co.</a>
@@ -156,9 +156,6 @@
   <div class="article-wrap">
     <article class="article-content">
       <a href="/tools/" class="back-link">← All tools</a>
-
-<p>Enter a nominal size and a hole class, a shaft class, or both. The calculator returns the limit deviations, the limits of size and, for a fit, the minimum and maximum clearance or interference, using the ISO 286 system of limits and fits (tolerance grades IT1 to IT18, fundamental deviations A–ZC and a–zc, sizes up to 3150 mm).</p>
-
 <div class="tool-card" id="calculator">
   <form id="calc" class="calc-form" autocomplete="off" novalidate>
     <div class="calc-grid">
@@ -181,6 +178,7 @@
 
 <p class="calc-note">Ready-made tables by size for common fits: <a class="inline" href="/tools/fits/h7-f6/">H7/f6</a>, <a class="inline" href="/tools/fits/h7-g6/">H7/g6</a>, <a class="inline" href="/tools/fits/h7-h6/">H7/h6</a>, <a class="inline" href="/tools/fits/h7-js6/">H7/js6</a>, <a class="inline" href="/tools/fits/h7-k6/">H7/k6</a>, <a class="inline" href="/tools/fits/h7-m6/">H7/m6</a>, <a class="inline" href="/tools/fits/h7-n6/">H7/n6</a>, <a class="inline" href="/tools/fits/h7-p6/">H7/p6</a>, <a class="inline" href="/tools/fits/h7-r6/">H7/r6</a>, <a class="inline" href="/tools/fits/h7-s6/">H7/s6</a>, <a class="inline" href="/tools/fits/h8-f7/">H8/f7</a>, <a class="inline" href="/tools/fits/h8-h7/">H8/h7</a>, <a class="inline" href="/tools/fits/h9-e8/">H9/e8</a>, <a class="inline" href="/tools/fits/h11-c11/">H11/c11</a>, <a class="inline" href="/tools/fits/g7-h6/">G7/h6</a>, <a class="inline" href="/tools/fits/f8-h7/">F8/h7</a>, <a class="inline" href="/tools/fits/k7-h6/">K7/h6</a>, <a class="inline" href="/tools/fits/n7-h6/">N7/h6</a>, <a class="inline" href="/tools/fits/p7-h6/">P7/h6</a>, <a class="inline" href="/tools/fits/h6-g5/">H6/g5</a>.</p>
 
+<details class="fold"><summary><h2>About this tool</h2></summary><div class="fold-body"><p>Enter a nominal size and a hole class, a shaft class, or both. The calculator returns the limit deviations, the limits of size and, for a fit, the minimum and maximum clearance or interference, using the ISO 286 system of limits and fits (tolerance grades IT1 to IT18, fundamental deviations A–ZC and a–zc, sizes up to 3150 mm).</p></div></details>
 <details class="fold"><summary><h2>How the numbers are calculated</h2></summary><div class="fold-body">
 <ol>
 <li><strong>Tolerance IT.</strong> The grade number in the class (7 in H7) and the nominal size select the standard tolerance from Table 1 of ISO 286-1:2010, clause 4.1.2.3 (repeated as Table 1 of ISO 286-2:2010). Size ranges are "over lower, up to and including upper".</li>

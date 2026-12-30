@@ -125,7 +125,7 @@
   <link rel="stylesheet" href="/assets/site.css" />
   <script src="/assets/site.js" defer></script>
 </head>
-<body>
+<body class="tool-page">
 <nav>
   <div class="nav-inner">
     <a href="/" class="logo">Precision Machining Co.</a>
@@ -156,9 +156,6 @@
   <div class="article-wrap">
     <article class="article-content">
       <a href="/tools/" class="back-link">← All tools</a>
-
-<p>Paste the heights of a roughness profile (one per line, or two columns <em>x z</em>), say how far apart the points are, and get the parameters of <strong>ISO 4287</strong>: <strong>Ra, Rq, Rz, Rp, Rv, Rt, Rsk, Rku, RSm, RΔq</strong> and the material ratio Rmr(c). The profile is treated as straight lines between your points, so the integrals of the definitions are exact. The profile must already be a roughness profile: this calculator does not filter. Nothing is sent anywhere: the calculation runs in your browser.</p>
-
 <div class="tool-card" id="calculator">
   <form id="calc" class="calc-form" autocomplete="off" novalidate>
     <div class="calc-field" id="data-field"><label for="data" id="l-data">Profile heights (one per line, rows of numbers, or x and z)</label><textarea id="data" name="data" rows="8" spellcheck="false" autocomplete="off">0.431 0.507 0.497 0.530 0.638 0.739 0.725 0.583
@@ -189,6 +186,7 @@
 </div>
 
 
+<details class="fold"><summary><h2>About this tool</h2></summary><div class="fold-body"><p>Paste the heights of a roughness profile (one per line, or two columns <em>x z</em>), say how far apart the points are, and get the parameters of <strong>ISO 4287</strong>: <strong>Ra, Rq, Rz, Rp, Rv, Rt, Rsk, Rku, RSm, RΔq</strong> and the material ratio Rmr(c). The profile is treated as straight lines between your points, so the integrals of the definitions are exact. The profile must already be a roughness profile: this calculator does not filter. Nothing is sent anywhere: the calculation runs in your browser.</p></div></details>
 <details class="fold"><summary><h2>The parameters of ISO 4287</h2></summary><div class="fold-body">
 <ul>
 <li><strong>Ra</strong>, arithmetical mean deviation: the mean of |Z(x)| over the sampling length. <strong>Rq</strong>, root mean square deviation: the square root of the mean of Z².</li>

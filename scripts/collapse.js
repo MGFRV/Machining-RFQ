@@ -19,7 +19,23 @@ function foldFaq(chunk) {
   return `${m[1]}\n${rest}`;
 }
 
-function collapse(body) {
+/*
+ * The intro paragraphs that stand above the calculator push it below the first screen of a phone. They move into a closed
+ * block right under the calculator card (before the first h2 that follows it); the text is unchanged.
+ */
+function moveIntro(body) {
+  const at = body.indexOf('<div class="tool-card"');
+  if (at <= 0) return body;
+  const pre = body.slice(0, at);
+  if (!/^\s*(<p>[\s\S]*?<\/p>\s*)+$/.test(pre)) return body;
+  const rest = body.slice(at);
+  const h2 = rest.search(/<h2[ >]|<details class="(fold|faq)">/);
+  if (h2 < 0) return body;
+  const fold = `<details class="fold"><summary><h2>About this tool</h2></summary><div class="fold-body">${pre.trim()}</div></details>\n`;
+  return rest.slice(0, h2) + fold + rest.slice(h2);
+}
+
+function foldSections(body) {
   const parts = body.split(/(?=<h2[ >])/);
   return parts.map((chunk) => {
     if (!chunk.startsWith('<h2')) return chunk;
@@ -36,5 +52,7 @@ function collapse(body) {
     return `<details class="fold"><summary>${m[0]}</summary><div class="fold-body">${inner}</div></details>\n${tail}`;
   }).join('');
 }
+
+function collapse(rawBody) { return moveIntro(foldSections(rawBody)); }
 
 module.exports = { collapse, FOLD_TITLE };

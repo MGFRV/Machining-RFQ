@@ -125,7 +125,7 @@
   <link rel="stylesheet" href="/assets/site.css" />
   <script src="/assets/site.js" defer></script>
 </head>
-<body>
+<body class="tool-page">
 <nav>
   <div class="nav-inner">
     <a href="/" class="logo">Precision Machining Co.</a>
@@ -156,9 +156,6 @@
   <div class="article-wrap">
     <article class="article-content">
       <a href="/tools/" class="back-link">← All tools</a>
-
-<p>Feed rates are programmed in inches per minute (ipm, in/min) on inch machines and in millimetres per minute on metric ones. Enter a feed to convert it.</p>
-
 <div class="tool-card" id="calculator">
   <form id="calc" class="calc-form" autocomplete="off" novalidate data-cat="feed" data-from="ipm" data-to="mmmin">
     <div class="calc-grid"><div class="calc-field" id="value-field"><label for="value" id="l-value">Value</label><input id="value" name="value" inputmode="decimal" value="20" autocomplete="off" /></div><div class="calc-field" id="from-field"><label for="from" id="l-from">From</label><select id="from" name="from"><option value="mmmin">millimetres per minute</option><option value="ipm" selected>inches per minute</option></select></div><div class="calc-field" id="to-field"><label for="to" id="l-to">To</label><select id="to" name="to"><option value="mmmin" selected>millimetres per minute</option><option value="ipm">inches per minute</option></select></div></div>
@@ -169,6 +166,7 @@
 </div>
 
 
+<details class="fold"><summary><h2>About this tool</h2></summary><div class="fold-body"><p>Feed rates are programmed in inches per minute (ipm, in/min) on inch machines and in millimetres per minute on metric ones. Enter a feed to convert it.</p></div></details>
 <h2>Conversion factor</h2>
 <p>1 in/min = <strong>25.4</strong> mm/min, and 1 mm/min = <strong>0.03937007874</strong> in/min.</p>
 <p>The inch is exactly 25.4 mm, so 1 in/min = 25.4 mm/min exactly.</p>

@@ -125,7 +125,7 @@
   <link rel="stylesheet" href="/assets/site.css" />
   <script src="/assets/site.js" defer></script>
 </head>
-<body>
+<body class="tool-page">
 <nav>
   <div class="nav-inner">
     <a href="/" class="logo">Precision Machining Co.</a>
@@ -156,9 +156,6 @@
   <div class="article-wrap">
     <article class="article-content">
       <a href="/tools/" class="back-link">← All tools</a>
-
-<p>Machinists quote small dimensions and tolerances in thou (one thousandth of an inch, also called mil) and in micrometres. Enter a value to convert it. For fractions of an inch use the <a href="/tools/inch-fraction-to-mm-chart/">fraction to decimal to mm chart</a>.</p>
-
 <div class="tool-card" id="calculator">
   <form id="calc" class="calc-form" autocomplete="off" novalidate data-cat="length" data-from="thou" data-to="mm">
     <div class="calc-grid"><div class="calc-field" id="value-field"><label for="value" id="l-value">Value</label><input id="value" name="value" inputmode="decimal" value="5" autocomplete="off" /></div><div class="calc-field" id="from-field"><label for="from" id="l-from">From</label><select id="from" name="from"><option value="mm">millimetre</option><option value="in">inch</option><option value="thou" selected>thou (mil), 0.001 in</option><option value="um">micrometre</option><option value="cm">centimetre</option><option value="m">metre</option><option value="ft">foot</option></select></div><div class="calc-field" id="to-field"><label for="to" id="l-to">To</label><select id="to" name="to"><option value="mm" selected>millimetre</option><option value="in">inch</option><option value="thou">thou (mil), 0.001 in</option><option value="um">micrometre</option><option value="cm">centimetre</option><option value="m">metre</option><option value="ft">foot</option></select></div></div>
@@ -169,6 +166,7 @@
 </div>
 
 
+<details class="fold"><summary><h2>About this tool</h2></summary><div class="fold-body"><p>Machinists quote small dimensions and tolerances in thou (one thousandth of an inch, also called mil) and in micrometres. Enter a value to convert it. For fractions of an inch use the <a href="/tools/inch-fraction-to-mm-chart/">fraction to decimal to mm chart</a>.</p></div></details>
 <h2>Conversion factor</h2>
 <p>1 thou = <strong>0.0254</strong> mm, and 1 mm = <strong>39.37007874</strong> thou.</p>
 <p>One thou is 0.001 in, the inch is exactly 25.4 mm, so 1 thou = 0.0254 mm = 25.4 µm exactly.</p>

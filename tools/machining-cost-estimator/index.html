@@ -125,7 +125,7 @@
   <link rel="stylesheet" href="/assets/site.css" />
   <script src="/assets/site.js" defer></script>
 </head>
-<body>
+<body class="tool-page">
 <nav>
   <div class="nav-inner">
     <a href="/" class="logo">Precision Machining Co.</a>
@@ -156,9 +156,6 @@
   <div class="article-wrap">
     <article class="article-content">
       <a href="/tools/" class="back-link">← All tools</a>
-
-<p>Enter the blank and part volume, the material price, how fast your process removes material, the shop rate and the one-off set-up time. The estimator shows what each part costs, where the money goes, and how the price per part falls as the batch grows. It contains no built-in prices or rates (the wage next to the rate field is a reference only): every number comes from you, which is why you can trust the arithmetic and should not mistake the result for a quotation.</p>
-
 <div class="tool-card" id="calculator">
   <form id="calc" class="calc-form" autocomplete="off" novalidate>
     <p class="calc-warn">The numbers below are an <strong>example</strong> to show how the tool works. Replace every value with your own.</p>
@@ -178,6 +175,7 @@
 </div>
 
 
+<details class="fold"><summary><h2>About this tool</h2></summary><div class="fold-body"><p>Enter the blank and part volume, the material price, how fast your process removes material, the shop rate and the one-off set-up time. The estimator shows what each part costs, where the money goes, and how the price per part falls as the batch grows. It contains no built-in prices or rates (the wage next to the rate field is a reference only): every number comes from you, which is why you can trust the arithmetic and should not mistake the result for a quotation.</p></div></details>
 <details class="fold"><summary><h2>How the price is built</h2></summary><div class="fold-body">
 <ol>
 <li><strong>Material.</strong> Blank volume × density ÷ 1000 gives kilograms; add the scrap allowance and multiply by the price per kg.</li>
@@ -214,7 +212,7 @@
 <h2>Frequently asked questions</h2>
 
 <details class="faq"><summary>How do I estimate the cost of a CNC machined part?</summary><p>Split it into material, machine time, one-off set-up and programming, inspection and outside processes. Material and machine time scale with the quantity, set-up is shared by the batch. The estimator above does exactly this with your own rates.</p></details>
-<details class="faq"><summary>What shop rate should I use?</summary><p>Use what the machine and operator really cost you per hour, including overhead. Rates differ widely between countries, machine types and 3-axis versus 5-axis work, which is why the tool does not suggest one.</p></details>
+<details class="faq"><summary>What shop rate should I use?</summary><p>Use what the machine and operator really cost you per hour, including overhead. Rates differ widely between countries, machine types and 3-axis versus 5-axis work, which is why the tool does not fill one in. The BLS machinist wage shown next to the field is only a scale for the labour part.</p></details>
 <details class="faq"><summary>Why is one prototype so much more expensive than a batch?</summary><p>Set-up, programming and first-article inspection take about the same time for one part as for one hundred. Dividing that time over a bigger batch is what lowers the price per part.</p></details>
 <details class="faq"><summary>Can I trust the result as a quote?</summary><p>No. It is an estimate to compare options and to sanity-check a quote you received. A real quotation depends on the shop, the machine, the tooling and the market. Use the RFQ button to get real prices.</p></details>
 

@@ -125,7 +125,7 @@
   <link rel="stylesheet" href="/assets/site.css" />
   <script src="/assets/site.js" defer></script>
 </head>
-<body>
+<body class="tool-page">
 <nav>
   <div class="nav-inner">
     <a href="/" class="logo">Precision Machining Co.</a>
@@ -156,9 +156,6 @@
   <div class="article-wrap">
     <article class="article-content">
       <a href="/tools/" class="back-link">← All tools</a>
-
-<p>Enter the cutting speed and the feed from your tool maker's catalogue, and the diameter of the cutter, workpiece or drill. The calculator returns spindle speed, feed rate, material removal rate and, if you give a specific cutting force, the cutting power and torque. It also corrects for radial chip thinning in milling. It does not suggest speeds or feeds: those depend on the tool, the coating, the machine and the set-up, and the tool maker publishes them.</p>
-
 <div class="tool-card" id="calculator">
   <form id="calc" class="calc-form" autocomplete="off" novalidate>
     <p class="calc-warn">Values shown are an <strong>example</strong> of the arithmetic, not recommended cutting data. Take speed and feed from your tool maker.</p>
@@ -173,6 +170,7 @@
 </div>
 
 
+<details class="fold"><summary><h2>About this tool</h2></summary><div class="fold-body"><p>Enter the cutting speed and the feed from your tool maker's catalogue, and the diameter of the cutter, workpiece or drill. The calculator returns spindle speed, feed rate, material removal rate and, if you give a specific cutting force, the cutting power and torque. It also corrects for radial chip thinning in milling. It does not suggest speeds or feeds: those depend on the tool, the coating, the machine and the set-up, and the tool maker publishes them.</p></div></details>
 <details class="fold"><summary><h2>Formulas</h2></summary><div class="fold-body">
 <ul>
 <li><strong>Spindle speed:</strong> n = 1000 · Vc ÷ (π · D) rpm, with Vc in m/min and D in mm. In inch units n = 12 · SFM ÷ (π · D), D in inches.</li>
