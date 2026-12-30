@@ -1,0 +1,6 @@
+{
+  "name": "pm-metals",
+  "private": true,
+  "type": "module",
+  "scripts": { "test": "node --test test/metals.test.mjs" }
+}
