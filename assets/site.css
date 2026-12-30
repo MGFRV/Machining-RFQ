@@ -201,3 +201,8 @@ ul.fit-links a { display: inline-block; padding: 10px 12px; min-height: 44px; bo
   #hero .hero-search { margin-top: 20px; }
   #hero .hero-caption { order: 9; margin: 22px 0 36px; }
 }
+
+/* Steel hardness conversion */
+.hard-h { font-size: 1rem; margin: 18px 0 6px; }
+.calc-table td.num { font-variant-numeric: tabular-nums; font-weight: 600; }
+.calc-table tr.is-source th, .calc-table tr.is-source td { background: #F1EFE9; }
