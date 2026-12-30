@@ -110,3 +110,5 @@ details.faq > summary { cursor: pointer; list-style: none; display: flex; align-
 details.faq > summary::-webkit-details-marker { display: none; }
 details.faq > p { padding: 0 0 12px; }
 @media print { details.fold:not([open]) > .fold-body, details.faq:not([open]) > p { display: block; } details > summary::after { display: none; } }
+/* Reference note next to an input (BLS wage beside the shop-rate field) */
+.rate-ref { color: #4a453d; font-size: 0.78rem; line-height: 1.55; border-left: 3px solid #8a8378; padding: 8px 12px; background: #f1efe9; margin: 8px 0; }

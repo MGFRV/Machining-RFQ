@@ -1,0 +1,24 @@
+{
+  "what": "Wage of machinists in the United States, for scale next to the shop-rate field of the cost estimator",
+  "source": "U.S. Bureau of Labor Statistics, Occupational Employment and Wage Statistics (OEWS)",
+  "survey": "May 2025, national, all industries",
+  "occupation": "51-4041 Machinists",
+  "retrieved": "2026-12-30",
+  "retrievedFrom": "BLS Public Data API v1 (api.bls.gov/publicAPI/v1/timeseries/data/)",
+  "url": "https://www.bls.gov/oes/",
+  "series": {
+    "employment": "OEUN000000000000051404101",
+    "hourlyMean": "OEUN000000000000051404103",
+    "annualMean": "OEUN000000000000051404104",
+    "hourlyP10": "OEUN000000000000051404106",
+    "hourlyP25": "OEUN000000000000051404107",
+    "hourlyMedian": "OEUN000000000000051404108",
+    "hourlyP75": "OEUN000000000000051404109",
+    "hourlyP90": "OEUN000000000000051404110"
+  },
+  "currency": "USD",
+  "employment": 287050,
+  "hourly": { "mean": 28.52, "p10": 18.85, "p25": 22.87, "median": 28.24, "p75": 32.55, "p90": 38.47 },
+  "annualMean": 59320,
+  "annualHoursBls": 2080
+}

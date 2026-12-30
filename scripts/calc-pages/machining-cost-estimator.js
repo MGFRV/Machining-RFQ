@@ -1,4 +1,7 @@
 module.exports = async ({ esc, field, grid, table }) => {
+  const wage = JSON.parse(require('fs').readFileSync(require('path').join(__dirname, '..', '..', 'tools', 'data', 'bls-machinist-wage.json'), 'utf8'));
+  const wh = wage.hourly;
+  const money = (x) => '$' + x.toFixed(2);
   const cost = await import('../../tools/assets/cost.js');
   const page = await import('../../tools/assets/cost-page.js');
   const v = { qty: '10', cur: '$', blank: '100', part: '40', density: '7.85', price: '2', scrap: '0', mrr: '10', farea: '200', frate: '20', handling: '2', inspect: '3', setup: '2', prog: '1', rate: '60', outside: '5', margin: '20' };
@@ -14,13 +17,14 @@ module.exports = async ({ esc, field, grid, table }) => {
     h1: 'Machining <strong>Cost</strong> Estimator',
     crumb: 'Cost estimator',
     lead: 'A transparent price-per-part estimate built from your own rates, with the effect of quantity.',
-    intro: 'Enter the blank and part volume, the material price, how fast your process removes material, the shop rate and the one-off set-up time. The estimator shows what each part costs, where the money goes, and how the price per part falls as the batch grows. It contains no built-in prices or rates: every number comes from you, which is why you can trust the arithmetic and should not mistake the result for a quotation.',
+    intro: 'Enter the blank and part volume, the material price, how fast your process removes material, the shop rate and the one-off set-up time. The estimator shows what each part costs, where the money goes, and how the price per part falls as the batch grows. It contains no built-in prices or rates (the wage next to the rate field is a reference only): every number comes from you, which is why you can trust the arithmetic and should not mistake the result for a quotation.',
     testFile: 'test/calc-tools2.test.mjs',
     script: 'cost-page.js',
     rfq: 'Compare with a real price: request a quote',
     form: `<form id="calc" class="calc-form" autocomplete="off" novalidate>
     <p class="calc-warn">The numbers below are an <strong>example</strong> to show how the tool works. Replace every value with your own.</p>
     ${grid(field('qty', 'Quantity', { value: v.qty, mode: 'numeric' }), field('cur', 'Currency', { options: [['$', 'US dollar $'], ['€', 'Euro €'], ['£', 'Pound £']], value: v.cur }), field('rate', 'Shop rate per hour', { value: v.rate, hint: 'Machine plus operator, as you cost it.' }))}
+    <p class="rate-ref" id="rate-ref"><strong>For scale, not a rate:</strong> US machinists (SOC ${esc(wage.occupation.split(' ')[0])}) earned a mean of <strong>${money(wh.mean)} per hour</strong> in May 2025: median ${money(wh.median)}, 10th to 90th percentile ${money(wh.p10)} to ${money(wh.p90)} (<a href="${esc(wage.url)}" rel="noopener">${esc(wage.source)}</a>, ${esc(wage.survey)}). That is the wage the worker is paid. A shop rate also has to cover the machine, tooling, overhead and profit, so it is higher. Enter your own rate above; the field is not filled from this figure.</p>
     ${grid(field('blank', 'Blank volume, cm³', { value: v.blank, hint: 'From the stock weight calculator or your CAD model.' }), field('part', 'Finished part volume, cm³', { value: v.part, hint: 'From the STL tool or CAD mass properties.' }), field('density', 'Density, g/cm³', { value: v.density }))}
     ${grid(field('price', 'Material price per kg', { value: v.price, hint: '0 if the customer supplies the material.' }), field('scrap', 'Scrap and kerf allowance, %', { value: v.scrap }), field('mrr', 'Average removal rate, cm³/min', { value: v.mrr, hint: 'Your real average including light cuts, not the tool maker maximum.' }))}
     ${grid(field('farea', 'Finishing area, cm² (optional)', { value: v.farea }), field('frate', 'Finishing rate, cm²/min', { value: v.frate }), field('handling', 'Load, unload and tool changes, min/part', { value: v.handling }))}
@@ -60,7 +64,7 @@ module.exports = async ({ esc, field, grid, table }) => {
     ],
     faq: [
       ['How do I estimate the cost of a CNC machined part?', 'Split it into material, machine time, one-off set-up and programming, inspection and outside processes. Material and machine time scale with the quantity, set-up is shared by the batch. The estimator above does exactly this with your own rates.'],
-      ['What shop rate should I use?', 'Use what the machine and operator really cost you per hour, including overhead. Rates differ widely between countries, machine types and 3-axis versus 5-axis work, which is why the tool does not suggest one.'],
+      ['What shop rate should I use?', 'Use what the machine and operator really cost you per hour, including overhead. Rates differ widely between countries, machine types and 3-axis versus 5-axis work, which is why the tool does not fill one in. The BLS machinist wage shown next to the field is only a scale for the labour part.'],
       ['Why is one prototype so much more expensive than a batch?', 'Set-up, programming and first-article inspection take about the same time for one part as for one hundred. Dividing that time over a bigger batch is what lowers the price per part.'],
       ['Can I trust the result as a quote?', 'No. It is an estimate to compare options and to sanity-check a quote you received. A real quotation depends on the shop, the machine, the tooling and the market. Use the RFQ button to get real prices.'],
     ],
