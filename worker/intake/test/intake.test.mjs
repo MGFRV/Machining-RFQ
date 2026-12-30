@@ -212,6 +212,15 @@ test('rfq: stored as new, contact data is not echoed, admin can list and change 
   assert.match(csv, /^id,shop_id,status/);
 });
 
+test('rfq: a direct request to the site (shop_id "site") is accepted and stored', async () => {
+  const db = makeDb(); const e = env(db);
+  const r = await worker.fetch(postTo('/api/rfq', { ...goodRfq(), shop_id: 'site', shop_name: '' }), e);
+  assert.equal(r.status, 200);
+  const list = await (await worker.fetch(admin('/api/admin/rfqs?status=new'), e)).json();
+  assert.equal(list.rfqs[0].shop_id, 'site');
+  assert.equal((await worker.fetch(postTo('/api/rfq', { ...goodRfq(), shop_id: 'Site2' }), e)).status, 422);
+});
+
 test('rfq: validation errors, bad shop id, missing consent', async () => {
   const e = env(makeDb());
   const r = await worker.fetch(postTo('/api/rfq', { ...goodRfq(), shop_id: 'x', email: 'bad', description: 'short', material: 'gold', quantity: '5', export_control: '', consent: false, drawing_url: 'javascript:alert(1)' }), e);
