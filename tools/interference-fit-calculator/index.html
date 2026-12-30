@@ -130,13 +130,14 @@
   <div class="nav-inner">
     <a href="/" class="logo">Precision Machining Co.</a>
     <div class="nav-links">
+      <a href="/tools/">Tools</a>
+      <a href="/directory/">Directory</a>
+      <a href="/blog/">Blog</a>
       <a href="/#process">Process</a>
       <a href="/#capabilities">Capabilities</a>
       <a href="/#why">Why Us</a>
-      <a href="/blog/">Blog</a>
-      <a href="/tools/">Tools</a>
-  <a href="/about/">About</a>
-      <a href="/#rfq" class="nav-cta">Contact Us →</a>
+      <a href="/about/">About</a>
+      <a href="/rfq/" class="nav-cta">Request a quote →</a>
     </div>
   </div>
 </nav>
@@ -176,12 +177,12 @@
 <tr><th scope="row">Hub and shaft</th><td>hub outer diameter 100 mm (Q = 0.500); solid shaft; length 40 mm; friction coefficient 0.12</td></tr>
 </tbody></table></div>
 <div class="tbl-wrap"><table class="calc-table"><thead><tr><th scope="col"></th><th scope="col">Smallest interference</th><th scope="col">Largest interference</th></tr></thead><tbody><tr><th scope="row">Interference of the fit δ (diametral)</th><td>18.0 µm</td><td>59.0 µm</td></tr><tr><th scope="row">Contact pressure p</th><td>28.3 MPa</td><td>92.9 MPa</td></tr><tr><th scope="row">Hoop stress at the bore of the hub</th><td>47.3 MPa</td><td>155 MPa</td></tr><tr><th scope="row">Equivalent stress in the hub (von Mises)</th><td>66.2 MPa</td><td>217 MPa</td></tr><tr><th scope="row">Hoop stress at the surface of the shaft</th><td>-28.3 MPa</td><td>-92.9 MPa</td></tr><tr><th scope="row">Equivalent stress in the shaft (von Mises)</th><td>28.3 MPa</td><td>92.9 MPa</td></tr><tr><th scope="row">Axial force μ p π d L (holds; the largest value is also the force to press in)</th><td>21.4 kN</td><td>70.1 kN</td></tr><tr><th scope="row">Torque the fit transmits (F d / 2)</th><td>534 N·m</td><td>1752 N·m</td></tr></tbody></table></div></div>
-  <div class="calc-actions"><a class="inline" id="rfq-link" href="/#rfq">Request a quote for pressed parts</a><button type="button" id="copy-link">Copy link to this result</button></div>
+  <div class="calc-actions"><a class="inline" id="rfq-link" href="/rfq/">Request a quote for pressed parts</a><button type="button" id="copy-link">Copy link to this result</button></div>
   <noscript><p class="calc-warn">The calculator needs JavaScript. The worked examples below are plain HTML.</p></noscript>
 </div>
 
 
-<h2>Formulas</h2>
+<details class="fold"><summary><h2>Formulas</h2></summary><div class="fold-body">
 <ul>
 <li><strong>Limits.</strong> The interference is the difference between the shaft and the hole at their limits of size (ISO 286-1): the smallest interference is the smallest shaft minus the largest hole, the largest interference is the largest shaft minus the smallest hole. For H7/s6 at 50 mm: 18 to 59 µm.</li>
 <li><strong>Contact pressure.</strong> For a hub of outer diameter D<sub>o</sub> on a shaft of diameter d (bore d<sub>i</sub> for a hollow shaft): δ = p · d · (K<sub>h</sub> / E<sub>h</sub> + K<sub>s</sub> / E<sub>s</sub>), with K<sub>h</sub> = (1 + Q<sub>h</sub>²) / (1 − Q<sub>h</sub>²) + ν<sub>h</sub>, Q<sub>h</sub> = d / D<sub>o</sub>, and K<sub>s</sub> = (1 + Q<sub>s</sub>²) / (1 − Q<sub>s</sub>²) − ν<sub>s</sub>, Q<sub>s</sub> = d<sub>i</sub> / d (K<sub>s</sub> = 1 − ν<sub>s</sub> for a solid shaft). Here δ is the effective interference.</li>
@@ -190,7 +191,8 @@
 <li><strong>Shrink fitting.</strong> The hub is heated until its bore has grown by the largest interference plus the assembly clearance: ΔT = (δ<sub>max</sub> + clearance) / (α d).</li>
 </ul>
 
-<h2>Worked examples (steel, E = 210 GPa, ν = 0.3, μ = 0.12, length 40 mm)</h2>
+</div></details>
+<details class="fold"><summary><h2>Worked examples (steel, E = 210 GPa, ν = 0.3, μ = 0.12, length 40 mm)</h2></summary><div class="fold-body">
 <div class="tbl-wrap"><table class="calc-table"><tbody>
 <tr><th scope="row">H7/s6 at 50 mm, hub 100 mm, solid shaft</th><td>pressure 28.3 to 92.9 MPa; holds 21.4 kN and 534 N·m at the smallest interference</td></tr>
 <tr><th scope="row">The same with a thin hub of 60 mm</th><td>pressure 11.5 to 37.9 MPa; hoop stress at the bore 209.9 MPa at the largest interference (154.9 MPa with the 100 mm hub)</td></tr>
@@ -199,11 +201,12 @@
 <tr><th scope="row">Shrink fit, α = 12 × 10<sup>−6</sup> per K, clearance 20 µm</th><td>heat the hub by 131.7 K above the shaft</td></tr>
 </tbody></table></div>
 
+</div></details>
 <h2>Interference of H7 with common shaft classes (ISO 286, micrometres)</h2>
 <p>Smallest to largest interference of a hole H7 with the shaft classes most used for pressed fits, from the same engine as the <a href="/tools/iso-286-fits-calculator/">ISO 286 fits calculator</a>.</p>
 <div class="tbl-wrap"><table class="calc-table"><thead><tr><th scope="col">Nominal size</th><th scope="col">H7/p6</th><th scope="col">H7/r6</th><th scope="col">H7/s6</th><th scope="col">H7/u6</th></tr></thead><tbody><tr><th scope="row">10 mm</th><td>0 to 24</td><td>4 to 28</td><td>8 to 32</td><td>13 to 37</td></tr><tr><th scope="row">25 mm</th><td>1 to 35</td><td>7 to 41</td><td>14 to 48</td><td>27 to 61</td></tr><tr><th scope="row">50 mm</th><td>1 to 42</td><td>9 to 50</td><td>18 to 59</td><td>45 to 86</td></tr><tr><th scope="row">100 mm</th><td>2 to 59</td><td>16 to 73</td><td>36 to 93</td><td>89 to 146</td></tr><tr><th scope="row">200 mm</th><td>4 to 79</td><td>31 to 106</td><td>76 to 151</td><td>190 to 265</td></tr></tbody></table></div>
 
-<h2>How this calculator was checked</h2>
+<details class="fold"><summary><h2>How this calculator was checked</h2></summary><div class="fold-body">
 <ul><li>The limits of size and the interference come from the ISO 286 engine of the <a href="/tools/iso-286-fits-calculator/">fits calculator</a>, which is tested against the printed tables of ISO 286-2. The mechanics is the closed form of the thick-walled cylinder (Lamé).</li>
 <li>The tests derive the same pressure a second way: they solve the Lamé constants of the hub and the shaft from the boundary conditions and add the radial displacements, and the result equals the closed form for solid and hollow shafts and for different materials. In the limit of an infinitely thick hub on a solid shaft of the same material the pressure becomes δ E / (2 d), the textbook result (<code>test/interference.test.mjs</code>).</li>
 <li>The holding torque is the holding force times d / 2, the pressure at equal interference falls when the hub gets thinner or the shaft hollow, the effective interference is never negative, and the transition and clearance fits are handled (no guaranteed holding force; no interference to calculate).</li><li>The tests are in the site's repository (<code>test/interference.test.mjs</code>).</li></ul>
@@ -213,12 +216,14 @@
 <li>Pressure from temperature differences in service is not included; the shrink temperature is only the assembly temperature.</li>
 <li>Classes: the hole and shaft classes of ISO 286 supported by the fits calculator, nominal sizes up to 3150 mm.</li></ul>
 
+</div></details>
 <h2>Frequently asked questions</h2>
-<h3>How do I calculate the pressure of an interference fit?</h3><p>Divide the effective diametral interference by d · (K<sub>h</sub> / E<sub>h</sub> + K<sub>s</sub> / E<sub>s</sub>) (formula above). For H7/s6 at 50 mm in a 100 mm steel hub the pressure is 28.3 MPa at the smallest and 92.9 MPa at the largest interference.</p>
-<h3>How much torque does a press fit transmit?</h3><p>T = μ p π d² L / 2 at the smallest pressure. The 50 mm H7/s6 example with a 40 mm length holds 534 N·m at μ = 0.12; the friction coefficient is yours to choose.</p>
-<h3>What is the interference of H7/p6, H7/r6 and H7/s6?</h3><p>At 50 mm: H7/p6 1 to 42 µm, H7/r6 9 to 50 µm, H7/s6 18 to 59 µm (smallest to largest interference). Other sizes are in the table above and in the fits calculator.</p>
-<h3>How hot must the hub be for a shrink fit?</h3><p>ΔT = (δ<sub>max</sub> + clearance) / (α d). With α = 12 × 10<sup>−6</sup> per K and 20 µm of clearance the H7/s6 hub at 50 mm needs 131.7 K above the shaft.</p>
-<h3>Why does a thin hub give less pressure?</h3><p>Because it stretches more under the same interference, so it carries less of it: the hub term K<sub>h</sub> grows as the outer diameter comes closer to the shaft diameter. The example above shows the effect for a 60 mm hub.</p>
+
+<details class="faq"><summary>How do I calculate the pressure of an interference fit?</summary><p>Divide the effective diametral interference by d · (K<sub>h</sub> / E<sub>h</sub> + K<sub>s</sub> / E<sub>s</sub>) (formula above). For H7/s6 at 50 mm in a 100 mm steel hub the pressure is 28.3 MPa at the smallest and 92.9 MPa at the largest interference.</p></details>
+<details class="faq"><summary>How much torque does a press fit transmit?</summary><p>T = μ p π d² L / 2 at the smallest pressure. The 50 mm H7/s6 example with a 40 mm length holds 534 N·m at μ = 0.12; the friction coefficient is yours to choose.</p></details>
+<details class="faq"><summary>What is the interference of H7/p6, H7/r6 and H7/s6?</summary><p>At 50 mm: H7/p6 1 to 42 µm, H7/r6 9 to 50 µm, H7/s6 18 to 59 µm (smallest to largest interference). Other sizes are in the table above and in the fits calculator.</p></details>
+<details class="faq"><summary>How hot must the hub be for a shrink fit?</summary><p>ΔT = (δ<sub>max</sub> + clearance) / (α d). With α = 12 × 10<sup>−6</sup> per K and 20 µm of clearance the H7/s6 hub at 50 mm needs 131.7 K above the shaft.</p></details>
+<details class="faq"><summary>Why does a thin hub give less pressure?</summary><p>Because it stretches more under the same interference, so it carries less of it: the hub term K<sub>h</sub> grows as the outer diameter comes closer to the shaft diameter. The example above shows the effect for a 60 mm hub.</p></details>
 
 <h2>Related tools</h2>
 <ul class="tool-related"><li><a href="/tools/iso-286-fits-calculator/"><strong>ISO 286 fits calculator</strong></a>: limits and fits of holes and shafts, clearance and interference.</li>
@@ -228,14 +233,14 @@
 <li><a href="/tools/turning-surface-finish-calculator/"><strong>Turning surface finish calculator</strong></a>: theoretical Ra and Rz from the feed and the nose radius.</li>
 <li><a href="/tools/thou-to-mm-converter/"><strong>Thou to mm converter</strong></a>: thousandths of an inch and micrometres.</li></ul>
 
-<p>See also the <a href="/tools/iso-286-fits-calculator/">ISO 286 fits calculator</a>, the <a href="/tools/iso-tolerance-grades-it/">ISO tolerance grades</a>, the <a href="/tools/tolerance-stack-up-calculator/">tolerance stack-up calculator</a> and the <a href="/tools/bolt-torque-calculator/">bolt torque calculator</a>. Have a drawing? <a href="/#rfq">Submit an RFQ</a> and we will find shops that can quote the part.</p>
+<p>See also the <a href="/tools/iso-286-fits-calculator/">ISO 286 fits calculator</a>, the <a href="/tools/iso-tolerance-grades-it/">ISO tolerance grades</a>, the <a href="/tools/tolerance-stack-up-calculator/">tolerance stack-up calculator</a> and the <a href="/tools/bolt-torque-calculator/">bolt torque calculator</a>. Have a drawing? <a href="/rfq/">Submit an RFQ</a> and we will find shops that can quote the part.</p>
 <script type="module" src="/tools/assets/interference-page.js"></script>
     </article>
     <aside class="article-sidebar">
       <div class="sidebar-block">
         <div class="sidebar-block-head">Need a Quote?</div>
         <p class="sidebar-p">Submit your RFQ and get quotes from vetted US manufacturers within 24 hours.</p>
-        <a href="/#rfq" class="sidebar-cta">Submit RFQ →</a>
+        <a href="/rfq/" class="sidebar-cta">Submit RFQ →</a>
       </div>
       <div class="sidebar-block">
         <div class="sidebar-block-head">Related</div>

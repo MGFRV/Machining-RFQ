@@ -130,13 +130,14 @@
   <div class="nav-inner">
     <a href="/" class="logo">Precision Machining Co.</a>
     <div class="nav-links">
+      <a href="/tools/">Tools</a>
+      <a href="/directory/">Directory</a>
+      <a href="/blog/">Blog</a>
       <a href="/#process">Process</a>
       <a href="/#capabilities">Capabilities</a>
       <a href="/#why">Why Us</a>
-      <a href="/blog/">Blog</a>
-      <a href="/tools/">Tools</a>
-  <a href="/about/">About</a>
-      <a href="/#rfq" class="nav-cta">Contact Us →</a>
+      <a href="/about/">About</a>
+      <a href="/rfq/" class="nav-cta">Request a quote →</a>
     </div>
   </div>
 </nav>
@@ -170,12 +171,12 @@
 <tr><th scope="row">Programmed depth for the full diameter</th><td><strong>23.0043</strong></td></tr>
 <tr><th scope="row">Volume of the hole</th><td>1649.45 (diameter unit³)</td></tr>
 </tbody></table><p class="calc-note">Countersink or chamfer depth: <strong>3</strong></p></div>
-  <div class="calc-actions"><a class="inline" id="rfq-link" href="/#rfq">Request a quote for a part with these holes</a><button type="button" id="copy-link">Copy link to this result</button></div>
+  <div class="calc-actions"><a class="inline" id="rfq-link" href="/rfq/">Request a quote for a part with these holes</a><button type="button" id="copy-link">Copy link to this result</button></div>
   <noscript><p class="calc-warn">The calculator needs JavaScript. The worked examples below are plain HTML.</p></noscript>
 </div>
 
 
-<h2>Formulas</h2>
+<details class="fold"><summary><h2>Formulas</h2></summary><div class="fold-body">
 <ul>
 <li><strong>Point length:</strong> h = (D ÷ 2) ÷ tan(point angle ÷ 2). For 118° that is 0.3004 · D, for 135° it is 0.2071 · D.</li>
 <li><strong>Programmed depth</strong> to have the full diameter down to depth L: L + h.</li>
@@ -183,9 +184,11 @@
 <li><strong>Countersink or chamfer depth:</strong> ((Dc − D) ÷ 2) ÷ tan(tool angle ÷ 2), with Dc the diameter at the surface.</li>
 </ul>
 
-<h2>Worked example</h2>
+</div></details>
+<details class="fold"><summary><h2>Worked example</h2></summary><div class="fold-body">
 <p>A Ø10 mm drill with a 118° point has a point length of 5 ÷ tan 59° = <strong>3.0043 mm</strong>. To have Ø10 down to 20 mm, program <strong>23.0043 mm</strong>. The hole removes π ÷ 4 · 10² · (20 + 1.0014) = 1649.4 mm³. A 90° countersink that opens an Ø8 hole to Ø16 at the surface cuts <strong>4 mm</strong> deep; on the Ø10 hole of the calculator above it is 3 mm.</p>
 
+</div></details>
 <h2>Point length by point angle, as a multiple of the diameter and in millimetres</h2>
 <div class="tbl-wrap"><table class="calc-table"><thead><tr><th scope="col">Point angle</th><th scope="col">× D</th><th scope="col">Ø3</th><th scope="col">Ø6</th><th scope="col">Ø10</th><th scope="col">Ø12</th><th scope="col">Ø16</th><th scope="col">Ø20</th></tr></thead><tbody><tr><th scope="row">90°</th><td>0.5</td><td>1.5</td><td>3</td><td>5</td><td>6</td><td>8</td><td>10</td></tr><tr><th scope="row">100°</th><td>0.4195</td><td>1.259</td><td>2.517</td><td>4.195</td><td>5.035</td><td>6.713</td><td>8.391</td></tr><tr><th scope="row">118°</th><td>0.3004</td><td>0.901</td><td>1.803</td><td>3.004</td><td>3.605</td><td>4.807</td><td>6.009</td></tr><tr><th scope="row">120°</th><td>0.2887</td><td>0.866</td><td>1.732</td><td>2.887</td><td>3.464</td><td>4.619</td><td>5.774</td></tr><tr><th scope="row">130°</th><td>0.2332</td><td>0.699</td><td>1.399</td><td>2.332</td><td>2.798</td><td>3.73</td><td>4.663</td></tr><tr><th scope="row">135°</th><td>0.2071</td><td>0.621</td><td>1.243</td><td>2.071</td><td>2.485</td><td>3.314</td><td>4.142</td></tr><tr><th scope="row">140°</th><td>0.182</td><td>0.546</td><td>1.092</td><td>1.82</td><td>2.184</td><td>2.912</td><td>3.64</td></tr></tbody></table></div>
 
@@ -193,7 +196,7 @@
 <p>For a hole of the same diameter, the depth depends only on how much larger the diameter at the surface is (Dc − D, columns) and on the tool angle (rows).</p>
 <div class="tbl-wrap"><table class="calc-table"><thead><tr><th scope="col">Tool angle</th><th scope="col">Dc − D = 2</th><th scope="col">Dc − D = 4</th><th scope="col">Dc − D = 6</th><th scope="col">Dc − D = 8</th><th scope="col">Dc − D = 10</th></tr></thead><tbody><tr><th scope="row">60°</th><td>1.732</td><td>3.464</td><td>5.196</td><td>6.928</td><td>8.66</td></tr><tr><th scope="row">82°</th><td>1.15</td><td>2.301</td><td>3.451</td><td>4.601</td><td>5.752</td></tr><tr><th scope="row">90°</th><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td></tr><tr><th scope="row">100°</th><td>0.839</td><td>1.678</td><td>2.517</td><td>3.356</td><td>4.195</td></tr><tr><th scope="row">120°</th><td>0.577</td><td>1.155</td><td>1.732</td><td>2.309</td><td>2.887</td></tr></tbody></table></div>
 
-<h2>How this calculator was checked</h2>
+<details class="fold"><summary><h2>How this calculator was checked</h2></summary><div class="fold-body">
 <ul><li>A Ø10 mm drill at 118° gives 3.004303 mm and at 135° 2.071068 mm in the automated tests, compared with an independent calculation.</li>
 <li>The programmed depth and the hole volume are tested against the formula; a Ø8 hole opened to Ø16 with a 90° tool gives 4 mm and with an 82° tool 4.6015 mm.</li>
 <li>Zero diameter, a point angle of 200° and a surface diameter not larger than the hole are refused.</li><li>The tests are in the site's repository (<code>test/calc-tools3.test.mjs</code>).</li></ul>
@@ -202,11 +205,13 @@
 <li>Through holes need the full cone to clear the other side: program the depth plus the point length plus an allowance for the burr.</li>
 <li>Peck depth, speed and feed are not part of this tool; see the cutting speed and feed calculator.</li></ul>
 
+</div></details>
 <h2>Frequently asked questions</h2>
-<h3>How long is the point of a 118° drill?</h3><p>About 0.3 times the drill diameter: 5 ÷ tan 59° = 3.0043 mm for a Ø10 mm drill.</p>
-<h3>How deep do I program a blind hole?</h3><p>Add the point length to the depth you need at full diameter. Many CAM systems and controllers do this for you in a drilling cycle with the tool tip or the full diameter as the reference; check which one you use.</p>
-<h3>How deep is a countersink?</h3><p>Half of the diameter increase divided by the tangent of half the tool angle. A 90° countersink cuts as deep as the radius it adds.</p>
-<h3>Is 135° better than 118°?</h3><p>A 135° point is shorter and self-centres on hard material, a 118° point is common for general use. The geometry here is only the length of the cone; the choice belongs to the tool maker and the material.</p>
+
+<details class="faq"><summary>How long is the point of a 118° drill?</summary><p>About 0.3 times the drill diameter: 5 ÷ tan 59° = 3.0043 mm for a Ø10 mm drill.</p></details>
+<details class="faq"><summary>How deep do I program a blind hole?</summary><p>Add the point length to the depth you need at full diameter. Many CAM systems and controllers do this for you in a drilling cycle with the tool tip or the full diameter as the reference; check which one you use.</p></details>
+<details class="faq"><summary>How deep is a countersink?</summary><p>Half of the diameter increase divided by the tangent of half the tool angle. A 90° countersink cuts as deep as the radius it adds.</p></details>
+<details class="faq"><summary>Is 135° better than 118°?</summary><p>A 135° point is shorter and self-centres on hard material, a 118° point is common for general use. The geometry here is only the length of the cone; the choice belongs to the tool maker and the material.</p></details>
 
 <h2>Related tools</h2>
 <ul class="tool-related"><li><a href="/tools/drill-size-chart/"><strong>Drill size chart</strong></a>: number, letter, fractional and metric drills in inches and mm.</li>
@@ -216,14 +221,14 @@
 <li><a href="/tools/machining-cost-estimator/"><strong>Machining cost estimator</strong></a>: material, machine time, set-up and margin into a part price.</li>
 <li><a href="/tools/bolt-circle-calculator/"><strong>Bolt circle calculator</strong></a>: X/Y of equally spaced holes, with a G81/G83 program.</li></ul>
 
-<p>See also the <a href="/tools/cutting-speed-feed-calculator/">cutting speed and feed calculator</a>, the <a href="/tools/metric-thread-calculator/">metric thread calculator</a> for the hole before tapping and the <a href="/tools/bolt-circle-calculator/">bolt circle calculator</a>. Have a drawing? <a href="/#rfq">Submit an RFQ</a> and we will find shops that can quote the part.</p>
+<p>See also the <a href="/tools/cutting-speed-feed-calculator/">cutting speed and feed calculator</a>, the <a href="/tools/metric-thread-calculator/">metric thread calculator</a> for the hole before tapping and the <a href="/tools/bolt-circle-calculator/">bolt circle calculator</a>. Have a drawing? <a href="/rfq/">Submit an RFQ</a> and we will find shops that can quote the part.</p>
 <script type="module" src="/tools/assets/drill-page.js"></script>
     </article>
     <aside class="article-sidebar">
       <div class="sidebar-block">
         <div class="sidebar-block-head">Need a Quote?</div>
         <p class="sidebar-p">Submit your RFQ and get quotes from vetted US manufacturers within 24 hours.</p>
-        <a href="/#rfq" class="sidebar-cta">Submit RFQ →</a>
+        <a href="/rfq/" class="sidebar-cta">Submit RFQ →</a>
       </div>
       <div class="sidebar-block">
         <div class="sidebar-block-head">Related</div>

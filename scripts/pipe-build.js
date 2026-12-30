@@ -85,7 +85,7 @@ ${faq.map(([q, a]) => `<h3>${esc(q)}</h3><p>${a}</p>`).join('\n')}
 <p>All sizes and schedules in one table: <a href="/tools/pipe-schedule-chart/">pipe schedule chart</a>.</p>
 
 ${relatedBlock('pipe-weight-calculator', 4)}
-<p>Need pipe fittings, flanges or machined parts made to a drawing? <a href="/#rfq">Submit an RFQ</a> and we will find shops that can quote the part.</p>`;
+<p>Need pipe fittings, flanges or machined parts made to a drawing? <a href="/rfq/">Submit an RFQ</a> and we will find shops that can quote the part.</p>`;
     const dir = path.join(ROOT, 'tools', 'pipe-sizes', slug);
     fs.mkdirSync(dir, { recursive: true });
     fs.writeFileSync(path.join(dir, 'index.html'), page({
@@ -126,7 +126,7 @@ ${faq.map(([q, a]) => `<h3>${esc(q)}</h3><p>${a}</p>`).join('\n')}
 <p>Table 2-1 of ASME B36.10M-2022, checked cell by cell against the equations of section 6 of the standard; see the <a href="/tools/pipe-weight-calculator/">pipe weight calculator</a> for the method. Dimensions only: the standard does not give a pressure rating. All sizes and schedules: <a href="/tools/pipe-schedule-chart/">pipe schedule chart</a>.</p>
 
 ${relatedBlock('pipe-weight-calculator', 4)}
-<p>Need pipe fittings, flanges or machined parts made to a drawing? <a href="/#rfq">Submit an RFQ</a> and we will find shops that can quote the part.</p>`;
+<p>Need pipe fittings, flanges or machined parts made to a drawing? <a href="/rfq/">Submit an RFQ</a> and we will find shops that can quote the part.</p>`;
     const dir = path.join(ROOT, 'tools', 'pipe-schedules', d.slug);
     fs.mkdirSync(dir, { recursive: true });
     fs.writeFileSync(path.join(dir, 'index.html'), page({

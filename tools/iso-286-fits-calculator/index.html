@@ -130,13 +130,14 @@
   <div class="nav-inner">
     <a href="/" class="logo">Precision Machining Co.</a>
     <div class="nav-links">
+      <a href="/tools/">Tools</a>
+      <a href="/directory/">Directory</a>
+      <a href="/blog/">Blog</a>
       <a href="/#process">Process</a>
       <a href="/#capabilities">Capabilities</a>
       <a href="/#why">Why Us</a>
-      <a href="/blog/">Blog</a>
-      <a href="/tools/">Tools</a>
-  <a href="/about/">About</a>
-      <a href="/#rfq" class="nav-cta">Contact Us →</a>
+      <a href="/about/">About</a>
+      <a href="/rfq/" class="nav-cta">Request a quote →</a>
     </div>
   </div>
 </nav>
@@ -180,7 +181,7 @@
 
 <p class="calc-note">Ready-made tables by size for common fits: <a class="inline" href="/tools/fits/h7-f6/">H7/f6</a>, <a class="inline" href="/tools/fits/h7-g6/">H7/g6</a>, <a class="inline" href="/tools/fits/h7-h6/">H7/h6</a>, <a class="inline" href="/tools/fits/h7-js6/">H7/js6</a>, <a class="inline" href="/tools/fits/h7-k6/">H7/k6</a>, <a class="inline" href="/tools/fits/h7-m6/">H7/m6</a>, <a class="inline" href="/tools/fits/h7-n6/">H7/n6</a>, <a class="inline" href="/tools/fits/h7-p6/">H7/p6</a>, <a class="inline" href="/tools/fits/h7-r6/">H7/r6</a>, <a class="inline" href="/tools/fits/h7-s6/">H7/s6</a>, <a class="inline" href="/tools/fits/h8-f7/">H8/f7</a>, <a class="inline" href="/tools/fits/h8-h7/">H8/h7</a>, <a class="inline" href="/tools/fits/h9-e8/">H9/e8</a>, <a class="inline" href="/tools/fits/h11-c11/">H11/c11</a>, <a class="inline" href="/tools/fits/g7-h6/">G7/h6</a>, <a class="inline" href="/tools/fits/f8-h7/">F8/h7</a>, <a class="inline" href="/tools/fits/k7-h6/">K7/h6</a>, <a class="inline" href="/tools/fits/n7-h6/">N7/h6</a>, <a class="inline" href="/tools/fits/p7-h6/">P7/h6</a>, <a class="inline" href="/tools/fits/h6-g5/">H6/g5</a>.</p>
 
-<h2>How the numbers are calculated</h2>
+<details class="fold"><summary><h2>How the numbers are calculated</h2></summary><div class="fold-body">
 <ol>
 <li><strong>Tolerance IT.</strong> The grade number in the class (7 in H7) and the nominal size select the standard tolerance from Table 1 of ISO 286-1:2010, clause 4.1.2.3 (repeated as Table 1 of ISO 286-2:2010). Size ranges are "over lower, up to and including upper".</li>
 <li><strong>Fundamental deviation.</strong> The letter gives the deviation closest to the nominal size: EI for holes A–H, ES for holes J–ZC, es for shafts a–h and ei for shafts j–zc (ISO 286-1:2010, 4.1.2.5 and Tables 2 to 5; the resulting limit deviations are printed in ISO 286-2:2010, Tables 2 to 32). JS and js are placed symmetrically, ±IT/2.</li>
@@ -189,7 +190,8 @@
 <li><strong>Fit.</strong> Minimum clearance = lower limit of the hole − upper limit of the shaft; maximum clearance = upper limit of the hole − lower limit of the shaft. A negative result is interference. The span of a fit is the sum of the two tolerances (ISO 286-1:2010, 3.3.1 to 3.3.4).</li>
 </ol>
 
-<h2>Worked examples</h2>
+</div></details>
+<details class="fold"><summary><h2>Worked examples</h2></summary><div class="fold-body">
 <p>Three fits at a nominal size of 36 mm: a clearance fit, a transition fit and an interference fit, calculated with the same engine as the calculator above.</p>
 <div class="calc-out" data-type="clearance">
 <h3 class="calc-fit">Ø36 H8/f7 — Clearance fit</h3>
@@ -208,6 +210,7 @@
 
 </div>
 
+</div></details>
 <h2>Preferred fits</h2>
 <p>Commonly used fits, recomputed at Ø25 mm. The selection and the bold first-choice marking are those of Figures 12 and 13 of ISO 286-1:2010 (clause 5.3.4), compared with the printed figures. The numbers in every cell are computed by the calculator. Values in µm: clearance range, interference range, or maximum clearance / maximum interference for transition fits. Colours: blue clearance group, yellow transition group, red interference group.</p>
 <h3>Hole-basis fits at Ø25 mm</h3>
@@ -215,7 +218,7 @@
 <h3>Shaft-basis fits at Ø25 mm</h3>
 <div class="tbl-wrap"><table class="calc-table pref"><tbody><tr><th scope="row">h5</th><td class="c">G6/h5<br><span class="calc-note">7…29</span></td><td class="c">H6/h5<br><span class="calc-note">0…22</span></td><td class="t">JS6/h5<br><span class="calc-note">+15.5 / −6.5</span></td><td class="t">K6/h5<br><span class="calc-note">+11 / −11</span></td><td class="t">M6/h5<br><span class="calc-note">+5 / −17</span></td><td class="i">N6/h5<br><span class="calc-note">2…24</span></td><td class="i">P6/h5<br><span class="calc-note">9…31</span></td></tr><tr><th scope="row">h6</th><td class="c">F7/h6<br><span class="calc-note">20…54</span></td><td class="c"><b>G7/h6</b><br><span class="calc-note">7…41</span></td><td class="c"><b>H7/h6</b><br><span class="calc-note">0…34</span></td><td class="t"><b>JS7/h6</b><br><span class="calc-note">+23.5 / −10.5</span></td><td class="t"><b>K7/h6</b><br><span class="calc-note">+19 / −15</span></td><td class="t">M7/h6<br><span class="calc-note">+13 / −21</span></td><td class="t"><b>N7/h6</b><br><span class="calc-note">+6 / −28</span></td><td class="i"><b>P7/h6</b><br><span class="calc-note">1…35</span></td><td class="i"><b>R7/h6</b><br><span class="calc-note">7…41</span></td><td class="i"><b>S7/h6</b><br><span class="calc-note">14…48</span></td><td class="i">T7/h6<br><span class="calc-note">20…54</span></td><td class="i">U7/h6<br><span class="calc-note">27…61</span></td><td class="i">X7/h6<br><span class="calc-note">43…77</span></td></tr><tr><th scope="row">h7</th><td class="c">E8/h7<br><span class="calc-note">40…94</span></td><td class="c"><b>F8/h7</b><br><span class="calc-note">20…74</span></td><td class="c"><b>H8/h7</b><br><span class="calc-note">0…54</span></td></tr><tr><th scope="row">h8</th><td class="c">D9/h8<br><span class="calc-note">65…150</span></td><td class="c">E9/h8<br><span class="calc-note">40…125</span></td><td class="c">F9/h8<br><span class="calc-note">20…105</span></td><td class="c">H9/h8<br><span class="calc-note">0…85</span></td></tr><tr><th scope="row">h9</th><td class="c">E8/h9<br><span class="calc-note">40…125</span></td><td class="c"><b>F8/h9</b><br><span class="calc-note">20…105</span></td><td class="c"><b>H8/h9</b><br><span class="calc-note">0…85</span></td></tr><tr><th scope="row">h9</th><td class="c">D9/h9<br><span class="calc-note">65…169</span></td><td class="c"><b>E9/h9</b><br><span class="calc-note">40…144</span></td><td class="c">F9/h9<br><span class="calc-note">20…124</span></td><td class="c"><b>H9/h9</b><br><span class="calc-note">0…104</span></td></tr><tr><th scope="row">h9</th><td class="c"><b>B11/h9</b><br><span class="calc-note">160…342</span></td><td class="c">C10/h9<br><span class="calc-note">110…246</span></td><td class="c"><b>D10/h9</b><br><span class="calc-note">65…201</span></td><td class="c">H10/h9<br><span class="calc-note">0…136</span></td></tr></tbody></table></div>
 
-<h2>How this calculator was checked</h2>
+<details class="fold"><summary><h2>How this calculator was checked</h2></summary><div class="fold-body">
 <ul>
 <li>The 6,896 limit-deviation pairs printed in ISO 286-2:2010 Tables 2 to 32 were extracted by the author from a licensed copy of the standard (every numeric cell). The engine reproduces 6,884 of them exactly. An independent review of 46 sampled pairs and all 404 values of Table 1 found no mismatch. The automated test in the repository covers Table 1 and a sample of 639 values; the full comparison needs the licensed PDF and cannot be re-run by readers. The other twelve contradict their own table's tolerance (upper minus lower deviation does not equal IT); the engine follows the rule of the standard there (listed below).</li>
 <li>ISO 286-1:2010 was compared as well: all 404 values of Table 1 (21 size rows, grades IT01 to IT18) equal the values in the engine's data, the six worked examples of clause 4.3 (90 F7, 90 f7, 28 P9, 20 K7, 40 U6, 60 M6) are reproduced, the Δ values follow IT<sub>n</sub> − IT<sub>n−1</sub> in the rows checked, and the preferred-fit selection of Figures 12 and 13 matches. The comparison of Table 1 with the ISO 286-1 PDF was run once by script and the figures were compared by eye; the test suite in the repository repeats Table 1 and the worked examples and cannot re-run the PDF comparison.</li>
@@ -232,20 +235,23 @@
 <li>ISO 286-2 Table 6 prints +25 µm for H1 over 2500 to 3150 mm while Table 1 gives IT1 = 26 µm for that range; the calculator uses Table 1.</li>
 </ul>
 
+</div></details>
 <h2>Frequently asked questions</h2>
-<h3>What does H7/g6 mean?</h3><p>The capital letter H is the fundamental deviation of the hole and the number 7 is its tolerance grade IT7. The lower-case letter g and the number 6 describe the shaft. Both parts share one nominal size. H7/g6 is a hole-basis clearance fit: the hole has a lower deviation of zero and the shaft always ends below the nominal size.</p>
-<h3>How do I know whether a fit has clearance, interference or is a transition fit?</h3><p>Compare the limits of size. If the smallest hole is not smaller than the largest shaft the fit always has clearance. If the largest hole is not larger than the smallest shaft the fit always has interference. In every other case both are possible and the fit is a transition fit (ISO 286-1:2010, 3.3.3).</p>
-<h3>What is the difference between the hole-basis and the shaft-basis system?</h3><p>In the hole-basis system the hole has a lower deviation of zero (class H) and the fit is set by choosing the shaft class. In the shaft-basis system the shaft has an upper deviation of zero (class h) and the fit is set by choosing the hole class. The standard says to choose the hole-basis system for general use because it avoids an unnecessary multiplicity of tools such as reamers and of gauges, and to use the shaft-basis system only where it brings an unquestionable economic advantage (ISO 286-1:2010, 5.3.3).</p>
-<h3>Up to which size does the calculator work?</h3><p>From over 0 up to 3150 mm, the full range of Table 1 of ISO 286-1 (clause 4.1.2.3). Not every class exists in every size range: the calculator accepts the classes that ISO 286-2 tabulates for the size you enter and tells you when a class is not tabulated.</p>
-<h3>Can I rely on these numbers for a drawing?</h3><p>The values reproduce the printed tables of ISO 286-2:2010, but this page is a reference tool and not a substitute for the standard. For a drawing or a contract, check the class against the current edition of the standard and your own quality system.</p>
 
-<h2>Standards used</h2>
+<details class="faq"><summary>What does H7/g6 mean?</summary><p>The capital letter H is the fundamental deviation of the hole and the number 7 is its tolerance grade IT7. The lower-case letter g and the number 6 describe the shaft. Both parts share one nominal size. H7/g6 is a hole-basis clearance fit: the hole has a lower deviation of zero and the shaft always ends below the nominal size.</p></details>
+<details class="faq"><summary>How do I know whether a fit has clearance, interference or is a transition fit?</summary><p>Compare the limits of size. If the smallest hole is not smaller than the largest shaft the fit always has clearance. If the largest hole is not larger than the smallest shaft the fit always has interference. In every other case both are possible and the fit is a transition fit (ISO 286-1:2010, 3.3.3).</p></details>
+<details class="faq"><summary>What is the difference between the hole-basis and the shaft-basis system?</summary><p>In the hole-basis system the hole has a lower deviation of zero (class H) and the fit is set by choosing the shaft class. In the shaft-basis system the shaft has an upper deviation of zero (class h) and the fit is set by choosing the hole class. The standard says to choose the hole-basis system for general use because it avoids an unnecessary multiplicity of tools such as reamers and of gauges, and to use the shaft-basis system only where it brings an unquestionable economic advantage (ISO 286-1:2010, 5.3.3).</p></details>
+<details class="faq"><summary>Up to which size does the calculator work?</summary><p>From over 0 up to 3150 mm, the full range of Table 1 of ISO 286-1 (clause 4.1.2.3). Not every class exists in every size range: the calculator accepts the classes that ISO 286-2 tabulates for the size you enter and tells you when a class is not tabulated.</p></details>
+<details class="faq"><summary>Can I rely on these numbers for a drawing?</summary><p>The values reproduce the printed tables of ISO 286-2:2010, but this page is a reference tool and not a substitute for the standard. For a drawing or a contract, check the class against the current edition of the standard and your own quality system.</p></details>
+
+<details class="fold"><summary><h2>Standards used</h2></summary><div class="fold-body">
 <ul class="std-list">
 <li>ISO 286-1:2010, Geometrical product specifications (GPS) — ISO code system for tolerances on linear sizes — Part 1: Basis of tolerances, deviations and fits.</li>
 <li>ISO 286-2:2010, … Part 2: Tables of standard tolerance classes and limit deviations for holes and shafts.</li>
 </ul>
 <p class="calc-note">The numerical values are facts taken from these standards; the standards remain © ISO. Buy the current edition for contractual use.</p>
 
+</div></details>
 <h2>Related tools</h2>
 <ul class="tool-related"><li><a href="/tools/iso-tolerance-grades-it/"><strong>ISO tolerance grades IT01 to IT18</strong></a>: the width of the tolerance zone by nominal size.</li>
 <li><a href="/tools/iso-2768-general-tolerances/"><strong>ISO 2768 general tolerances</strong></a>: limits for dimensions without a tolerance on the drawing.</li>
@@ -254,7 +260,7 @@
 <li><a href="/tools/turning-surface-finish-calculator/"><strong>Turning surface finish calculator</strong></a>: theoretical Ra and Rz from the feed and the nose radius.</li>
 <li><a href="/tools/interference-fit-calculator/"><strong>Interference fit calculator</strong></a>: pressure, stresses, holding torque and shrink temperature of an ISO 286 press fit.</li></ul>
 
-<p>Need parts made to a fit class? <a href="/#rfq">Submit an RFQ</a> with the drawing and the fit callouts, and read how inspection is handled in <a href="/blog/cmm-inspection-explained-what-procurement-teams-need-to-know/">CMM inspection explained</a>.</p>
+<p>Need parts made to a fit class? <a href="/rfq/">Submit an RFQ</a> with the drawing and the fit callouts, and read how inspection is handled in <a href="/blog/cmm-inspection-explained-what-procurement-teams-need-to-know/">CMM inspection explained</a>.</p>
 
 <script type="module" src="/tools/assets/iso286-page.js"></script>
     </article>
@@ -262,7 +268,7 @@
       <div class="sidebar-block">
         <div class="sidebar-block-head">Need a Quote?</div>
         <p class="sidebar-p">Submit your RFQ and get quotes from vetted US manufacturers within 24 hours.</p>
-        <a href="/#rfq" class="sidebar-cta">Submit RFQ →</a>
+        <a href="/rfq/" class="sidebar-cta">Submit RFQ →</a>
       </div>
       <div class="sidebar-block">
         <div class="sidebar-block-head">Related</div>

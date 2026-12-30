@@ -96,7 +96,7 @@ ${faq.map(([q, a]) => `<h3>${esc(q)}</h3><p>${esc(a)}</p>`).join('\n')}
 <ul class="std-list"><li>ASME B1.1-1989, Unified Inch Screw Threads (UN and UNR Thread Form): Tables 3A and 8 to 18.</li>
 <li>ASME B94.11M-1993, Twist Drills.</li></ul>
 <p class="calc-note">The numerical values are facts taken from these standards; the standards remain &copy; ASME. Buy the current edition for contractual use.</p>
-<p>Parts with ${esc(display)} threads? <a href="/#rfq">Submit an RFQ</a>. ${prev !== undefined ? `Previous size: ${link(prev)}. ` : ''}${next !== undefined ? `Next size: ${link(next)}. ` : ''}Nearby sizes: ${near.map(link).join(', ')}. All sizes are listed on the <a href="/tools/unified-inch-thread-chart/#sizes">unified inch thread chart</a>. Metric threads: <a href="/tools/metric-thread-calculator/">metric thread calculator</a> and <a href="/tools/metric-tap-drill-chart/">metric tap drill chart</a>.</p>`;
+<p>Parts with ${esc(display)} threads? <a href="/rfq/">Submit an RFQ</a>. ${prev !== undefined ? `Previous size: ${link(prev)}. ` : ''}${next !== undefined ? `Next size: ${link(next)}. ` : ''}Nearby sizes: ${near.map(link).join(', ')}. All sizes are listed on the <a href="/tools/unified-inch-thread-chart/#sizes">unified inch thread chart</a>. Metric threads: <a href="/tools/metric-thread-calculator/">metric thread calculator</a> and <a href="/tools/metric-tap-drill-chart/">metric tap drill chart</a>.</p>`;
 
     const rank = (r) => ['UNC', 'UNF', 'UNEF'].findIndex((x) => r.series.includes(x));
     const lead2 = rows.slice().sort((x, y) => (rank(x) < 0 ? 9 : rank(x)) - (rank(y) < 0 ? 9 : rank(y)) || x.n - y.n).slice(0, 2).map(label);

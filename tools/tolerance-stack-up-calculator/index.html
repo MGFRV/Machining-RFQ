@@ -130,13 +130,14 @@
   <div class="nav-inner">
     <a href="/" class="logo">Precision Machining Co.</a>
     <div class="nav-links">
+      <a href="/tools/">Tools</a>
+      <a href="/directory/">Directory</a>
+      <a href="/blog/">Blog</a>
       <a href="/#process">Process</a>
       <a href="/#capabilities">Capabilities</a>
       <a href="/#why">Why Us</a>
-      <a href="/blog/">Blog</a>
-      <a href="/tools/">Tools</a>
-  <a href="/about/">About</a>
-      <a href="/#rfq" class="nav-cta">Contact Us →</a>
+      <a href="/about/">About</a>
+      <a href="/rfq/" class="nav-cta">Request a quote →</a>
     </div>
   </div>
 </nav>
@@ -170,12 +171,12 @@
 <tr><th scope="row">RSS (±3σ, independent)</th><td>0.25</td><td>0.55</td><td>0.15</td></tr>
 </tbody></table>
 <div class="tbl-wrap"><table class="calc-table"><thead><tr><th scope="col">Dimension</th><th scope="col">Direction</th><th scope="col">Nominal</th><th scope="col">+tol</th><th scope="col">−tol</th><th scope="col">Share of worst case</th></tr></thead><tbody><tr><th scope="row">A  housing bore depth</th><td>+</td><td>50</td><td>0.1</td><td>0.1</td><td>40 %</td></tr><tr><th scope="row">B  bearing width</th><td>−</td><td>20</td><td>0.05</td><td>0.05</td><td>20 %</td></tr><tr><th scope="row">C  spacer</th><td>−</td><td>29.5</td><td>0.2</td><td>0</td><td>40 %</td></tr></tbody></table></div></div>
-  <div class="calc-actions"><a class="inline" id="rfq-link" href="/#rfq">Request a quote for these parts</a><button type="button" id="copy-link">Copy link to this result</button></div>
+  <div class="calc-actions"><a class="inline" id="rfq-link" href="/rfq/">Request a quote for these parts</a><button type="button" id="copy-link">Copy link to this result</button></div>
   <noscript><p class="calc-warn">The calculator needs JavaScript. The worked examples below are plain HTML.</p></noscript>
 </div>
 
 
-<h2>How the stack is calculated</h2>
+<details class="fold"><summary><h2>How the stack is calculated</h2></summary><div class="fold-body">
 <ol>
 <li><strong>Direction.</strong> Each dimension either adds to the gap (+) or subtracts from it (−). A closed chain starts at one face of the gap and goes around to the other face; going against the direction of travel makes a dimension negative.</li>
 <li><strong>Mean and half-range.</strong> An asymmetric tolerance such as 29.5 +0.2/−0 is converted to a mean of 29.6 and a half-range of 0.1. The mean gap is the sum of signed means.</li>
@@ -183,21 +184,24 @@
 <li><strong>RSS.</strong> The half-ranges add in quadrature: gap = mean ± √Σ half-range². This assumes independent, centred, normally distributed dimensions with the tolerance equal to ±3σ, so about 99.7 % of assemblies fall inside.</li>
 </ol>
 
-<h2>Worked example</h2>
+</div></details>
+<details class="fold"><summary><h2>Worked example</h2></summary><div class="fold-body">
 <p>A bearing sits in a housing bore 50 ±0.1 deep, behind it a 20 ±0.05 bearing and a spacer 29.5 +0.2/−0. The nominal gap is 50 − 20 − 29.5 = 0.5. The spacer's mean is 29.6, so the mean gap is <strong>0.40</strong>. Half-ranges are 0.1, 0.05 and 0.1, their sum 0.25: the <strong>worst-case gap is 0.15 to 0.65</strong>. The RSS half-range is √(0.01 + 0.0025 + 0.01) = 0.15, so the statistical gap is <strong>0.25 to 0.55</strong>. If the gap must never close, the worst-case minimum of 0.15 is the number to design to.</p>
 
+</div></details>
 <h2>Worst case versus RSS as the chain gets longer</h2>
 <p>Ten identical dimensions of 10 ±0.1 mm, all adding to the gap. RSS rewards long chains and does nothing for a chain of two.</p>
 <div class="tbl-wrap"><table class="calc-table"><thead><tr><th scope="col">Dimensions in the chain</th><th scope="col">Worst case, mm</th><th scope="col">RSS, mm</th><th scope="col">RSS tighter by</th></tr></thead><tbody><tr><th scope="row">2</th><td>±0.200</td><td>±0.141</td><td>29 %</td></tr><tr><th scope="row">3</th><td>±0.300</td><td>±0.173</td><td>42 %</td></tr><tr><th scope="row">4</th><td>±0.400</td><td>±0.200</td><td>50 %</td></tr><tr><th scope="row">5</th><td>±0.500</td><td>±0.224</td><td>55 %</td></tr><tr><th scope="row">6</th><td>±0.600</td><td>±0.245</td><td>59 %</td></tr><tr><th scope="row">8</th><td>±0.800</td><td>±0.283</td><td>65 %</td></tr><tr><th scope="row">10</th><td>±1.000</td><td>±0.316</td><td>68 %</td></tr></tbody></table></div>
 
-<h2>Which method should I use?</h2>
+<details class="fold"><summary><h2>Which method should I use?</h2></summary><div class="fold-body">
 <ul>
 <li><strong>Worst case</strong> when a failure is unacceptable (safety, small batches, assemblies that cannot be adjusted) or the parts come from different processes with unknown distributions.</li>
 <li><strong>RSS</strong> for large batches from processes in statistical control, where an occasional out-of-range assembly is acceptable or can be adjusted. It lets the parts have wider tolerances, which are cheaper to make.</li>
 <li>Reduce the stack first by moving a dimension to the same datum, or by adding an adjustment (shim, slot). That is cheaper than tightening tolerances.</li>
 </ul>
 
-<h2>How this calculator was checked</h2>
+</div></details>
+<details class="fold"><summary><h2>How this calculator was checked</h2></summary><div class="fold-body">
 <ul><li>The worked example is tested: nominal gap 0.5, mean 0.4, worst case 0.15 to 0.65, RSS 0.25 to 0.55, and the shares of each dimension (40 %, 20 %, 40 %).</li>
 <li>RSS is always checked to be no larger than the worst-case range.</li>
 <li>Inputs with fewer than two dimensions or a negative tolerance are refused.</li><li>The tests are in the site's repository (<code>test/calc-tools2.test.mjs</code>).</li></ul>
@@ -206,11 +210,13 @@
 <li>RSS assumes independent, centred and normally distributed dimensions. Parts from the same machine and set-up are correlated and often off-centre, and then RSS is optimistic.</li>
 <li>Tolerances are taken as stated. The tool does not add thermal expansion, wear, deflection or measurement uncertainty.</li></ul>
 
+</div></details>
 <h2>Frequently asked questions</h2>
-<h3>What is tolerance stack-up?</h3><p>The accumulation of the tolerances of several dimensions in a chain, which decides how much a gap, a fit or an overall length can vary in an assembly.</p>
-<h3>What is the difference between worst case and RSS?</h3><p>Worst case adds the tolerances arithmetically and guarantees the result. RSS adds them as the square root of the sum of squares, which is smaller and predicts what happens to most assemblies, but it is not a guarantee.</p>
-<h3>How do I handle an asymmetric tolerance like +0.2/−0?</h3><p>Turn it into a mean and a symmetric half-range: the mean is the nominal plus half the difference of the tolerances, the half-range is half the sum. This is what the calculator does.</p>
-<h3>How many dimensions can I add?</h3><p>Up to 30 dimensions. A chain of two to ten is typical.</p>
+
+<details class="faq"><summary>What is tolerance stack-up?</summary><p>The accumulation of the tolerances of several dimensions in a chain, which decides how much a gap, a fit or an overall length can vary in an assembly.</p></details>
+<details class="faq"><summary>What is the difference between worst case and RSS?</summary><p>Worst case adds the tolerances arithmetically and guarantees the result. RSS adds them as the square root of the sum of squares, which is smaller and predicts what happens to most assemblies, but it is not a guarantee.</p></details>
+<details class="faq"><summary>How do I handle an asymmetric tolerance like +0.2/−0?</summary><p>Turn it into a mean and a symmetric half-range: the mean is the nominal plus half the difference of the tolerances, the half-range is half the sum. This is what the calculator does.</p></details>
+<details class="faq"><summary>How many dimensions can I add?</summary><p>Up to 30 dimensions. A chain of two to ten is typical.</p></details>
 
 <h2>Related tools</h2>
 <ul class="tool-related"><li><a href="/tools/iso-286-fits-calculator/"><strong>ISO 286 fits calculator</strong></a>: limits and fits of holes and shafts, clearance and interference.</li>
@@ -220,14 +226,14 @@
 <li><a href="/tools/bolt-circle-calculator/"><strong>Bolt circle calculator</strong></a>: X/Y of equally spaced holes, with a G81/G83 program.</li>
 <li><a href="/tools/interference-fit-calculator/"><strong>Interference fit calculator</strong></a>: pressure, stresses, holding torque and shrink temperature of an ISO 286 press fit.</li></ul>
 
-<p>See also the <a href="/tools/iso-286-fits-calculator/">ISO 286 fits calculator</a>, which gives the limits of a single fit, and the <a href="/tools/true-position-calculator/">true position calculator</a>. Have a drawing? <a href="/#rfq">Submit an RFQ</a> and we will find shops that can quote the part.</p>
+<p>See also the <a href="/tools/iso-286-fits-calculator/">ISO 286 fits calculator</a>, which gives the limits of a single fit, and the <a href="/tools/true-position-calculator/">true position calculator</a>. Have a drawing? <a href="/rfq/">Submit an RFQ</a> and we will find shops that can quote the part.</p>
 <script type="module" src="/tools/assets/stack-page.js"></script>
     </article>
     <aside class="article-sidebar">
       <div class="sidebar-block">
         <div class="sidebar-block-head">Need a Quote?</div>
         <p class="sidebar-p">Submit your RFQ and get quotes from vetted US manufacturers within 24 hours.</p>
-        <a href="/#rfq" class="sidebar-cta">Submit RFQ →</a>
+        <a href="/rfq/" class="sidebar-cta">Submit RFQ →</a>
       </div>
       <div class="sidebar-block">
         <div class="sidebar-block-head">Related</div>

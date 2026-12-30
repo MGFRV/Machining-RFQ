@@ -130,13 +130,14 @@
   <div class="nav-inner">
     <a href="/" class="logo">Precision Machining Co.</a>
     <div class="nav-links">
+      <a href="/tools/">Tools</a>
+      <a href="/directory/">Directory</a>
+      <a href="/blog/">Blog</a>
       <a href="/#process">Process</a>
       <a href="/#capabilities">Capabilities</a>
       <a href="/#why">Why Us</a>
-      <a href="/blog/">Blog</a>
-      <a href="/tools/">Tools</a>
-  <a href="/about/">About</a>
-      <a href="/#rfq" class="nav-cta">Contact Us →</a>
+      <a href="/about/">About</a>
+      <a href="/rfq/" class="nav-cta">Request a quote →</a>
     </div>
   </div>
 </nav>
@@ -178,16 +179,18 @@
 <h2>mm/min to ipm</h2>
 <div class="tbl-wrap"><table class="calc-table"><thead><tr><th scope="col">mm/min</th><th scope="col">in/min</th></tr></thead><tbody><tr><th scope="row">1</th><td>0.03937008</td></tr><tr><th scope="row">2</th><td>0.07874016</td></tr><tr><th scope="row">5</th><td>0.1968504</td></tr><tr><th scope="row">10</th><td>0.3937008</td></tr><tr><th scope="row">15</th><td>0.5905512</td></tr><tr><th scope="row">20</th><td>0.7874016</td></tr><tr><th scope="row">30</th><td>1.181102</td></tr><tr><th scope="row">50</th><td>1.968504</td></tr><tr><th scope="row">100</th><td>3.937008</td></tr></tbody></table></div>
 
-<h2>How this calculator was checked</h2>
+<details class="fold"><summary><h2>How this calculator was checked</h2></summary><div class="fold-body">
 <ul><li>1 ipm = 25.4 mm/min is tested, together with the round trip.</li>
 <li>Every factor is derived from exact definitions (inch = 25.4 mm, pound = 0.45359237 kg, g = 9.80665 m/s²). The tests compare the engine with an independent exact-fraction calculation and check that converting there and back returns the start value for every pair of units.</li><li>The tests are in the site's repository (<code>test/calc-tools4.test.mjs</code>).</li></ul>
 <h3>Limits</h3>
 <ul><li>Unit conversion only. The result has as many significant digits as the factor allows; round it to the precision of your measurement.</li></ul>
 
+</div></details>
 <h2>Frequently asked questions</h2>
-<h3>How do I convert ipm to mm/min?</h3><p>Multiply by 25.4. 20 ipm is 508 mm/min.</p>
-<h3>How do I convert mm/min to ipm?</h3><p>Divide by 25.4. 1000 mm/min is 39.37 ipm.</p>
-<h3>What is the difference between ipm and ipr?</h3><p>ipm is feed per minute, ipr is feed per revolution. ipm = ipr × rpm; the <a href="/tools/cutting-speed-feed-calculator/">cutting speed and feed calculator</a> does it.</p>
+
+<details class="faq"><summary>How do I convert ipm to mm/min?</summary><p>Multiply by 25.4. 20 ipm is 508 mm/min.</p></details>
+<details class="faq"><summary>How do I convert mm/min to ipm?</summary><p>Divide by 25.4. 1000 mm/min is 39.37 ipm.</p></details>
+<details class="faq"><summary>What is the difference between ipm and ipr?</summary><p>ipm is feed per minute, ipr is feed per revolution. ipm = ipr × rpm; the <a href="/tools/cutting-speed-feed-calculator/">cutting speed and feed calculator</a> does it.</p></details>
 
 <h2>Related tools</h2>
 <ul class="tool-related"><li><a href="/tools/cutting-speed-feed-calculator/"><strong>Cutting speed and feed calculator</strong></a>: spindle speed, feed rate, material removal rate and power.</li>
@@ -196,14 +199,14 @@
 <li><a href="/tools/kw-to-hp-converter/"><strong>kW to hp converter</strong></a>: power units.</li>
 <li><a href="/tools/turning-surface-finish-calculator/"><strong>Turning surface finish calculator</strong></a>: theoretical Ra and Rz from the feed and the nose radius.</li></ul>
 
-<p>Next: the <a href="/tools/cutting-speed-feed-calculator/">cutting speed and feed calculator</a> and the <a href="/tools/sfm-to-m-min-converter/">SFM to m/min converter</a>. Have a drawing? <a href="/#rfq">Submit an RFQ</a> and we will find shops that can quote the part.</p>
+<p>Next: the <a href="/tools/cutting-speed-feed-calculator/">cutting speed and feed calculator</a> and the <a href="/tools/sfm-to-m-min-converter/">SFM to m/min converter</a>. Have a drawing? <a href="/rfq/">Submit an RFQ</a> and we will find shops that can quote the part.</p>
 <script type="module" src="/tools/assets/unit-page.js"></script>
     </article>
     <aside class="article-sidebar">
       <div class="sidebar-block">
         <div class="sidebar-block-head">Need a Quote?</div>
         <p class="sidebar-p">Submit your RFQ and get quotes from vetted US manufacturers within 24 hours.</p>
-        <a href="/#rfq" class="sidebar-cta">Submit RFQ →</a>
+        <a href="/rfq/" class="sidebar-cta">Submit RFQ →</a>
       </div>
       <div class="sidebar-block">
         <div class="sidebar-block-head">Related</div>

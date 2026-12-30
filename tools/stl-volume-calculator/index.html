@@ -130,13 +130,14 @@
   <div class="nav-inner">
     <a href="/" class="logo">Precision Machining Co.</a>
     <div class="nav-links">
+      <a href="/tools/">Tools</a>
+      <a href="/directory/">Directory</a>
+      <a href="/blog/">Blog</a>
       <a href="/#process">Process</a>
       <a href="/#capabilities">Capabilities</a>
       <a href="/#why">Why Us</a>
-      <a href="/blog/">Blog</a>
-      <a href="/tools/">Tools</a>
-  <a href="/about/">About</a>
-      <a href="/#rfq" class="nav-cta">Contact Us →</a>
+      <a href="/about/">About</a>
+      <a href="/rfq/" class="nav-cta">Request a quote →</a>
     </div>
   </div>
 </nav>
@@ -172,12 +173,12 @@
 <tr><th scope="row">Centre of mass</th><td>20, 12.5, 5 mm (model coordinates)</td></tr>
 <tr><th scope="row">Triangles</th><td>12</td></tr>
 </tbody></table></div>
-  <div class="calc-actions"><a class="inline" id="rfq-link" href="/#rfq">Request a quote for this part</a><a class="inline" id="cost-link" href="/tools/machining-cost-estimator/" hidden>Estimate the cost of this part</a></div>
+  <div class="calc-actions"><a class="inline" id="rfq-link" href="/rfq/">Request a quote for this part</a><a class="inline" id="cost-link" href="/tools/machining-cost-estimator/" hidden>Estimate the cost of this part</a></div>
   <noscript><p class="calc-warn">The calculator needs JavaScript. The worked examples below are plain HTML.</p></noscript>
 </div>
 
 
-<h2>How the volume is calculated</h2>
+<details class="fold"><summary><h2>How the volume is calculated</h2></summary><div class="fold-body">
 <ol>
 <li><strong>Triangles.</strong> An STL file describes the surface of the part as a list of triangles, three corner points each.</li>
 <li><strong>Signed tetrahedra.</strong> Each triangle and the origin form a tetrahedron. Its signed volume is v0 · (v1 × v2) ÷ 6. Triangles facing outwards add volume, triangles on the far side subtract it.</li>
@@ -186,20 +187,24 @@
 </ol>
 <p>Surface area is the sum of the areas of the triangles (half the length of each cross product). The centre of mass uses the same tetrahedra, each weighted by its volume.</p>
 
-<h2>Worked example</h2>
+</div></details>
+<details class="fold"><summary><h2>Worked example</h2></summary><div class="fold-body">
 <p>The sample file is a 40 × 25 × 10 mm block made of 12 triangles. Its volume is 40 × 25 × 10 = 10,000 mm³ = <strong>10 cm³</strong>. In carbon steel that is 10 × 7.85 = <strong>78.5 g</strong>, in 6061 aluminium <strong>27 g</strong>. The surface area is 2 × (40·25 + 40·10 + 25·10) = 3,300 mm² and the centre of mass is at the middle of the block (20, 12.5, 5).</p>
 
-<h2>Why the volume can differ from your CAD system</h2>
+</div></details>
+<details class="fold"><summary><h2>Why the volume can differ from your CAD system</h2></summary><div class="fold-body">
 <p>An STL file replaces curved faces with flat triangles, so a hole or a cylinder is slightly smaller or larger than the true shape. For a cylinder approximated by an inscribed polygon the cross-section keeps this share of the true area:</p>
 <div class="tbl-wrap"><table class="calc-table"><thead><tr><th scope="col">Segments around the circle</th><th scope="col">Share of the true area</th></tr></thead><tbody><tr><th scope="row">16</th><td>97.450 %</td></tr><tr><th scope="row">32</th><td>99.359 %</td></tr><tr><th scope="row">64</th><td>99.839 %</td></tr><tr><th scope="row">128</th><td>99.960 %</td></tr><tr><th scope="row">256</th><td>99.990 %</td></tr><tr><th scope="row">512</th><td>99.997 %</td></tr></tbody></table></div>
 <p>A coarse export therefore under-reports the volume of rounded parts by a fraction of a percent. If you need the exact value, use the mass properties of your CAD system; use this tool when you only have the mesh.</p>
 
-<h2>Densities used</h2>
+</div></details>
+<details class="fold"><summary><h2>Densities used</h2></summary><div class="fold-body">
 <p>The same typical densities as the <a href="/tools/stock-weight-calculator/">stock weight calculator</a>:</p>
 <div class="tbl-wrap"><table class="calc-table"><thead><tr><th scope="col">Material</th><th scope="col">Density, g/cm³</th><th scope="col">Weight of 100 cm³</th></tr></thead><tbody><tr><th scope="row">Carbon and alloy steel (1018, 1045, 4140)</th><td>7.85</td><td>785 g</td></tr><tr><th scope="row">Stainless steel 304 / 304L</th><td>7.93</td><td>793 g</td></tr><tr><th scope="row">Stainless steel 316 / 316L</th><td>7.98</td><td>798 g</td></tr><tr><th scope="row">Stainless steel 17-4 PH</th><td>7.78</td><td>778 g</td></tr><tr><th scope="row">Aluminium 6061</th><td>2.7</td><td>270 g</td></tr><tr><th scope="row">Aluminium 7075</th><td>2.81</td><td>281 g</td></tr><tr><th scope="row">Titanium Ti-6Al-4V (grade 5)</th><td>4.43</td><td>443 g</td></tr><tr><th scope="row">Brass C360 (free-cutting)</th><td>8.5</td><td>850 g</td></tr><tr><th scope="row">Copper C110</th><td>8.94</td><td>894 g</td></tr><tr><th scope="row">Inconel 718</th><td>8.19</td><td>819 g</td></tr><tr><th scope="row">Grey cast iron</th><td>7.2</td><td>720 g</td></tr><tr><th scope="row">POM (acetal, Delrin)</th><td>1.41</td><td>141 g</td></tr><tr><th scope="row">Nylon PA6</th><td>1.14</td><td>114 g</td></tr><tr><th scope="row">PEEK</th><td>1.31</td><td>131 g</td></tr></tbody></table></div>
 <p class="calc-note">Densities are typical nominal values from common alloy datasheets, not values from a standard. The mill certificate decides.</p>
 
-<h2>How this calculator was checked</h2>
+</div></details>
+<details class="fold"><summary><h2>How this calculator was checked</h2></summary><div class="fold-body">
 <ul><li>The volume of a 40 × 25 × 10 mm block, a regular octahedron (4/3 a³) and a corner tetrahedron (1/6) is compared with the exact value, in binary and ASCII form.</li>
 <li>The same block placed 1000 mm away from the origin gives the same volume and the centre of mass moves by exactly that offset.</li>
 <li>Inch and centimetre input scale the volume by the cube of the factor (25.4³ and 10³).</li>
@@ -210,12 +215,14 @@
 <li>Edges are matched by the exact coordinates stored in the file. A mesh whose vertices were rounded differently on neighbouring triangles may be reported as open although it is closed.</li>
 <li>Weight uses a single density for the whole model; assemblies of different materials need to be split.</li></ul>
 
+</div></details>
 <h2>Frequently asked questions</h2>
-<h3>Is my STL file uploaded?</h3><p>No. The page reads the file with your browser and does all the calculation in JavaScript on your computer. Nothing is sent to our servers. The only way the numbers leave your browser is if you press the RFQ button, which opens an email with the numbers (not the file) for you to send.</p>
-<h3>How do I get the weight of a machined part from a 3D model?</h3><p>Export the model as STL from your CAD system, drop it here, choose the material and read the weight. The tool computes the volume of the finished part; the weight of the blank you start from is a different number, see the stock weight calculator.</p>
-<h3>What units does an STL file use?</h3><p>None: the file stores bare numbers. Choose the units your CAD system exported. If the volume looks 1000 times too large or too small, the units are wrong (millimetres versus metres, or inches versus millimetres).</p>
-<h3>Why does the tool say my mesh is not watertight?</h3><p>Some triangles are missing or do not meet their neighbours, usually because of a failed export, a surface model instead of a solid, or a mesh repaired badly. Export again from CAD with a solid body selected.</p>
-<h3>Can I get a quote from the same file?</h3><p>Yes. Press the RFQ button to open an email with the volume, weight and bounding box filled in, then attach the drawing or STEP file to the email.</p>
+
+<details class="faq"><summary>Is my STL file uploaded?</summary><p>No. The page reads the file with your browser and does all the calculation in JavaScript on your computer. Nothing is sent to our servers. The only way the numbers leave your browser is if you press the RFQ button, which opens an email with the numbers (not the file) for you to send.</p></details>
+<details class="faq"><summary>How do I get the weight of a machined part from a 3D model?</summary><p>Export the model as STL from your CAD system, drop it here, choose the material and read the weight. The tool computes the volume of the finished part; the weight of the blank you start from is a different number, see the stock weight calculator.</p></details>
+<details class="faq"><summary>What units does an STL file use?</summary><p>None: the file stores bare numbers. Choose the units your CAD system exported. If the volume looks 1000 times too large or too small, the units are wrong (millimetres versus metres, or inches versus millimetres).</p></details>
+<details class="faq"><summary>Why does the tool say my mesh is not watertight?</summary><p>Some triangles are missing or do not meet their neighbours, usually because of a failed export, a surface model instead of a solid, or a mesh repaired badly. Export again from CAD with a solid body selected.</p></details>
+<details class="faq"><summary>Can I get a quote from the same file?</summary><p>Yes. Press the RFQ button to open an email with the volume, weight and bounding box filled in, then attach the drawing or STEP file to the email.</p></details>
 
 <h2>Related tools</h2>
 <ul class="tool-related"><li><a href="/tools/stock-weight-calculator/"><strong>Stock weight calculator</strong></a>: weight of bar, plate and tube in kg and lb.</li>
@@ -225,14 +232,14 @@
 <li><a href="/tools/cutting-speed-feed-calculator/"><strong>Cutting speed and feed calculator</strong></a>: spindle speed, feed rate, material removal rate and power.</li>
 <li><a href="/tools/pipe-weight-calculator/"><strong>Steel pipe weight calculator</strong></a>: lb/ft and kg/m of ASME B36.10M pipe by size and schedule, or of a custom diameter and wall.</li></ul>
 
-<p>See also the <a href="/tools/stock-weight-calculator/">stock weight calculator</a> for the blank, and the <a href="/tools/machining-cost-estimator/">machining cost estimator</a>. Have a drawing? <a href="/#rfq">Submit an RFQ</a> and we will find shops that can quote the part.</p>
+<p>See also the <a href="/tools/stock-weight-calculator/">stock weight calculator</a> for the blank, and the <a href="/tools/machining-cost-estimator/">machining cost estimator</a>. Have a drawing? <a href="/rfq/">Submit an RFQ</a> and we will find shops that can quote the part.</p>
 <script type="module" src="/tools/assets/stl-page.js"></script>
     </article>
     <aside class="article-sidebar">
       <div class="sidebar-block">
         <div class="sidebar-block-head">Need a Quote?</div>
         <p class="sidebar-p">Submit your RFQ and get quotes from vetted US manufacturers within 24 hours.</p>
-        <a href="/#rfq" class="sidebar-cta">Submit RFQ →</a>
+        <a href="/rfq/" class="sidebar-cta">Submit RFQ →</a>
       </div>
       <div class="sidebar-block">
         <div class="sidebar-block-head">Related</div>

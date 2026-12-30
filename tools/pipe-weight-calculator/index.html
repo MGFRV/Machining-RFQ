@@ -130,13 +130,14 @@
   <div class="nav-inner">
     <a href="/" class="logo">Precision Machining Co.</a>
     <div class="nav-links">
+      <a href="/tools/">Tools</a>
+      <a href="/directory/">Directory</a>
+      <a href="/blog/">Blog</a>
       <a href="/#process">Process</a>
       <a href="/#capabilities">Capabilities</a>
       <a href="/#why">Why Us</a>
-      <a href="/blog/">Blog</a>
-      <a href="/tools/">Tools</a>
-  <a href="/about/">About</a>
-      <a href="/#rfq" class="nav-cta">Contact Us →</a>
+      <a href="/about/">About</a>
+      <a href="/rfq/" class="nav-cta">Request a quote →</a>
     </div>
   </div>
 </nav>
@@ -174,12 +175,12 @@
 <tr><th scope="row">Outside surface</th><td>0.1895 m² per metre = 0.6217 ft² per foot</td></tr>
 <tr><th scope="row">Material</th><td>steel (the equation of ASME B36.10M, 7850 kg/m³)</td></tr>
 </tbody></table></div><p class="calc-hint">Plain end: the weight of the pipe body without threads, coupling or coating. Welded pipe is also weighed as plain end.</p></div>
-  <div class="calc-actions"><a class="inline" id="rfq-link" href="/#rfq">Need pipe or a machined part? Request a quote</a><button type="button" id="copy-link">Copy link to this result</button></div>
+  <div class="calc-actions"><a class="inline" id="rfq-link" href="/rfq/">Need pipe or a machined part? Request a quote</a><button type="button" id="copy-link">Copy link to this result</button></div>
   <noscript><p class="calc-warn">The calculator needs JavaScript. The worked examples below are plain HTML.</p></noscript>
 </div>
 
 
-<h2>The equations of the standard</h2>
+<details class="fold"><summary><h2>The equations of the standard</h2></summary><div class="fold-body">
 <ul>
 <li><strong>Plain end weight, inch.</strong> W = 10.69 (D − t) t in lb/ft, D and t in inches. 2-inch Sch 40: D = 2.375, t = 0.154, W = 3.66 lb/ft.</li>
 <li><strong>Plain end mass, metric.</strong> W = 0.0246615 (D − t) t in kg/m, D and t in millimetres: 5.44 kg/m for the same pipe.</li>
@@ -188,7 +189,8 @@
 <li><strong>Inside diameter, areas, volume.</strong> ID = D − 2t; metal area = π/4 (D² − ID²); flow area = π/4 ID²; the inside volume of a metre is the flow area times 1 m. The ID is computed here, it is not printed in the standard.</li>
 </ul>
 
-<h2>Worked examples</h2>
+</div></details>
+<details class="fold"><summary><h2>Worked examples</h2></summary><div class="fold-body">
 <div class="tbl-wrap"><table class="calc-table"><tbody>
 <tr><th scope="row">NPS 2, Sch 40, 6 m</th><td>5.44 kg/m = 3.66 lb/ft, wall 3.91 mm, ID 52.50 mm, 32.64 kg for 6 m</td></tr>
 <tr><th scope="row">NPS 4, Sch 80, 20 ft</th><td>15.00 lb/ft = 22.32 kg/m, ID 97.18 mm, 300.00 lb = 136.06 kg for 20 ft</td></tr>
@@ -197,10 +199,12 @@
 <tr><th scope="row">NPS 2, Sch 40 in aluminium (2700 kg/m³)</th><td>1.87 kg/m: the steel value of 5.44 times 2700 / 7850. A density you enter is yours to check; the page lists no material densities.</td></tr>
 </tbody></table></div>
 
-<h2>Where to look up a size</h2>
+</div></details>
+<details class="fold"><summary><h2>Where to look up a size</h2></summary><div class="fold-body">
 <p>The same table as printed pages, with every wall of the size: <a href="/tools/pipe-sizes/nps-2/">NPS 2</a>, <a href="/tools/pipe-sizes/nps-4/">NPS 4</a>, <a href="/tools/pipe-sizes/nps-6/">NPS 6</a>, <a href="/tools/pipe-schedules/schedule-40/">Schedule 40</a>, <a href="/tools/pipe-schedules/schedule-80/">Schedule 80</a>. The <a href="/tools/pipe-schedule-chart/">pipe schedule chart</a> shows all sizes and schedules in one table.</p>
 
-<h2>How this calculator was checked</h2>
+</div></details>
+<details class="fold"><summary><h2>How this calculator was checked</h2></summary><div class="fold-body">
 <ul><li>The table is Table 2-1 of ASME B36.10M-2022 (779 walls of 44 sizes), read from a scan. Every printed weight was compared with the equation of section 6: all 779 values in lb/ft and, after the correction of one misprinted cell described below, all 779 in kg/m but one reproduce exactly with the rounding rules of the standard (<code>test/pipe.test.mjs</code>).</li>
 <li>Three cells of the scan do not follow the equation, and they are recorded instead of copied. NPS 8 with a wall of 1.125 in prints 25.58 mm, which is 28.58 mm. NPS 42 with 0.875 in prints 527.52 kg/m, which is 572.52 kg/m (the lb/ft value of the same row gives 572.5). NPS 20 with 1.25 in prints 372.90 kg/m where the equation lands on the rounding edge 372.905. The page uses the corrected values and says so.</li>
 <li>The two coefficients are derived independently in the tests: 0.0246615 equals π × 7850 / 10⁶, 10.69 equals the same figure in lb/ft per in² to 0.03 %, and the weight of a ring computed from the two areas equals the equation.</li>
@@ -212,13 +216,15 @@
 <li>A size here is a dimension standard, not a pressure rating: nothing on the page says what pressure a pipe holds. Wall selection is the designer’s task under the piping code, as the standard itself says.</li>
 <li>The weight in another material is the steel weight scaled by the density you enter: correct for a pipe of the same shape, but the standard’s dimensions are for steel pipe.</li></ul>
 
+</div></details>
 <h2>Frequently asked questions</h2>
-<h3>How do I calculate the weight of a steel pipe?</h3><p>Weight per metre = 0.0246615 × (OD − wall) × wall, with OD and wall in millimetres. For NPS 2 Sch 40 (60.32 mm OD, 3.91 mm wall) that is 5.44 kg/m. In inches and pounds per foot: 10.69 × (OD − wall) × wall = 3.66 lb/ft.</p>
-<h3>What is the weight of schedule 40 pipe?</h3><p>It depends on the size. NPS 2 Sch 40 weighs 3.66 lb/ft (5.44 kg/m) and NPS 4 Sch 40 weighs 10.80 lb/ft. The <a href="/tools/pipe-schedules/schedule-40/">schedule 40 table</a> lists every size.</p>
-<h3>What does the schedule number mean?</h3><p>It is a designation of the wall thickness. For the same schedule the wall grows with the size, and for the same size it grows with the schedule number: NPS 4 has a wall of 0.237 in in Sch 40 and 0.337 in in Sch 80. STD, XS and XXS (standard, extra-strong and double extra-strong) are older names; in several sizes they coincide with a schedule number.</p>
-<h3>Is the nominal pipe size the outside diameter?</h3><p>Only from NPS 14 up. NPS 12 and smaller have an outside diameter larger than the NPS (NPS 2 is 2.375 in); the standard explains that these sizes keep an outside diameter chosen long ago, when a typical wall gave an inside diameter close to the nominal size.</p>
-<h3>How do I get the inside diameter?</h3><p>Subtract twice the wall from the outside diameter. For NPS 2 Sch 40 that is 52.50 mm (2.067 in). The standard does not print it, so the result shows it as computed.</p>
-<h3>Can I weigh a pipe that is not in the table?</h3><p>Yes: choose Custom diameter and wall, enter the two values in mm or inches, and the same equation gives the weight. The density field scales the result for another material.</p>
+
+<details class="faq"><summary>How do I calculate the weight of a steel pipe?</summary><p>Weight per metre = 0.0246615 × (OD − wall) × wall, with OD and wall in millimetres. For NPS 2 Sch 40 (60.32 mm OD, 3.91 mm wall) that is 5.44 kg/m. In inches and pounds per foot: 10.69 × (OD − wall) × wall = 3.66 lb/ft.</p></details>
+<details class="faq"><summary>What is the weight of schedule 40 pipe?</summary><p>It depends on the size. NPS 2 Sch 40 weighs 3.66 lb/ft (5.44 kg/m) and NPS 4 Sch 40 weighs 10.80 lb/ft. The <a href="/tools/pipe-schedules/schedule-40/">schedule 40 table</a> lists every size.</p></details>
+<details class="faq"><summary>What does the schedule number mean?</summary><p>It is a designation of the wall thickness. For the same schedule the wall grows with the size, and for the same size it grows with the schedule number: NPS 4 has a wall of 0.237 in in Sch 40 and 0.337 in in Sch 80. STD, XS and XXS (standard, extra-strong and double extra-strong) are older names; in several sizes they coincide with a schedule number.</p></details>
+<details class="faq"><summary>Is the nominal pipe size the outside diameter?</summary><p>Only from NPS 14 up. NPS 12 and smaller have an outside diameter larger than the NPS (NPS 2 is 2.375 in); the standard explains that these sizes keep an outside diameter chosen long ago, when a typical wall gave an inside diameter close to the nominal size.</p></details>
+<details class="faq"><summary>How do I get the inside diameter?</summary><p>Subtract twice the wall from the outside diameter. For NPS 2 Sch 40 that is 52.50 mm (2.067 in). The standard does not print it, so the result shows it as computed.</p></details>
+<details class="faq"><summary>Can I weigh a pipe that is not in the table?</summary><p>Yes: choose Custom diameter and wall, enter the two values in mm or inches, and the same equation gives the weight. The density field scales the result for another material.</p></details>
 
 <h2>Related tools</h2>
 <ul class="tool-related"><li><a href="/tools/pipe-schedule-chart/"><strong>Pipe schedule chart</strong></a>: wall thickness of steel pipe by NPS and schedule, STD, XS and XXS.</li>
@@ -228,14 +234,14 @@
 <li><a href="/tools/stl-volume-calculator/"><strong>STL volume calculator</strong></a>: weight of a part from an STL file, read in the browser.</li>
 <li><a href="/tools/machining-cost-estimator/"><strong>Machining cost estimator</strong></a>: material, machine time, set-up and margin into a part price.</li></ul>
 
-<p>See also the <a href="/tools/pipe-schedule-chart/">pipe schedule chart</a>, the <a href="/tools/stock-weight-calculator/">stock weight calculator</a> for bar, plate and tube, and the <a href="/tools/lb-to-kg-converter/">lb to kg converter</a>. Have a drawing? <a href="/#rfq">Submit an RFQ</a> and we will find shops that can quote the part.</p>
+<p>See also the <a href="/tools/pipe-schedule-chart/">pipe schedule chart</a>, the <a href="/tools/stock-weight-calculator/">stock weight calculator</a> for bar, plate and tube, and the <a href="/tools/lb-to-kg-converter/">lb to kg converter</a>. Have a drawing? <a href="/rfq/">Submit an RFQ</a> and we will find shops that can quote the part.</p>
 <script type="module" src="/tools/assets/pipe-page.js"></script>
     </article>
     <aside class="article-sidebar">
       <div class="sidebar-block">
         <div class="sidebar-block-head">Need a Quote?</div>
         <p class="sidebar-p">Submit your RFQ and get quotes from vetted US manufacturers within 24 hours.</p>
-        <a href="/#rfq" class="sidebar-cta">Submit RFQ →</a>
+        <a href="/rfq/" class="sidebar-cta">Submit RFQ →</a>
       </div>
       <div class="sidebar-block">
         <div class="sidebar-block-head">Related</div>

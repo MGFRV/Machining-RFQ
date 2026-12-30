@@ -130,13 +130,14 @@
   <div class="nav-inner">
     <a href="/" class="logo">Precision Machining Co.</a>
     <div class="nav-links">
+      <a href="/tools/">Tools</a>
+      <a href="/directory/">Directory</a>
+      <a href="/blog/">Blog</a>
       <a href="/#process">Process</a>
       <a href="/#capabilities">Capabilities</a>
       <a href="/#why">Why Us</a>
-      <a href="/blog/">Blog</a>
-      <a href="/tools/">Tools</a>
-  <a href="/about/">About</a>
-      <a href="/#rfq" class="nav-cta">Contact Us →</a>
+      <a href="/about/">About</a>
+      <a href="/rfq/" class="nav-cta">Request a quote →</a>
     </div>
   </div>
 </nav>
@@ -172,12 +173,12 @@
 <tr><th scope="row">Taper per foot (when lengths are in inches)</th><td>2.4 in/ft</td></tr>
 <tr><th scope="row">Change in diameter per 100 mm of length</th><td>20 mm</td></tr>
 </tbody></table><p class="calc-note">Sine bar 100 mm set to 30°: gauge block stack <strong>50 mm</strong>.</p></div>
-  <div class="calc-actions"><a class="inline" id="rfq-link" href="/#rfq">Request a quote for this tapered part</a><button type="button" id="copy-link">Copy link to this result</button></div>
+  <div class="calc-actions"><a class="inline" id="rfq-link" href="/rfq/">Request a quote for this tapered part</a><button type="button" id="copy-link">Copy link to this result</button></div>
   <noscript><p class="calc-warn">The calculator needs JavaScript. The worked examples below are plain HTML.</p></noscript>
 </div>
 
 
-<h2>Formulas</h2>
+<details class="fold"><summary><h2>Formulas</h2></summary><div class="fold-body">
 <ul>
 <li><strong>Taper ratio:</strong> (D − d) ÷ L. A 1:5 taper changes the diameter by 1 mm for every 5 mm of length.</li>
 <li><strong>Half angle:</strong> α = arctan((D − d) ÷ (2 L)). The included angle is 2α. When you turn a taper with the compound slide, you set the half angle.</li>
@@ -186,9 +187,11 @@
 <li><strong>Sine bar:</strong> stack height h = bar length × sin(angle). With a stack of known height the angle is arcsin(h ÷ bar length).</li>
 </ul>
 
-<h2>Worked example</h2>
+</div></details>
+<details class="fold"><summary><h2>Worked example</h2></summary><div class="fold-body">
 <p>A taper from Ø30 to Ø20 over 50 mm: ratio (30 − 20) ÷ 50 = 0.2, that is <strong>1:5</strong>. Half angle arctan(10 ÷ 100) = <strong>5.7106°</strong>, included angle 11.4212°, 2.4 in per foot. To check the angle on a 100 mm sine bar at 30°, stack gauge blocks to 100 × sin 30° = <strong>50 mm</strong> under one roller.</p>
 
+</div></details>
 <h2>Taper ratio to angle</h2>
 <div class="tbl-wrap"><table class="calc-table"><thead><tr><th scope="col">Taper</th><th scope="col">Ratio</th><th scope="col">Half angle</th><th scope="col">Included angle</th><th scope="col">Taper per foot, in</th></tr></thead><tbody><tr><th scope="row">1:3</th><td>0.33333</td><td>9.4623°</td><td>18.9246°</td><td>4</td></tr><tr><th scope="row">1:5</th><td>0.2</td><td>5.7106°</td><td>11.4212°</td><td>2.4</td></tr><tr><th scope="row">1:8</th><td>0.125</td><td>3.5763°</td><td>7.1527°</td><td>1.5</td></tr><tr><th scope="row">1:10</th><td>0.1</td><td>2.8624°</td><td>5.7248°</td><td>1.2</td></tr><tr><th scope="row">1:12</th><td>0.08333</td><td>2.3859°</td><td>4.7719°</td><td>1</td></tr><tr><th scope="row">1:16</th><td>0.0625</td><td>1.7899°</td><td>3.5798°</td><td>0.75</td></tr><tr><th scope="row">1:20</th><td>0.05</td><td>1.4321°</td><td>2.8642°</td><td>0.6</td></tr><tr><th scope="row">1:30</th><td>0.03333</td><td>0.9548°</td><td>1.9097°</td><td>0.4</td></tr><tr><th scope="row">1:50</th><td>0.02</td><td>0.5729°</td><td>1.1459°</td><td>0.24</td></tr><tr><th scope="row">1:100</th><td>0.01</td><td>0.2865°</td><td>0.573°</td><td>0.12</td></tr></tbody></table></div>
 
@@ -200,7 +203,7 @@
 <div class="tbl-wrap"><table class="calc-table"><thead><tr><th scope="col">Angle</th><th scope="col">100 mm bar, mm</th><th scope="col">200 mm bar, mm</th><th scope="col">5 in bar, in</th></tr></thead><tbody><tr><th scope="row">5°</th><td>8.7156</td><td>17.4311</td><td>0.43578</td></tr><tr><th scope="row">10°</th><td>17.3648</td><td>34.7296</td><td>0.86824</td></tr><tr><th scope="row">15°</th><td>25.8819</td><td>51.7638</td><td>1.2941</td></tr><tr><th scope="row">20°</th><td>34.202</td><td>68.404</td><td>1.7101</td></tr><tr><th scope="row">30°</th><td>50</td><td>100</td><td>2.5</td></tr><tr><th scope="row">45°</th><td>70.7107</td><td>141.4214</td><td>3.53553</td></tr></tbody></table></div>
 <p class="calc-note">Sine bars are accurate up to about 45°; above that a small error in the stack makes a larger error in the angle. The angle a sine bar gives is measured from the surface plate, not from the part axis.</p>
 
-<h2>How this calculator was checked</h2>
+<details class="fold"><summary><h2>How this calculator was checked</h2></summary><div class="fold-body">
 <ul><li>D 30, d 20, L 50 gives exactly 1:5, a half angle of 5.7106° and an included angle of 11.4212° in the automated tests; the small diameter computed back from that angle is 20.</li>
 <li>A 100 mm sine bar at 30° gives 50 mm exactly, and the angle comes back as 30° from the stack height.</li>
 <li>The tables in this page are generated by the same functions and are covered by the same tests.</li><li>The tests are in the site's repository (<code>test/calc-tools2.test.mjs</code>).</li></ul>
@@ -209,11 +212,13 @@
 <li>The taper per foot assumes lengths in inches. For metric work use the ratio or the change per 100 mm.</li>
 <li>A sine bar can be set up only with an angle below 90° and a stack shorter than the bar.</li></ul>
 
+</div></details>
 <h2>Frequently asked questions</h2>
-<h3>How do I calculate a taper?</h3><p>Subtract the small diameter from the large one and divide by the length: that is the taper ratio. The half angle is the arc tangent of half of that ratio.</p>
-<h3>Which angle do I set on the compound slide?</h3><p>The half angle, measured from the axis of the workpiece. For Ø30 to Ø20 over 50 mm it is 5.7106°.</p>
-<h3>What does 1:10 taper mean?</h3><p>The diameter changes by 1 unit over every 10 units of length. The included angle is 5.7248° and the half angle 2.8624°.</p>
-<h3>How do I set a sine bar?</h3><p>Multiply the distance between the two rollers by the sine of the angle you want. Stack gauge blocks to that height under the lower roller.</p>
+
+<details class="faq"><summary>How do I calculate a taper?</summary><p>Subtract the small diameter from the large one and divide by the length: that is the taper ratio. The half angle is the arc tangent of half of that ratio.</p></details>
+<details class="faq"><summary>Which angle do I set on the compound slide?</summary><p>The half angle, measured from the axis of the workpiece. For Ø30 to Ø20 over 50 mm it is 5.7106°.</p></details>
+<details class="faq"><summary>What does 1:10 taper mean?</summary><p>The diameter changes by 1 unit over every 10 units of length. The included angle is 5.7248° and the half angle 2.8624°.</p></details>
+<details class="faq"><summary>How do I set a sine bar?</summary><p>Multiply the distance between the two rollers by the sine of the angle you want. Stack gauge blocks to that height under the lower roller.</p></details>
 
 <h2>Related tools</h2>
 <ul class="tool-related"><li><a href="/tools/spur-gear-calculator/"><strong>Spur gear calculator</strong></a>: pitch, outside and root diameter, tooth thickness and centre distance.</li>
@@ -222,14 +227,14 @@
 <li><a href="/tools/tolerance-stack-up-calculator/"><strong>Tolerance stack-up calculator</strong></a>: worst case and RSS gap of a chain of dimensions.</li>
 <li><a href="/tools/thou-to-mm-converter/"><strong>Thou to mm converter</strong></a>: thousandths of an inch and micrometres.</li></ul>
 
-<p>See also the <a href="/tools/turning-surface-finish-calculator/">turning surface finish calculator</a> and the <a href="/tools/cutting-speed-feed-calculator/">cutting speed and feed calculator</a>. Have a drawing? <a href="/#rfq">Submit an RFQ</a> and we will find shops that can quote the part.</p>
+<p>See also the <a href="/tools/turning-surface-finish-calculator/">turning surface finish calculator</a> and the <a href="/tools/cutting-speed-feed-calculator/">cutting speed and feed calculator</a>. Have a drawing? <a href="/rfq/">Submit an RFQ</a> and we will find shops that can quote the part.</p>
 <script type="module" src="/tools/assets/taper-page.js"></script>
     </article>
     <aside class="article-sidebar">
       <div class="sidebar-block">
         <div class="sidebar-block-head">Need a Quote?</div>
         <p class="sidebar-p">Submit your RFQ and get quotes from vetted US manufacturers within 24 hours.</p>
-        <a href="/#rfq" class="sidebar-cta">Submit RFQ →</a>
+        <a href="/rfq/" class="sidebar-cta">Submit RFQ →</a>
       </div>
       <div class="sidebar-block">
         <div class="sidebar-block-head">Related</div>

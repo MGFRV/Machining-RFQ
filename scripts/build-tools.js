@@ -5,6 +5,7 @@
  * already contains correct numbers (worked examples, preferred fits) and the page works without JavaScript for reading.
  * Run: node scripts/build-tools.js   (also called from build-blog.js via package.json "build")
  */
+const { collapse } = require('./collapse.js');
 const fs = require('fs');
 const path = require('path');
 const { relatedBlock } = require('./tools-related.js');
@@ -61,7 +62,7 @@ function page({ title, description, canonical, h1, lead, crumb, body, ld, catego
   let html = TEMPLATE;
   const sub = {
     '{{TITLE}}': esc(title), '{{DESCRIPTION}}': esc(description), '{{CANONICAL}}': esc(canonical), '{{JSONLD}}': ld,
-    '{{CATEGORY}}': esc(category), '{{DATE_LABEL}}': 'Updated Dec 29, 2026', '{{H1}}': h1, '{{PREVIEW}}': esc(lead), '{{BODY}}': body,
+    '{{CATEGORY}}': esc(category), '{{DATE_LABEL}}': 'Updated Dec 29, 2026', '{{H1}}': h1, '{{PREVIEW}}': esc(lead), '{{BODY}}': collapse(body),
   };
   html = html.replace(/<div class="breadcrumb">[\s\S]*?<\/div>/, `<div class="breadcrumb"><a href="/">Home</a><span>/</span><a href="/tools/">Tools</a><span>/</span><span>${esc(crumb)}</span></div>`);
   html = html.replace('<a href="/blog/" class="back-link">← Back to Blog</a>', '<a href="/tools/" class="back-link">← All tools</a>');
@@ -207,7 +208,7 @@ ${faq.map(([q, a]) => `<h3>${esc(q)}</h3><p>${esc(a)}</p>`).join('\n')}
 
 ${relatedBlock('iso-286-fits-calculator')}
 
-<p>Need parts made to a fit class? <a href="/#rfq">Submit an RFQ</a> with the drawing and the fit callouts, and read how inspection is handled in <a href="/blog/cmm-inspection-explained-what-procurement-teams-need-to-know/">CMM inspection explained</a>.</p>
+<p>Need parts made to a fit class? <a href="/rfq/">Submit an RFQ</a> with the drawing and the fit callouts, and read how inspection is handled in <a href="/blog/cmm-inspection-explained-what-procurement-teams-need-to-know/">CMM inspection explained</a>.</p>
 
 <script type="module" src="/tools/assets/iso286-page.js"></script>`;
 
@@ -292,7 +293,7 @@ ${faqIt.map(([q, a]) => `<h3>${esc(q)}</h3><p>${esc(a)}</p>`).join('\n')}
 <p class="calc-note">The numerical values are facts taken from these standards; the standards remain © ISO. Buy the current edition for contractual use.</p>
 ${relatedBlock('iso-tolerance-grades-it')}
 
-<p>Need parts to a specific grade? <a href="/#rfq">Submit an RFQ</a> with the drawing and tolerance callouts.</p>
+<p>Need parts to a specific grade? <a href="/rfq/">Submit an RFQ</a> with the drawing and tolerance callouts.</p>
 <script type="module" src="/tools/assets/iso286-it-page.js"></script>`;
     const itTitle = 'ISO Tolerance Grades IT01–IT18 by Nominal Size';
     const itDesc = 'Look up the ISO 286 standard tolerance (IT grade) for any nominal size up to 3150 mm: IT7 for 25 mm, IT6, IT8 and every other grade.';
@@ -351,7 +352,7 @@ ${relatedBlock('iso-tolerance-grades-it')}
     </div>
   </form>
   <div id="result" aria-live="polite">${stock.renderStock(e1, 'mm')}<p class="calc-note">Example: Ø50 × 100 mm 6061 aluminium round bar. Density used: 2.7 g/cm³ (typical value, ±1–2 % by alloy).</p></div>
-  <div class="calc-actions"><a class="inline" id="rfq-link" href="/#rfq">Request a quote for this blank</a><a class="inline" id="cost-link" href="/tools/machining-cost-estimator/">Estimate machining cost from this blank</a><button type="button" id="copy-link">Copy link to this result</button></div>
+  <div class="calc-actions"><a class="inline" id="rfq-link" href="/rfq/">Request a quote for this blank</a><a class="inline" id="cost-link" href="/tools/machining-cost-estimator/">Estimate machining cost from this blank</a><button type="button" id="copy-link">Copy link to this result</button></div>
   <noscript><p class="calc-warn">The calculator needs JavaScript. The worked examples below are plain HTML.</p></noscript>
 </div>
 
@@ -390,7 +391,7 @@ ${faqW.map(([q, a]) => `<h3>${esc(q)}</h3><p>${esc(a)}</p>`).join('\n')}
 
 ${relatedBlock('stock-weight-calculator')}
 
-<p>Have a drawing? <a href="/#rfq">Submit an RFQ</a> and we will find shops that can quote the part. See also the <a href="/tools/iso-286-fits-calculator/">ISO 286 fits calculator</a> and the <a href="/tools/iso-tolerance-grades-it/">tolerance grades lookup</a>.</p>
+<p>Have a drawing? <a href="/rfq/">Submit an RFQ</a> and we will find shops that can quote the part. See also the <a href="/tools/iso-286-fits-calculator/">ISO 286 fits calculator</a> and the <a href="/tools/iso-tolerance-grades-it/">tolerance grades lookup</a>.</p>
 <script type="module" src="/tools/assets/stock-page.js"></script>`;
     const wTitle = 'Stock Weight Calculator: Bar, Plate, Tube (kg and lb)';
     const wDesc = 'Free weight calculator for round, square, hex and flat bar and tube in steel, stainless, aluminium, titanium, brass and plastics. mm or inch, kg or lb.';
@@ -453,7 +454,7 @@ ${f25.error ? '' : `<h2>Worked example: ${esc(name)} at Ø25 mm</h2>${ui.renderF
 ${faqF.map(([q, a]) => `<h3>${esc(q)}</h3><p>${esc(a)}</p>`).join('\n')}
 <h2>Other common fits</h2>
 <ul>${others.map(([a, b]) => `<li><a href="/tools/fits/${fitSlug(a, b)}/">${esc(a)}/${esc(b)}</a></li>`).join('')}</ul>
-<p>Drawing calls for ${esc(name)}? <a href="/#rfq">Submit an RFQ</a> with the drawing and we will find shops that hold this fit. For the tolerance of a single grade see the <a href="/tools/iso-tolerance-grades-it/">IT grades lookup</a>.</p>
+<p>Drawing calls for ${esc(name)}? <a href="/rfq/">Submit an RFQ</a> with the drawing and we will find shops that hold this fit. For the tolerance of a single grade see the <a href="/tools/iso-tolerance-grades-it/">IT grades lookup</a>.</p>
 <h2>Standard used</h2>
 <ul class="std-list"><li>ISO 286-2:2010, Geometrical product specifications (GPS) — ISO code system for tolerances on linear sizes — Part 2: Tables of standard tolerance classes and limit deviations for holes and shafts.</li></ul>
 <p class="calc-note">The values are facts taken from the standard, which remains © ISO. Buy the current edition for contractual use. Whether a fit suits an application depends on the design; this page gives the numbers only.</p>`;
@@ -514,7 +515,7 @@ ${faqF.map(([q, a]) => `<h3>${esc(q)}</h3><p>${esc(a)}</p>`).join('\n')}
     </div>
   </form>
   <div id="result" aria-live="polite"><p class="calc-note">Example: ISO 2768-mK, size 50 mm: linear ±0.3 mm.</p></div>
-  <div class="calc-actions"><a class="inline" href="/#rfq">Request a quote for this drawing</a><button type="button" id="copy-link">Copy link to this result</button></div>
+  <div class="calc-actions"><a class="inline" href="/rfq/">Request a quote for this drawing</a><button type="button" id="copy-link">Copy link to this result</button></div>
   <noscript><p class="calc-warn">The calculator needs JavaScript. The tables below are plain HTML.</p></noscript>
 </div>
 
@@ -569,7 +570,7 @@ ${faqG.map(([q, a]) => `<h3>${esc(q)}</h3><p>${esc(a)}</p>`).join('\n')}
 <p class="calc-note">The numerical values are facts taken from these standards; the standards remain © ISO. Buy the current edition for contractual use.</p>
 ${relatedBlock('iso-2768-general-tolerances')}
 
-<p>Drawing with ISO 2768 on it? <a href="/#rfq">Submit an RFQ</a>. See also the <a href="/tools/iso-286-fits-calculator/">ISO 286 fits calculator</a> and the <a href="/tools/stock-weight-calculator/">stock weight calculator</a>.</p>
+<p>Drawing with ISO 2768 on it? <a href="/rfq/">Submit an RFQ</a>. See also the <a href="/tools/iso-286-fits-calculator/">ISO 286 fits calculator</a> and the <a href="/tools/stock-weight-calculator/">stock weight calculator</a>.</p>
 <script type="module" src="/tools/assets/general-tol-page.js"></script>`;
     const gTitle = 'ISO 2768 General Tolerances Table and Calculator (m, K)';
     const gDesc = 'ISO 2768-1 and -2 tables and a free calculator: general tolerances for linear and angular dimensions (f, m, c, v) and form and position (H, K, L).';

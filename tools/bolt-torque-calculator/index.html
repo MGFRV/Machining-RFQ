@@ -130,13 +130,14 @@
   <div class="nav-inner">
     <a href="/" class="logo">Precision Machining Co.</a>
     <div class="nav-links">
+      <a href="/tools/">Tools</a>
+      <a href="/directory/">Directory</a>
+      <a href="/blog/">Blog</a>
       <a href="/#process">Process</a>
       <a href="/#capabilities">Capabilities</a>
       <a href="/#why">Why Us</a>
-      <a href="/blog/">Blog</a>
-      <a href="/tools/">Tools</a>
-  <a href="/about/">About</a>
-      <a href="/#rfq" class="nav-cta">Contact Us →</a>
+      <a href="/about/">About</a>
+      <a href="/rfq/" class="nav-cta">Request a quote →</a>
     </div>
   </div>
 </nav>
@@ -178,7 +179,7 @@
 </div>
 
 
-<h2>Formulas</h2>
+<details class="fold"><summary><h2>Formulas</h2></summary><div class="fold-body">
 <ul>
 <li><strong>Stress area.</strong> The tensile stress area A<sub>s</sub> is the area that carries the load in a threaded part. Metric: A<sub>s</sub> = π/4 · ((d<sub>2</sub> + d<sub>3</sub>) / 2)² with d<sub>2</sub> = d − 0.649519 P and d<sub>3</sub> = d − 1.226869 P. Inch (ASME B1.1): A<sub>s</sub> = 0.7854 (D − 0.9743 P)². For M10 it is 58.0 mm².</li>
 <li><strong>Preload from the strength.</strong> F = (share / 100) × strength × A<sub>s</sub>. With 640 MPa and 75 % for M10: F = 27.8 kN.</li>
@@ -187,7 +188,8 @@
 <li><strong>Torque to preload.</strong> Both forms are linear, so a torque gives F = T / (K · d) in the nut factor form. The table "How much the nut factor matters" shows the spread: at the same torque a K of 0.1 gives twice the preload of a K of 0.2.</li>
 </ul>
 
-<h2>Worked examples</h2>
+</div></details>
+<details class="fold"><summary><h2>Worked examples</h2></summary><div class="fold-body">
 <div class="tbl-wrap"><table class="calc-table"><tbody>
 <tr><th scope="row">M10, 640 MPa, 75 %, K = 0.2</th><td>A<sub>s</sub> 58.0 mm², F = 27.8 kN, T = 55.7 N·m (41.1 ft·lb)</td></tr>
 <tr><th scope="row">M12, 640 MPa, 75 %, μ<sub>th</sub> = 0.12, μ<sub>b</sub> = 0.14</th><td>F = 40.4 kN, T = 85.9 N·m: lifting 13 %, thread friction 35 %, bearing friction 51 %; equivalent K = 0.177</td></tr>
@@ -196,6 +198,7 @@
 </tbody></table></div>
 <p class="calc-hint">The strengths in the examples are numbers chosen for the example, not values of a property class.</p>
 
+</div></details>
 <h2>Tensile stress area</h2>
 <p>Computed from the formulas above, for the coarse metric threads and the UNC inch series.</p>
 <h3>Metric coarse threads</h3>
@@ -203,7 +206,7 @@
 <h3>Unified inch UNC threads</h3>
 <div class="tbl-wrap"><table class="calc-table"><thead><tr><th scope="col">Thread</th><th scope="col">Threads per inch</th><th scope="col">A<sub>s</sub>, in²</th></tr></thead><tbody><tr><th scope="row">1/4</th><td>20</td><td>0.0318</td></tr><tr><th scope="row">5/16</th><td>18</td><td>0.0524</td></tr><tr><th scope="row">3/8</th><td>16</td><td>0.0775</td></tr><tr><th scope="row">7/16</th><td>14</td><td>0.1063</td></tr><tr><th scope="row">1/2</th><td>13</td><td>0.1419</td></tr><tr><th scope="row">9/16</th><td>12</td><td>0.1819</td></tr><tr><th scope="row">5/8</th><td>11</td><td>0.2260</td></tr><tr><th scope="row">3/4</th><td>10</td><td>0.3345</td></tr><tr><th scope="row">7/8</th><td>9</td><td>0.4617</td></tr><tr><th scope="row">1</th><td>8</td><td>0.6057</td></tr></tbody></table></div>
 
-<h2>How this calculator was checked</h2>
+<details class="fold"><summary><h2>How this calculator was checked</h2></summary><div class="fold-body">
 <ul><li>Only geometry and the two relations above are used. The page contains no table of property classes, no table of nut factors and no table of recommended torques: the strength, K or the friction coefficients are yours to enter, from the standard, the certificate or a test of your own joint.</li>
 <li>The stress area of M10 (58.0 mm²) and of 1/2-13 (0.1419 in²) is reproduced by the formulas; the metric formula is the definition from the mean of the pitch and minor diameters, the inch formula is the one in ASME B1.1 already used by the <a href="/tools/unified-inch-thread-chart/">unified inch thread chart</a>.</li>
 <li>The tests check the relations: torque and preload are inverse; the friction form equals the nut factor form when K is set to its equivalent; the shares of the three friction parts add to 100 %; the units (kN, lbf, N·m, ft·lb, in·lb, MPa, ksi) against exact conversion factors (<code>test/bolt-torque.test.mjs</code>).</li><li>The tests are in the site's repository (<code>test/bolt-torque.test.mjs</code>).</li></ul>
@@ -213,13 +216,15 @@
 <li>No recommended torque is given. The share of the strength to use as preload is a design decision for the joint; the calculator only turns it into a torque.</li>
 <li>The effective bearing diameter of the friction form is 1.3 × d when none is entered, an assumption; enter the real value for the head or nut.</li></ul>
 
+</div></details>
 <h2>Frequently asked questions</h2>
-<h3>How do I calculate bolt torque?</h3><p>Find the preload you want, F, and multiply by the nut factor K and the diameter d: T = K · d · F. For M10 with 27.8 kN and K = 0.2 that is 55.7 N·m.</p>
-<h3>What is the nut factor K?</h3><p>A single number that stands for all the friction of the thread and under the head or nut: T = K · d · F. It depends on the surface finish and the lubricant and is not a property of the bolt size; take it from tests or from the supplier. The friction form of the calculator shows the K that given friction coefficients are equivalent to.</p>
-<h3>Which strength do I enter?</h3><p>The yield or proof strength of your bolt, in MPa (metric) or ksi (inch), from the fastener standard of its class or from the certificate. This page does not list classes, so that no value is taken from memory.</p>
-<h3>Does lubricating the thread change the torque?</h3><p>Yes: the torque for a given preload is proportional to K in the nut factor form, so a lower K needs a lower torque, and at the same torque a lower K gives more preload. The table of K on the page shows the effect for your bolt.</p>
-<h3>How do I convert N·m to ft·lb?</h3><p>1 ft·lb is 1.3558 N·m. The result is shown in N·m, ft·lb and in·lb; the <a href="/tools/nm-to-ft-lb-converter/">Nm to ft-lb converter</a> handles other values.</p>
-<h3>Does the calculator give a recommended torque?</h3><p>No. It turns a preload, which you choose from the strength and the design of the joint, into a torque, and a torque back into a preload.</p>
+
+<details class="faq"><summary>How do I calculate bolt torque?</summary><p>Find the preload you want, F, and multiply by the nut factor K and the diameter d: T = K · d · F. For M10 with 27.8 kN and K = 0.2 that is 55.7 N·m.</p></details>
+<details class="faq"><summary>What is the nut factor K?</summary><p>A single number that stands for all the friction of the thread and under the head or nut: T = K · d · F. It depends on the surface finish and the lubricant and is not a property of the bolt size; take it from tests or from the supplier. The friction form of the calculator shows the K that given friction coefficients are equivalent to.</p></details>
+<details class="faq"><summary>Which strength do I enter?</summary><p>The yield or proof strength of your bolt, in MPa (metric) or ksi (inch), from the fastener standard of its class or from the certificate. This page does not list classes, so that no value is taken from memory.</p></details>
+<details class="faq"><summary>Does lubricating the thread change the torque?</summary><p>Yes: the torque for a given preload is proportional to K in the nut factor form, so a lower K needs a lower torque, and at the same torque a lower K gives more preload. The table of K on the page shows the effect for your bolt.</p></details>
+<details class="faq"><summary>How do I convert N·m to ft·lb?</summary><p>1 ft·lb is 1.3558 N·m. The result is shown in N·m, ft·lb and in·lb; the <a href="/tools/nm-to-ft-lb-converter/">Nm to ft-lb converter</a> handles other values.</p></details>
+<details class="faq"><summary>Does the calculator give a recommended torque?</summary><p>No. It turns a preload, which you choose from the strength and the design of the joint, into a torque, and a torque back into a preload.</p></details>
 
 <h2>Related tools</h2>
 <ul class="tool-related"><li><a href="/tools/nm-to-ft-lb-converter/"><strong>Nm to ft-lb converter</strong></a>: torque units.</li>
@@ -229,14 +234,14 @@
 <li><a href="/tools/interference-fit-calculator/"><strong>Interference fit calculator</strong></a>: pressure, stresses, holding torque and shrink temperature of an ISO 286 press fit.</li>
 <li><a href="/tools/bolt-property-class-calculator/"><strong>Bolt property class calculator</strong></a>: ISO 898-1 classes 4.6 to 12.9: strength, proof load and breaking load by thread.</li></ul>
 
-<p>See also the <a href="/tools/nm-to-ft-lb-converter/">Nm to ft-lb converter</a>, the <a href="/tools/metric-thread-calculator/">metric thread calculator</a>, the <a href="/tools/unified-inch-thread-chart/">unified inch thread chart</a> and the <a href="/tools/thread-percentage-calculator/">thread percentage calculator</a>. Have a drawing? <a href="/#rfq">Submit an RFQ</a> and we will find shops that can quote the part.</p>
+<p>See also the <a href="/tools/nm-to-ft-lb-converter/">Nm to ft-lb converter</a>, the <a href="/tools/metric-thread-calculator/">metric thread calculator</a>, the <a href="/tools/unified-inch-thread-chart/">unified inch thread chart</a> and the <a href="/tools/thread-percentage-calculator/">thread percentage calculator</a>. Have a drawing? <a href="/rfq/">Submit an RFQ</a> and we will find shops that can quote the part.</p>
 <script type="module" src="/tools/assets/bolt-torque-page.js"></script>
     </article>
     <aside class="article-sidebar">
       <div class="sidebar-block">
         <div class="sidebar-block-head">Need a Quote?</div>
         <p class="sidebar-p">Submit your RFQ and get quotes from vetted US manufacturers within 24 hours.</p>
-        <a href="/#rfq" class="sidebar-cta">Submit RFQ →</a>
+        <a href="/rfq/" class="sidebar-cta">Submit RFQ →</a>
       </div>
       <div class="sidebar-block">
         <div class="sidebar-block-head">Related</div>

@@ -130,13 +130,14 @@
   <div class="nav-inner">
     <a href="/" class="logo">Precision Machining Co.</a>
     <div class="nav-links">
+      <a href="/tools/">Tools</a>
+      <a href="/directory/">Directory</a>
+      <a href="/blog/">Blog</a>
       <a href="/#process">Process</a>
       <a href="/#capabilities">Capabilities</a>
       <a href="/#why">Why Us</a>
-      <a href="/blog/">Blog</a>
-      <a href="/tools/">Tools</a>
-  <a href="/about/">About</a>
-      <a href="/#rfq" class="nav-cta">Contact Us →</a>
+      <a href="/about/">About</a>
+      <a href="/rfq/" class="nav-cta">Request a quote →</a>
     </div>
   </div>
 </nav>
@@ -171,7 +172,7 @@
     </div>
   </form>
   <div id="result" aria-live="polite"><p class="calc-note">Example: ISO 2768-mK, size 50 mm: linear ±0.3 mm.</p></div>
-  <div class="calc-actions"><a class="inline" href="/#rfq">Request a quote for this drawing</a><button type="button" id="copy-link">Copy link to this result</button></div>
+  <div class="calc-actions"><a class="inline" href="/rfq/">Request a quote for this drawing</a><button type="button" id="copy-link">Copy link to this result</button></div>
   <noscript><p class="calc-warn">The calculator needs JavaScript. The tables below are plain HTML.</p></noscript>
 </div>
 
@@ -197,14 +198,15 @@
 <div class="tbl-wrap"><table class="calc-table"><thead><tr><th scope="col">Class H</th><th scope="col">Class K</th><th scope="col">Class L</th></tr></thead><tbody><tr><td>0.1</td><td>0.2</td><td>0.5</td></tr></tbody></table></div>
 <p class="calc-note">Parallelism equals the size tolerance between the two features, and roundness equals the diameter tolerance but not more than the run-out tolerance. Cylindricity, profile, angularity, position, total run-out and similar tolerances have no general tolerance in part 2.</p>
 
-<h2>How to write it on a drawing</h2>
+<details class="fold"><summary><h2>How to write it on a drawing</h2></summary><div class="fold-body">
 <ul>
 <li>Part 1 only: <code>ISO 2768-m</code>.</li>
 <li>Parts 1 and 2: <code>ISO 2768-mK</code>, the part 1 letter first, then the part 2 letter.</li>
 <li>Where a casting or forging meets a machined surface, the larger of the two general tolerances applies.</li>
 </ul>
 
-<h2>How this page was checked</h2>
+</div></details>
+<details class="fold"><summary><h2>How this page was checked</h2></summary><div class="fold-body">
 <ul>
 <li>Every number was transcribed by the author from a licensed copy of the standard text (part 1) and, for part 2, from the page images of ISO 2768-2:1989 (Tables 1 to 4: straightness and flatness, perpendicularity, symmetry, circular run-out), and compared cell by cell with the page images, not with extracted text. The automated tests (<code>test/general-tol.test.mjs</code>) repeat each cell and check that tolerances never shrink with size or with a coarser class.</li>
 <li>Part 1 intervals above 4000 mm that appear in some national editions are not reproduced here because they are not part of the ISO table.</li>
@@ -215,19 +217,22 @@
 <li>General tolerances are an ordinary workshop accuracy, not a promise for every process. For a tight feature, write the tolerance next to the dimension.</li>
 </ul>
 
+</div></details>
 <h2>Frequently asked questions</h2>
-<h3>What does ISO 2768-mK mean?</h3><p>The note on a drawing refers to two parts of the standard. The letter m is the class of general tolerance for linear and angular dimensions (medium, part 1). The capital K is the class for form and position (part 2). Dimensions and features without their own tolerance are then held to those classes.</p>
-<h3>What is the ISO 2768-m tolerance for a 50 mm dimension?</h3><p>For a nominal size over 30 up to 120 mm, class m gives ±0.3 mm. Class f gives ±0.15 mm, class c ±0.8 mm and class v ±1.5 mm.</p>
-<h3>Which class should a drawing use?</h3><p>Part 1 asks you to choose the class from the ordinary accuracy of the workshop that will make the part. Medium (m) is the most common note on machined parts. A tolerance that matters for function should be written next to the dimension instead of left to the general note.</p>
-<h3>Do general tolerances apply below 0.5 mm?</h3><p>No. For nominal sizes below 0.5 mm the limit deviations have to be written next to the dimension.</p>
-<h3>Where do the general tolerances not apply?</h3><p>They do not apply to dimensions that have their own tolerance, to auxiliary (reference) dimensions, or to theoretically exact dimensions in a frame, and they apply only when the drawing refers to the standard.</p>
 
-<h2>Standards used</h2>
+<details class="faq"><summary>What does ISO 2768-mK mean?</summary><p>The note on a drawing refers to two parts of the standard. The letter m is the class of general tolerance for linear and angular dimensions (medium, part 1). The capital K is the class for form and position (part 2). Dimensions and features without their own tolerance are then held to those classes.</p></details>
+<details class="faq"><summary>What is the ISO 2768-m tolerance for a 50 mm dimension?</summary><p>For a nominal size over 30 up to 120 mm, class m gives ±0.3 mm. Class f gives ±0.15 mm, class c ±0.8 mm and class v ±1.5 mm.</p></details>
+<details class="faq"><summary>Which class should a drawing use?</summary><p>Part 1 asks you to choose the class from the ordinary accuracy of the workshop that will make the part. Medium (m) is the most common note on machined parts. A tolerance that matters for function should be written next to the dimension instead of left to the general note.</p></details>
+<details class="faq"><summary>Do general tolerances apply below 0.5 mm?</summary><p>No. For nominal sizes below 0.5 mm the limit deviations have to be written next to the dimension.</p></details>
+<details class="faq"><summary>Where do the general tolerances not apply?</summary><p>They do not apply to dimensions that have their own tolerance, to auxiliary (reference) dimensions, or to theoretically exact dimensions in a frame, and they apply only when the drawing refers to the standard.</p></details>
+
+<details class="fold"><summary><h2>Standards used</h2></summary><div class="fold-body">
 <ul class="std-list">
 <li>ISO 2768-1:1989, General tolerances — Part 1: Tolerances for linear and angular dimensions without individual tolerance indications.</li>
 <li>ISO 2768-2:1989, General tolerances — Part 2: Geometrical tolerances for features without individual tolerance indications.</li>
 </ul>
 <p class="calc-note">The numerical values are facts taken from these standards; the standards remain © ISO. Buy the current edition for contractual use.</p>
+</div></details>
 <h2>Related tools</h2>
 <ul class="tool-related"><li><a href="/tools/iso-286-fits-calculator/"><strong>ISO 286 fits calculator</strong></a>: limits and fits of holes and shafts, clearance and interference.</li>
 <li><a href="/tools/iso-tolerance-grades-it/"><strong>ISO tolerance grades IT01 to IT18</strong></a>: the width of the tolerance zone by nominal size.</li>
@@ -236,14 +241,14 @@
 <li><a href="/tools/machining-cost-estimator/"><strong>Machining cost estimator</strong></a>: material, machine time, set-up and margin into a part price.</li>
 <li><a href="/tools/surface-roughness-parameter-calculator/"><strong>Surface roughness parameter calculator</strong></a>: Ra, Rq, Rz, Rsk, Rku, RSm and RΔq of a pasted profile, per ISO 4287.</li></ul>
 
-<p>Drawing with ISO 2768 on it? <a href="/#rfq">Submit an RFQ</a>. See also the <a href="/tools/iso-286-fits-calculator/">ISO 286 fits calculator</a> and the <a href="/tools/stock-weight-calculator/">stock weight calculator</a>.</p>
+<p>Drawing with ISO 2768 on it? <a href="/rfq/">Submit an RFQ</a>. See also the <a href="/tools/iso-286-fits-calculator/">ISO 286 fits calculator</a> and the <a href="/tools/stock-weight-calculator/">stock weight calculator</a>.</p>
 <script type="module" src="/tools/assets/general-tol-page.js"></script>
     </article>
     <aside class="article-sidebar">
       <div class="sidebar-block">
         <div class="sidebar-block-head">Need a Quote?</div>
         <p class="sidebar-p">Submit your RFQ and get quotes from vetted US manufacturers within 24 hours.</p>
-        <a href="/#rfq" class="sidebar-cta">Submit RFQ →</a>
+        <a href="/rfq/" class="sidebar-cta">Submit RFQ →</a>
       </div>
       <div class="sidebar-block">
         <div class="sidebar-block-head">Related</div>

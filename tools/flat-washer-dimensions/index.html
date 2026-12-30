@@ -130,13 +130,14 @@
   <div class="nav-inner">
     <a href="/" class="logo">Precision Machining Co.</a>
     <div class="nav-links">
+      <a href="/tools/">Tools</a>
+      <a href="/directory/">Directory</a>
+      <a href="/blog/">Blog</a>
       <a href="/#process">Process</a>
       <a href="/#capabilities">Capabilities</a>
       <a href="/#why">Why Us</a>
-      <a href="/blog/">Blog</a>
-      <a href="/tools/">Tools</a>
-  <a href="/about/">About</a>
-      <a href="/#rfq" class="nav-cta">Contact Us →</a>
+      <a href="/about/">About</a>
+      <a href="/rfq/" class="nav-cta">Request a quote →</a>
     </div>
   </div>
 </nav>
@@ -161,7 +162,7 @@
 <div class="tool-card" id="calculator">
   <form id="calc" class="calc-form" autocomplete="off" novalidate><div class="calc-grid"><div class="calc-field" id="val-field"><label for="val" id="l-val">Washer size (thread diameter)</label><input id="val" name="val" inputmode="text" value="M8" autocomplete="off" /><p class="calc-hint">1.6 to 64, for example M8 or 8.</p></div></div></form>
   <div id="result" aria-live="polite"><div class="tbl-wrap"><table class="calc-table"><caption>Plain washer ISO 7089 M8</caption><tbody><tr><th scope="row">Nominal size</th><td>M8</td></tr><tr><th scope="row">Hole d<sub>1</sub></th><td>8.40 – 8.62 mm</td></tr><tr><th scope="row">Outside diameter d<sub>2</sub></th><td>15.57 – 16.00 mm</td></tr><tr><th scope="row">Thickness h</th><td>1.6 mm (1.4 – 1.8 mm)</td></tr><tr><th scope="row">Approximate mass</th><td>1.83 g (steel, nominal dimensions)</td></tr><tr><th scope="row">Preference</th><td>Table 1: preferred sizes</td></tr></tbody></table></div></div>
-  <div class="calc-actions"><a class="inline" id="rfq-link" href="/#rfq">Need fasteners or machined parts? Request a quote</a><button type="button" id="copy-link">Copy link to this result</button></div>
+  <div class="calc-actions"><a class="inline" id="rfq-link" href="/rfq/">Need fasteners or machined parts? Request a quote</a><button type="button" id="copy-link">Copy link to this result</button></div>
   <noscript><p class="calc-warn">The calculator needs JavaScript. The worked examples below are plain HTML.</p></noscript>
 </div>
 
@@ -170,24 +171,28 @@
 <p>Millimetres. d1 is the hole (the minimum is the nominal size), d2 the outside diameter (the maximum is the nominal size), h the thickness. The mass is computed here from the nominal dimensions for steel of 7.85 g/cm³. Sizes 3.5, 14, 18, 22, 27, 33, 39, 45, 52 and 60 are in Table 2 of the standard (non-preferred); all others are preferred.</p>
 <div class="tbl-wrap"><table class="calc-table"><thead><tr><th scope="col">Size</th><th scope="col">d1 min</th><th scope="col">d1 max</th><th scope="col">d2 max</th><th scope="col">d2 min</th><th scope="col">h nom</th><th scope="col">h max</th><th scope="col">h min</th><th scope="col">Mass, g</th></tr></thead><tbody><tr><th scope="row">M1.6</th><td>1.70</td><td>1.84</td><td>4.00</td><td>3.70</td><td>0.30</td><td>0.35</td><td>0.25</td><td>0.024</td></tr><tr><th scope="row">M2</th><td>2.20</td><td>2.34</td><td>5.00</td><td>4.70</td><td>0.30</td><td>0.35</td><td>0.25</td><td>0.037</td></tr><tr><th scope="row">M2.5</th><td>2.70</td><td>2.84</td><td>6.00</td><td>5.70</td><td>0.50</td><td>0.55</td><td>0.45</td><td>0.089</td></tr><tr><th scope="row">M3</th><td>3.20</td><td>3.38</td><td>7.00</td><td>6.64</td><td>0.50</td><td>0.55</td><td>0.45</td><td>0.119</td></tr><tr><th scope="row">M3.5</th><td>3.70</td><td>3.88</td><td>8.00</td><td>7.64</td><td>0.50</td><td>0.55</td><td>0.45</td><td>0.155</td></tr><tr><th scope="row">M4</th><td>4.30</td><td>4.48</td><td>9.00</td><td>8.64</td><td>0.80</td><td>0.90</td><td>0.70</td><td>0.308</td></tr><tr><th scope="row">M5</th><td>5.30</td><td>5.48</td><td>10.00</td><td>9.64</td><td>1.00</td><td>1.10</td><td>0.90</td><td>0.443</td></tr><tr><th scope="row">M6</th><td>6.40</td><td>6.62</td><td>12.00</td><td>11.57</td><td>1.60</td><td>1.80</td><td>1.40</td><td>1.02</td></tr><tr><th scope="row">M8</th><td>8.40</td><td>8.62</td><td>16.00</td><td>15.57</td><td>1.60</td><td>1.80</td><td>1.40</td><td>1.83</td></tr><tr><th scope="row">M10</th><td>10.50</td><td>10.77</td><td>20.00</td><td>19.48</td><td>2.00</td><td>2.20</td><td>1.80</td><td>3.57</td></tr><tr><th scope="row">M12</th><td>13.00</td><td>13.27</td><td>24.00</td><td>23.48</td><td>2.50</td><td>2.70</td><td>2.30</td><td>6.27</td></tr><tr><th scope="row">M14</th><td>15.00</td><td>15.27</td><td>28.00</td><td>27.48</td><td>2.50</td><td>2.70</td><td>2.30</td><td>8.62</td></tr><tr><th scope="row">M16</th><td>17.00</td><td>17.27</td><td>30.00</td><td>29.48</td><td>3.00</td><td>3.30</td><td>2.70</td><td>11.30</td></tr><tr><th scope="row">M18</th><td>19.00</td><td>19.33</td><td>34.00</td><td>33.38</td><td>3.00</td><td>3.30</td><td>2.70</td><td>14.70</td></tr><tr><th scope="row">M20</th><td>21.00</td><td>21.33</td><td>37.00</td><td>36.38</td><td>3.00</td><td>3.30</td><td>2.70</td><td>17.16</td></tr><tr><th scope="row">M22</th><td>23.00</td><td>23.33</td><td>39.00</td><td>38.38</td><td>3.00</td><td>3.30</td><td>2.70</td><td>18.35</td></tr><tr><th scope="row">M24</th><td>25.00</td><td>25.33</td><td>44.00</td><td>43.38</td><td>4.00</td><td>4.30</td><td>3.70</td><td>32.33</td></tr><tr><th scope="row">M27</th><td>28.00</td><td>28.33</td><td>50.00</td><td>49.38</td><td>4.00</td><td>4.30</td><td>3.70</td><td>42.32</td></tr><tr><th scope="row">M30</th><td>31.00</td><td>31.39</td><td>56.00</td><td>55.26</td><td>4.00</td><td>4.30</td><td>3.70</td><td>53.64</td></tr><tr><th scope="row">M33</th><td>34.00</td><td>34.62</td><td>60.00</td><td>58.80</td><td>5.00</td><td>5.60</td><td>4.40</td><td>75.34</td></tr><tr><th scope="row">M36</th><td>37.00</td><td>37.62</td><td>66.00</td><td>64.80</td><td>5.00</td><td>5.60</td><td>4.40</td><td>92.08</td></tr><tr><th scope="row">M39</th><td>42.00</td><td>42.62</td><td>72.00</td><td>70.80</td><td>6.00</td><td>6.60</td><td>5.40</td><td>126.51</td></tr><tr><th scope="row">M42</th><td>45.00</td><td>45.62</td><td>78.00</td><td>76.80</td><td>8.00</td><td>9.00</td><td>7.00</td><td>200.20</td></tr><tr><th scope="row">M45</th><td>48.00</td><td>48.62</td><td>85.00</td><td>83.60</td><td>8.00</td><td>9.00</td><td>7.00</td><td>242.72</td></tr><tr><th scope="row">M48</th><td>52.00</td><td>52.74</td><td>92.00</td><td>90.60</td><td>8.00</td><td>9.00</td><td>7.00</td><td>284.10</td></tr><tr><th scope="row">M52</th><td>56.00</td><td>56.74</td><td>98.00</td><td>96.60</td><td>8.00</td><td>9.00</td><td>7.00</td><td>319.02</td></tr><tr><th scope="row">M56</th><td>62.00</td><td>62.74</td><td>105.00</td><td>103.60</td><td>10.00</td><td>11.00</td><td>9.00</td><td>442.74</td></tr><tr><th scope="row">M60</th><td>66.00</td><td>66.74</td><td>110.00</td><td>108.60</td><td>10.00</td><td>11.00</td><td>9.00</td><td>477.45</td></tr><tr><th scope="row">M64</th><td>70.00</td><td>70.74</td><td>115.00</td><td>113.60</td><td>10.00</td><td>11.00</td><td>9.00</td><td>513.27</td></tr></tbody></table></div>
 
-<h2>How the mass is computed</h2>
+<details class="fold"><summary><h2>How the mass is computed</h2></summary><div class="fold-body">
 <p>A washer is a flat ring: mass = π/4 (d2² − d1²) × h × density. For the M8 washer (d1 8.40, d2 16.00, h 1.6 mm) that is 1.83 g, and for M10 3.57 g. The mass is not in ISO 7089 itself; it is a computed convenience figure.</p>
-<h2>Which washer for which bolt</h2>
+</div></details>
+<details class="fold"><summary><h2>Which washer for which bolt</h2></summary><div class="fold-body">
 <p>ISO 7089 washers with a hardness of 200 HV suit hex bolts of property classes up to 8.8 and nuts up to class 8; the 300 HV washers suit classes up to 10.9 and nuts up to class 10, as the scope of the standard says. When a soft material is clamped or the clearance holes are large, the standard asks the user to check that this type of washer is suitable.</p>
 
-<h2>How this calculator was checked</h2>
+</div></details>
+<details class="fold"><summary><h2>How this calculator was checked</h2></summary><div class="fold-body">
 <ul><li>The numbers are Tables 1 and 2 of ISO 7089:2000 (19 preferred and 10 non-preferred sizes). The mass of every washer, computed from the ring, agrees to rounding with the informative weights printed in the national annex of the German edition of the standard for 23 of the 29 sizes (within 1.5 %, <code>test/fasteners.test.mjs</code>). For sizes 39, 42, 45, 56, 60 and 64 the annex prints 3 to 6 % more than the dimensions of ISO 7089 give; the German edition lists a change of thickness for 42, 45, 56, 60 and 64 against the earlier DIN 125, so this page shows the computed values.</li>
 <li>In every size the minimum hole is the nominal size, the maximum outside diameter is the nominal outside diameter, and each pair of limits is in order.</li><li>The tests are in the site's repository (<code>test/fasteners.test.mjs</code>).</li></ul>
 <h3>Limits</h3>
 <ul><li>Normal series, product grade A, hardness classes 200 HV and 300 HV. Other series (large, small), spring washers, lock washers and washers for other threads are other standards; the standard itself points to ISO 887 for other dimensions.</li>
 <li>The mass is for steel of 7.85 g/cm³ at nominal dimensions.</li></ul>
 
+</div></details>
 <h2>Frequently asked questions</h2>
-<h3>What are the dimensions of an M8 flat washer?</h3><p>ISO 7089: hole 8.40 to 8.62 mm, outside diameter 15.57 to 16.00 mm, thickness 1.4 to 1.8 mm (nominal 1.6 mm).</p>
-<h3>What is the outside diameter of an M10 washer?</h3><p>20 mm, with a hole of 10.5 mm and a thickness of 2 mm.</p>
-<h3>How heavy is a flat washer?</h3><p>1.83 g for M8 and 3.57 g for M10, steel. The chart gives the mass of every size.</p>
-<h3>What do 200 HV and 300 HV mean?</h3><p>The hardness class of the washer: 200 HV washers are in the range 200 to 300 HV, 300 HV washers in the range 300 to 370 HV (Vickers). Steel and stainless steel washers are in the 200 HV class; hardened steel washers are in the 300 HV class.</p>
-<h3>Is the size the hole diameter?</h3><p>No: the nominal size is the thread diameter of the bolt the washer is for. The hole is a little larger (M8: 8.4 mm).</p>
+
+<details class="faq"><summary>What are the dimensions of an M8 flat washer?</summary><p>ISO 7089: hole 8.40 to 8.62 mm, outside diameter 15.57 to 16.00 mm, thickness 1.4 to 1.8 mm (nominal 1.6 mm).</p></details>
+<details class="faq"><summary>What is the outside diameter of an M10 washer?</summary><p>20 mm, with a hole of 10.5 mm and a thickness of 2 mm.</p></details>
+<details class="faq"><summary>How heavy is a flat washer?</summary><p>1.83 g for M8 and 3.57 g for M10, steel. The chart gives the mass of every size.</p></details>
+<details class="faq"><summary>What do 200 HV and 300 HV mean?</summary><p>The hardness class of the washer: 200 HV washers are in the range 200 to 300 HV, 300 HV washers in the range 300 to 370 HV (Vickers). Steel and stainless steel washers are in the 200 HV class; hardened steel washers are in the 300 HV class.</p></details>
+<details class="faq"><summary>Is the size the hole diameter?</summary><p>No: the nominal size is the thread diameter of the bolt the washer is for. The hole is a little larger (M8: 8.4 mm).</p></details>
 
 <h2>Related tools</h2>
 <ul class="tool-related"><li><a href="/tools/hex-nut-dimensions/"><strong>Hex nut dimensions</strong></a>: ISO 4032 width across flats, thickness, across corners and chamfer, M1.6 to M64.</li>
@@ -197,14 +202,14 @@
 <li><a href="/tools/metric-thread-calculator/"><strong>Metric thread calculator</strong></a>: limits of size of any ISO 965-1 class, pitch, hole before tapping, M1 to M100.</li>
 <li><a href="/tools/hex-bolt-dimensions/"><strong>Hex bolt dimensions</strong></a>: ISO 4014 head, shank and thread length by size.</li></ul>
 
-<p>See also the <a href="/tools/hex-nut-dimensions/">hex nut dimensions</a>, the <a href="/tools/socket-head-cap-screw-dimensions/">socket head cap screw dimensions</a> and the <a href="/tools/bolt-torque-calculator/">bolt torque calculator</a>. Have a drawing? <a href="/#rfq">Submit an RFQ</a> and we will find shops that can quote the part.</p>
+<p>See also the <a href="/tools/hex-nut-dimensions/">hex nut dimensions</a>, the <a href="/tools/socket-head-cap-screw-dimensions/">socket head cap screw dimensions</a> and the <a href="/tools/bolt-torque-calculator/">bolt torque calculator</a>. Have a drawing? <a href="/rfq/">Submit an RFQ</a> and we will find shops that can quote the part.</p>
 <script type="module" src="/tools/assets/washers-page.js"></script>
     </article>
     <aside class="article-sidebar">
       <div class="sidebar-block">
         <div class="sidebar-block-head">Need a Quote?</div>
         <p class="sidebar-p">Submit your RFQ and get quotes from vetted US manufacturers within 24 hours.</p>
-        <a href="/#rfq" class="sidebar-cta">Submit RFQ →</a>
+        <a href="/rfq/" class="sidebar-cta">Submit RFQ →</a>
       </div>
       <div class="sidebar-block">
         <div class="sidebar-block-head">Related</div>

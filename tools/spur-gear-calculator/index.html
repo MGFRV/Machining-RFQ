@@ -130,13 +130,14 @@
   <div class="nav-inner">
     <a href="/" class="logo">Precision Machining Co.</a>
     <div class="nav-links">
+      <a href="/tools/">Tools</a>
+      <a href="/directory/">Directory</a>
+      <a href="/blog/">Blog</a>
       <a href="/#process">Process</a>
       <a href="/#capabilities">Capabilities</a>
       <a href="/#why">Why Us</a>
-      <a href="/blog/">Blog</a>
-      <a href="/tools/">Tools</a>
-  <a href="/about/">About</a>
-      <a href="/#rfq" class="nav-cta">Contact Us →</a>
+      <a href="/about/">About</a>
+      <a href="/rfq/" class="nav-cta">Request a quote →</a>
     </div>
   </div>
 </nav>
@@ -164,12 +165,12 @@
     <div class="calc-grid"><div class="calc-field" id="alpha-field"><label for="alpha" id="l-alpha">Pressure angle, °</label><input id="alpha" name="alpha" inputmode="decimal" value="20" autocomplete="off" /></div><div class="calc-field" id="z2-field"><label for="z2" id="l-z2">Teeth of the mating gear (optional)</label><input id="z2" name="z2" inputmode="numeric" value="40" autocomplete="off" /></div></div>
   </form>
   <div id="result" aria-live="polite"><table class="calc-table"><tbody><tr><th scope="row">Pitch diameter d</th><td><strong>40 mm</strong></td></tr><tr><th scope="row">Outside diameter da</th><td><strong>44 mm</strong></td></tr><tr><th scope="row">Root diameter df</th><td>35 mm</td></tr><tr><th scope="row">Whole depth h</th><td>4.5 mm</td></tr><tr><th scope="row">Circular pitch p</th><td>6.2832 mm</td></tr><tr><th scope="row">Tooth thickness on the pitch circle</th><td>3.1416 mm</td></tr><tr><th scope="row">Base diameter db</th><td>37.5877 mm</td></tr><tr><th scope="row">Diametral pitch (teeth per inch of pitch diameter)</th><td>12.7</td></tr></tbody></table><h3>Pair with 40 teeth</h3><table class="calc-table"><tbody><tr><th scope="row">Centre distance</th><td><strong>60 mm</strong></td></tr><tr><th scope="row">Ratio z2 ÷ z1</th><td>2</td></tr><tr><th scope="row">Pitch diameter of the second gear</th><td>80 mm</td></tr><tr><th scope="row">Outside diameter of the second gear</th><td>84 mm</td></tr></tbody></table></div>
-  <div class="calc-actions"><a class="inline" id="rfq-link" href="/#rfq">Request a quote for this gear</a><button type="button" id="copy-link">Copy link to this result</button></div>
+  <div class="calc-actions"><a class="inline" id="rfq-link" href="/rfq/">Request a quote for this gear</a><button type="button" id="copy-link">Copy link to this result</button></div>
   <noscript><p class="calc-warn">The calculator needs JavaScript. The worked examples below are plain HTML.</p></noscript>
 </div>
 
 
-<h2>Formulas (full-depth system, no profile shift)</h2>
+<details class="fold"><summary><h2>Formulas (full-depth system, no profile shift)</h2></summary><div class="fold-body">
 <ul>
 <li><strong>Pitch diameter:</strong> d = m · z.</li>
 <li><strong>Outside diameter:</strong> da = m · (z + 2). The addendum is one module.</li>
@@ -181,9 +182,11 @@
 <li><strong>Undercut:</strong> a standard rack cutter undercuts the root below z = 2 ÷ sin²(pressure angle), 17.1 teeth at 20°.</li>
 </ul>
 
-<h2>Worked example: module 2, 20 teeth</h2>
+</div></details>
+<details class="fold"><summary><h2>Worked example: module 2, 20 teeth</h2></summary><div class="fold-body">
 <p>d = 2 · 20 = <strong>40 mm</strong>, da = 2 · 22 = <strong>44 mm</strong> (the diameter to turn), df = 2 · 17.5 = <strong>35 mm</strong>, whole depth 4.5 mm, circular pitch 6.2832 mm. Meshing with a 40-tooth gear of the same module gives a centre distance of 2 · 60 ÷ 2 = <strong>60 mm</strong> and a ratio of 2.</p>
 
+</div></details>
 <h2>Tooth sizes for module 1</h2>
 <p>Multiply by the module for any other value.</p>
 <div class="tbl-wrap"><table class="calc-table"><thead><tr><th scope="col">Teeth z</th><th scope="col">Pitch diameter</th><th scope="col">Outside diameter</th><th scope="col">Root diameter</th></tr></thead><tbody><tr><th scope="row">12</th><td>12</td><td>14</td><td>9.5</td></tr><tr><th scope="row">17</th><td>17</td><td>19</td><td>14.5</td></tr><tr><th scope="row">20</th><td>20</td><td>22</td><td>17.5</td></tr><tr><th scope="row">24</th><td>24</td><td>26</td><td>21.5</td></tr><tr><th scope="row">30</th><td>30</td><td>32</td><td>27.5</td></tr><tr><th scope="row">40</th><td>40</td><td>42</td><td>37.5</td></tr><tr><th scope="row">60</th><td>60</td><td>62</td><td>57.5</td></tr><tr><th scope="row">100</th><td>100</td><td>102</td><td>97.5</td></tr></tbody></table></div>
@@ -194,7 +197,7 @@
 <h2>Diametral pitch to module</h2>
 <div class="tbl-wrap"><table class="calc-table"><thead><tr><th scope="col">Diametral pitch</th><th scope="col">Module, mm</th><th scope="col">Circular pitch, mm</th></tr></thead><tbody><tr><th scope="row">4</th><td>6.35</td><td>0.7854</td></tr><tr><th scope="row">5</th><td>5.08</td><td>0.6283</td></tr><tr><th scope="row">6</th><td>4.2333</td><td>0.5236</td></tr><tr><th scope="row">8</th><td>3.175</td><td>0.3927</td></tr><tr><th scope="row">10</th><td>2.54</td><td>0.3142</td></tr><tr><th scope="row">12</th><td>2.1167</td><td>0.2618</td></tr><tr><th scope="row">16</th><td>1.5875</td><td>0.1963</td></tr><tr><th scope="row">20</th><td>1.27</td><td>0.1571</td></tr><tr><th scope="row">24</th><td>1.0583</td><td>0.1309</td></tr><tr><th scope="row">32</th><td>0.7937</td><td>0.0982</td></tr></tbody></table></div>
 
-<h2>How this calculator was checked</h2>
+<details class="fold"><summary><h2>How this calculator was checked</h2></summary><div class="fold-body">
 <ul><li>Module 2 with 20 teeth is tested: d 40, da 44, df 35, whole depth 4.5, circular pitch 6.2832, base diameter 37.5877 mm; the 20 and 40 tooth pair gives a centre distance of 60 mm, which equals the mean of the pitch diameters.</li>
 <li>Diametral pitch conversions: module 2 is 12.7 teeth per inch and DP 8 is module 3.175 mm.</li>
 <li>The undercut limit 2 ÷ sin²(20°) = 17.097 is tested: 16 teeth warn, 17 do not.</li><li>The tests are in the site's repository (<code>test/calc-tools4.test.mjs</code>).</li></ul>
@@ -204,11 +207,13 @@
 <li>Strength, quality class, tooth thickness over pins and span measurement are not calculated.</li>
 <li>The proportions are the widely used standard rack proportions; they were not compared against the standard text. The tests check the arithmetic only.</li></ul>
 
+</div></details>
 <h2>Frequently asked questions</h2>
-<h3>How do I calculate the outside diameter of a gear?</h3><p>Multiply the module by the number of teeth plus two. For module 2 and 20 teeth that is 2 · 22 = 44 mm.</p>
-<h3>How do I calculate the centre distance of two gears?</h3><p>Add the numbers of teeth, multiply by the module and divide by two. Two gears of module 2 with 20 and 40 teeth have a centre distance of 60 mm.</p>
-<h3>What is the difference between module and diametral pitch?</h3><p>Module is millimetres of pitch diameter per tooth, diametral pitch is teeth per inch of pitch diameter. They are reciprocal: module = 25.4 ÷ diametral pitch.</p>
-<h3>What is the smallest number of teeth?</h3><p>About 17 for a 20° pressure angle with a standard cutter. Fewer teeth need a profile shift, otherwise the tooth root is undercut.</p>
+
+<details class="faq"><summary>How do I calculate the outside diameter of a gear?</summary><p>Multiply the module by the number of teeth plus two. For module 2 and 20 teeth that is 2 · 22 = 44 mm.</p></details>
+<details class="faq"><summary>How do I calculate the centre distance of two gears?</summary><p>Add the numbers of teeth, multiply by the module and divide by two. Two gears of module 2 with 20 and 40 teeth have a centre distance of 60 mm.</p></details>
+<details class="faq"><summary>What is the difference between module and diametral pitch?</summary><p>Module is millimetres of pitch diameter per tooth, diametral pitch is teeth per inch of pitch diameter. They are reciprocal: module = 25.4 ÷ diametral pitch.</p></details>
+<details class="faq"><summary>What is the smallest number of teeth?</summary><p>About 17 for a 20° pressure angle with a standard cutter. Fewer teeth need a profile shift, otherwise the tooth root is undercut.</p></details>
 
 <h2>Related tools</h2>
 <ul class="tool-related"><li><a href="/tools/bolt-circle-calculator/"><strong>Bolt circle calculator</strong></a>: X/Y of equally spaced holes, with a G81/G83 program.</li>
@@ -217,14 +222,14 @@
 <li><a href="/tools/machining-cost-estimator/"><strong>Machining cost estimator</strong></a>: material, machine time, set-up and margin into a part price.</li>
 <li><a href="/tools/turning-surface-finish-calculator/"><strong>Turning surface finish calculator</strong></a>: theoretical Ra and Rz from the feed and the nose radius.</li></ul>
 
-<p>See also the <a href="/tools/cutting-speed-feed-calculator/">cutting speed and feed calculator</a> and the <a href="/tools/tolerance-stack-up-calculator/">tolerance stack-up calculator</a>. Have a drawing? <a href="/#rfq">Submit an RFQ</a> and we will find shops that can quote the part.</p>
+<p>See also the <a href="/tools/cutting-speed-feed-calculator/">cutting speed and feed calculator</a> and the <a href="/tools/tolerance-stack-up-calculator/">tolerance stack-up calculator</a>. Have a drawing? <a href="/rfq/">Submit an RFQ</a> and we will find shops that can quote the part.</p>
 <script type="module" src="/tools/assets/gear-page.js"></script>
     </article>
     <aside class="article-sidebar">
       <div class="sidebar-block">
         <div class="sidebar-block-head">Need a Quote?</div>
         <p class="sidebar-p">Submit your RFQ and get quotes from vetted US manufacturers within 24 hours.</p>
-        <a href="/#rfq" class="sidebar-cta">Submit RFQ →</a>
+        <a href="/rfq/" class="sidebar-cta">Submit RFQ →</a>
       </div>
       <div class="sidebar-block">
         <div class="sidebar-block-head">Related</div>

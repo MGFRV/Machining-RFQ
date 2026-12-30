@@ -130,13 +130,14 @@
   <div class="nav-inner">
     <a href="/" class="logo">Precision Machining Co.</a>
     <div class="nav-links">
+      <a href="/tools/">Tools</a>
+      <a href="/directory/">Directory</a>
+      <a href="/blog/">Blog</a>
       <a href="/#process">Process</a>
       <a href="/#capabilities">Capabilities</a>
       <a href="/#why">Why Us</a>
-      <a href="/blog/">Blog</a>
-      <a href="/tools/">Tools</a>
-  <a href="/about/">About</a>
-      <a href="/#rfq" class="nav-cta">Contact Us →</a>
+      <a href="/about/">About</a>
+      <a href="/rfq/" class="nav-cta">Request a quote →</a>
     </div>
   </div>
 </nav>
@@ -169,40 +170,45 @@
   <noscript><p class="calc-warn">The lookup needs JavaScript. The example above is plain HTML.</p></noscript>
 </div>
 
-<h2>How to read a standard tolerance</h2>
+<details class="fold"><summary><h2>How to read a standard tolerance</h2></summary><div class="fold-body">
 <ol>
 <li><strong>Find the size range.</strong> Ranges are "over lower, up to and including upper": 30 mm belongs to the range over 18 up to 30, 30.1 mm to over 30 up to 50. The tolerance is the same for every size inside one range.</li>
 <li><strong>Pick the grade.</strong> The number after IT. A larger number is a larger, cheaper tolerance. Inside Table 1, IT12 to IT18 are exactly ten times IT7 to IT13 for every size range.</li>
 <li><strong>Use it as a width.</strong> IT is the difference between the upper and the lower limit of size. Where the interval sits relative to the nominal size is decided by the fundamental deviation, the letter in the class designation (ISO 286-1:2010). To get limit deviations and fits, use the <a href="/tools/iso-286-fits-calculator/">ISO 286 fits calculator</a>.</li>
 </ol>
 
-<h2>What this page does not claim</h2>
+</div></details>
+<details class="fold"><summary><h2>What this page does not claim</h2></summary><div class="fold-body">
 <ul>
 <li>It does not say which IT grade a given machine or process achieves; ISO 286 defines grades, not process capability.</li>
 <li>It is not a copy of Table 1: it returns the row for the size you enter, with the same values as the standard.</li>
 <li>Millimetres only; no general tolerances (ISO 2768), no angular sizes.</li>
 </ul>
 
-<h2>How this lookup was checked</h2>
+</div></details>
+<details class="fold"><summary><h2>How this lookup was checked</h2></summary><div class="fold-body">
 <ul>
 <li>All 21 size rows of Table 1 were extracted from ISO 286-2:2010 and checked: for every row IT12 to IT18 equal ten times IT7 to IT13 (automated test).</li>
 <li>The same values reproduce the tolerance widths of all 6,896 limit-deviation pairs printed in ISO 286-2 Tables 2 to 32 (upper minus lower deviation equals IT), except twelve printed values listed on the <a href="/tools/iso-286-fits-calculator/">fits calculator page</a>.</li>
 <li>One printed inconsistency: ISO 286-2 Table 6 shows +25 µm for H1 over 2500 to 3150 mm while Table 1 gives IT1 = 26 µm; this page uses Table 1.</li>
 </ul>
 
+</div></details>
 <h2>Frequently asked questions</h2>
-<h3>What is the IT7 tolerance for a 25 mm diameter?</h3><p>21 µm (0.021 mm). The value is the same for a hole and a shaft: it is the width of the tolerance interval, not its position. The position comes from the letter of the class (H7, g7, …).</p>
-<h3>What does a higher IT number mean?</h3><p>A larger tolerance: the part may deviate more. IT1 is the tightest grade in the table above 500 mm, IT01 the tightest up to 500 mm, IT18 the coarsest. For one grade the tolerance also grows with the nominal size range.</p>
-<h3>Is the IT grade the same as the class H7 or g6?</h3><p>No. The class combines a letter (position of the interval relative to the nominal size) and the IT grade (its width). H7 is an interval of width IT7 starting at the nominal size; g6 is an interval of width IT6 lying just below it. The fits calculator turns classes into limit deviations.</p>
-<h3>Which IT grade can a machine or process hold?</h3><p>ISO 286 does not say. It defines the grades, not process capability. Capability depends on machine, tooling, material, part size and inspection method, so ask the shop for its capability data rather than relying on a general chart.</p>
-<h3>Which sizes and grades are covered?</h3><p>Nominal sizes over 0 up to 3150 mm. IT01 and IT0 exist only up to 500 mm; above 500 mm the table starts at IT1. For sizes up to and including 1 mm the notes to the ISO 286-2 tables exclude some high grades (IT14 to IT18 for class H, IT14 to IT16 for JS, h and js).</p>
 
-<h2>Standards used</h2>
+<details class="faq"><summary>What is the IT7 tolerance for a 25 mm diameter?</summary><p>21 µm (0.021 mm). The value is the same for a hole and a shaft: it is the width of the tolerance interval, not its position. The position comes from the letter of the class (H7, g7, …).</p></details>
+<details class="faq"><summary>What does a higher IT number mean?</summary><p>A larger tolerance: the part may deviate more. IT1 is the tightest grade in the table above 500 mm, IT01 the tightest up to 500 mm, IT18 the coarsest. For one grade the tolerance also grows with the nominal size range.</p></details>
+<details class="faq"><summary>Is the IT grade the same as the class H7 or g6?</summary><p>No. The class combines a letter (position of the interval relative to the nominal size) and the IT grade (its width). H7 is an interval of width IT7 starting at the nominal size; g6 is an interval of width IT6 lying just below it. The fits calculator turns classes into limit deviations.</p></details>
+<details class="faq"><summary>Which IT grade can a machine or process hold?</summary><p>ISO 286 does not say. It defines the grades, not process capability. Capability depends on machine, tooling, material, part size and inspection method, so ask the shop for its capability data rather than relying on a general chart.</p></details>
+<details class="faq"><summary>Which sizes and grades are covered?</summary><p>Nominal sizes over 0 up to 3150 mm. IT01 and IT0 exist only up to 500 mm; above 500 mm the table starts at IT1. For sizes up to and including 1 mm the notes to the ISO 286-2 tables exclude some high grades (IT14 to IT18 for class H, IT14 to IT16 for JS, h and js).</p></details>
+
+<details class="fold"><summary><h2>Standards used</h2></summary><div class="fold-body">
 <ul class="std-list">
 <li>ISO 286-1:2010, Geometrical product specifications (GPS) — ISO code system for tolerances on linear sizes — Part 1: Basis of tolerances, deviations and fits.</li>
 <li>ISO 286-2:2010, … Part 2: Tables of standard tolerance classes and limit deviations for holes and shafts.</li>
 </ul>
 <p class="calc-note">The numerical values are facts taken from these standards; the standards remain © ISO. Buy the current edition for contractual use.</p>
+</div></details>
 <h2>Related tools</h2>
 <ul class="tool-related"><li><a href="/tools/iso-286-fits-calculator/"><strong>ISO 286 fits calculator</strong></a>: limits and fits of holes and shafts, clearance and interference.</li>
 <li><a href="/tools/iso-2768-general-tolerances/"><strong>ISO 2768 general tolerances</strong></a>: limits for dimensions without a tolerance on the drawing.</li>
@@ -211,14 +217,14 @@
 <li><a href="/tools/surface-roughness-parameter-calculator/"><strong>Surface roughness parameter calculator</strong></a>: Ra, Rq, Rz, Rsk, Rku, RSm and RΔq of a pasted profile, per ISO 4287.</li>
 <li><a href="/tools/interference-fit-calculator/"><strong>Interference fit calculator</strong></a>: pressure, stresses, holding torque and shrink temperature of an ISO 286 press fit.</li></ul>
 
-<p>Need parts to a specific grade? <a href="/#rfq">Submit an RFQ</a> with the drawing and tolerance callouts.</p>
+<p>Need parts to a specific grade? <a href="/rfq/">Submit an RFQ</a> with the drawing and tolerance callouts.</p>
 <script type="module" src="/tools/assets/iso286-it-page.js"></script>
     </article>
     <aside class="article-sidebar">
       <div class="sidebar-block">
         <div class="sidebar-block-head">Need a Quote?</div>
         <p class="sidebar-p">Submit your RFQ and get quotes from vetted US manufacturers within 24 hours.</p>
-        <a href="/#rfq" class="sidebar-cta">Submit RFQ →</a>
+        <a href="/rfq/" class="sidebar-cta">Submit RFQ →</a>
       </div>
       <div class="sidebar-block">
         <div class="sidebar-block-head">Related</div>
