@@ -1,0 +1,292 @@
+{
+"source": "ISO 898-1:2013, Table 3 (mechanical and physical properties of bolts, screws and studs); loads of Tables 4 to 7 are computed from A_s and these values",
+"classes": [
+{
+"id": "4.6",
+"size": "all",
+"rm_nom": 400,
+"rm_min": 400,
+"rel_min": 240,
+"rp02_min": null,
+"rpf_nom": null,
+"rpf_min": null,
+"sp": 225,
+"a_min": 22,
+"z_min": null,
+"af_min": null,
+"hv": [
+120,
+220
+],
+"hbw": [
+114,
+209
+],
+"hrb": [
+67,
+95.0
+],
+"hrc": null,
+"proof_ratio": 0.94
+},
+{
+"id": "4.8",
+"size": "all",
+"rm_nom": 400,
+"rm_min": 420,
+"rel_min": null,
+"rp02_min": null,
+"rpf_nom": 320,
+"rpf_min": 340,
+"sp": 310,
+"a_min": null,
+"z_min": null,
+"af_min": 0.24,
+"hv": [
+130,
+220
+],
+"hbw": [
+124,
+209
+],
+"hrb": [
+71,
+95.0
+],
+"hrc": null,
+"proof_ratio": 0.91
+},
+{
+"id": "5.6",
+"size": "all",
+"rm_nom": 500,
+"rm_min": 500,
+"rel_min": 300,
+"rp02_min": null,
+"rpf_nom": null,
+"rpf_min": null,
+"sp": 280,
+"a_min": 20,
+"z_min": null,
+"af_min": null,
+"hv": [
+155,
+220
+],
+"hbw": [
+147,
+209
+],
+"hrb": [
+79,
+95.0
+],
+"hrc": null,
+"proof_ratio": 0.93
+},
+{
+"id": "5.8",
+"size": "all",
+"rm_nom": 500,
+"rm_min": 520,
+"rel_min": null,
+"rp02_min": null,
+"rpf_nom": 400,
+"rpf_min": 420,
+"sp": 380,
+"a_min": null,
+"z_min": null,
+"af_min": 0.22,
+"hv": [
+160,
+220
+],
+"hbw": [
+152,
+209
+],
+"hrb": [
+82,
+95.0
+],
+"hrc": null,
+"proof_ratio": 0.9
+},
+{
+"id": "6.8",
+"size": "all",
+"rm_nom": 600,
+"rm_min": 600,
+"rel_min": null,
+"rp02_min": null,
+"rpf_nom": 480,
+"rpf_min": 480,
+"sp": 440,
+"a_min": null,
+"z_min": null,
+"af_min": 0.2,
+"hv": [
+190,
+250
+],
+"hbw": [
+181,
+238
+],
+"hrb": [
+89,
+99.5
+],
+"hrc": null,
+"proof_ratio": 0.92
+},
+{
+"id": "8.8",
+"size": "d <= 16 mm",
+"rm_nom": 800,
+"rm_min": 800,
+"rel_min": null,
+"rp02_min": 640,
+"rp02_nom": 640,
+"rpf_nom": null,
+"rpf_min": null,
+"sp": 580,
+"a_min": 12,
+"z_min": 52,
+"af_min": null,
+"hv": [
+250,
+320
+],
+"hbw": [
+245,
+316
+],
+"hrb": null,
+"hrc": [
+22,
+32
+],
+"proof_ratio": 0.91
+},
+{
+"id": "8.8",
+"size": "d > 16 mm",
+"rm_nom": 800,
+"rm_min": 830,
+"rel_min": null,
+"rp02_min": 660,
+"rp02_nom": 640,
+"rpf_nom": null,
+"rpf_min": null,
+"sp": 600,
+"a_min": 12,
+"z_min": 52,
+"af_min": null,
+"hv": [
+255,
+335
+],
+"hbw": [
+250,
+331
+],
+"hrb": null,
+"hrc": [
+23,
+34
+],
+"proof_ratio": 0.91
+},
+{
+"id": "9.8",
+"size": "d <= 16 mm",
+"rm_nom": 900,
+"rm_min": 900,
+"rel_min": null,
+"rp02_min": 720,
+"rp02_nom": 720,
+"rpf_nom": null,
+"rpf_min": null,
+"sp": 650,
+"a_min": 10,
+"z_min": 48,
+"af_min": null,
+"hv": [
+290,
+360
+],
+"hbw": [
+286,
+355
+],
+"hrb": null,
+"hrc": [
+28,
+37
+],
+"proof_ratio": 0.9
+},
+{
+"id": "10.9",
+"size": "all",
+"rm_nom": 1000,
+"rm_min": 1040,
+"rel_min": null,
+"rp02_min": 940,
+"rp02_nom": 900,
+"rpf_nom": null,
+"rpf_min": null,
+"sp": 830,
+"a_min": 9,
+"z_min": 48,
+"af_min": null,
+"hv": [
+320,
+380
+],
+"hbw": [
+316,
+375
+],
+"hrb": null,
+"hrc": [
+32,
+39
+],
+"surf_hv_max": 390,
+"proof_ratio": 0.88
+},
+{
+"id": "12.9",
+"size": "all",
+"rm_nom": 1200,
+"rm_min": 1220,
+"rel_min": null,
+"rp02_min": 1100,
+"rp02_nom": 1080,
+"rpf_nom": null,
+"rpf_min": null,
+"sp": 970,
+"a_min": 8,
+"z_min": 44,
+"af_min": null,
+"hv": [
+385,
+435
+],
+"hbw": [
+380,
+429
+],
+"hrb": null,
+"hrc": [
+39,
+44
+],
+"surf_hv_max": 435,
+"proof_ratio": 0.88
+}
+]
+}
