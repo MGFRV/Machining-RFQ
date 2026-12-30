@@ -130,13 +130,14 @@
   <div class="nav-inner">
     <a href="/" class="logo">Precision Machining Co.</a>
     <div class="nav-links">
+      <a href="/tools/">Tools</a>
+      <a href="/directory/">Directory</a>
+      <a href="/blog/">Blog</a>
       <a href="/#process">Process</a>
       <a href="/#capabilities">Capabilities</a>
       <a href="/#why">Why Us</a>
-      <a href="/blog/">Blog</a>
-      <a href="/tools/">Tools</a>
-  <a href="/about/">About</a>
-      <a href="/#rfq" class="nav-cta">Contact Us →</a>
+      <a href="/about/">About</a>
+      <a href="/rfq/" class="nav-cta">Request a quote →</a>
     </div>
   </div>
 </nav>
@@ -178,16 +179,18 @@
 <h2>Pound-force feet to newton metres</h2>
 <div class="tbl-wrap"><table class="calc-table"><thead><tr><th scope="col">lbf·ft</th><th scope="col">N·m</th></tr></thead><tbody><tr><th scope="row">1</th><td>1.355818</td></tr><tr><th scope="row">2</th><td>2.711636</td></tr><tr><th scope="row">5</th><td>6.77909</td></tr><tr><th scope="row">10</th><td>13.55818</td></tr><tr><th scope="row">20</th><td>27.11636</td></tr><tr><th scope="row">25</th><td>33.89545</td></tr><tr><th scope="row">50</th><td>67.7909</td></tr><tr><th scope="row">75</th><td>101.6863</td></tr><tr><th scope="row">100</th><td>135.5818</td></tr><tr><th scope="row">150</th><td>203.3727</td></tr><tr><th scope="row">200</th><td>271.1636</td></tr><tr><th scope="row">300</th><td>406.7454</td></tr><tr><th scope="row">500</th><td>677.909</td></tr></tbody></table></div>
 
-<h2>How this calculator was checked</h2>
+<details class="fold"><summary><h2>How this calculator was checked</h2></summary><div class="fold-body">
 <ul><li>1 lbf·ft = 1.3558179483314 N·m, 1 N·m = 0.7375621492772654 lbf·ft and 1 lbf·ft = 12 lbf·in are tested.</li>
 <li>Every factor is derived from exact definitions (inch = 25.4 mm, pound = 0.45359237 kg, g = 9.80665 m/s²). The tests compare the engine with an independent exact-fraction calculation and check that converting there and back returns the start value for every pair of units.</li><li>The tests are in the site's repository (<code>test/calc-tools4.test.mjs</code>).</li></ul>
 <h3>Limits</h3>
 <ul><li>Unit conversion only. The result has as many significant digits as the factor allows; round it to the precision of your measurement.</li></ul>
 
+</div></details>
 <h2>Frequently asked questions</h2>
-<h3>How do I convert Nm to ft-lb?</h3><p>Multiply the newton metres by 0.737562. For example 100 N·m is 73.7562 lbf·ft.</p>
-<h3>How do I convert ft-lb to Nm?</h3><p>Multiply the pound-force feet by 1.355818. For example 50 lbf·ft is 67.79 N·m.</p>
-<h3>Is ft-lb the same as lbf·ft?</h3><p>In torque specifications "ft-lb" is the usual shorthand for pound-force feet. It is not the foot-pound of energy, although the number of the unit is the same.</p>
+
+<details class="faq"><summary>How do I convert Nm to ft-lb?</summary><p>Multiply the newton metres by 0.737562. For example 100 N·m is 73.7562 lbf·ft.</p></details>
+<details class="faq"><summary>How do I convert ft-lb to Nm?</summary><p>Multiply the pound-force feet by 1.355818. For example 50 lbf·ft is 67.79 N·m.</p></details>
+<details class="faq"><summary>Is ft-lb the same as lbf·ft?</summary><p>In torque specifications "ft-lb" is the usual shorthand for pound-force feet. It is not the foot-pound of energy, although the number of the unit is the same.</p></details>
 
 <h2>Related tools</h2>
 <ul class="tool-related"><li><a href="/tools/bolt-torque-calculator/"><strong>Bolt torque calculator</strong></a>: preload and tightening torque from the stress area, K or friction.</li>
@@ -197,14 +200,14 @@
 <li><a href="/tools/metric-thread-calculator/"><strong>Metric thread calculator</strong></a>: limits of size of any ISO 965-1 class, pitch, hole before tapping, M1 to M100.</li>
 <li><a href="/tools/unified-inch-thread-chart/"><strong>Unified inch thread chart</strong></a>: basic dimensions of UNC, UNF, UNEF and constant-pitch threads.</li></ul>
 
-<p>See also the <a href="/tools/kw-to-hp-converter/">kW to hp converter</a> and the <a href="/tools/cutting-speed-feed-calculator/">cutting speed and feed calculator</a>, which gives spindle torque. Have a drawing? <a href="/#rfq">Submit an RFQ</a> and we will find shops that can quote the part.</p>
+<p>See also the <a href="/tools/kw-to-hp-converter/">kW to hp converter</a> and the <a href="/tools/cutting-speed-feed-calculator/">cutting speed and feed calculator</a>, which gives spindle torque. Have a drawing? <a href="/rfq/">Submit an RFQ</a> and we will find shops that can quote the part.</p>
 <script type="module" src="/tools/assets/unit-page.js"></script>
     </article>
     <aside class="article-sidebar">
       <div class="sidebar-block">
         <div class="sidebar-block-head">Need a Quote?</div>
         <p class="sidebar-p">Submit your RFQ and get quotes from vetted US manufacturers within 24 hours.</p>
-        <a href="/#rfq" class="sidebar-cta">Submit RFQ →</a>
+        <a href="/rfq/" class="sidebar-cta">Submit RFQ →</a>
       </div>
       <div class="sidebar-block">
         <div class="sidebar-block-head">Related</div>

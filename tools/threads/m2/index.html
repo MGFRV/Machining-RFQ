@@ -130,13 +130,14 @@
   <div class="nav-inner">
     <a href="/" class="logo">Precision Machining Co.</a>
     <div class="nav-links">
+      <a href="/tools/">Tools</a>
+      <a href="/directory/">Directory</a>
+      <a href="/blog/">Blog</a>
       <a href="/#process">Process</a>
       <a href="/#capabilities">Capabilities</a>
       <a href="/#why">Why Us</a>
-      <a href="/blog/">Blog</a>
-      <a href="/tools/">Tools</a>
-  <a href="/about/">About</a>
-      <a href="/#rfq" class="nav-cta">Contact Us →</a>
+      <a href="/about/">About</a>
+      <a href="/rfq/" class="nav-cta">Request a quote →</a>
     </div>
   </div>
 </nav>
@@ -170,7 +171,7 @@
 <div class="tbl-wrap"><table class="calc-table"><thead><tr><th scope="col">Class</th><th scope="col">Major diameter, max / min (external)</th><th scope="col">Pitch diameter, max / min (external) or min / max (internal)</th><th scope="col">Minor diameter, min / max (internal)</th></tr></thead><tbody><tr><th scope="row">External 4h</th><td>2.000 / 1.940</td><td>1.740 / 1.698</td><td>–</td></tr><tr><th scope="row">External 6e</th><td>–</td><td>–</td><td>–</td></tr><tr><th scope="row">External 6f</th><td>1.966 / 1.871</td><td>1.706 / 1.639</td><td>–</td></tr><tr><th scope="row">External 6g</th><td>1.981 / 1.886</td><td>1.721 / 1.654</td><td>–</td></tr><tr><th scope="row">External 6h</th><td>2.000 / 1.905</td><td>1.740 / 1.673</td><td>–</td></tr><tr><th scope="row">External 8g</th><td>–</td><td>–</td><td>–</td></tr><tr><th scope="row">Internal 5H</th><td>–</td><td>1.740 / 1.811</td><td>1.567 / 1.657</td></tr><tr><th scope="row">Internal 6G</th><td>–</td><td>1.759 / 1.849</td><td>1.586 / 1.698</td></tr><tr><th scope="row">Internal 6H</th><td>–</td><td>1.740 / 1.830</td><td>1.567 / 1.679</td></tr><tr><th scope="row">Internal 7G</th><td>–</td><td>–</td><td>–</td></tr><tr><th scope="row">Internal 7H</th><td>–</td><td>–</td><td>–</td></tr></tbody></table></div>
 <p class="calc-note">A dash means ISO 965-1:2013 prints no tolerance for this class at this size (insufficient thread overlap) or the position does not exist for this pitch.</p>
 <p><a href="/tools/metric-thread-calculator/?d=2&p=0.4">Open M2×0.4 in the calculator →</a> · <a href="/tools/metric-tap-drill-chart/?val=M2x0.4">Tap drills for M2×0.4 →</a></p>
-<h2>How this was checked</h2>
+<details class="fold"><summary><h2>How this was checked</h2></summary><div class="fold-body">
 <ul>
 <li>Sizes and pitches were compared with the page images of ISO 262:2023 Table 1.</li>
 <li>All tolerance tables of ISO 965-1:2013 (Tables 1 to 6: fundamental deviations, T<sub>D1</sub>, T<sub>d</sub>, T<sub>D2</sub>, T<sub>d2</sub> and the length groups) were read from the page images of a licensed copy, then read a second time by machine from the same images; the two readings agree except where the machine misread a digit, which the images settled.</li>
@@ -184,26 +185,29 @@
 <li>Where the standard prints a dash, the page says so instead of inventing a value. For example ISO 965-1:2013 has no grade 6 internal thread (6H, 6G) for pitches of 0.25 mm and finer; for M1.4 and smaller it asks for classes such as 5H/6h or finer.</li>
 <li>Only the sizes of ISO 262:2023 Table 1 up to M100 are offered.</li>
 </ul>
+</div></details>
 <h2>Frequently asked questions</h2>
-<h3>What is the pitch of M2?</h3><p>The coarse pitch of M2 is 0.4 mm. ISO 262 lists no fine pitch for this size.</p>
-<h3>What is the pitch diameter of M2×0.4?</h3><p>The basic pitch diameter is 1.740 mm. For the external thread 6g it lies between 1.654 and 1.721 mm; for the internal thread 6H between 1.740 and 1.830 mm.</p>
-<h3>What hole is drilled before tapping M2×0.4?</h3><p>The minor diameter of the internal thread 6H must be between 1.567 and 1.679 mm, so the hole is drilled within that range.</p>
-<h3>How long is a normal length of engagement for M2×0.4?</h3><p>ISO 965-1:2013, Table 6 gives a normal (N) length of engagement of over 1 mm up to 3 mm; up to 1 mm is short (S) and over 3 mm is long (L).</p>
-<h3>Is M2 a first-choice size?</h3><p>M2 is a first-choice diameter in ISO 262:2023, Table 1.</p>
-<h2>Standards used</h2><ul class="std-list"><li>ISO 262:2023, ISO general purpose metric screw threads — Selected sizes for bolts, screws, studs and nuts.</li><li>ISO 965-1:2013, ISO general purpose metric screw threads — Tolerances — Part 1: Principles and basic data (fourth edition).</li><li>ISO 68-1, ISO general purpose screw threads — Basic and design profiles — Part 1: Metric screw threads.</li></ul>
+
+<details class="faq"><summary>What is the pitch of M2?</summary><p>The coarse pitch of M2 is 0.4 mm. ISO 262 lists no fine pitch for this size.</p></details>
+<details class="faq"><summary>What is the pitch diameter of M2×0.4?</summary><p>The basic pitch diameter is 1.740 mm. For the external thread 6g it lies between 1.654 and 1.721 mm; for the internal thread 6H between 1.740 and 1.830 mm.</p></details>
+<details class="faq"><summary>What hole is drilled before tapping M2×0.4?</summary><p>The minor diameter of the internal thread 6H must be between 1.567 and 1.679 mm, so the hole is drilled within that range.</p></details>
+<details class="faq"><summary>How long is a normal length of engagement for M2×0.4?</summary><p>ISO 965-1:2013, Table 6 gives a normal (N) length of engagement of over 1 mm up to 3 mm; up to 1 mm is short (S) and over 3 mm is long (L).</p></details>
+<details class="faq"><summary>Is M2 a first-choice size?</summary><p>M2 is a first-choice diameter in ISO 262:2023, Table 1.</p></details>
+<details class="fold"><summary><h2>Standards used</h2></summary><div class="fold-body"><ul class="std-list"><li>ISO 262:2023, ISO general purpose metric screw threads — Selected sizes for bolts, screws, studs and nuts.</li><li>ISO 965-1:2013, ISO general purpose metric screw threads — Tolerances — Part 1: Principles and basic data (fourth edition).</li><li>ISO 68-1, ISO general purpose screw threads — Basic and design profiles — Part 1: Metric screw threads.</li></ul>
 <p class="calc-note">The numerical values are facts taken from these standards; the standards remain © ISO. Buy the current edition for contractual use. Limits are those of the thread before any coating, unless the drawing says otherwise.</p>
+</div></details>
 <h2>Related tools</h2>
 <ul class="tool-related"><li><a href="/tools/metric-tap-drill-chart/"><strong>Metric tap drill chart</strong></a>: drills inside the minor-diameter limits of ISO metric tapped holes.</li>
 <li><a href="/tools/thread-percentage-calculator/"><strong>Thread percentage calculator</strong></a>: percent of full thread from the drill, and the drill for a wanted percent.</li>
 <li><a href="/tools/thread-measuring-wires-calculator/"><strong>Three-wire thread measurement</strong></a>: dimension over the wires and the best wire size.</li>
 <li><a href="/tools/unified-inch-thread-chart/"><strong>Unified inch thread chart</strong></a>: basic dimensions of UNC, UNF, UNEF and constant-pitch threads.</li></ul>
-<p>Parts with M2 threads? <a href="/#rfq">Submit an RFQ</a>. Other sizes: <a href="/tools/threads/m1/">M1</a>, <a href="/tools/threads/m1-2/">M1.2</a>, <a href="/tools/threads/m1-6/">M1.6</a>, <a href="/tools/threads/m2-5/">M2.5</a>, <a href="/tools/threads/m3/">M3</a>, <a href="/tools/threads/m4/">M4</a>, <a href="/tools/threads/m5/">M5</a>, <a href="/tools/threads/m6/">M6</a>, <a href="/tools/threads/m8/">M8</a>, <a href="/tools/threads/m10/">M10</a>, <a href="/tools/threads/m12/">M12</a>, <a href="/tools/threads/m16/">M16</a>, <a href="/tools/threads/m20/">M20</a>, <a href="/tools/threads/m24/">M24</a>.</p>
+<p>Parts with M2 threads? <a href="/rfq/">Submit an RFQ</a>. Other sizes: <a href="/tools/threads/m1/">M1</a>, <a href="/tools/threads/m1-2/">M1.2</a>, <a href="/tools/threads/m1-6/">M1.6</a>, <a href="/tools/threads/m2-5/">M2.5</a>, <a href="/tools/threads/m3/">M3</a>, <a href="/tools/threads/m4/">M4</a>, <a href="/tools/threads/m5/">M5</a>, <a href="/tools/threads/m6/">M6</a>, <a href="/tools/threads/m8/">M8</a>, <a href="/tools/threads/m10/">M10</a>, <a href="/tools/threads/m12/">M12</a>, <a href="/tools/threads/m16/">M16</a>, <a href="/tools/threads/m20/">M20</a>, <a href="/tools/threads/m24/">M24</a>.</p>
     </article>
     <aside class="article-sidebar">
       <div class="sidebar-block">
         <div class="sidebar-block-head">Need a Quote?</div>
         <p class="sidebar-p">Submit your RFQ and get quotes from vetted US manufacturers within 24 hours.</p>
-        <a href="/#rfq" class="sidebar-cta">Submit RFQ →</a>
+        <a href="/rfq/" class="sidebar-cta">Submit RFQ →</a>
       </div>
       <div class="sidebar-block">
         <div class="sidebar-block-head">Related</div>

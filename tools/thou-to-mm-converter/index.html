@@ -130,13 +130,14 @@
   <div class="nav-inner">
     <a href="/" class="logo">Precision Machining Co.</a>
     <div class="nav-links">
+      <a href="/tools/">Tools</a>
+      <a href="/directory/">Directory</a>
+      <a href="/blog/">Blog</a>
       <a href="/#process">Process</a>
       <a href="/#capabilities">Capabilities</a>
       <a href="/#why">Why Us</a>
-      <a href="/blog/">Blog</a>
-      <a href="/tools/">Tools</a>
-  <a href="/about/">About</a>
-      <a href="/#rfq" class="nav-cta">Contact Us →</a>
+      <a href="/about/">About</a>
+      <a href="/rfq/" class="nav-cta">Request a quote →</a>
     </div>
   </div>
 </nav>
@@ -178,16 +179,18 @@
 <h2>Millimetres to thou</h2>
 <div class="tbl-wrap"><table class="calc-table"><thead><tr><th scope="col">mm</th><th scope="col">thou</th></tr></thead><tbody><tr><th scope="row">0.1</th><td>3.937008</td></tr><tr><th scope="row">0.5</th><td>19.68504</td></tr><tr><th scope="row">1</th><td>39.37008</td></tr><tr><th scope="row">2</th><td>78.74016</td></tr><tr><th scope="row">5</th><td>196.8504</td></tr><tr><th scope="row">10</th><td>393.7008</td></tr><tr><th scope="row">25</th><td>984.252</td></tr><tr><th scope="row">50</th><td>1968.504</td></tr><tr><th scope="row">100</th><td>3937.008</td></tr><tr><th scope="row">250</th><td>9842.52</td></tr><tr><th scope="row">500</th><td>19,685.04</td></tr><tr><th scope="row">1000</th><td>39,370.08</td></tr></tbody></table></div>
 
-<h2>How this calculator was checked</h2>
+<details class="fold"><summary><h2>How this calculator was checked</h2></summary><div class="fold-body">
 <ul><li>1 thou = 0.0254 mm, 1 in = 25400 µm and 1 in = 25.4 mm are tested.</li>
 <li>Every factor is derived from exact definitions (inch = 25.4 mm, pound = 0.45359237 kg, g = 9.80665 m/s²). The tests compare the engine with an independent exact-fraction calculation and check that converting there and back returns the start value for every pair of units.</li><li>The tests are in the site's repository (<code>test/calc-tools4.test.mjs</code>).</li></ul>
 <h3>Limits</h3>
 <ul><li>Unit conversion only. The result has as many significant digits as the factor allows; round it to the precision of your measurement.</li></ul>
 
+</div></details>
 <h2>Frequently asked questions</h2>
-<h3>How many mm is 1 thou?</h3><p>0.0254 mm, or 25.4 micrometres.</p>
-<h3>How many thou is 0.01 mm?</h3><p>0.01 mm is 0.3937 thou, about four tenths.</p>
-<h3>Is a mil the same as a thou?</h3><p>Yes in machining. A mil is one thousandth of an inch, not a millimetre.</p>
+
+<details class="faq"><summary>How many mm is 1 thou?</summary><p>0.0254 mm, or 25.4 micrometres.</p></details>
+<details class="faq"><summary>How many thou is 0.01 mm?</summary><p>0.01 mm is 0.3937 thou, about four tenths.</p></details>
+<details class="faq"><summary>Is a mil the same as a thou?</summary><p>Yes in machining. A mil is one thousandth of an inch, not a millimetre.</p></details>
 
 <h2>Related tools</h2>
 <ul class="tool-related"><li><a href="/tools/inch-fraction-to-mm-chart/"><strong>Fraction to decimal to mm chart</strong></a>: inch fractions as decimals and millimetres.</li>
@@ -197,14 +200,14 @@
 <li><a href="/tools/sheet-metal-bend-allowance-calculator/"><strong>Sheet metal bend allowance</strong></a>: bend deduction, setback, flat length and K-factor.</li>
 <li><a href="/tools/pipe-schedule-chart/"><strong>Pipe schedule chart</strong></a>: wall thickness of steel pipe by NPS and schedule, STD, XS and XXS.</li></ul>
 
-<p>See also the <a href="/tools/inch-fraction-to-mm-chart/">fraction to decimal to mm chart</a>, the <a href="/tools/iso-tolerance-grades-it/">IT tolerance grades lookup</a> and the <a href="/tools/iso-2768-general-tolerances/">ISO 2768 general tolerances</a>. Have a drawing? <a href="/#rfq">Submit an RFQ</a> and we will find shops that can quote the part.</p>
+<p>See also the <a href="/tools/inch-fraction-to-mm-chart/">fraction to decimal to mm chart</a>, the <a href="/tools/iso-tolerance-grades-it/">IT tolerance grades lookup</a> and the <a href="/tools/iso-2768-general-tolerances/">ISO 2768 general tolerances</a>. Have a drawing? <a href="/rfq/">Submit an RFQ</a> and we will find shops that can quote the part.</p>
 <script type="module" src="/tools/assets/unit-page.js"></script>
     </article>
     <aside class="article-sidebar">
       <div class="sidebar-block">
         <div class="sidebar-block-head">Need a Quote?</div>
         <p class="sidebar-p">Submit your RFQ and get quotes from vetted US manufacturers within 24 hours.</p>
-        <a href="/#rfq" class="sidebar-cta">Submit RFQ →</a>
+        <a href="/rfq/" class="sidebar-cta">Submit RFQ →</a>
       </div>
       <div class="sidebar-block">
         <div class="sidebar-block-head">Related</div>

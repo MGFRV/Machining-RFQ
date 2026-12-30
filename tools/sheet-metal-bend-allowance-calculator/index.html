@@ -130,13 +130,14 @@
   <div class="nav-inner">
     <a href="/" class="logo">Precision Machining Co.</a>
     <div class="nav-links">
+      <a href="/tools/">Tools</a>
+      <a href="/directory/">Directory</a>
+      <a href="/blog/">Blog</a>
       <a href="/#process">Process</a>
       <a href="/#capabilities">Capabilities</a>
       <a href="/#why">Why Us</a>
-      <a href="/blog/">Blog</a>
-      <a href="/tools/">Tools</a>
-  <a href="/about/">About</a>
-      <a href="/#rfq" class="nav-cta">Contact Us →</a>
+      <a href="/about/">About</a>
+      <a href="/rfq/" class="nav-cta">Request a quote →</a>
     </div>
   </div>
 </nav>
@@ -167,12 +168,12 @@
     <div class="calc-grid"><div class="calc-field" id="kflat-field"><label for="kflat" id="l-kflat">Measured flat length of a test strip (optional)</label><input id="kflat" name="kflat" inputmode="decimal" value="" autocomplete="off" /><p class="calc-hint">Uses T, R, angle and the outside legs a and b above.</p></div><div class="calc-field" id="kba-field"><label for="kba" id="l-kba">Or: known bend allowance (optional)</label><input id="kba" name="kba" inputmode="decimal" value="" autocomplete="off" /></div></div>
   </form>
   <div id="result" aria-live="polite"><table class="calc-table"><tbody><tr><th scope="row">Flat length (outside dimensions)</th><td><strong>96.1783 mm</strong></td></tr><tr><th scope="row">Bend allowance BA</th><td><strong>4.1783 mm</strong></td></tr><tr><th scope="row">Bend deduction BD</th><td><strong>3.8217 mm</strong></td></tr><tr><th scope="row">Outside setback</th><td>4 mm</td></tr><tr><th scope="row">Inside setback</th><td>2 mm</td></tr><tr><th scope="row">Neutral axis radius</th><td>2.66 mm</td></tr></tbody></table></div>
-  <div class="calc-actions"><a class="inline" id="rfq-link" href="/#rfq">Request a quote for this sheet metal part</a><button type="button" id="copy-link">Copy link to this result</button></div>
+  <div class="calc-actions"><a class="inline" id="rfq-link" href="/rfq/">Request a quote for this sheet metal part</a><button type="button" id="copy-link">Copy link to this result</button></div>
   <noscript><p class="calc-warn">The calculator needs JavaScript. The worked examples below are plain HTML.</p></noscript>
 </div>
 
 
-<h2>Formulas</h2>
+<details class="fold"><summary><h2>Formulas</h2></summary><div class="fold-body">
 <p>T thickness, R inside bend radius, θ bend angle (how far the sheet turns), K K-factor:</p>
 <ul>
 <li><strong>Bend allowance:</strong> BA = θ(rad) · (R + K · T). It is the length of the neutral axis inside the bend.</li>
@@ -182,10 +183,12 @@
 <li><strong>K-factor</strong> from a bend allowance: K = (BA ÷ θ − R) ÷ T. From a test strip with outside legs a and b and a measured flat length: BD = a + b − flat, BA = 2 · OSSB − BD, then K as above.</li>
 </ul>
 
-<h2>Worked example</h2>
+</div></details>
+<details class="fold"><summary><h2>Worked example</h2></summary><div class="fold-body">
 <p>Sheet 2 mm thick, inside radius 2 mm, 90° bend, K = 0.33, outside legs 50 and 50 mm. The neutral axis radius is 2 + 0.33 · 2 = 2.66 mm, so BA = (π ÷ 2) · 2.66 = <strong>4.1783 mm</strong>. The outside setback is (2 + 2) · tan 45° = <strong>4 mm</strong>, the bend deduction 2 · 4 − 4.1783 = <strong>3.8217 mm</strong>, and the flat blank 50 + 50 − 3.8217 = <strong>96.1783 mm</strong>. Measured inside the part the same legs are 48 mm; the inside formula gives the same 96.1783 mm.</p>
 <p>Finding K from a test strip: if a strip with outside legs of 50 and 50 mm needs a flat length of 96.1783 mm, the calculator returns K = <strong>0.33</strong>.</p>
 
+</div></details>
 <h2>Bend allowance for a 90° bend, in units of the thickness</h2>
 <p>BA ÷ T = (π ÷ 2) · (R ÷ T + K). Rows are R ÷ T, columns K. The K values are axis values, not recommendations.</p>
 <div class="tbl-wrap"><table class="calc-table"><thead><tr><th scope="col">R ÷ T</th><th scope="col">K = 0.3</th><th scope="col">K = 0.35</th><th scope="col">K = 0.4</th><th scope="col">K = 0.45</th><th scope="col">K = 0.5</th></tr></thead><tbody><tr><th scope="row">0.5</th><td>1.2566</td><td>1.3352</td><td>1.4137</td><td>1.4923</td><td>1.5708</td></tr><tr><th scope="row">1</th><td>2.042</td><td>2.1206</td><td>2.1991</td><td>2.2777</td><td>2.3562</td></tr><tr><th scope="row">2</th><td>3.6128</td><td>3.6914</td><td>3.7699</td><td>3.8485</td><td>3.927</td></tr><tr><th scope="row">3</th><td>5.1836</td><td>5.2622</td><td>5.3407</td><td>5.4192</td><td>5.4978</td></tr><tr><th scope="row">4</th><td>6.7544</td><td>6.833</td><td>6.9115</td><td>6.99</td><td>7.0686</td></tr></tbody></table></div>
@@ -198,7 +201,7 @@
 <p>Multiply (R + T) by the factor for the outside setback, R by it for the inside setback; the last column is the angle in radians used in BA.</p>
 <div class="tbl-wrap"><table class="calc-table"><thead><tr><th scope="col">Bend angle</th><th scope="col">tan(θ ÷ 2)</th><th scope="col">θ in radians</th></tr></thead><tbody><tr><th scope="row">15°</th><td>0.13165</td><td>0.2618</td></tr><tr><th scope="row">30°</th><td>0.26795</td><td>0.5236</td></tr><tr><th scope="row">45°</th><td>0.41421</td><td>0.7854</td></tr><tr><th scope="row">60°</th><td>0.57735</td><td>1.0472</td></tr><tr><th scope="row">90°</th><td>1</td><td>1.5708</td></tr><tr><th scope="row">120°</th><td>1.73205</td><td>2.0944</td></tr><tr><th scope="row">135°</th><td>2.41421</td><td>2.35619</td></tr><tr><th scope="row">150°</th><td>3.73205</td><td>2.61799</td></tr></tbody></table></div>
 
-<h2>How this calculator was checked</h2>
+<details class="fold"><summary><h2>How this calculator was checked</h2></summary><div class="fold-body">
 <ul><li>The worked example is tested to the last digit: BA = π/2 · 2.66 = 4.17832, OSSB 4, BD 3.82168, flat length 96.17832 mm.</li>
 <li>Outside and inside dimensions give the same flat length (50 outside = 48 inside at 90° and 2 mm thickness).</li>
 <li>K-factor recovered from the bend allowance and from a computed test strip returns the K that was put in (0.33).</li>
@@ -209,12 +212,14 @@
 <li>One bend at a time. For several bends add the bend deductions of every bend.</li>
 <li>Minimum bend radius, flange length and hole-to-bend distance rules belong to the material and the tooling and are not given here.</li></ul>
 
+</div></details>
 <h2>Frequently asked questions</h2>
-<h3>How do I calculate the flat length of a bent part?</h3><p>Add the outside leg lengths and subtract the bend deduction. The bend deduction is twice the outside setback minus the bend allowance. The calculator does it for you.</p>
-<h3>What is the K-factor?</h3><p>The position of the neutral axis, the layer that neither stretches nor shortens, as a share of the sheet thickness. It is below 0.5 in ordinary bending.</p>
-<h3>What is the difference between bend allowance and bend deduction?</h3><p>Bend allowance is the length of the neutral axis in the bend and is added to the flat legs measured to the start of the bend. Bend deduction is what you subtract from the sum of the outside legs.</p>
-<h3>How do I find the K-factor of my material?</h3><p>Bend a strip with the real tooling, measure the outside legs and the flat length of the strip, and enter them. The calculator returns the K-factor for that material, thickness and radius.</p>
-<h3>Should I use the outside or the inside dimensions?</h3><p>Use whichever your drawing dimensions. Both give the same flat length; outside dimensions to the virtual sharp are most common.</p>
+
+<details class="faq"><summary>How do I calculate the flat length of a bent part?</summary><p>Add the outside leg lengths and subtract the bend deduction. The bend deduction is twice the outside setback minus the bend allowance. The calculator does it for you.</p></details>
+<details class="faq"><summary>What is the K-factor?</summary><p>The position of the neutral axis, the layer that neither stretches nor shortens, as a share of the sheet thickness. It is below 0.5 in ordinary bending.</p></details>
+<details class="faq"><summary>What is the difference between bend allowance and bend deduction?</summary><p>Bend allowance is the length of the neutral axis in the bend and is added to the flat legs measured to the start of the bend. Bend deduction is what you subtract from the sum of the outside legs.</p></details>
+<details class="faq"><summary>How do I find the K-factor of my material?</summary><p>Bend a strip with the real tooling, measure the outside legs and the flat length of the strip, and enter them. The calculator returns the K-factor for that material, thickness and radius.</p></details>
+<details class="faq"><summary>Should I use the outside or the inside dimensions?</summary><p>Use whichever your drawing dimensions. Both give the same flat length; outside dimensions to the virtual sharp are most common.</p></details>
 
 <h2>Related tools</h2>
 <ul class="tool-related"><li><a href="/tools/stock-weight-calculator/"><strong>Stock weight calculator</strong></a>: weight of bar, plate and tube in kg and lb.</li>
@@ -223,14 +228,14 @@
 <li><a href="/tools/bolt-circle-calculator/"><strong>Bolt circle calculator</strong></a>: X/Y of equally spaced holes, with a G81/G83 program.</li>
 <li><a href="/tools/stl-volume-calculator/"><strong>STL volume calculator</strong></a>: weight of a part from an STL file, read in the browser.</li></ul>
 
-<p>See also the <a href="/tools/stock-weight-calculator/">stock weight calculator</a> for the weight of the sheet and the <a href="/tools/machining-cost-estimator/">machining cost estimator</a>. Have a drawing? <a href="/#rfq">Submit an RFQ</a> and we will find shops that can quote the part.</p>
+<p>See also the <a href="/tools/stock-weight-calculator/">stock weight calculator</a> for the weight of the sheet and the <a href="/tools/machining-cost-estimator/">machining cost estimator</a>. Have a drawing? <a href="/rfq/">Submit an RFQ</a> and we will find shops that can quote the part.</p>
 <script type="module" src="/tools/assets/sheet-page.js"></script>
     </article>
     <aside class="article-sidebar">
       <div class="sidebar-block">
         <div class="sidebar-block-head">Need a Quote?</div>
         <p class="sidebar-p">Submit your RFQ and get quotes from vetted US manufacturers within 24 hours.</p>
-        <a href="/#rfq" class="sidebar-cta">Submit RFQ →</a>
+        <a href="/rfq/" class="sidebar-cta">Submit RFQ →</a>
       </div>
       <div class="sidebar-block">
         <div class="sidebar-block-head">Related</div>

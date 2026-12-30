@@ -130,13 +130,14 @@
   <div class="nav-inner">
     <a href="/" class="logo">Precision Machining Co.</a>
     <div class="nav-links">
+      <a href="/tools/">Tools</a>
+      <a href="/directory/">Directory</a>
+      <a href="/blog/">Blog</a>
       <a href="/#process">Process</a>
       <a href="/#capabilities">Capabilities</a>
       <a href="/#why">Why Us</a>
-      <a href="/blog/">Blog</a>
-      <a href="/tools/">Tools</a>
-  <a href="/about/">About</a>
-      <a href="/#rfq" class="nav-cta">Contact Us →</a>
+      <a href="/about/">About</a>
+      <a href="/rfq/" class="nav-cta">Request a quote →</a>
     </div>
   </div>
 </nav>
@@ -179,12 +180,12 @@ X25.0000 Y-43.3013
 G80
 G00 Z50.
 M30</pre><div class="calc-actions"><button type="button" data-copy="gcode">Copy G-code</button><button type="button" data-copy="csv">Copy coordinates (CSV)</button></div><p class="calc-note">Generic absolute-mode program. Controllers differ: add your tool call, work offset and spindle start, and prove it out in the simulator before cutting.</p></div>
-  <div class="calc-actions"><a class="inline" id="rfq-link" href="/#rfq">Request a quote for this pattern</a><button type="button" id="copy-link">Copy link to this result</button></div>
+  <div class="calc-actions"><a class="inline" id="rfq-link" href="/rfq/">Request a quote for this pattern</a><button type="button" id="copy-link">Copy link to this result</button></div>
   <noscript><p class="calc-warn">The calculator needs JavaScript. The worked examples below are plain HTML.</p></noscript>
 </div>
 
 
-<h2>Formulas</h2>
+<details class="fold"><summary><h2>Formulas</h2></summary><div class="fold-body">
 <p>For N holes on a circle of diameter D, centre (X₀, Y₀) and first hole at angle α:</p>
 <ul>
 <li>Hole i (i = 0 … N−1): x = X₀ + (D ÷ 2) · cos(α + 360° · i ÷ N), y = Y₀ + (D ÷ 2) · sin(α + 360° · i ÷ N).</li>
@@ -192,9 +193,11 @@ M30</pre><div class="calc-actions"><button type="button" data-copy="gcode">Copy 
 <li>Distance between neighbouring holes (the chord): c = D · sin(180° ÷ N). Measure it with a caliper or a pin gauge to check a part.</li>
 </ul>
 
-<h2>Worked example: six holes on Ø100</h2>
+</div></details>
+<details class="fold"><summary><h2>Worked example: six holes on Ø100</h2></summary><div class="fold-body">
 <p>The holes are 60° apart. The first hole is at (50, 0); the next at (50 · cos 60°, 50 · sin 60°) = (25, 43.3013); then (−25, 43.3013), (−50, 0), (−25, −43.3013) and (25, −43.3013). The chord is 100 · sin 30° = <strong>50 mm</strong>, equal to the radius, which is the property that makes six holes easy to check. For five holes on the same circle starting at 90° the first hole is at (0, 50) and the chord is <strong>58.7785 mm</strong>.</p>
 
+</div></details>
 <h2>Chord factors, 3 to 24 holes</h2>
 <p>Multiply the bolt circle diameter by the factor to get the distance between neighbouring holes. The last column is that distance for a Ø100 circle.</p>
 <div class="tbl-wrap"><table class="calc-table"><thead><tr><th scope="col">Holes</th><th scope="col">Angle between holes</th><th scope="col">Chord factor sin(180°/N)</th><th scope="col">Chord on Ø100</th></tr></thead><tbody><tr><th scope="row">3</th><td>120°</td><td>0.866025</td><td>86.6025</td></tr><tr><th scope="row">4</th><td>90°</td><td>0.707107</td><td>70.7107</td></tr><tr><th scope="row">5</th><td>72°</td><td>0.587785</td><td>58.7785</td></tr><tr><th scope="row">6</th><td>60°</td><td>0.500000</td><td>50.0000</td></tr><tr><th scope="row">7</th><td>51.4286°</td><td>0.433884</td><td>43.3884</td></tr><tr><th scope="row">8</th><td>45°</td><td>0.382683</td><td>38.2683</td></tr><tr><th scope="row">9</th><td>40°</td><td>0.342020</td><td>34.2020</td></tr><tr><th scope="row">10</th><td>36°</td><td>0.309017</td><td>30.9017</td></tr><tr><th scope="row">11</th><td>32.7273°</td><td>0.281733</td><td>28.1733</td></tr><tr><th scope="row">12</th><td>30°</td><td>0.258819</td><td>25.8819</td></tr><tr><th scope="row">13</th><td>27.6923°</td><td>0.239316</td><td>23.9316</td></tr><tr><th scope="row">14</th><td>25.7143°</td><td>0.222521</td><td>22.2521</td></tr><tr><th scope="row">15</th><td>24°</td><td>0.207912</td><td>20.7912</td></tr><tr><th scope="row">16</th><td>22.5°</td><td>0.195090</td><td>19.5090</td></tr><tr><th scope="row">17</th><td>21.1765°</td><td>0.183750</td><td>18.3750</td></tr><tr><th scope="row">18</th><td>20°</td><td>0.173648</td><td>17.3648</td></tr><tr><th scope="row">19</th><td>18.9474°</td><td>0.164595</td><td>16.4595</td></tr><tr><th scope="row">20</th><td>18°</td><td>0.156434</td><td>15.6434</td></tr><tr><th scope="row">21</th><td>17.1429°</td><td>0.149042</td><td>14.9042</td></tr><tr><th scope="row">22</th><td>16.3636°</td><td>0.142315</td><td>14.2315</td></tr><tr><th scope="row">23</th><td>15.6522°</td><td>0.136167</td><td>13.6167</td></tr><tr><th scope="row">24</th><td>15°</td><td>0.130526</td><td>13.0526</td></tr></tbody></table></div>
@@ -209,7 +212,7 @@ M30</pre><div class="calc-actions"><button type="button" data-copy="gcode">Copy 
 <li>Cycle parameters and the meaning of R differ between controllers. Read the program and run it in the simulator first.</li>
 </ul>
 
-<h2>How this calculator was checked</h2>
+<details class="fold"><summary><h2>How this calculator was checked</h2></summary><div class="fold-body">
 <ul><li>Every coordinate of the six-hole and five-hole examples is compared with the value computed by hand in the automated tests, including the exact quadrant points (no negative zero is printed).</li>
 <li>The chord of six holes equals the radius, and 2 · R · sin 36° = 58.7785 for five holes.</li>
 <li>Clockwise order, start angle 90° and an offset centre have their own tests.</li>
@@ -219,11 +222,13 @@ M30</pre><div class="calc-actions"><button type="button" data-copy="gcode">Copy 
 <li>Holes are equally spaced. Unequal patterns, patterns on a part with two circles and slots need their own list of coordinates.</li>
 <li>Coordinates are rounded to 4 decimals (mm) or 5 decimals (inch). That is far finer than any position tolerance, but do not round them again by hand.</li></ul>
 
+</div></details>
 <h2>Frequently asked questions</h2>
-<h3>How do I calculate the hole positions on a bolt circle?</h3><p>For each hole add the radius times the cosine of its angle to the X of the centre, and the radius times the sine of its angle to the Y. The angles go up by 360° divided by the number of holes. The table above does it for you.</p>
-<h3>How do I measure a bolt circle diameter on a part?</h3><p>With an odd number of holes you cannot measure across; measure the distance between neighbouring holes and divide by the chord factor for that number of holes (the table above), or use a coordinate measuring machine. With an even number of holes, measure between the outer edges of two opposite holes and subtract one hole diameter (or between their inner edges and add one hole diameter).</p>
-<h3>What is the difference between PCD and bolt circle diameter?</h3><p>Nothing: pitch circle diameter (PCD) and bolt circle diameter (BCD) both mean the diameter of the circle through the centres of the holes.</p>
-<h3>Can I use it for a flange?</h3><p>Yes for the coordinates of the holes. Check flange standards for the number of holes, the circle diameter and the hole size; this tool does not contain those tables.</p>
+
+<details class="faq"><summary>How do I calculate the hole positions on a bolt circle?</summary><p>For each hole add the radius times the cosine of its angle to the X of the centre, and the radius times the sine of its angle to the Y. The angles go up by 360° divided by the number of holes. The table above does it for you.</p></details>
+<details class="faq"><summary>How do I measure a bolt circle diameter on a part?</summary><p>With an odd number of holes you cannot measure across; measure the distance between neighbouring holes and divide by the chord factor for that number of holes (the table above), or use a coordinate measuring machine. With an even number of holes, measure between the outer edges of two opposite holes and subtract one hole diameter (or between their inner edges and add one hole diameter).</p></details>
+<details class="faq"><summary>What is the difference between PCD and bolt circle diameter?</summary><p>Nothing: pitch circle diameter (PCD) and bolt circle diameter (BCD) both mean the diameter of the circle through the centres of the holes.</p></details>
+<details class="faq"><summary>Can I use it for a flange?</summary><p>Yes for the coordinates of the holes. Check flange standards for the number of holes, the circle diameter and the hole size; this tool does not contain those tables.</p></details>
 
 <h2>Related tools</h2>
 <ul class="tool-related"><li><a href="/tools/true-position-calculator/"><strong>True position calculator</strong></a>: deviation from X/Y, bonus tolerance and virtual condition.</li>
@@ -233,14 +238,14 @@ M30</pre><div class="calc-actions"><button type="button" data-copy="gcode">Copy 
 <li><a href="/tools/sheet-metal-bend-allowance-calculator/"><strong>Sheet metal bend allowance</strong></a>: bend deduction, setback, flat length and K-factor.</li>
 <li><a href="/tools/taper-and-sine-bar-calculator/"><strong>Taper and sine bar calculator</strong></a>: taper ratios, angles and sine bar heights.</li></ul>
 
-<p>See also the <a href="/tools/true-position-calculator/">true position calculator</a> and the <a href="/tools/metric-thread-calculator/">metric thread calculator</a> for the tapping drill size. Have a drawing? <a href="/#rfq">Submit an RFQ</a> and we will find shops that can quote the part.</p>
+<p>See also the <a href="/tools/true-position-calculator/">true position calculator</a> and the <a href="/tools/metric-thread-calculator/">metric thread calculator</a> for the tapping drill size. Have a drawing? <a href="/rfq/">Submit an RFQ</a> and we will find shops that can quote the part.</p>
 <script type="module" src="/tools/assets/bolt-page.js"></script>
     </article>
     <aside class="article-sidebar">
       <div class="sidebar-block">
         <div class="sidebar-block-head">Need a Quote?</div>
         <p class="sidebar-p">Submit your RFQ and get quotes from vetted US manufacturers within 24 hours.</p>
-        <a href="/#rfq" class="sidebar-cta">Submit RFQ →</a>
+        <a href="/rfq/" class="sidebar-cta">Submit RFQ →</a>
       </div>
       <div class="sidebar-block">
         <div class="sidebar-block-head">Related</div>

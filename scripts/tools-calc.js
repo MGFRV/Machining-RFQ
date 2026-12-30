@@ -39,7 +39,7 @@ async function buildAll(ctx) {
     const spec = await require(file)(full);
     spec.slug = slug;
     const url = `${SITE_URL}/tools/${slug}/`;
-    const rfq = spec.rfq === false ? '' : `<a class="inline" id="rfq-link" href="/#rfq">${esc(spec.rfq || 'Request a quote for this part')}</a>`;
+    const rfq = spec.rfq === false ? '' : `<a class="inline" id="rfq-link" href="/rfq/">${esc(spec.rfq || 'Request a quote for this part')}</a>`;
     const body = `
 <p>${spec.intro}</p>
 
@@ -62,7 +62,7 @@ ${spec.faq.map(([q, a]) => `<h3>${esc(q)}</h3><p>${a}</p>`).join('\n')}
 
 ${relatedBlock(slug)}
 
-<p>${spec.related} Have a drawing? <a href="/#rfq">Submit an RFQ</a> and we will find shops that can quote the part.</p>
+<p>${spec.related} Have a drawing? <a href="/rfq/">Submit an RFQ</a> and we will find shops that can quote the part.</p>
 <script type="module" src="/tools/assets/${spec.script}"></script>`;
     const plain = (s) => String(s).replace(/<[^>]+>/g, '');
     const ld = jsonLd({

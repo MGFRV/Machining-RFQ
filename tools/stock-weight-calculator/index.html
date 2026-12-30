@@ -130,13 +130,14 @@
   <div class="nav-inner">
     <a href="/" class="logo">Precision Machining Co.</a>
     <div class="nav-links">
+      <a href="/tools/">Tools</a>
+      <a href="/directory/">Directory</a>
+      <a href="/blog/">Blog</a>
       <a href="/#process">Process</a>
       <a href="/#capabilities">Capabilities</a>
       <a href="/#why">Why Us</a>
-      <a href="/blog/">Blog</a>
-      <a href="/tools/">Tools</a>
-  <a href="/about/">About</a>
-      <a href="/#rfq" class="nav-cta">Contact Us →</a>
+      <a href="/about/">About</a>
+      <a href="/rfq/" class="nav-cta">Request a quote →</a>
     </div>
   </div>
 </nav>
@@ -176,29 +177,32 @@
     </div>
   </form>
   <div id="result" aria-live="polite"><div class="tbl-wrap"><table class="calc-table"><thead><tr><th scope="col"></th><th scope="col">Metric</th><th scope="col">US</th></tr></thead><tbody><tr><th scope="row">Weight of one piece</th><td>0.53 kg</td><td>1.169 lb</td></tr><tr><th scope="row">Weight per length</th><td>5.301 kg/m</td><td>3.562 lb/ft</td></tr></tbody></table></div><p class="calc-note">Cross-section 1963.5 mm² (3.0434 in²).</p><p class="calc-note">Example: Ø50 × 100 mm 6061 aluminium round bar. Density used: 2.7 g/cm³ (typical value, ±1–2 % by alloy).</p></div>
-  <div class="calc-actions"><a class="inline" id="rfq-link" href="/#rfq">Request a quote for this blank</a><a class="inline" id="cost-link" href="/tools/machining-cost-estimator/">Estimate machining cost from this blank</a><button type="button" id="copy-link">Copy link to this result</button></div>
+  <div class="calc-actions"><a class="inline" id="rfq-link" href="/rfq/">Request a quote for this blank</a><a class="inline" id="cost-link" href="/tools/machining-cost-estimator/">Estimate machining cost from this blank</a><button type="button" id="copy-link">Copy link to this result</button></div>
   <noscript><p class="calc-warn">The calculator needs JavaScript. The worked examples below are plain HTML.</p></noscript>
 </div>
 
-<h2>How the weight is calculated</h2>
+<details class="fold"><summary><h2>How the weight is calculated</h2></summary><div class="fold-body">
 <ol>
 <li><strong>Cross-section area.</strong> Round bar: π d² ÷ 4. Square bar: a². Hex bar: (√3 ÷ 2) × s², s being the distance across flats. Flat bar and plate: thickness × width. Tube: π ÷ 4 × (D² − (D − 2t)²).</li>
 <li><strong>Volume.</strong> Area × length.</li>
 <li><strong>Weight.</strong> Volume × density. With area in mm², length in mm and density in g/cm³: kg = area × length × density ÷ 1,000,000.</li>
 </ol>
 
-<h2>Worked examples</h2>
+</div></details>
+<details class="fold"><summary><h2>Worked examples</h2></summary><div class="fold-body">
 <ul>
 <li>Ø50 × 100 mm round bar, 6061 aluminium: <strong>0.53 kg</strong> (1.169 lb).</li>
 <li>Ø2 in × 12 in round bar, 316 stainless steel: <strong>10.87 lb</strong> (4.93 kg).</li>
 <li>Tube 60 × 5 mm, carbon steel, 1 m: <strong>6.782 kg</strong>.</li>
 </ul>
 
-<h2>Densities used</h2>
+</div></details>
+<details class="fold"><summary><h2>Densities used</h2></summary><div class="fold-body">
 <div class="tbl-wrap"><table class="calc-table"><thead><tr><th scope="col">Material</th><th scope="col">Density, g/cm³</th></tr></thead><tbody><tr><th scope="row">Carbon and alloy steel (1018, 1045, 4140)</th><td>7.85</td></tr><tr><th scope="row">Stainless steel 304 / 304L</th><td>7.93</td></tr><tr><th scope="row">Stainless steel 316 / 316L</th><td>7.98</td></tr><tr><th scope="row">Stainless steel 17-4 PH</th><td>7.78</td></tr><tr><th scope="row">Aluminium 6061</th><td>2.7</td></tr><tr><th scope="row">Aluminium 7075</th><td>2.81</td></tr><tr><th scope="row">Titanium Ti-6Al-4V (grade 5)</th><td>4.43</td></tr><tr><th scope="row">Brass C360 (free-cutting)</th><td>8.5</td></tr><tr><th scope="row">Copper C110</th><td>8.94</td></tr><tr><th scope="row">Inconel 718</th><td>8.19</td></tr><tr><th scope="row">Grey cast iron</th><td>7.2</td></tr><tr><th scope="row">POM (acetal, Delrin)</th><td>1.41</td></tr><tr><th scope="row">Nylon PA6</th><td>1.14</td></tr><tr><th scope="row">PEEK</th><td>1.31</td></tr></tbody></table></div>
 <p class="calc-note">Densities are typical nominal values from common alloy datasheets. They are not taken from a standard and not guaranteed for a given heat; the mill certificate decides.</p>
 
-<h2>How this calculator was checked</h2>
+</div></details>
+<details class="fold"><summary><h2>How this calculator was checked</h2></summary><div class="fold-body">
 <ul>
 <li>The formulas are plain geometry. The automated tests compare the engine with hand calculations: a Ø100 mm steel bar weighs 61.65 kg per metre, a 30 mm across-flats hex bar 6.12 kg per metre, a 50 × 5 mm steel tube 5.55 kg per metre.</li>
 <li>Inch input is tested against the same part in millimetres, and pounds against kilograms (1 kg = 2.20462 lb).</li>
@@ -210,11 +214,13 @@
 <li>Standard stock sizes and the weight of finished parts with pockets and holes need a CAD model; this tool weighs blanks.</li>
 </ul>
 
+</div></details>
 <h2>Frequently asked questions</h2>
-<h3>How do you calculate the weight of a round bar?</h3><p>Multiply the cross-section area (π × diameter² ÷ 4) by the length to get the volume, then by the density. For a 50 mm diameter 6061 aluminium bar 100 mm long: 1963.5 mm² × 100 mm = 196,350 mm³ = 196.35 cm³, times 2.70 g/cm³ = 530 g.</p>
-<h3>Which density should I use for steel and stainless steel?</h3><p>Carbon and alloy steels are close to 7.85 g/cm³. Austenitic stainless steels are slightly heavier: 7.93 g/cm³ for 304 and 7.98 g/cm³ for 316. These are typical values; a given heat can differ by 1 to 2 percent.</p>
-<h3>Is the result the weight I will be charged for?</h3><p>No. It is the theoretical weight of the dimensions you enter. Real bar is sold with mill tolerances, saw kerf and an allowance for facing and machining, and the finished part weighs less than the blank. Use the result to estimate material and shipping, and ask the shop for the exact blank size.</p>
-<h3>Does the calculator work in inches and pounds?</h3><p>Yes. Choose inches and enter sizes in inches; the answer is shown in both kilograms and pounds, and the optional price is per pound.</p>
+
+<details class="faq"><summary>How do you calculate the weight of a round bar?</summary><p>Multiply the cross-section area (π × diameter² ÷ 4) by the length to get the volume, then by the density. For a 50 mm diameter 6061 aluminium bar 100 mm long: 1963.5 mm² × 100 mm = 196,350 mm³ = 196.35 cm³, times 2.70 g/cm³ = 530 g.</p></details>
+<details class="faq"><summary>Which density should I use for steel and stainless steel?</summary><p>Carbon and alloy steels are close to 7.85 g/cm³. Austenitic stainless steels are slightly heavier: 7.93 g/cm³ for 304 and 7.98 g/cm³ for 316. These are typical values; a given heat can differ by 1 to 2 percent.</p></details>
+<details class="faq"><summary>Is the result the weight I will be charged for?</summary><p>No. It is the theoretical weight of the dimensions you enter. Real bar is sold with mill tolerances, saw kerf and an allowance for facing and machining, and the finished part weighs less than the blank. Use the result to estimate material and shipping, and ask the shop for the exact blank size.</p></details>
+<details class="faq"><summary>Does the calculator work in inches and pounds?</summary><p>Yes. Choose inches and enter sizes in inches; the answer is shown in both kilograms and pounds, and the optional price is per pound.</p></details>
 
 <h2>Related tools</h2>
 <ul class="tool-related"><li><a href="/tools/stl-volume-calculator/"><strong>STL volume calculator</strong></a>: weight of a part from an STL file, read in the browser.</li>
@@ -224,14 +230,14 @@
 <li><a href="/tools/cutting-speed-feed-calculator/"><strong>Cutting speed and feed calculator</strong></a>: spindle speed, feed rate, material removal rate and power.</li>
 <li><a href="/tools/pipe-weight-calculator/"><strong>Steel pipe weight calculator</strong></a>: lb/ft and kg/m of ASME B36.10M pipe by size and schedule, or of a custom diameter and wall.</li></ul>
 
-<p>Have a drawing? <a href="/#rfq">Submit an RFQ</a> and we will find shops that can quote the part. See also the <a href="/tools/iso-286-fits-calculator/">ISO 286 fits calculator</a> and the <a href="/tools/iso-tolerance-grades-it/">tolerance grades lookup</a>.</p>
+<p>Have a drawing? <a href="/rfq/">Submit an RFQ</a> and we will find shops that can quote the part. See also the <a href="/tools/iso-286-fits-calculator/">ISO 286 fits calculator</a> and the <a href="/tools/iso-tolerance-grades-it/">tolerance grades lookup</a>.</p>
 <script type="module" src="/tools/assets/stock-page.js"></script>
     </article>
     <aside class="article-sidebar">
       <div class="sidebar-block">
         <div class="sidebar-block-head">Need a Quote?</div>
         <p class="sidebar-p">Submit your RFQ and get quotes from vetted US manufacturers within 24 hours.</p>
-        <a href="/#rfq" class="sidebar-cta">Submit RFQ →</a>
+        <a href="/rfq/" class="sidebar-cta">Submit RFQ →</a>
       </div>
       <div class="sidebar-block">
         <div class="sidebar-block-head">Related</div>

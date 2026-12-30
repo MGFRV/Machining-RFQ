@@ -130,13 +130,14 @@
   <div class="nav-inner">
     <a href="/" class="logo">Precision Machining Co.</a>
     <div class="nav-links">
+      <a href="/tools/">Tools</a>
+      <a href="/directory/">Directory</a>
+      <a href="/blog/">Blog</a>
       <a href="/#process">Process</a>
       <a href="/#capabilities">Capabilities</a>
       <a href="/#why">Why Us</a>
-      <a href="/blog/">Blog</a>
-      <a href="/tools/">Tools</a>
-  <a href="/about/">About</a>
-      <a href="/#rfq" class="nav-cta">Contact Us →</a>
+      <a href="/about/">About</a>
+      <a href="/rfq/" class="nav-cta">Request a quote →</a>
     </div>
   </div>
 </nav>
@@ -178,16 +179,18 @@
 <h2>Horsepower to kilowatts</h2>
 <div class="tbl-wrap"><table class="calc-table"><thead><tr><th scope="col">hp</th><th scope="col">kW</th></tr></thead><tbody><tr><th scope="row">0.5</th><td>0.3728499</td></tr><tr><th scope="row">1</th><td>0.7456999</td></tr><tr><th scope="row">2.2</th><td>1.64054</td></tr><tr><th scope="row">3</th><td>2.2371</td></tr><tr><th scope="row">4</th><td>2.982799</td></tr><tr><th scope="row">5.5</th><td>4.101349</td></tr><tr><th scope="row">7.5</th><td>5.592749</td></tr><tr><th scope="row">11</th><td>8.202699</td></tr><tr><th scope="row">15</th><td>11.1855</td></tr><tr><th scope="row">18.5</th><td>13.79545</td></tr><tr><th scope="row">22</th><td>16.4054</td></tr><tr><th scope="row">30</th><td>22.371</td></tr><tr><th scope="row">37</th><td>27.5909</td></tr><tr><th scope="row">45</th><td>33.55649</td></tr><tr><th scope="row">55</th><td>41.01349</td></tr><tr><th scope="row">75</th><td>55.92749</td></tr></tbody></table></div>
 
-<h2>How this calculator was checked</h2>
+<details class="fold"><summary><h2>How this calculator was checked</h2></summary><div class="fold-body">
 <ul><li>1 hp = 745.6998715823 W, 1 kW = 1.341022089595 hp, 1 kW = 1.359621617304 PS and 1 hp = 1.013869665424 PS are tested.</li>
 <li>Every factor is derived from exact definitions (inch = 25.4 mm, pound = 0.45359237 kg, g = 9.80665 m/s²). The tests compare the engine with an independent exact-fraction calculation and check that converting there and back returns the start value for every pair of units.</li><li>The tests are in the site's repository (<code>test/calc-tools4.test.mjs</code>).</li></ul>
 <h3>Limits</h3>
 <ul><li>Unit conversion only. The result has as many significant digits as the factor allows; round it to the precision of your measurement.</li></ul>
 
+</div></details>
 <h2>Frequently asked questions</h2>
-<h3>How many horsepower is 1 kW?</h3><p>1 kW is 1.341022 mechanical horsepower, or 1.359622 metric horsepower (PS).</p>
-<h3>What is the difference between hp and PS?</h3><p>The mechanical horsepower is 745.7 W and the metric horsepower (PS, CV, cv) is 735.5 W, about 1.4 % smaller. Check which one your machine plate means.</p>
-<h3>Which horsepower do motor plates use?</h3><p>It depends on the maker and the country. Other conventions, such as the 746 W electrical horsepower, differ from the mechanical one by less than 0.1 %.</p>
+
+<details class="faq"><summary>How many horsepower is 1 kW?</summary><p>1 kW is 1.341022 mechanical horsepower, or 1.359622 metric horsepower (PS).</p></details>
+<details class="faq"><summary>What is the difference between hp and PS?</summary><p>The mechanical horsepower is 745.7 W and the metric horsepower (PS, CV, cv) is 735.5 W, about 1.4 % smaller. Check which one your machine plate means.</p></details>
+<details class="faq"><summary>Which horsepower do motor plates use?</summary><p>It depends on the maker and the country. Other conventions, such as the 746 W electrical horsepower, differ from the mechanical one by less than 0.1 %.</p></details>
 
 <h2>Related tools</h2>
 <ul class="tool-related"><li><a href="/tools/cutting-speed-feed-calculator/"><strong>Cutting speed and feed calculator</strong></a>: spindle speed, feed rate, material removal rate and power.</li>
@@ -197,14 +200,14 @@
 <li><a href="/tools/machining-cost-estimator/"><strong>Machining cost estimator</strong></a>: material, machine time, set-up and margin into a part price.</li>
 <li><a href="/tools/psi-to-bar-converter/"><strong>psi to bar converter</strong></a>: pressure units.</li></ul>
 
-<p>See also the <a href="/tools/cutting-speed-feed-calculator/">cutting speed and feed calculator</a>, which returns the cutting power in kW and hp, and the <a href="/tools/nm-to-ft-lb-converter/">Nm to ft-lb converter</a>. Have a drawing? <a href="/#rfq">Submit an RFQ</a> and we will find shops that can quote the part.</p>
+<p>See also the <a href="/tools/cutting-speed-feed-calculator/">cutting speed and feed calculator</a>, which returns the cutting power in kW and hp, and the <a href="/tools/nm-to-ft-lb-converter/">Nm to ft-lb converter</a>. Have a drawing? <a href="/rfq/">Submit an RFQ</a> and we will find shops that can quote the part.</p>
 <script type="module" src="/tools/assets/unit-page.js"></script>
     </article>
     <aside class="article-sidebar">
       <div class="sidebar-block">
         <div class="sidebar-block-head">Need a Quote?</div>
         <p class="sidebar-p">Submit your RFQ and get quotes from vetted US manufacturers within 24 hours.</p>
-        <a href="/#rfq" class="sidebar-cta">Submit RFQ →</a>
+        <a href="/rfq/" class="sidebar-cta">Submit RFQ →</a>
       </div>
       <div class="sidebar-block">
         <div class="sidebar-block-head">Related</div>

@@ -141,28 +141,10 @@
     .mailto-or { display: flex; align-items: center; gap: 12px; margin: 4px 0; }
     .mailto-or::before, .mailto-or::after { content: ''; flex: 1; height: 1px; background: var(--c200); }
     .mailto-or span { font-size: 0.65rem; color: var(--c500); text-transform: uppercase; letter-spacing: 0.12em; white-space: nowrap; }
-    /* RFQ FORM (Cloudflare Worker) */
-    .rfq-form-card { margin-top: 56px; border: 1px solid var(--c200); background: var(--white); padding: 32px; }
-    .rfq-form-card h3 { font-size: 0.92rem; font-weight: 500; color: var(--c900); margin-bottom: 8px; }
-    .rfq-form-card .rf-sub { font-size: 0.78rem; color: var(--c600); line-height: 1.75; margin-bottom: 24px; max-width: 640px; }
-    .rf-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 24px; }
-    .rf-field { display: block; margin-bottom: 16px; }
-    .rf-field > span { display: block; font-size: 0.68rem; font-weight: 500; color: var(--c600); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 6px; }
-    .rf-field > span.req::after { content: ' *'; color: var(--c900); }
-    .rf-field input[type=text], .rf-field input[type=email], .rf-field input[type=url], .rf-field select, .rf-field textarea { width: 100%; font: inherit; font-size: 0.82rem; color: var(--c900); background: var(--white); border: 1px solid var(--c400); padding: 10px 12px; border-radius: 0; }
-    .rf-field input:focus, .rf-field select:focus, .rf-field textarea:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
-    .rf-err { font-size: 0.72rem; color: #B42318; min-height: 0; margin-top: 4px; }
-    .rf-hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
-    .rf-consent { display: flex; gap: 10px; align-items: flex-start; font-size: 0.75rem; color: var(--c600); line-height: 1.6; margin-bottom: 8px; }
-    .rf-consent input { margin-top: 3px; }
-    .rf-submit { font-family: var(--mono); font-size: 0.78rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.12em; background: var(--accent); color: var(--white); border: 1px solid var(--accent); padding: 14px 28px; cursor: pointer; margin-top: 12px; }
-    .rf-submit:hover { background: #162840; }
-    .rf-submit:disabled { opacity: .6; cursor: default; }
-    .rf-status { font-size: 0.8rem; margin-top: 14px; min-height: 1.2em; }
-    .rf-status.ok { color: #166534; }
-    .rf-status.bad { color: #B42318; }
-    .rf-note { font-size: 0.7rem; color: var(--c500); line-height: 1.6; margin-top: 16px; }
-    @media (max-width: 640px) { .rf-grid { grid-template-columns: 1fr; } .rfq-form-card { padding: 20px; } }
+    /* RFQ start block (the form itself lives on /rfq/) */
+    .rfq-start { margin-bottom: 40px; }
+    .rfq-start-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 54px; padding: 0 32px; }
+    .rfq-start-sub { font-size: 0.8rem; color: var(--c600); margin-top: 12px; max-width: 560px; }
 
     .btn-copy { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; font-family: var(--mono); font-size: 0.72rem; font-weight: 500; text-transform: uppercase; letter-spacing: 0.12em; color: var(--c600); background: transparent; border: 1px solid var(--c200); padding: 13px 24px; cursor: pointer; transition: all .15s; margin-top: 12px; }
     .btn-copy:hover { border-color: var(--c600); color: var(--c900); }
@@ -273,14 +255,14 @@
   </div>
 </nav>
 <div class="nav-links">
+  <a href="/tools/">Tools</a>
+  <a href="/directory/">Directory</a>
+  <a href="/blog/">Blog</a>
   <a href="#process">Process</a>
   <a href="#capabilities">Capabilities</a>
   <a href="#why">Why Us</a>
-  <a href="/directory/">Directory</a>
-  <a href="/blog/">Blog</a>
-  <a href="/tools/">Tools</a>
   <a href="/about/">About</a>
-  <a href="#rfq" class="nav-cta">Contact Us →</a>
+  <a href="/rfq/" class="nav-cta">Request a quote →</a>
 </div>
 
 <section id="hero" class="grid-bg">
@@ -295,7 +277,7 @@
       <p class="hero-sub">Submit your requirements — we handle all the rest.</p>
       <p class="hero-caption"><em>Built by the team behind <a href="https://mdcplus.fi" target="_blank" rel="noopener noreferrer">MDCplus</a> — with firsthand data on how the best machine shops actually perform.</em></p>
       <div class="hero-actions">
-        <a href="#rfq" class="btn-primary">Get a Quote →</a>
+        <a href="/rfq/" class="btn-primary">Get a Quote →</a>
         <a href="#process" class="btn-ghost">How It Works</a>
       </div>
     </div>
@@ -493,7 +475,12 @@
   <div class="container">
     <div class="sec-head">
       <div><span class="section-label">Request a Quote</span><h2 class="sec-title">Start<br /><strong>your RFQ.</strong></h2></div>
-      <p class="sec-note">No logins. Email us directly or use the form below — we respond with a quote within 24 hours.</p>
+      <p class="sec-note">No logins. Use the request form or email us directly — we respond with a quote within 24 hours.</p>
+    </div>
+
+    <div class="rfq-start">
+      <a href="/rfq/" class="btn-primary rfq-start-btn">Open the request form →</a>
+      <p class="rfq-start-sub">Material, quantity and a short description: about two minutes, works on a phone. Or email us directly below.</p>
     </div>
 
     <div class="rfq-mailto-wrap">
@@ -577,58 +564,6 @@
 
     </div>
 
-    <div class="rfq-form-card" id="rfq-form-card">
-      <h3>Or send the request here</h3>
-      <p class="rf-sub">The same request as an email, without opening a mail client. Do not put ITAR- or EAR-controlled technical data into this form: choose “Yes, ITAR / EAR” below and we will reply with a compliant way to proceed.</p>
-      <form id="rfq-form" novalidate>
-        <div class="rf-grid">
-          <label class="rf-field"><span class="req">Your name</span><input type="text" name="name" maxlength="100" autocomplete="name" /><div class="rf-err" data-err="name"></div></label>
-          <label class="rf-field"><span class="req">Email</span><input type="email" name="email" maxlength="160" autocomplete="email" /><div class="rf-err" data-err="email"></div></label>
-          <label class="rf-field"><span>Company</span><input type="text" name="company" maxlength="120" autocomplete="organization" /></label>
-          <label class="rf-field"><span>Your country</span><input type="text" name="country" maxlength="60" autocomplete="country-name" /></label>
-          <label class="rf-field"><span class="req">Material</span><select name="material"><option value="">Select…</option><option value="aluminum">Aluminum</option><option value="stainless">Stainless steel</option><option value="carbon_alloy_steel">Carbon / alloy steel</option><option value="tool_steel">Tool steel</option><option value="titanium">Titanium</option><option value="brass_copper">Brass / copper</option><option value="nickel_alloys">Nickel alloys</option><option value="plastics">Plastics</option><option value="other">Other</option><option value="unsure">Not sure</option></select><div class="rf-err" data-err="material"></div></label>
-          <label class="rf-field"><span class="req">Quantity</span><select name="quantity"><option value="">Select…</option><option value="1_10">1–10 pcs</option><option value="11_100">11–100 pcs</option><option value="101_1000">101–1,000 pcs</option><option value="1000_plus">1,000+ pcs</option></select><div class="rf-err" data-err="quantity"></div></label>
-        </div>
-        <label class="rf-field"><span class="req">Part description (process, tolerances, finish, lead time)</span><textarea name="description" rows="5" maxlength="2000"></textarea><div class="rf-err" data-err="description"></div></label>
-        <label class="rf-field"><span>Link to drawings / CAD (optional)</span><input type="url" name="drawing_url" maxlength="300" placeholder="https://" /><div class="rf-err" data-err="drawing_url"></div></label>
-        <label class="rf-field"><span class="req">Is the part export-controlled?</span><select name="export_control"><option value="">Select…</option><option value="no">No, not export-controlled</option><option value="itar_ear">Yes, ITAR / EAR</option><option value="unsure">Not sure</option></select><div class="rf-err" data-err="export_control"></div></label>
-        <div class="rf-hp" aria-hidden="true"><label>Leave empty<input type="text" name="hp" tabindex="-1" autocomplete="off" /></label></div>
-        <label class="rf-consent"><input type="checkbox" name="consent" /><span>I agree that Precision Machining Co. may contact me about this request. See the <a class="inline" href="/privacy/">Privacy Policy</a>.</span></label>
-        <div class="rf-err" data-err="consent"></div>
-        <button class="rf-submit" type="submit">Send RFQ</button>
-        <div class="rf-status" role="status" aria-live="polite"></div>
-        <p class="rf-note">Form submissions are stored with our infrastructure provider Cloudflare (see the Privacy Policy). Email stays the direct route above.</p>
-      </form>
-    </div>
-    <script>
-    (function () {
-      var form = document.getElementById('rfq-form');
-      var status = form.querySelector('.rf-status'), btn = form.querySelector('.rf-submit');
-      form.addEventListener('submit', function (ev) {
-        ev.preventDefault();
-        form.querySelectorAll('[data-err]').forEach(function (e) { e.textContent = ''; });
-        var p = { shop_id: 'site', hp: form.elements.hp.value };
-        Array.prototype.forEach.call(form.elements, function (el) {
-          if (!el.name || el.name === 'hp') return;
-          p[el.name] = el.type === 'checkbox' ? el.checked : el.value;
-        });
-        btn.disabled = true; status.textContent = 'Sending…'; status.className = 'rf-status';
-        fetch('https://pm-intake.pmrfq.workers.dev/api/rfq', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(p) })
-          .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return { s: r.status, b: j }; }); })
-          .then(function (res) {
-            if (res.b.ok) { form.reset(); status.textContent = 'Thank you. Your request is with us and we will email you.' + (res.b.ref ? ' Reference: ' + res.b.ref + '.' : ''); status.className = 'rf-status ok'; return; }
-            if (res.s === 422 && res.b.errors) {
-              Object.keys(res.b.errors).forEach(function (k) { var el = form.querySelector('[data-err="' + k + '"]'); if (el) el.textContent = res.b.errors[k]; });
-              status.textContent = 'Please fix the highlighted fields.'; status.className = 'rf-status bad'; return;
-            }
-            status.textContent = res.s === 429 ? 'Too many attempts. Please try again later or email rfq@precisionmachining.co.' : 'Something went wrong. Please email rfq@precisionmachining.co.';
-            status.className = 'rf-status bad';
-          })
-          .catch(function () { status.textContent = 'Network error. Please try again or email rfq@precisionmachining.co.'; status.className = 'rf-status bad'; })
-          .then(function () { btn.disabled = false; });
-      });
-    })();
-    </script>
   </div>
 </section>
 

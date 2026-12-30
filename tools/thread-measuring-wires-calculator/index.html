@@ -130,13 +130,14 @@
   <div class="nav-inner">
     <a href="/" class="logo">Precision Machining Co.</a>
     <div class="nav-links">
+      <a href="/tools/">Tools</a>
+      <a href="/directory/">Directory</a>
+      <a href="/blog/">Blog</a>
       <a href="/#process">Process</a>
       <a href="/#capabilities">Capabilities</a>
       <a href="/#why">Why Us</a>
-      <a href="/blog/">Blog</a>
-      <a href="/tools/">Tools</a>
-  <a href="/about/">About</a>
-      <a href="/#rfq" class="nav-cta">Contact Us →</a>
+      <a href="/about/">About</a>
+      <a href="/rfq/" class="nav-cta">Request a quote →</a>
     </div>
   </div>
 </nav>
@@ -168,12 +169,12 @@
   <div id="result" aria-live="polite"><table class="calc-table"><tbody><tr><th scope="row">Dimension over the wires M</th><td><strong>10.325 mm</strong></td></tr><tr><th scope="row">Wire diameter used</th><td>0.86603 mm (best wire)</td></tr></tbody></table>
 <h3>ISO metric thread: limits from the pitch diameter tolerance</h3>
 <table class="calc-table"><tbody><tr><th scope="row">M10×1.5 6g, pitch diameter</th><td>8.862 to 8.994 mm</td></tr><tr><th scope="row">Best wire</th><td>0.86603 mm</td></tr><tr><th scope="row">Dimension over the wires M</th><td><strong>10.161 to 10.293 mm</strong></td></tr></tbody></table></div>
-  <div class="calc-actions"><a class="inline" id="rfq-link" href="/#rfq">Request a quote for threaded parts</a><button type="button" id="copy-link">Copy link to this result</button></div>
+  <div class="calc-actions"><a class="inline" id="rfq-link" href="/rfq/">Request a quote for threaded parts</a><button type="button" id="copy-link">Copy link to this result</button></div>
   <noscript><p class="calc-warn">The calculator needs JavaScript. The worked examples below are plain HTML.</p></noscript>
 </div>
 
 
-<h2>Formulas</h2>
+<details class="fold"><summary><h2>Formulas</h2></summary><div class="fold-body">
 <ul>
 <li><strong>Dimension over the wires:</strong> M = E + W · (1 + 1 ÷ sin(α ÷ 2)) − (P ÷ 2) ÷ tan(α ÷ 2), where α is the thread flank angle and E the pitch diameter.</li>
 <li><strong>60° threads (ISO metric, unified):</strong> M = E + 3 W − 0.866025 P.</li>
@@ -182,9 +183,11 @@
 <li><strong>Pitch diameter from a reading:</strong> E = M − W · (1 + 1 ÷ sin(α ÷ 2)) + (P ÷ 2) ÷ tan(α ÷ 2).</li>
 </ul>
 
-<h2>Worked example: M10×1.5 6g</h2>
+</div></details>
+<details class="fold"><summary><h2>Worked example: M10×1.5 6g</h2></summary><div class="fold-body">
 <p>The basic pitch diameter is 9.026 mm. The best wire is 0.57735 · 1.5 = <strong>0.86603 mm</strong>, and M = 9.026 + 3 · 0.86603 − 0.866025 · 1.5 = <strong>10.325 mm</strong>. For the class 6g limits of the pitch diameter, 8.862 to 8.994 mm, the reading over the best wire must lie between <strong>10.161 and 10.293 mm</strong>. A reading below the lower limit means the thread is cut too deep.</p>
 
+</div></details>
 <h2>Best wire size and M − E for 60° threads</h2>
 <p>With the best wire the micrometer reads (√3 ÷ 2) · P above the pitch diameter.</p>
 <div class="tbl-wrap"><table class="calc-table"><thead><tr><th scope="col">Pitch P, mm</th><th scope="col">Best wire W, mm</th><th scope="col">M − E, mm</th></tr></thead><tbody><tr><th scope="row">0.5</th><td>0.28868</td><td>0.43301</td></tr><tr><th scope="row">0.75</th><td>0.43301</td><td>0.64952</td></tr><tr><th scope="row">1</th><td>0.57735</td><td>0.86603</td></tr><tr><th scope="row">1.25</th><td>0.72169</td><td>1.08253</td></tr><tr><th scope="row">1.5</th><td>0.86603</td><td>1.29904</td></tr><tr><th scope="row">1.75</th><td>1.01036</td><td>1.51554</td></tr><tr><th scope="row">2</th><td>1.1547</td><td>1.73205</td></tr><tr><th scope="row">2.5</th><td>1.44338</td><td>2.16506</td></tr><tr><th scope="row">3</th><td>1.73205</td><td>2.59808</td></tr><tr><th scope="row">4</th><td>2.3094</td><td>3.4641</td></tr><tr><th scope="row">5</th><td>2.88675</td><td>4.33013</td></tr><tr><th scope="row">6</th><td>3.4641</td><td>5.19615</td></tr></tbody></table></div>
@@ -192,7 +195,7 @@
 <h2>Constants for other flank angles</h2>
 <div class="tbl-wrap"><table class="calc-table"><thead><tr><th scope="col">Flank angle</th><th scope="col">Wire factor 1 + 1/sin(α/2)</th><th scope="col">Pitch factor 0.5/tan(α/2)</th><th scope="col">Best wire ÷ P</th></tr></thead><tbody><tr><th scope="row">60</th><td>3</td><td>0.86603</td><td>0.57735</td></tr><tr><th scope="row">55</th><td>3.16568</td><td>0.96049</td><td>0.56369</td></tr><tr><th scope="row">29</th><td>4.99393</td><td>1.93336</td><td>0.51645</td></tr></tbody></table></div>
 
-<h2>How this calculator was checked</h2>
+<details class="fold"><summary><h2>How this calculator was checked</h2></summary><div class="fold-body">
 <ul><li>With the best wire on M10×1.5 the formula gives M = 9.026 + (√3 ÷ 2) · 1.5 = 10.325 mm; the tests compare it to the full formula and to the reverse calculation (pitch diameter recovered exactly).</li>
 <li>The constants for 55° (3.1657 and 0.9605) and 29° (4.9939 and 1.9333), widely used in workshop practice, are reproduced by the general formula in the tests.</li>
 <li>The ISO metric limits come from the same engine as the metric thread calculator, and the tests confirm that M moves one for one with the pitch diameter.</li><li>The tests are in the site's repository (<code>test/calc-tools3.test.mjs</code>).</li></ul>
@@ -202,11 +205,13 @@
 <li>The ISO metric block covers external threads 6g and 6h at normal engagement. Other classes and unified threads need a different pitch diameter tolerance.</li>
 <li>The measured-reading check assumes the best wire.</li></ul>
 
+</div></details>
 <h2>Frequently asked questions</h2>
-<h3>How does the three-wire method work?</h3><p>Three wires of equal diameter sit in the grooves, one on one side and two on the other. A micrometer over them gives M, which depends on the pitch diameter, the pitch and the wire diameter in a known way.</p>
-<h3>What size wire should I use?</h3><p>The best wire touches the flanks at the pitch diameter: 0.57735 times the pitch for a 60° thread. Wires of other diameters work but the formula needs their exact size.</p>
-<h3>How do I get the pitch diameter from my micrometer reading?</h3><p>Subtract the wire term and add the pitch term: E = M − 3 W + 0.866025 P for a 60° thread. Enter the reading above and the calculator does it.</p>
-<h3>Why is my M reading too small?</h3><p>The pitch diameter is too small, which means the thread has been cut too deep, or the wires are smaller than you entered. Measure the wires.</p>
+
+<details class="faq"><summary>How does the three-wire method work?</summary><p>Three wires of equal diameter sit in the grooves, one on one side and two on the other. A micrometer over them gives M, which depends on the pitch diameter, the pitch and the wire diameter in a known way.</p></details>
+<details class="faq"><summary>What size wire should I use?</summary><p>The best wire touches the flanks at the pitch diameter: 0.57735 times the pitch for a 60° thread. Wires of other diameters work but the formula needs their exact size.</p></details>
+<details class="faq"><summary>How do I get the pitch diameter from my micrometer reading?</summary><p>Subtract the wire term and add the pitch term: E = M − 3 W + 0.866025 P for a 60° thread. Enter the reading above and the calculator does it.</p></details>
+<details class="faq"><summary>Why is my M reading too small?</summary><p>The pitch diameter is too small, which means the thread has been cut too deep, or the wires are smaller than you entered. Measure the wires.</p></details>
 
 <h2>Related tools</h2>
 <ul class="tool-related"><li><a href="/tools/metric-thread-calculator/"><strong>Metric thread calculator</strong></a>: limits of size of any ISO 965-1 class, pitch, hole before tapping, M1 to M100.</li>
@@ -215,14 +220,14 @@
 <li><a href="/tools/turning-surface-finish-calculator/"><strong>Turning surface finish calculator</strong></a>: theoretical Ra and Rz from the feed and the nose radius.</li>
 <li><a href="/tools/iso-tolerance-grades-it/"><strong>ISO tolerance grades IT01 to IT18</strong></a>: the width of the tolerance zone by nominal size.</li></ul>
 
-<p>See also the <a href="/tools/metric-thread-calculator/">metric thread calculator</a> and the <a href="/tools/drill-point-depth-calculator/">drill point and depth calculator</a> for the hole before tapping. Have a drawing? <a href="/#rfq">Submit an RFQ</a> and we will find shops that can quote the part.</p>
+<p>See also the <a href="/tools/metric-thread-calculator/">metric thread calculator</a> and the <a href="/tools/drill-point-depth-calculator/">drill point and depth calculator</a> for the hole before tapping. Have a drawing? <a href="/rfq/">Submit an RFQ</a> and we will find shops that can quote the part.</p>
 <script type="module" src="/tools/assets/wire-page.js"></script>
     </article>
     <aside class="article-sidebar">
       <div class="sidebar-block">
         <div class="sidebar-block-head">Need a Quote?</div>
         <p class="sidebar-p">Submit your RFQ and get quotes from vetted US manufacturers within 24 hours.</p>
-        <a href="/#rfq" class="sidebar-cta">Submit RFQ →</a>
+        <a href="/rfq/" class="sidebar-cta">Submit RFQ →</a>
       </div>
       <div class="sidebar-block">
         <div class="sidebar-block-head">Related</div>

@@ -130,13 +130,14 @@
   <div class="nav-inner">
     <a href="/" class="logo">Precision Machining Co.</a>
     <div class="nav-links">
+      <a href="/tools/">Tools</a>
+      <a href="/directory/">Directory</a>
+      <a href="/blog/">Blog</a>
       <a href="/#process">Process</a>
       <a href="/#capabilities">Capabilities</a>
       <a href="/#why">Why Us</a>
-      <a href="/blog/">Blog</a>
-      <a href="/tools/">Tools</a>
-  <a href="/about/">About</a>
-      <a href="/#rfq" class="nav-cta">Contact Us →</a>
+      <a href="/about/">About</a>
+      <a href="/rfq/" class="nav-cta">Request a quote →</a>
     </div>
   </div>
 </nav>
@@ -166,12 +167,12 @@
 <tr><th scope="row">Theoretical Ra</th><td><strong>1.563 µm</strong> (61.5 µin)</td></tr>
 <tr><th scope="row">Theoretical Rz</th><td>6.25 µm</td></tr>
 </tbody></table><p class="calc-note">To stay at Ra 1.6 µm with a 0.8 mm nose radius, feed at most <strong>0.2024 mm/rev</strong>.</p></div>
-  <div class="calc-actions"><a class="inline" id="rfq-link" href="/#rfq">Request a quote for a part with this finish</a><button type="button" id="copy-link">Copy link to this result</button></div>
+  <div class="calc-actions"><a class="inline" id="rfq-link" href="/rfq/">Request a quote for a part with this finish</a><button type="button" id="copy-link">Copy link to this result</button></div>
   <noscript><p class="calc-warn">The calculator needs JavaScript. The worked examples below are plain HTML.</p></noscript>
 </div>
 
 
-<h2>Formulas</h2>
+<details class="fold"><summary><h2>Formulas</h2></summary><div class="fold-body">
 <ul>
 <li><strong>Peak-to-valley height:</strong> Rz ≈ f² ÷ (8 r), from the geometry of a circular nose of radius r moving f per revolution.</li>
 <li><strong>Arithmetic mean roughness:</strong> Ra ≈ f² ÷ (32 r), a quarter of Rz for this profile.</li>
@@ -179,17 +180,19 @@
 <li>The formulas hold while the feed is small compared with the nose radius (feed below about the radius). Above that, the tool no longer overlaps its own passes in the same way.</li>
 </ul>
 
-<h2>Worked example</h2>
+</div></details>
+<details class="fold"><summary><h2>Worked example</h2></summary><div class="fold-body">
 <p>Feed 0.2 mm/rev with a 0.8 mm nose radius: Rz = 0.04 ÷ 6.4 = 0.00625 mm = <strong>6.25 µm</strong>, Ra = 0.04 ÷ 25.6 = <strong>1.5625 µm</strong>. To reach Ra 1.6 µm with the same insert, the feed must not exceed √(32 · 0.8 · 0.0016) = <strong>0.2024 mm/rev</strong>.</p>
 <p>Halving the feed divides Ra by four; doubling the nose radius halves it. The feed is the strongest lever.</p>
 
+</div></details>
 <h2>Theoretical Ra by feed and nose radius, µm</h2>
 <div class="tbl-wrap"><table class="calc-table"><thead><tr><th scope="col">Feed, mm/rev</th><th scope="col">r 0.2 mm</th><th scope="col">r 0.4 mm</th><th scope="col">r 0.8 mm</th><th scope="col">r 1.2 mm</th><th scope="col">r 1.6 mm</th></tr></thead><tbody><tr><th scope="row">0.05</th><td>0.39</td><td>0.2</td><td>0.1</td><td>0.07</td><td>0.05</td></tr><tr><th scope="row">0.08</th><td>1</td><td>0.5</td><td>0.25</td><td>0.17</td><td>0.13</td></tr><tr><th scope="row">0.1</th><td>1.56</td><td>0.78</td><td>0.39</td><td>0.26</td><td>0.2</td></tr><tr><th scope="row">0.15</th><td>3.52</td><td>1.76</td><td>0.88</td><td>0.59</td><td>0.44</td></tr><tr><th scope="row">0.2</th><td>6.25</td><td>3.13</td><td>1.56</td><td>1.04</td><td>0.78</td></tr><tr><th scope="row">0.25</th><td>9.77</td><td>4.88</td><td>2.44</td><td>1.63</td><td>1.22</td></tr><tr><th scope="row">0.3</th><td>14.06</td><td>7.03</td><td>3.52</td><td>2.34</td><td>1.76</td></tr><tr><th scope="row">0.4</th><td>25</td><td>12.5</td><td>6.25</td><td>4.17</td><td>3.13</td></tr></tbody></table></div>
 
 <h2>Largest feed for a target Ra, mm/rev</h2>
 <div class="tbl-wrap"><table class="calc-table"><thead><tr><th scope="col">Target Ra, µm</th><th scope="col">r 0.2 mm</th><th scope="col">r 0.4 mm</th><th scope="col">r 0.8 mm</th><th scope="col">r 1.2 mm</th><th scope="col">r 1.6 mm</th></tr></thead><tbody><tr><th scope="row">0.4</th><td>0.051</td><td>0.072</td><td>0.101</td><td>0.124</td><td>0.143</td></tr><tr><th scope="row">0.8</th><td>0.072</td><td>0.101</td><td>0.143</td><td>0.175</td><td>0.202</td></tr><tr><th scope="row">1.6</th><td>0.101</td><td>0.143</td><td>0.202</td><td>0.248</td><td>0.286</td></tr><tr><th scope="row">3.2</th><td>0.143</td><td>0.202</td><td>0.286</td><td>0.351</td><td>0.405</td></tr><tr><th scope="row">6.3</th><td>0.201</td><td>0.284</td><td>0.402</td><td>0.492</td><td>0.568</td></tr></tbody></table></div>
 
-<h2>How this calculator was checked</h2>
+<details class="fold"><summary><h2>How this calculator was checked</h2></summary><div class="fold-body">
 <ul><li>Feed 0.2 mm/rev, nose radius 0.8 mm gives Rz 6.25 µm and Ra 1.5625 µm in the automated tests; the feed for Ra 1.6 µm comes out as 0.2024 mm/rev.</li>
 <li>A feed larger than the nose radius raises a warning that the formula no longer applies.</li>
 <li>The tables are generated by the same functions.</li><li>The tests are in the site's repository (<code>test/calc-tools2.test.mjs</code>).</li></ul>
@@ -198,11 +201,13 @@
 <li>It models a round nose and a straight feed. Wiper inserts, grooving tools and form tools do not follow the formula.</li>
 <li>Ra values in this tool are not tied to any measurement standard: how Ra is measured (cut-off length, filter) is defined in the ISO surface texture standards, which this page does not reproduce.</li></ul>
 
+</div></details>
 <h2>Frequently asked questions</h2>
-<h3>How do I calculate the surface finish of a turned part?</h3><p>Divide the square of the feed per revolution by 32 times the nose radius of the insert to get the theoretical Ra, in the same length unit as the inputs. With 0.2 mm/rev and 0.8 mm that is 0.0015625 mm, or 1.5625 µm.</p>
-<h3>What feed do I need for Ra 1.6?</h3><p>About 0.2 mm/rev with a 0.8 mm nose radius, 0.14 mm/rev with 0.4 mm, from f = √(32 · r · Ra). Use the table above for other combinations.</p>
-<h3>Why is my real finish worse than the calculation?</h3><p>The formula is only the geometry of the ridges. Tool wear, chatter, a long overhang, a poorly clamped part, or a material that tears (soft aluminium, some stainless steels) all add roughness.</p>
-<h3>Does a larger nose radius always help?</h3><p>It lowers the theoretical roughness, but it also raises the cutting forces and the tendency to chatter on slender parts, so a larger radius is not always usable.</p>
+
+<details class="faq"><summary>How do I calculate the surface finish of a turned part?</summary><p>Divide the square of the feed per revolution by 32 times the nose radius of the insert to get the theoretical Ra, in the same length unit as the inputs. With 0.2 mm/rev and 0.8 mm that is 0.0015625 mm, or 1.5625 µm.</p></details>
+<details class="faq"><summary>What feed do I need for Ra 1.6?</summary><p>About 0.2 mm/rev with a 0.8 mm nose radius, 0.14 mm/rev with 0.4 mm, from f = √(32 · r · Ra). Use the table above for other combinations.</p></details>
+<details class="faq"><summary>Why is my real finish worse than the calculation?</summary><p>The formula is only the geometry of the ridges. Tool wear, chatter, a long overhang, a poorly clamped part, or a material that tears (soft aluminium, some stainless steels) all add roughness.</p></details>
+<details class="faq"><summary>Does a larger nose radius always help?</summary><p>It lowers the theoretical roughness, but it also raises the cutting forces and the tendency to chatter on slender parts, so a larger radius is not always usable.</p></details>
 
 <h2>Related tools</h2>
 <ul class="tool-related"><li><a href="/tools/cutting-speed-feed-calculator/"><strong>Cutting speed and feed calculator</strong></a>: spindle speed, feed rate, material removal rate and power.</li>
@@ -212,14 +217,14 @@
 <li><a href="/tools/surface-roughness-parameter-calculator/"><strong>Surface roughness parameter calculator</strong></a>: Ra, Rq, Rz, Rsk, Rku, RSm and RΔq of a pasted profile, per ISO 4287.</li>
 <li><a href="/tools/thread-measuring-wires-calculator/"><strong>Three-wire thread measurement</strong></a>: dimension over the wires and the best wire size.</li></ul>
 
-<p>See also the <a href="/tools/cutting-speed-feed-calculator/">cutting speed and feed calculator</a> and the <a href="/tools/taper-and-sine-bar-calculator/">taper calculator</a>. Have a drawing? <a href="/#rfq">Submit an RFQ</a> and we will find shops that can quote the part.</p>
+<p>See also the <a href="/tools/cutting-speed-feed-calculator/">cutting speed and feed calculator</a> and the <a href="/tools/taper-and-sine-bar-calculator/">taper calculator</a>. Have a drawing? <a href="/rfq/">Submit an RFQ</a> and we will find shops that can quote the part.</p>
 <script type="module" src="/tools/assets/finish-page.js"></script>
     </article>
     <aside class="article-sidebar">
       <div class="sidebar-block">
         <div class="sidebar-block-head">Need a Quote?</div>
         <p class="sidebar-p">Submit your RFQ and get quotes from vetted US manufacturers within 24 hours.</p>
-        <a href="/#rfq" class="sidebar-cta">Submit RFQ →</a>
+        <a href="/rfq/" class="sidebar-cta">Submit RFQ →</a>
       </div>
       <div class="sidebar-block">
         <div class="sidebar-block-head">Related</div>

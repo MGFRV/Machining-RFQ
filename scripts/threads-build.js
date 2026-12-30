@@ -89,7 +89,7 @@ module.exports = async function buildThreads({ page, esc, jsonLd, SITE_URL, ROOT
     </div>
   </form>
   <div id="result" aria-live="polite">${rend.renderThread(TH, { d: 10, P: 1.5, ext: '6g', int: '6H', length: 10 })}</div>
-  <div class="calc-actions"><a class="inline" id="rfq-link" href="/#rfq">Request a quote for this thread</a><button type="button" id="copy-link">Copy link to this result</button></div>
+  <div class="calc-actions"><a class="inline" id="rfq-link" href="/rfq/">Request a quote for this thread</a><button type="button" id="copy-link">Copy link to this result</button></div>
   <noscript><p class="calc-warn">The calculator needs JavaScript. The table below is plain HTML.</p></noscript>
 </div>
 <h2>Coarse-pitch sizes, 6g / 6H</h2>
@@ -108,7 +108,7 @@ ${faqT.map(([q, a]) => `<h3>${esc(q)}</h3><p>${esc(a)}</p>`).join('\n')}
 ${tStdHtml}
 ${relatedBlock('metric-thread-calculator')}
 
-<p>Need threaded parts? <a href="/#rfq">Submit an RFQ</a>. See also the <a href="/tools/metric-tap-drill-chart/">metric tap drill chart</a>, the <a href="/tools/thread-measuring-wires-calculator/">three-wire measurement calculator</a>, the <a href="/tools/iso-2768-general-tolerances/">ISO 2768 general tolerances</a> and the <a href="/tools/iso-286-fits-calculator/">ISO 286 fits calculator</a>.</p>
+<p>Need threaded parts? <a href="/rfq/">Submit an RFQ</a>. See also the <a href="/tools/metric-tap-drill-chart/">metric tap drill chart</a>, the <a href="/tools/thread-measuring-wires-calculator/">three-wire measurement calculator</a>, the <a href="/tools/iso-2768-general-tolerances/">ISO 2768 general tolerances</a> and the <a href="/tools/iso-286-fits-calculator/">ISO 286 fits calculator</a>.</p>
 <script type="module" src="/tools/assets/thread-page.js"></script>`;
     const title = 'Metric Thread Calculator: Pitch, Classes, Hole Size';
     const desc = 'Free ISO metric thread calculator: limits for any class of ISO 965-1:2013 (6g, 4h, 5g6g, 6H, 7H), length groups and hole before tapping, M1 to M100.';
@@ -163,7 +163,7 @@ ${tChecked}
 ${faq.map(([q, a]) => `<h3>${esc(q)}</h3><p>${esc(a)}</p>`).join('\n')}
 ${tStdHtml}
 ${relatedBlock('metric-thread-calculator', 4)}
-<p>Parts with ${esc(name)} threads? <a href="/#rfq">Submit an RFQ</a>. Other sizes: ${TH.sizes.filter((x) => x.d !== sz.d && x.choice === 1).slice(0, 14).map((x) => `<a href="/tools/threads/${tSlug(x.d)}/">M${x.d}</a>`).join(', ')}.</p>`;
+<p>Parts with ${esc(name)} threads? <a href="/rfq/">Submit an RFQ</a>. Other sizes: ${TH.sizes.filter((x) => x.d !== sz.d && x.choice === 1).slice(0, 14).map((x) => `<a href="/tools/threads/${tSlug(x.d)}/">M${x.d}</a>`).join(', ')}.</p>`;
     const title = `${name} Thread: Pitch, Pitch Diameter and Tolerances`;
     const desc = `${name} metric thread: ${ps.length === 1 ? `pitch ${ps[0]} mm` : `pitches ${ps.join(', ')} mm`}, pitch diameter, limits for 6g/6h/6H/6G and other classes of ISO 965-1:2013, hole before tapping.`;
     const dir = path.join(ROOT, 'tools', 'threads', tSlug(sz.d));

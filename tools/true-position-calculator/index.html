@@ -130,13 +130,14 @@
   <div class="nav-inner">
     <a href="/" class="logo">Precision Machining Co.</a>
     <div class="nav-links">
+      <a href="/tools/">Tools</a>
+      <a href="/directory/">Directory</a>
+      <a href="/blog/">Blog</a>
       <a href="/#process">Process</a>
       <a href="/#capabilities">Capabilities</a>
       <a href="/#why">Why Us</a>
-      <a href="/blog/">Blog</a>
-      <a href="/tools/">Tools</a>
-  <a href="/about/">About</a>
-      <a href="/#rfq" class="nav-cta">Contact Us →</a>
+      <a href="/about/">About</a>
+      <a href="/rfq/" class="nav-cta">Request a quote →</a>
     </div>
   </div>
 </nav>
@@ -168,12 +169,12 @@
     <div class="calc-grid"><div class="calc-field" id="ftype-field"><label for="ftype" id="l-ftype">Fastener condition</label><select id="ftype" name="ftype"><option value="floating" selected>Floating (clearance in both parts)</option><option value="fixed">Fixed (threaded or pressed in one part)</option></select></div></div>
   </form>
   <div id="result" aria-live="polite"><table class="calc-table"><tbody><tr><th scope="row">MMC size</th><td>10 mm</td></tr><tr><th scope="row">LMC size</th><td>10.2 mm</td></tr><tr><th scope="row">Virtual condition</th><td><strong>9.8 mm</strong></td></tr><tr><th scope="row">Bonus tolerance</th><td><strong>0.15 mm</strong></td></tr><tr><th scope="row">Allowed position tolerance (diameter)</th><td><strong>0.35 mm</strong></td></tr><tr><th scope="row">Measured position deviation (diameter)</th><td>0.2828 mm</td></tr></tbody></table><p class="calc-note" role="status"><strong>Within tolerance</strong></p><p class="calc-note">A ±0.1 mm square zone corresponds to a Ø0.2828 mm circular zone, which has 57.1 % more area.</p><p class="calc-note">Floating fastener 8 mm, position tolerance 0.25 mm: clearance hole at least <strong>8.25 mm</strong>.</p></div>
-  <div class="calc-actions"><a class="inline" id="rfq-link" href="/#rfq">Request a quote for these parts</a><button type="button" id="copy-link">Copy link to this result</button></div>
+  <div class="calc-actions"><a class="inline" id="rfq-link" href="/rfq/">Request a quote for these parts</a><button type="button" id="copy-link">Copy link to this result</button></div>
   <noscript><p class="calc-warn">The calculator needs JavaScript. The worked examples below are plain HTML.</p></noscript>
 </div>
 
 
-<h2>How it works</h2>
+<details class="fold"><summary><h2>How it works</h2></summary><div class="fold-body">
 <ol>
 <li><strong>Position deviation.</strong> The measured centre is offset from the true position by dx and dy. The distance is √(dx² + dy²), and the position result is given as the <em>diameter</em> of the circle that just contains the centre: 2 · √(dx² + dy²).</li>
 <li><strong>Material condition.</strong> MMC is the size at which the feature has the most material: the smallest hole or the largest pin. LMC is the opposite.</li>
@@ -182,10 +183,12 @@
 <li><strong>Virtual condition.</strong> For a hole it is the MMC size minus the position tolerance; for a pin the MMC size plus the tolerance. It is the size of the gauge pin or hole that a mating part sees in the worst case.</li>
 </ol>
 
-<h2>Worked example: hole Ø10.0 to Ø10.2, position Ø0.2 at MMC</h2>
+</div></details>
+<details class="fold"><summary><h2>Worked example: hole Ø10.0 to Ø10.2, position Ø0.2 at MMC</h2></summary><div class="fold-body">
 <p>The hole measures Ø10.15. It is 0.15 larger than its MMC size (10.0), so the bonus is <strong>0.15</strong> and the allowed position tolerance is 0.2 + 0.15 = <strong>0.35</strong>. The centre is 0.1 off in X and 0.1 off in Y: deviation = 2 · √(0.1² + 0.1²) = <strong>0.2828</strong>, which passes. If the offset were 0.2 in X and 0.1 in Y the deviation would be <strong>0.4472</strong>, more than 0.35: rejected. The virtual condition of the hole is 10.0 − 0.2 = <strong>9.8</strong>.</p>
 <p>For a pin Ø9.9 to Ø10.0 with position Ø0.1 at MMC, measured Ø9.95, the bonus is 0.05, the allowed tolerance 0.15 and the virtual condition 10.0 + 0.1 = 10.1.</p>
 
+</div></details>
 <h2>Bonus tolerance by size for the example hole</h2>
 <div class="tbl-wrap"><table class="calc-table"><thead><tr><th scope="col">Measured size, mm</th><th scope="col">Bonus, mm</th><th scope="col">Allowed position tolerance, mm</th></tr></thead><tbody><tr><th scope="row">10.00</th><td>0.00</td><td>0.20</td></tr><tr><th scope="row">10.05</th><td>0.05</td><td>0.25</td></tr><tr><th scope="row">10.10</th><td>0.10</td><td>0.30</td></tr><tr><th scope="row">10.15</th><td>0.15</td><td>0.35</td></tr><tr><th scope="row">10.20</th><td>0.20</td><td>0.40</td></tr></tbody></table></div>
 
@@ -197,7 +200,7 @@
 <p>For a <strong>floating</strong> fastener (clearance holes in both parts) the hole must be at least F + T. For a <strong>fixed</strong> fastener (threaded or pressed into one part) it must be at least F + 2T, because the position tolerances of both parts add up in the worst case. F is the maximum size of the fastener, T the position tolerance at MMC.</p>
 <div class="tbl-wrap"><table class="calc-table"><thead><tr><th scope="col">Fastener F, mm</th><th scope="col">Position tolerance T, mm</th><th scope="col">Floating: hole ≥</th><th scope="col">Fixed: hole ≥</th></tr></thead><tbody><tr><th scope="row">6</th><td>0.1</td><td>6.10</td><td>6.20</td></tr><tr><th scope="row">8</th><td>0.25</td><td>8.25</td><td>8.50</td></tr><tr><th scope="row">10</th><td>0.4</td><td>10.40</td><td>10.80</td></tr><tr><th scope="row">12</th><td>0.5</td><td>12.50</td><td>13.00</td></tr></tbody></table></div>
 
-<h2>How this calculator was checked</h2>
+<details class="fold"><summary><h2>How this calculator was checked</h2></summary><div class="fold-body">
 <ul><li>The worked examples are tested to the last digit: bonus 0.15, allowed 0.35, deviation 0.2828 (pass) and 0.4472 (fail), virtual condition 9.8 for the hole and 10.1 for the pin.</li>
 <li>LMC counts the bonus from the largest hole size; RFS gives no bonus; a measured size outside the limits fails regardless of position.</li>
 <li>A ±0.1 mm square zone gives Ø0.2828 mm and 57.1 % more area; the fastener formulas are tested for floating and fixed.</li>
@@ -208,11 +211,13 @@
 <li>The fastener formulas assume the same position tolerance on both parts and no other effects (perpendicularity, thread tilt).</li>
 <li>This is a calculator, not an inspection report. Always check against the drawing, which prevails.</li></ul>
 
+</div></details>
 <h2>Frequently asked questions</h2>
-<h3>What is bonus tolerance?</h3><p>Extra position tolerance you get when a feature is made away from its maximum material size. At MMC a hole larger than its minimum size has room to move without hurting a mating pin, so the position tolerance grows by exactly that difference.</p>
-<h3>How do I calculate true position from X and Y measurements?</h3><p>Take the offsets dx and dy from the true position, compute 2 times the square root of dx squared plus dy squared. That diameter is compared with the position tolerance, plus the bonus if the drawing uses the MMC or LMC modifier.</p>
-<h3>What is virtual condition?</h3><p>The worst-case boundary created by the size and the geometric tolerance together. A hole with MMC size 10.0 and position Ø0.2 at MMC behaves like a Ø9.8 hole in the worst case, and a Ø9.8 gauge pin must be able to enter.</p>
-<h3>Why is a diameter zone bigger than ± coordinates?</h3><p>A ±0.1 tolerance in X and Y allows a centre anywhere in a 0.2 mm square. The farthest corner is 0.1414 mm from the centre, so the circle that contains the square has a diameter of 0.2828 mm. The circular zone is 57 % larger in area.</p>
+
+<details class="faq"><summary>What is bonus tolerance?</summary><p>Extra position tolerance you get when a feature is made away from its maximum material size. At MMC a hole larger than its minimum size has room to move without hurting a mating pin, so the position tolerance grows by exactly that difference.</p></details>
+<details class="faq"><summary>How do I calculate true position from X and Y measurements?</summary><p>Take the offsets dx and dy from the true position, compute 2 times the square root of dx squared plus dy squared. That diameter is compared with the position tolerance, plus the bonus if the drawing uses the MMC or LMC modifier.</p></details>
+<details class="faq"><summary>What is virtual condition?</summary><p>The worst-case boundary created by the size and the geometric tolerance together. A hole with MMC size 10.0 and position Ø0.2 at MMC behaves like a Ø9.8 hole in the worst case, and a Ø9.8 gauge pin must be able to enter.</p></details>
+<details class="faq"><summary>Why is a diameter zone bigger than ± coordinates?</summary><p>A ±0.1 tolerance in X and Y allows a centre anywhere in a 0.2 mm square. The farthest corner is 0.1414 mm from the centre, so the circle that contains the square has a diameter of 0.2828 mm. The circular zone is 57 % larger in area.</p></details>
 
 <h2>Related tools</h2>
 <ul class="tool-related"><li><a href="/tools/bolt-circle-calculator/"><strong>Bolt circle calculator</strong></a>: X/Y of equally spaced holes, with a G81/G83 program.</li>
@@ -222,14 +227,14 @@
 <li><a href="/tools/drill-point-depth-calculator/"><strong>Drill point and hole depth</strong></a>: cone length of the drill point and the depth to drill.</li>
 <li><a href="/tools/spur-gear-calculator/"><strong>Spur gear calculator</strong></a>: pitch, outside and root diameter, tooth thickness and centre distance.</li></ul>
 
-<p>See also the <a href="/tools/iso-2768-general-tolerances/">ISO 2768 general tolerances</a>, the <a href="/tools/bolt-circle-calculator/">bolt circle calculator</a> and the <a href="/tools/tolerance-stack-up-calculator/">tolerance stack-up calculator</a>. Have a drawing? <a href="/#rfq">Submit an RFQ</a> and we will find shops that can quote the part.</p>
+<p>See also the <a href="/tools/iso-2768-general-tolerances/">ISO 2768 general tolerances</a>, the <a href="/tools/bolt-circle-calculator/">bolt circle calculator</a> and the <a href="/tools/tolerance-stack-up-calculator/">tolerance stack-up calculator</a>. Have a drawing? <a href="/rfq/">Submit an RFQ</a> and we will find shops that can quote the part.</p>
 <script type="module" src="/tools/assets/tp-page.js"></script>
     </article>
     <aside class="article-sidebar">
       <div class="sidebar-block">
         <div class="sidebar-block-head">Need a Quote?</div>
         <p class="sidebar-p">Submit your RFQ and get quotes from vetted US manufacturers within 24 hours.</p>
-        <a href="/#rfq" class="sidebar-cta">Submit RFQ →</a>
+        <a href="/rfq/" class="sidebar-cta">Submit RFQ →</a>
       </div>
       <div class="sidebar-block">
         <div class="sidebar-block-head">Related</div>

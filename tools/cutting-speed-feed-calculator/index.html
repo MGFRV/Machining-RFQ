@@ -130,13 +130,14 @@
   <div class="nav-inner">
     <a href="/" class="logo">Precision Machining Co.</a>
     <div class="nav-links">
+      <a href="/tools/">Tools</a>
+      <a href="/directory/">Directory</a>
+      <a href="/blog/">Blog</a>
       <a href="/#process">Process</a>
       <a href="/#capabilities">Capabilities</a>
       <a href="/#why">Why Us</a>
-      <a href="/blog/">Blog</a>
-      <a href="/tools/">Tools</a>
-  <a href="/about/">About</a>
-      <a href="/#rfq" class="nav-cta">Contact Us →</a>
+      <a href="/about/">About</a>
+      <a href="/rfq/" class="nav-cta">Request a quote →</a>
     </div>
   </div>
 </nav>
@@ -172,7 +173,7 @@
 </div>
 
 
-<h2>Formulas</h2>
+<details class="fold"><summary><h2>Formulas</h2></summary><div class="fold-body">
 <ul>
 <li><strong>Spindle speed:</strong> n = 1000 · Vc ÷ (π · D) rpm, with Vc in m/min and D in mm. In inch units n = 12 · SFM ÷ (π · D), D in inches.</li>
 <li><strong>Feed rate:</strong> vf = fz · z · n for milling, vf = f · n for turning and drilling.</li>
@@ -182,7 +183,8 @@
 <li><strong>Radial chip thinning:</strong> when ae is below half the cutter diameter the chip is thinner than fz by sin φ, where cos φ = 1 − 2 ae ÷ D. The feed per tooth that gives the same chip thickness is fz ÷ sin φ.</li>
 </ul>
 
-<h2>Worked examples</h2>
+</div></details>
+<details class="fold"><summary><h2>Worked examples</h2></summary><div class="fold-body">
 <ul>
 <li><strong>Milling, Ø10 mm four-flute end mill</strong>, Vc 100 m/min, fz 0.05 mm, ae 5 mm, ap 10 mm: 3,183 rpm, feed 636.6 mm/min, removal 31.83 cm³/min. With kc 2000 N/mm² the cutting power is 1.06 kW, at the spindle 1.33 kW (80 % efficiency).</li>
 <li><strong>Same cutter, light radial cut ae = 1 mm:</strong> the engagement is only 36.9°, the real chip is 60 % of fz. To keep the chip as thick as at full width, feed 0.083 mm per tooth, 1,061 mm/min.</li>
@@ -191,6 +193,7 @@
 <li><strong>Inch, ½ in three-flute end mill</strong>, 300 SFM, 0.002 in per tooth: 2,292 rpm, 13.75 in/min.</li>
 </ul>
 
+</div></details>
 <h2>Spindle speed table (rpm), metric</h2>
 <p>Computed with n = 1000 · Vc ÷ (π · D). The speeds in the header are only axis values, not recommendations.</p>
 <div class="tbl-wrap"><table class="calc-table"><thead><tr><th scope="col">Diameter, mm</th><th scope="col">30 m/min</th><th scope="col">60 m/min</th><th scope="col">100 m/min</th><th scope="col">150 m/min</th><th scope="col">200 m/min</th><th scope="col">300 m/min</th></tr></thead><tbody><tr><th scope="row">3</th><td>3,183</td><td>6,366</td><td>10,610</td><td>15,915</td><td>21,221</td><td>31,831</td></tr><tr><th scope="row">6</th><td>1,592</td><td>3,183</td><td>5,305</td><td>7,958</td><td>10,610</td><td>15,915</td></tr><tr><th scope="row">8</th><td>1,194</td><td>2,387</td><td>3,979</td><td>5,968</td><td>7,958</td><td>11,937</td></tr><tr><th scope="row">10</th><td>955</td><td>1,910</td><td>3,183</td><td>4,775</td><td>6,366</td><td>9,549</td></tr><tr><th scope="row">12</th><td>796</td><td>1,592</td><td>2,653</td><td>3,979</td><td>5,305</td><td>7,958</td></tr><tr><th scope="row">16</th><td>597</td><td>1,194</td><td>1,989</td><td>2,984</td><td>3,979</td><td>5,968</td></tr><tr><th scope="row">20</th><td>477</td><td>955</td><td>1,592</td><td>2,387</td><td>3,183</td><td>4,775</td></tr><tr><th scope="row">25</th><td>382</td><td>764</td><td>1,273</td><td>1,910</td><td>2,546</td><td>3,820</td></tr><tr><th scope="row">32</th><td>298</td><td>597</td><td>995</td><td>1,492</td><td>1,989</td><td>2,984</td></tr><tr><th scope="row">50</th><td>191</td><td>382</td><td>637</td><td>955</td><td>1,273</td><td>1,910</td></tr><tr><th scope="row">80</th><td>119</td><td>239</td><td>398</td><td>597</td><td>796</td><td>1,194</td></tr><tr><th scope="row">100</th><td>95</td><td>191</td><td>318</td><td>477</td><td>637</td><td>955</td></tr></tbody></table></div>
@@ -202,7 +205,7 @@
 <p>The thinner the radial cut, the more the feed per tooth must rise to keep the chip thickness.</p>
 <div class="tbl-wrap"><table class="calc-table"><thead><tr><th scope="col">ae, mm</th><th scope="col">Engagement angle</th><th scope="col">Chip thickness ÷ fz</th><th scope="col">Feed multiplier</th></tr></thead><tbody><tr><th scope="row">1</th><td>36.9°</td><td>0.600</td><td>1.67</td></tr><tr><th scope="row">2</th><td>53.1°</td><td>0.800</td><td>1.25</td></tr><tr><th scope="row">5</th><td>90.0°</td><td>1.000</td><td>1.00</td></tr><tr><th scope="row">10</th><td>180.0°</td><td>1.000</td><td>1.00</td></tr><tr><th scope="row">20</th><td>180.0°</td><td>1.000</td><td>1.00</td></tr><tr><th scope="row">30</th><td>180.0°</td><td>1.000</td><td>1.00</td></tr><tr><th scope="row">50</th><td>180.0°</td><td>1.000</td><td>1.00</td></tr><tr><th scope="row">100</th><td>180.0°</td><td>1.000</td><td>1.00</td></tr></tbody></table></div>
 
-<h2>How this calculator was checked</h2>
+<details class="fold"><summary><h2>How this calculator was checked</h2></summary><div class="fold-body">
 <ul><li>RPM, feed, removal rate, power and torque are compared with hand calculations in the automated tests: Ø10 mm at 100 m/min is 3183.1 rpm, 0.05 mm per tooth on four teeth is 636.6 mm/min, ae 5 × ap 10 gives 31.83 cm³/min and 1.061 kW at kc 2000 N/mm².</li>
 <li>Chip thinning at ae = 1 mm on a Ø10 mm cutter gives exactly 0.6 (the engagement angle is 36.87°, sin φ = 0.6), and 1.0 from half the diameter up.</li>
 <li>Turning, drilling and the inch formulas have their own hand-checked tests, including 300 SFM on a ½ in cutter (2291.8 rpm).</li>
@@ -213,12 +216,14 @@
 <li>The chip thinning factor is the geometric one for a straight-flute cutter and a straight radial cut. It does not model corner radii, helical entry or trochoidal toolpaths.</li>
 <li>Milling power uses an average kc. For small chip thicknesses the real specific cutting force is higher than the catalogue value.</li></ul>
 
+</div></details>
 <h2>Frequently asked questions</h2>
-<h3>How do I calculate RPM for a milling cutter?</h3><p>RPM = 1000 × cutting speed in m/min ÷ (π × cutter diameter in mm). A Ø10 mm cutter at 100 m/min runs at 3183 rpm. In inch units RPM = 12 × SFM ÷ (π × diameter in inches), or about 3.82 × SFM ÷ diameter.</p>
-<h3>How do I calculate the feed rate?</h3><p>For a milling cutter multiply the feed per tooth by the number of teeth and by the RPM. For turning and drilling multiply the feed per revolution by the RPM.</p>
-<h3>What cutting speed and feed should I use?</h3><p>They depend on the material, the tool and its coating, the machine rigidity and the coolant. Use the values from your tool maker's catalogue or the label of the insert box, then adjust from experience. This calculator deliberately does not publish a table of speeds.</p>
-<h3>What is radial chip thinning?</h3><p>When the cutter engages less than half its diameter, the chip is thinnest where the tooth enters and exits and never reaches the programmed feed per tooth. The tool then rubs instead of cutting, so the feed per tooth is increased by 1 ÷ sin φ to restore the intended chip thickness.</p>
-<h3>How do I calculate the power needed to cut?</h3><p>Multiply the removal rate in cm³/min by the specific cutting force kc in N/mm² and divide by 60,000 to get kilowatts. Divide by the machine efficiency to size the spindle.</p>
+
+<details class="faq"><summary>How do I calculate RPM for a milling cutter?</summary><p>RPM = 1000 × cutting speed in m/min ÷ (π × cutter diameter in mm). A Ø10 mm cutter at 100 m/min runs at 3183 rpm. In inch units RPM = 12 × SFM ÷ (π × diameter in inches), or about 3.82 × SFM ÷ diameter.</p></details>
+<details class="faq"><summary>How do I calculate the feed rate?</summary><p>For a milling cutter multiply the feed per tooth by the number of teeth and by the RPM. For turning and drilling multiply the feed per revolution by the RPM.</p></details>
+<details class="faq"><summary>What cutting speed and feed should I use?</summary><p>They depend on the material, the tool and its coating, the machine rigidity and the coolant. Use the values from your tool maker's catalogue or the label of the insert box, then adjust from experience. This calculator deliberately does not publish a table of speeds.</p></details>
+<details class="faq"><summary>What is radial chip thinning?</summary><p>When the cutter engages less than half its diameter, the chip is thinnest where the tooth enters and exits and never reaches the programmed feed per tooth. The tool then rubs instead of cutting, so the feed per tooth is increased by 1 ÷ sin φ to restore the intended chip thickness.</p></details>
+<details class="faq"><summary>How do I calculate the power needed to cut?</summary><p>Multiply the removal rate in cm³/min by the specific cutting force kc in N/mm² and divide by 60,000 to get kilowatts. Divide by the machine efficiency to size the spindle.</p></details>
 
 <h2>Related tools</h2>
 <ul class="tool-related"><li><a href="/tools/sfm-to-m-min-converter/"><strong>SFM to m/min converter</strong></a>: cutting speed units.</li>
@@ -228,14 +233,14 @@
 <li><a href="/tools/drill-point-depth-calculator/"><strong>Drill point and hole depth</strong></a>: cone length of the drill point and the depth to drill.</li>
 <li><a href="/tools/machining-cost-estimator/"><strong>Machining cost estimator</strong></a>: material, machine time, set-up and margin into a part price.</li></ul>
 
-<p>See also the <a href="/tools/turning-surface-finish-calculator/">turning surface finish calculator</a>, the <a href="/tools/metric-thread-calculator/">metric thread calculator</a> and the <a href="/tools/machining-cost-estimator/">machining cost estimator</a>. Have a drawing? <a href="/#rfq">Submit an RFQ</a> and we will find shops that can quote the part.</p>
+<p>See also the <a href="/tools/turning-surface-finish-calculator/">turning surface finish calculator</a>, the <a href="/tools/metric-thread-calculator/">metric thread calculator</a> and the <a href="/tools/machining-cost-estimator/">machining cost estimator</a>. Have a drawing? <a href="/rfq/">Submit an RFQ</a> and we will find shops that can quote the part.</p>
 <script type="module" src="/tools/assets/cutting-page.js"></script>
     </article>
     <aside class="article-sidebar">
       <div class="sidebar-block">
         <div class="sidebar-block-head">Need a Quote?</div>
         <p class="sidebar-p">Submit your RFQ and get quotes from vetted US manufacturers within 24 hours.</p>
-        <a href="/#rfq" class="sidebar-cta">Submit RFQ →</a>
+        <a href="/rfq/" class="sidebar-cta">Submit RFQ →</a>
       </div>
       <div class="sidebar-block">
         <div class="sidebar-block-head">Related</div>

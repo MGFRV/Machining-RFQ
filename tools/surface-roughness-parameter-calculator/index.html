@@ -130,13 +130,14 @@
   <div class="nav-inner">
     <a href="/" class="logo">Precision Machining Co.</a>
     <div class="nav-links">
+      <a href="/tools/">Tools</a>
+      <a href="/directory/">Directory</a>
+      <a href="/blog/">Blog</a>
       <a href="/#process">Process</a>
       <a href="/#capabilities">Capabilities</a>
       <a href="/#why">Why Us</a>
-      <a href="/blog/">Blog</a>
-      <a href="/tools/">Tools</a>
-  <a href="/about/">About</a>
-      <a href="/#rfq" class="nav-cta">Contact Us →</a>
+      <a href="/about/">About</a>
+      <a href="/rfq/" class="nav-cta">Request a quote →</a>
     </div>
   </div>
 </nav>
@@ -183,12 +184,12 @@
     <div class="calc-grid"><div class="calc-field" id="dx-field"><label for="dx" id="l-dx">Spacing of the points</label><input id="dx" name="dx" inputmode="decimal" value="0.5" autocomplete="off" /><p class="calc-hint">Only when there is one column. In the unit of the heights, for example 0.5 for 0.5 µm.</p></div><div class="calc-field" id="n-field"><label for="n" id="l-n">Sampling lengths</label><input id="n" name="n" inputmode="decimal" value="1" autocomplete="off" /><p class="calc-hint">The profile is cut into this many equal parts; the parameter shown is their mean (Rt is over all). The usual number is 5; 1 for a short profile.</p></div><div class="calc-field" id="mean-field"><label for="mean" id="l-mean">Mean line</label><select id="mean" name="mean"><option value="subtract" selected>Subtract the mean of each sampling length</option><option value="asis">My data are already about the mean line</option></select></div><div class="calc-field" id="cut-field"><label for="cut" id="l-cut">Level c for Rmr (optional)</label><input id="cut" name="cut" inputmode="decimal" value="1" autocomplete="off" /><p class="calc-hint">Depth below the highest peak, in the unit of the heights.</p></div><div class="calc-field" id="unit-field"><label for="unit" id="l-unit">Unit of the heights (label only)</label><input id="unit" name="unit" inputmode="text" value="µm" autocomplete="off" /></div></div>
   </form>
   <div id="result" aria-live="polite"><div class="tbl-wrap"><table class="calc-table"><caption>160 points, evaluation length 79.50</caption><thead><tr><th scope="col">Parameter</th><th scope="col">Meaning</th><th scope="col">Value</th></tr></thead><tbody><tr><th scope="row">Ra</th><td class="calc-wrap">Arithmetic mean deviation</td><td><strong>0.603 µm</strong></td></tr><tr><th scope="row">Rq</th><td class="calc-wrap">Root mean square deviation</td><td><strong>0.688 µm</strong></td></tr><tr><th scope="row">Rz</th><td class="calc-wrap">Maximum height of the profile (peak + valley) per sampling length</td><td><strong>2.420 µm</strong></td></tr><tr><th scope="row">Rp / Rv</th><td class="calc-wrap">Maximum peak height / maximum valley depth</td><td><strong>1.198 / 1.222 µm</strong></td></tr><tr><th scope="row">Rt</th><td class="calc-wrap">Total height over the evaluation length</td><td><strong>2.420 µm</strong></td></tr><tr><th scope="row">Rsk</th><td class="calc-wrap">Skewness (symmetry of the heights about the mean line)</td><td><strong>0.015</strong></td></tr><tr><th scope="row">Rku</th><td class="calc-wrap">Kurtosis (sharpness of the height distribution; 3 is a normal profile)</td><td><strong>1.772</strong></td></tr><tr><th scope="row">RSm</th><td class="calc-wrap">Mean width of the profile elements (10 % of Rz and 1 % of the length discrimination)</td><td><strong>19.88 in the unit of x</strong></td></tr><tr><th scope="row">RΔq</th><td class="calc-wrap">Root mean square slope (7-point formula of ISO 4287)</td><td><strong>0.3532</strong></td></tr><tr><th scope="row">Rmr(1)</th><td class="calc-wrap">Material ratio at a level 1 µm below the highest peak</td><td><strong>41.8 %</strong></td></tr></tbody></table></div><p class="calc-hint">The mean of each sampling length was subtracted, so that the mean line is zero. The profile must already be a roughness profile (filtered): this page does not apply the cut-off filter.</p></div>
-  <div class="calc-actions"><a class="inline" id="rfq-link" href="/#rfq">Need a surface finish on a machined part? Request a quote</a><button type="button" id="copy-link">Copy link to this result</button></div>
+  <div class="calc-actions"><a class="inline" id="rfq-link" href="/rfq/">Need a surface finish on a machined part? Request a quote</a><button type="button" id="copy-link">Copy link to this result</button></div>
   <noscript><p class="calc-warn">The calculator needs JavaScript. The worked examples below are plain HTML.</p></noscript>
 </div>
 
 
-<h2>The parameters of ISO 4287</h2>
+<details class="fold"><summary><h2>The parameters of ISO 4287</h2></summary><div class="fold-body">
 <ul>
 <li><strong>Ra</strong>, arithmetical mean deviation: the mean of |Z(x)| over the sampling length. <strong>Rq</strong>, root mean square deviation: the square root of the mean of Z².</li>
 <li><strong>Rp, Rv, Rz</strong>: the highest peak, the deepest valley and their sum within a sampling length. <strong>Rt</strong> is the same sum over the whole evaluation length. In ISO 4287:1997 Rz is the maximum height of the profile; the older Rz of ISO 4287-1 was a ten-point height, and instruments that still measure it give different numbers.</li>
@@ -197,6 +198,7 @@
 <li><strong>RΔq</strong>, root mean square slope, from the local slope of 3.2.9: (Z<sub>i+3</sub> − 9Z<sub>i+2</sub> + 45Z<sub>i+1</sub> − 45Z<sub>i−1</sub> + 9Z<sub>i−2</sub> − Z<sub>i−3</sub>) / (60 ΔX). It depends on the spacing ΔX of your points, and needs them equally spaced. <strong>Rmr(c)</strong>, the material ratio: the share of the length where the profile is above the level c.</li>
 </ul>
 
+</div></details>
 <h2>Checks on known profiles</h2>
 <p>For a sine wave of amplitude A the parameters have closed forms, and the calculator reproduces them:</p>
 <div class="tbl-wrap"><table class="calc-table"><thead><tr><th scope="col">Profile</th><th scope="col">Parameter</th><th scope="col">Exact</th><th scope="col">Calculator</th></tr></thead><tbody>
@@ -210,7 +212,7 @@
 <tr><td>Rku</td><td>1.8</td><td>1.8000</td></tr>
 </tbody></table></div>
 
-<h2>How this calculator was checked</h2>
+<details class="fold"><summary><h2>How this calculator was checked</h2></summary><div class="fold-body">
 <ul><li>The definitions of ISO 4287:1997, clause 4, are implemented as written: the integrals of |Z|, Z², Z³ and Z⁴ are evaluated exactly on the straight-line profile, not as sums of ordinates. The tests compare the result with closed forms: sine wave (Ra = 2A/π, Rq = A/√2, Rz = 2A, Rsk = 0, Rku = 1.5, RSm = the wavelength, RΔq = 2πA/(λ√2)), triangle wave (Ra = A/2, Rq = A/√3, Rku = 1.8) and square wave (Ra = Rq = A, Rku = 1) (<code>test/roughness.test.mjs</code>).</li>
 <li>Properties that must hold: scaling the heights by k scales Ra, Rq, Rz, Rp and Rv by k and leaves Rsk and Rku unchanged; reversing the sign swaps Rp with Rv and changes the sign of Rsk; adding a constant changes nothing when the mean is subtracted; Rz is never below Ra.</li><li>The tests are in the site's repository (<code>test/roughness.test.mjs</code>).</li></ul>
 <h3>Limits</h3>
@@ -219,12 +221,14 @@
 <li>Ordinates are joined by straight lines, as in the definitions; a coarse spacing of the points understates the peaks.</li>
 <li>RΔq depends on the spacing of the points and is not available for unevenly spaced x. The mean line is the mean of each sampling length, not the output of the standard’s phase-correct filter.</li></ul>
 
+</div></details>
 <h2>Frequently asked questions</h2>
-<h3>How do I calculate Ra from a profile?</h3><p>Subtract the mean line from the heights, take the absolute values and average them along the length: Ra = (1/l) ∫ |Z(x)| dx. For a sine wave of amplitude A that is 2A/π = 0.637 A. Paste the heights above and the calculator does it, exactly for straight lines between the points.</p>
-<h3>What is the difference between Ra and Rz?</h3><p>Ra is an average of the deviations and hides single scratches or peaks; Rz is the highest peak plus the deepest valley in a sampling length and shows them. Two surfaces with the same Ra can have very different Rz.</p>
-<h3>What do Rsk and Rku tell me?</h3><p>Rsk is the skewness: negative for a surface with plateaus and valleys, positive for one with peaks. Rku is the kurtosis: above 3 for a surface with sharp peaks or deep valleys, below 3 for a flat-topped height distribution.</p>
-<h3>Why does Rz on my instrument differ from this page?</h3><p>ISO 4287:1997 defines Rz as the maximum height of the profile (peak plus valley) within a sampling length; older instruments and standards used a ten-point height under the same name. The instrument also filters the profile, which this page does not.</p>
-<h3>How many sampling lengths do I use?</h3><p>Use the number your drawing or instrument method specifies; many methods take five. Enter it above: the parameters are then the means of the sampling lengths, and Rt is over the whole length.</p>
+
+<details class="faq"><summary>How do I calculate Ra from a profile?</summary><p>Subtract the mean line from the heights, take the absolute values and average them along the length: Ra = (1/l) ∫ |Z(x)| dx. For a sine wave of amplitude A that is 2A/π = 0.637 A. Paste the heights above and the calculator does it, exactly for straight lines between the points.</p></details>
+<details class="faq"><summary>What is the difference between Ra and Rz?</summary><p>Ra is an average of the deviations and hides single scratches or peaks; Rz is the highest peak plus the deepest valley in a sampling length and shows them. Two surfaces with the same Ra can have very different Rz.</p></details>
+<details class="faq"><summary>What do Rsk and Rku tell me?</summary><p>Rsk is the skewness: negative for a surface with plateaus and valleys, positive for one with peaks. Rku is the kurtosis: above 3 for a surface with sharp peaks or deep valleys, below 3 for a flat-topped height distribution.</p></details>
+<details class="faq"><summary>Why does Rz on my instrument differ from this page?</summary><p>ISO 4287:1997 defines Rz as the maximum height of the profile (peak plus valley) within a sampling length; older instruments and standards used a ten-point height under the same name. The instrument also filters the profile, which this page does not.</p></details>
+<details class="faq"><summary>How many sampling lengths do I use?</summary><p>Use the number your drawing or instrument method specifies; many methods take five. Enter it above: the parameters are then the means of the sampling lengths, and Rt is over the whole length.</p></details>
 
 <h2>Related tools</h2>
 <ul class="tool-related"><li><a href="/tools/turning-surface-finish-calculator/"><strong>Turning surface finish calculator</strong></a>: theoretical Ra and Rz from the feed and the nose radius.</li>
@@ -234,14 +238,14 @@
 <li><a href="/tools/taper-and-sine-bar-calculator/"><strong>Taper and sine bar calculator</strong></a>: taper ratios, angles and sine bar heights.</li>
 <li><a href="/tools/thread-measuring-wires-calculator/"><strong>Three-wire thread measurement</strong></a>: dimension over the wires and the best wire size.</li></ul>
 
-<p>See also the <a href="/tools/turning-surface-finish-calculator/">turning surface finish calculator</a> (the theoretical Ra of a feed and a nose radius), the <a href="/tools/iso-tolerance-grades-it/">ISO tolerance grades</a> and the <a href="/tools/iso-2768-general-tolerances/">ISO 2768 general tolerances</a>. Have a drawing? <a href="/#rfq">Submit an RFQ</a> and we will find shops that can quote the part.</p>
+<p>See also the <a href="/tools/turning-surface-finish-calculator/">turning surface finish calculator</a> (the theoretical Ra of a feed and a nose radius), the <a href="/tools/iso-tolerance-grades-it/">ISO tolerance grades</a> and the <a href="/tools/iso-2768-general-tolerances/">ISO 2768 general tolerances</a>. Have a drawing? <a href="/rfq/">Submit an RFQ</a> and we will find shops that can quote the part.</p>
 <script type="module" src="/tools/assets/roughness-page.js"></script>
     </article>
     <aside class="article-sidebar">
       <div class="sidebar-block">
         <div class="sidebar-block-head">Need a Quote?</div>
         <p class="sidebar-p">Submit your RFQ and get quotes from vetted US manufacturers within 24 hours.</p>
-        <a href="/#rfq" class="sidebar-cta">Submit RFQ →</a>
+        <a href="/rfq/" class="sidebar-cta">Submit RFQ →</a>
       </div>
       <div class="sidebar-block">
         <div class="sidebar-block-head">Related</div>

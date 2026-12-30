@@ -130,13 +130,14 @@
   <div class="nav-inner">
     <a href="/" class="logo">Precision Machining Co.</a>
     <div class="nav-links">
+      <a href="/tools/">Tools</a>
+      <a href="/directory/">Directory</a>
+      <a href="/blog/">Blog</a>
       <a href="/#process">Process</a>
       <a href="/#capabilities">Capabilities</a>
       <a href="/#why">Why Us</a>
-      <a href="/blog/">Blog</a>
-      <a href="/tools/">Tools</a>
-  <a href="/about/">About</a>
-      <a href="/#rfq" class="nav-cta">Contact Us →</a>
+      <a href="/about/">About</a>
+      <a href="/rfq/" class="nav-cta">Request a quote →</a>
     </div>
   </div>
 </nav>
@@ -175,7 +176,7 @@
 </div>
 
 
-<h2>Formulas</h2>
+<details class="fold"><summary><h2>Formulas</h2></summary><div class="fold-body">
 <ul>
 <li><strong>Full thread.</strong> The basic profile of both metric (ISO 68-1) and unified inch (ASME B1.1) threads has an internal-thread depth of 5/8 H = 0.5413 P, where H = 0.8660 P is the height of the sharp V. A hole at the basic minor diameter D<sub>1</sub> = D − 1.0825 P therefore leaves 100 % of the thread height.</li>
 <li><strong>Percent from the drill.</strong> percent = (D − drill) / (1.0825 P) × 100, with D the major diameter and P the pitch. The thread height left in the hole is (D − drill) / 2.</li>
@@ -183,7 +184,8 @@
 <li><strong>The older convention.</strong> Many tap charts take 100 % at D − 1.299 P (1.5 H). The same drill then gives a lower percentage: 92.4 % against 77.0 % for an M10 hole of 8.5 mm. A chart that says "75 %" and a calculator on the ISO basis can both be right and still differ by 15 points. This calculator shows both.</li>
 </ul>
 
-<h2>Worked examples</h2>
+</div></details>
+<details class="fold"><summary><h2>Worked examples</h2></summary><div class="fold-body">
 <div class="tbl-wrap"><table class="calc-table"><tbody>
 <tr><th scope="row">M10 with an 8.5 mm drill</th><td>92.4 % (1.0825 P basis), 77.0 % (1.299 P basis); minor diameter limits of 6H 8.376 to 8.676 mm, so the drill is inside.</td></tr>
 <tr><th scope="row">M10 with an 8.8 mm drill</th><td>73.9 % on the 1.0825 P basis, 61.6 % on the 1.299 P basis; 8.8 mm is above the 6H maximum of 8.676 mm.</td></tr>
@@ -191,14 +193,16 @@
 <tr><th scope="row">3/8-16 UNC with a 5/16 in drill</th><td>92.4 % and 77.0 %; the same as a diameter minus pitch hole in metric (the drill is D − P for 16 threads per inch: 0.375 − 0.0625 = 0.3125 in).</td></tr>
 </tbody></table></div>
 
-<h2>What the class limits mean in percent</h2>
+</div></details>
+<details class="fold"><summary><h2>What the class limits mean in percent</h2></summary><div class="fold-body">
 <p>The minor diameter of a tapped hole is allowed to lie between the basic minor diameter (100 % on the 1.0825 P basis) and the maximum of its class. At the maximum the hole leaves the least thread the class allows. For the coarse metric threads below, a class 6H hole leaves no less than 74 to 85 % of the thread on the ISO basis (61 to 71 % on the 1.299 P basis); for the UNC threads in class 2B the figures are 63 to 86 % (53 to 72 % on the 1.299 P basis). The last two columns compare the holes for 75 %: on the ISO basis the hole is larger than the 6H maximum in 14 of the 19 metric rows, on the 1.299 P basis never, @@</p>
 <h3>ISO metric coarse threads, class 6H</h3>
 <div class="tbl-wrap"><table class="calc-table"><thead><tr><th scope="col">Thread</th><th scope="col">Pitch</th><th scope="col">Minor D<sub>1</sub> min (100 %)</th><th scope="col">Minor D<sub>1</sub> max</th><th scope="col">Full thread at D<sub>1</sub> max, 1.0825 P</th><th scope="col">Full thread at D<sub>1</sub> max, 1.299 P</th><th scope="col">Hole for 75 %, 1.299 P basis</th><th scope="col">Hole for 75 %, 1.0825 P basis</th></tr></thead><tbody><tr><th scope="row">M1.6</th><td>0.35</td><td>1.221</td><td>1.321</td><td>73.6 %</td><td>61.4 %</td><td>1.259</td><td>1.316</td></tr><tr><th scope="row">M1.8</th><td>0.35</td><td>1.421</td><td>1.521</td><td>73.6 %</td><td>61.4 %</td><td>1.459</td><td>1.516</td></tr><tr><th scope="row">M2</th><td>0.4</td><td>1.567</td><td>1.679</td><td>74.1 %</td><td>61.8 %</td><td>1.610</td><td>1.675</td></tr><tr><th scope="row">M2.5</th><td>0.45</td><td>2.013</td><td>2.138</td><td>74.3 %</td><td>61.9 %</td><td>2.062</td><td>2.135</td></tr><tr><th scope="row">M3</th><td>0.5</td><td>2.459</td><td>2.599</td><td>74.1 %</td><td>61.7 %</td><td>2.513</td><td>2.594</td></tr><tr><th scope="row">M3.5</th><td>0.6</td><td>2.850</td><td>3.010</td><td>75.4 %</td><td>62.9 %</td><td>2.915</td><td>3.013</td></tr><tr><th scope="row">M4</th><td>0.7</td><td>3.242</td><td>3.422</td><td>76.3 %</td><td>63.6 %</td><td>3.318</td><td>3.432</td></tr><tr><th scope="row">M5</th><td>0.8</td><td>4.134</td><td>4.334</td><td>76.9 %</td><td>64.1 %</td><td>4.221</td><td>4.350</td></tr><tr><th scope="row">M6</th><td>1</td><td>4.917</td><td>5.153</td><td>78.2 %</td><td>65.2 %</td><td>5.026</td><td>5.188</td></tr><tr><th scope="row">M7</th><td>1</td><td>5.917</td><td>6.153</td><td>78.2 %</td><td>65.2 %</td><td>6.026</td><td>6.188</td></tr><tr><th scope="row">M8</th><td>1.25</td><td>6.647</td><td>6.912</td><td>80.4 %</td><td>67.0 %</td><td>6.782</td><td>6.985</td></tr><tr><th scope="row">M10</th><td>1.5</td><td>8.376</td><td>8.676</td><td>81.5 %</td><td>67.9 %</td><td>8.539</td><td>8.782</td></tr><tr><th scope="row">M12</th><td>1.75</td><td>10.106</td><td>10.441</td><td>82.3 %</td><td>68.6 %</td><td>10.295</td><td>10.579</td></tr><tr><th scope="row">M14</th><td>2</td><td>11.835</td><td>12.210</td><td>82.7 %</td><td>68.9 %</td><td>12.051</td><td>12.376</td></tr><tr><th scope="row">M16</th><td>2</td><td>13.835</td><td>14.210</td><td>82.7 %</td><td>68.9 %</td><td>14.051</td><td>14.376</td></tr><tr><th scope="row">M18</th><td>2.5</td><td>15.294</td><td>15.744</td><td>83.4 %</td><td>69.5 %</td><td>15.564</td><td>15.970</td></tr><tr><th scope="row">M20</th><td>2.5</td><td>17.294</td><td>17.744</td><td>83.4 %</td><td>69.5 %</td><td>17.564</td><td>17.970</td></tr><tr><th scope="row">M22</th><td>2.5</td><td>19.294</td><td>19.744</td><td>83.4 %</td><td>69.5 %</td><td>19.564</td><td>19.970</td></tr><tr><th scope="row">M24</th><td>3</td><td>20.752</td><td>21.252</td><td>84.6 %</td><td>70.5 %</td><td>21.077</td><td>21.564</td></tr></tbody></table></div>
 <h3>Unified inch UNC threads, class 2B (inches)</h3>
 <div class="tbl-wrap"><table class="calc-table"><thead><tr><th scope="col">Thread</th><th scope="col">Threads per inch</th><th scope="col">Minor D<sub>1</sub> min (100 %)</th><th scope="col">Minor D<sub>1</sub> max</th><th scope="col">Full thread at D<sub>1</sub> max, 1.0825 P</th><th scope="col">Full thread at D<sub>1</sub> max, 1.299 P</th><th scope="col">Hole for 75 %, 1.299 P basis</th><th scope="col">Hole for 75 %, 1.0825 P basis</th></tr></thead><tbody><tr><th scope="row">#1</th><td>64</td><td>0.0561</td><td>0.0623</td><td>63.3 %</td><td>52.7 %</td><td>0.0578</td><td>0.0603</td></tr><tr><th scope="row">#2</th><td>56</td><td>0.0667</td><td>0.0737</td><td>63.6 %</td><td>53.0 %</td><td>0.0686</td><td>0.0715</td></tr><tr><th scope="row">#3</th><td>48</td><td>0.0764</td><td>0.0845</td><td>64.3 %</td><td>53.6 %</td><td>0.0787</td><td>0.0821</td></tr><tr><th scope="row">#4</th><td>40</td><td>0.0849</td><td>0.0939</td><td>66.9 %</td><td>55.7 %</td><td>0.0876</td><td>0.0917</td></tr><tr><th scope="row">#5</th><td>40</td><td>0.0979</td><td>0.1062</td><td>69.5 %</td><td>57.9 %</td><td>0.1006</td><td>0.1047</td></tr><tr><th scope="row">#6</th><td>32</td><td>0.1040</td><td>0.1140</td><td>70.9 %</td><td>59.1 %</td><td>0.1076</td><td>0.1126</td></tr><tr><th scope="row">#8</th><td>32</td><td>0.1300</td><td>0.1390</td><td>73.9 %</td><td>61.6 %</td><td>0.1336</td><td>0.1386</td></tr><tr><th scope="row">#10</th><td>24</td><td>0.1450</td><td>0.1560</td><td>75.4 %</td><td>62.8 %</td><td>0.1494</td><td>0.1562</td></tr><tr><th scope="row">#12</th><td>24</td><td>0.1710</td><td>0.1810</td><td>77.6 %</td><td>64.7 %</td><td>0.1754</td><td>0.1822</td></tr><tr><th scope="row">1/4</th><td>20</td><td>0.1960</td><td>0.2070</td><td>79.4 %</td><td>66.2 %</td><td>0.2013</td><td>0.2094</td></tr><tr><th scope="row">5/16</th><td>18</td><td>0.2520</td><td>0.2650</td><td>79.0 %</td><td>65.8 %</td><td>0.2584</td><td>0.2674</td></tr><tr><th scope="row">3/8</th><td>16</td><td>0.3070</td><td>0.3210</td><td>79.8 %</td><td>66.5 %</td><td>0.3141</td><td>0.3243</td></tr><tr><th scope="row">7/16</th><td>14</td><td>0.3600</td><td>0.3760</td><td>79.5 %</td><td>66.3 %</td><td>0.3679</td><td>0.3795</td></tr><tr><th scope="row">1/2</th><td>13</td><td>0.4170</td><td>0.4340</td><td>79.3 %</td><td>66.0 %</td><td>0.4251</td><td>0.4375</td></tr><tr><th scope="row">9/16</th><td>12</td><td>0.4720</td><td>0.4900</td><td>80.4 %</td><td>67.0 %</td><td>0.4813</td><td>0.4948</td></tr><tr><th scope="row">5/8</th><td>11</td><td>0.5270</td><td>0.5460</td><td>80.3 %</td><td>66.9 %</td><td>0.5364</td><td>0.5512</td></tr><tr><th scope="row">3/4</th><td>10</td><td>0.6420</td><td>0.6630</td><td>80.4 %</td><td>67.0 %</td><td>0.6526</td><td>0.6688</td></tr><tr><th scope="row">7/8</th><td>9</td><td>0.7550</td><td>0.7780</td><td>80.6 %</td><td>67.2 %</td><td>0.7667</td><td>0.7848</td></tr><tr><th scope="row">1</th><td>8</td><td>0.8650</td><td>0.8900</td><td>81.3 %</td><td>67.7 %</td><td>0.8782</td><td>0.8985</td></tr><tr><th scope="row">1 1/8</th><td>7</td><td>0.9700</td><td>0.9980</td><td>82.1 %</td><td>68.4 %</td><td>0.9858</td><td>1.0090</td></tr><tr><th scope="row">1 1/4</th><td>7</td><td>1.0950</td><td>1.1230</td><td>82.1 %</td><td>68.4 %</td><td>1.1108</td><td>1.1340</td></tr><tr><th scope="row">1 3/8</th><td>6</td><td>1.1950</td><td>1.2250</td><td>83.1 %</td><td>69.3 %</td><td>1.2126</td><td>1.2397</td></tr><tr><th scope="row">1 1/2</th><td>6</td><td>1.3200</td><td>1.3500</td><td>83.1 %</td><td>69.3 %</td><td>1.3376</td><td>1.3647</td></tr><tr><th scope="row">1 3/4</th><td>5</td><td>1.5340</td><td>1.5680</td><td>84.1 %</td><td>70.1 %</td><td>1.5551</td><td>1.5876</td></tr><tr><th scope="row">2</th><td>4.5</td><td>1.7590</td><td>1.7950</td><td>85.2 %</td><td>71.0 %</td><td>1.7835</td><td>1.8196</td></tr><tr><th scope="row">2 1/4</th><td>4.5</td><td>2.0090</td><td>2.0450</td><td>85.2 %</td><td>71.0 %</td><td>2.0335</td><td>2.0696</td></tr><tr><th scope="row">2 1/2</th><td>4</td><td>2.2290</td><td>2.2670</td><td>86.1 %</td><td>71.7 %</td><td>2.2564</td><td>2.2970</td></tr><tr><th scope="row">2 3/4</th><td>4</td><td>2.4790</td><td>2.5170</td><td>86.1 %</td><td>71.7 %</td><td>2.5064</td><td>2.5470</td></tr><tr><th scope="row">3</th><td>4</td><td>2.7290</td><td>2.7670</td><td>86.1 %</td><td>71.7 %</td><td>2.7564</td><td>2.7970</td></tr><tr><th scope="row">3 1/4</th><td>4</td><td>2.9790</td><td>3.0170</td><td>86.1 %</td><td>71.7 %</td><td>3.0064</td><td>3.0470</td></tr><tr><th scope="row">3 1/2</th><td>4</td><td>3.2290</td><td>3.2670</td><td>86.1 %</td><td>71.7 %</td><td>3.2564</td><td>3.2970</td></tr><tr><th scope="row">3 3/4</th><td>4</td><td>3.4790</td><td>3.5170</td><td>86.1 %</td><td>71.7 %</td><td>3.5064</td><td>3.5470</td></tr><tr><th scope="row">4</th><td>4</td><td>3.7290</td><td>3.7670</td><td>86.1 %</td><td>71.7 %</td><td>3.7564</td><td>3.7970</td></tr></tbody></table></div>
 
-<h2>How this calculator was checked</h2>
+</div></details>
+<details class="fold"><summary><h2>How this calculator was checked</h2></summary><div class="fold-body">
 <ul><li>Nothing is copied from a chart: the percent follows from the basic profile of ISO 68-1 and ASME B1.1 (internal thread depth 5/8 H, so D − D<sub>1</sub> = 1.0825 P), and the class limits come from the ISO 965-1:2013 engine of the <a href="/tools/metric-thread-calculator/">metric thread calculator</a> and from the printed Table 3A of ASME B1.1 used on the <a href="/tools/tap-drill-size-chart/">UNC / UNF tap drill chart</a>.</li>
 <li>The calculator and the two tap drill charts use the same formulas, and the tests compare them: for every thread of the charts the percent of every listed drill is identical to the percent computed here, and a drill taken from the wanted-percent formula returns the same percent when put back (<code>test/engagement.test.mjs</code>).</li>
 <li>A hole at the basic minor diameter gives exactly 100 % on the ISO basis and 83.3 % on the 1.299 P basis for every thread (1.0825 / 1.299 = 5/6).</li><li>The tests are in the site's repository (<code>test/engagement.test.mjs</code>).</li></ul>
@@ -208,12 +212,14 @@
 <li>Cutting taps and standard series only: metric threads of ISO 262 (M1 to M100) and the standard unified inch series. For a rolled (forming) tap the hole size follows from the material displacement and is not computed here.</li>
 <li>Drills in the table are those of ASME B94.11M, up to 25 mm.</li></ul>
 
+</div></details>
 <h2>Frequently asked questions</h2>
-<h3>How do I calculate the percent of thread?</h3><p>percent = (D − drill) / (1.0825 P) × 100 with D the major diameter and P the pitch. For M10 with an 8.5 mm drill: (10 − 8.5) / (1.0825 × 1.5) = 92.4 %.</p>
-<h3>Why do two charts give different percentages for the same drill?</h3><p>They use different conventions. On the ISO / unified basis 100 % is a hole at D − 1.0825 P; many tap charts take D − 1.299 P. The 8.5 mm drill in M10 is 92.4 % on the first and 77.0 % on the second.</p>
-<h3>What drill gives 75 % thread in M10?</h3><p>8.539 mm on the older 1.299 P basis (the 8.5 mm drill of the charts), 8.782 mm on the ISO basis.</p>
-<h3>Is 100 % thread the goal?</h3><p>A hole at the basic minor diameter is the lower limit of the minor diameter in classes 6H and 2B (the H and B positions). A smaller hole leaves more than the full thread height of the basic profile and is outside the class; a larger one is allowed up to the maximum of the class.</p>
-<h3>Does the calculator work for inch threads?</h3><p>Yes: type 1/4-20, #10-32 or 1 1/8-7 and the drill in inches or as a designation (#7, Q, 7/16). Bare numbers mean millimetres for a metric thread and inches for an inch thread.</p>
+
+<details class="faq"><summary>How do I calculate the percent of thread?</summary><p>percent = (D − drill) / (1.0825 P) × 100 with D the major diameter and P the pitch. For M10 with an 8.5 mm drill: (10 − 8.5) / (1.0825 × 1.5) = 92.4 %.</p></details>
+<details class="faq"><summary>Why do two charts give different percentages for the same drill?</summary><p>They use different conventions. On the ISO / unified basis 100 % is a hole at D − 1.0825 P; many tap charts take D − 1.299 P. The 8.5 mm drill in M10 is 92.4 % on the first and 77.0 % on the second.</p></details>
+<details class="faq"><summary>What drill gives 75 % thread in M10?</summary><p>8.539 mm on the older 1.299 P basis (the 8.5 mm drill of the charts), 8.782 mm on the ISO basis.</p></details>
+<details class="faq"><summary>Is 100 % thread the goal?</summary><p>A hole at the basic minor diameter is the lower limit of the minor diameter in classes 6H and 2B (the H and B positions). A smaller hole leaves more than the full thread height of the basic profile and is outside the class; a larger one is allowed up to the maximum of the class.</p></details>
+<details class="faq"><summary>Does the calculator work for inch threads?</summary><p>Yes: type 1/4-20, #10-32 or 1 1/8-7 and the drill in inches or as a designation (#7, Q, 7/16). Bare numbers mean millimetres for a metric thread and inches for an inch thread.</p></details>
 
 <h2>Related tools</h2>
 <ul class="tool-related"><li><a href="/tools/metric-tap-drill-chart/"><strong>Metric tap drill chart</strong></a>: drills inside the minor-diameter limits of ISO metric tapped holes.</li>
@@ -222,14 +228,14 @@
 <li><a href="/tools/metric-thread-calculator/"><strong>Metric thread calculator</strong></a>: limits of size of any ISO 965-1 class, pitch, hole before tapping, M1 to M100.</li>
 <li><a href="/tools/unified-inch-thread-chart/"><strong>Unified inch thread chart</strong></a>: basic dimensions of UNC, UNF, UNEF and constant-pitch threads.</li></ul>
 
-<p>See also the <a href="/tools/metric-tap-drill-chart/">metric tap drill chart</a>, the <a href="/tools/tap-drill-size-chart/">UNC / UNF tap drill chart</a>, the <a href="/tools/drill-size-chart/">drill size chart</a>, the <a href="/tools/metric-thread-calculator/">metric thread calculator</a> and the <a href="/tools/unified-inch-thread-chart/">unified inch thread chart</a>. Have a drawing? <a href="/#rfq">Submit an RFQ</a> and we will find shops that can quote the part.</p>
+<p>See also the <a href="/tools/metric-tap-drill-chart/">metric tap drill chart</a>, the <a href="/tools/tap-drill-size-chart/">UNC / UNF tap drill chart</a>, the <a href="/tools/drill-size-chart/">drill size chart</a>, the <a href="/tools/metric-thread-calculator/">metric thread calculator</a> and the <a href="/tools/unified-inch-thread-chart/">unified inch thread chart</a>. Have a drawing? <a href="/rfq/">Submit an RFQ</a> and we will find shops that can quote the part.</p>
 <script type="module" src="/tools/assets/engagement-page.js"></script>
     </article>
     <aside class="article-sidebar">
       <div class="sidebar-block">
         <div class="sidebar-block-head">Need a Quote?</div>
         <p class="sidebar-p">Submit your RFQ and get quotes from vetted US manufacturers within 24 hours.</p>
-        <a href="/#rfq" class="sidebar-cta">Submit RFQ →</a>
+        <a href="/rfq/" class="sidebar-cta">Submit RFQ →</a>
       </div>
       <div class="sidebar-block">
         <div class="sidebar-block-head">Related</div>

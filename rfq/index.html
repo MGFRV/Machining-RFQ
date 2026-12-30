@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Request a Quote | Precision Machining Co.</title>
+  <meta name="description" content="Request a quote for CNC machined parts: material, quantity and a short description take about two minutes. Works on a phone. We reply by email." />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root { --c50:#F5F4F0; --c100:#ECEAE6; --c200:#D5D1CB; --c400:#9E978D; --c500:#6a635a; --c600:#665F57; --c900:#1C1917; --white:#FFFFFF; --accent:#0A1930; --mono:'IBM Plex Mono', 'Courier New', monospace; }
+    body { font-family: var(--mono); background: var(--c50); color: var(--c900); line-height: 1.7; }
+    .container { max-width: 720px; margin: 0 auto; padding: 0 28px; }
+    nav { position: fixed; inset: 0 0 auto 0; height: 64px; z-index: 10; background: rgba(245,244,240,.96); border-bottom: 1px solid var(--c200); }
+    .nav-inner { max-width: 1200px; margin: 0 auto; padding: 0 28px; height: 100%; display: flex; align-items: center; justify-content: space-between; }
+    .logo { font-size: .82rem; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--c900); text-decoration: none; }
+    .nav-back { font-size: .68rem; text-transform: uppercase; letter-spacing: .14em; color: var(--c600); text-decoration: none; }
+    .page { padding: 96px 0 72px; }
+    .label { font-size: .68rem; text-transform: uppercase; letter-spacing: .18em; color: var(--accent); border-bottom: 1px solid var(--accent); display: inline-block; padding-bottom: 4px; margin-bottom: 18px; }
+    h1 { font-size: clamp(1.7rem, 5vw, 2.6rem); font-weight: 300; margin-bottom: 12px; line-height: 1.2; }
+    .lead { font-size: .88rem; color: var(--c600); margin-bottom: 28px; }
+    form { background: var(--white); border: 1px solid var(--c200); padding: 24px; }
+    fieldset { border: 0; margin: 0 0 8px; min-width: 0; }
+    legend { font-size: .68rem; font-weight: 600; text-transform: uppercase; letter-spacing: .14em; color: var(--accent); margin-bottom: 14px; padding: 0; }
+    fieldset + fieldset { border-top: 1px solid var(--c100); padding-top: 22px; margin-top: 10px; }
+    .rf-field { display: block; margin-bottom: 18px; }
+    .rf-field > span { display: block; font-size: .76rem; font-weight: 500; color: var(--c600); margin-bottom: 6px; }
+    .rf-field > span.req::after { content: ' *'; color: var(--c900); }
+    .rf-field input[type=text], .rf-field input[type=email], .rf-field input[type=url], .rf-field select, .rf-field textarea { width: 100%; font: inherit; font-size: 16px; color: var(--c900); background: var(--white); border: 1px solid var(--c400); border-radius: 0; padding: 12px 12px; min-height: 48px; -webkit-appearance: none; appearance: none; }
+    .rf-field select { background-image: linear-gradient(45deg, transparent 50%, var(--c600) 50%), linear-gradient(135deg, var(--c600) 50%, transparent 50%); background-position: calc(100% - 20px) 50%, calc(100% - 14px) 50%; background-size: 6px 6px, 6px 6px; background-repeat: no-repeat; padding-right: 36px; }
+    .rf-field textarea { min-height: 140px; resize: vertical; }
+    .rf-field input:focus, .rf-field select:focus, .rf-field textarea:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+    .rf-field .hint { display: block; font-size: .72rem; color: var(--c500); margin-top: 5px; }
+    .rf-err { font-size: .78rem; color: #B42318; margin-top: 4px; }
+    .rf-hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+    .rf-consent { display: flex; gap: 12px; align-items: flex-start; font-size: .78rem; color: var(--c600); line-height: 1.6; margin: 6px 0 8px; }
+    .rf-consent input { width: 24px; height: 24px; min-height: 24px; flex: none; margin-top: 1px; }
+    .rf-submit { font-family: var(--mono); font-size: .86rem; font-weight: 600; text-transform: uppercase; letter-spacing: .12em; background: var(--accent); color: var(--white); border: 1px solid var(--accent); padding: 16px 24px; min-height: 54px; cursor: pointer; width: 100%; margin-top: 12px; }
+    .rf-submit:hover { background: #162840; }
+    .rf-submit:disabled { opacity: .6; cursor: default; }
+    .rf-status { font-size: .84rem; margin-top: 14px; min-height: 1.2em; }
+    .rf-status.bad { color: #B42318; }
+    .rf-note { font-size: .74rem; color: var(--c500); line-height: 1.6; margin-top: 16px; }
+    .done { background: var(--white); border: 1px solid var(--c200); border-left: 4px solid #166534; padding: 24px; }
+    .done h2 { font-size: 1.05rem; margin-bottom: 10px; }
+    .done p { font-size: .86rem; color: var(--c600); margin-bottom: 10px; }
+    .alt { margin-top: 28px; font-size: .84rem; color: var(--c600); }
+    .alt a { color: var(--accent); }
+    .alt .email-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 8px; }
+    .btn-copy { font-family: var(--mono); font-size: .78rem; background: none; border: 1px solid var(--c400); padding: 10px 14px; min-height: 44px; cursor: pointer; color: var(--c900); }
+    a.inline { color: var(--accent); }
+    footer { background: var(--c900); padding: 32px 0; }
+    .footer-bottom { max-width: 1200px; margin: 0 auto; padding: 0 28px; display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; color: #b9b2a8; font-size: .7rem; }
+    .footer-bottom a { color: #b9b2a8; text-decoration: none; }
+    @media (min-width: 700px) { .container { padding: 0 48px; } .nav-inner, .footer-bottom { padding: 0 48px; } form { padding: 32px; } .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0 24px; } }
+  </style>
+  <link rel="stylesheet" href="/assets/site.css" />
+  <script src="/assets/site.js" defer></script>
+  <link rel="canonical" href="https://precisionmachining.co/rfq/" />
+</head>
+<body>
+<nav><div class="nav-inner"><a href="/" class="logo">Precision Machining Co.</a><a class="nav-back" href="/">← Back to Home</a></div></nav>
+<div class="page"><div class="container">
+  <div class="label">Request a quote</div>
+  <h1>Tell us about the part.</h1>
+  <p class="lead">Material, quantity and a short description are enough to start. It takes about two minutes, works on a phone, and we reply by email within 24 hours. No account is needed.</p>
+
+  <div id="done" class="done" hidden role="status">
+    <h2>Thank you, your request is with us.</h2>
+    <p id="done-ref"></p>
+    <p>We will email you at the address you gave. Drawings and CAD files can be sent as a reply to our email, or as a link in a new request.</p>
+    <p><a class="inline" href="/tools/">Back to the free tools</a></p>
+  </div>
+
+  <form id="rfq-form" novalidate>
+    <fieldset>
+      <legend>1. The part</legend>
+      <div class="grid2">
+        <label class="rf-field"><span class="req">Material</span><select name="material" autocomplete="off"><option value="">Select…</option><option value="aluminum">Aluminum</option><option value="stainless">Stainless steel</option><option value="carbon_alloy_steel">Carbon / alloy steel</option><option value="tool_steel">Tool steel</option><option value="titanium">Titanium</option><option value="brass_copper">Brass / copper</option><option value="nickel_alloys">Nickel alloys</option><option value="plastics">Plastics</option><option value="other">Other</option><option value="unsure">Not sure</option></select><div class="rf-err" data-err="material"></div></label>
+        <label class="rf-field"><span class="req">Quantity</span><select name="quantity" autocomplete="off"><option value="">Select…</option><option value="1_10">1–10 pcs</option><option value="11_100">11–100 pcs</option><option value="101_1000">101–1,000 pcs</option><option value="1000_plus">1,000+ pcs</option></select><div class="rf-err" data-err="quantity"></div></label>
+      </div>
+      <label class="rf-field"><span class="req">Part description</span><textarea name="description" rows="5" maxlength="2000" autocapitalize="sentences" placeholder="e.g. Turned housing, 6061-T6, OD 1.5 in, tolerance ±0.002 in, anodized, 50 pcs, needed in 3 weeks"></textarea><span class="hint">Process, tolerances, finish and lead time help us quote faster.</span><div class="rf-err" data-err="description"></div></label>
+      <label class="rf-field"><span>Link to drawings or CAD (optional)</span><input type="url" name="drawing_url" maxlength="300" placeholder="https://" inputmode="url" autocapitalize="off" autocomplete="off" /><div class="rf-err" data-err="drawing_url"></div></label>
+    </fieldset>
+
+    <fieldset>
+      <legend>2. Export control</legend>
+      <label class="rf-field"><span class="req">Is the part export-controlled?</span><select name="export_control" autocomplete="off"><option value="">Select…</option><option value="no">No, not export-controlled</option><option value="itar_ear">Yes, ITAR / EAR</option><option value="unsure">Not sure</option></select><span class="hint">Do not put ITAR- or EAR-controlled technical data into this form. Choose “Yes” and we will reply with a compliant way to proceed.</span><div class="rf-err" data-err="export_control"></div></label>
+    </fieldset>
+
+    <fieldset>
+      <legend>3. How to reach you</legend>
+      <div class="grid2">
+        <label class="rf-field"><span class="req">Your name</span><input type="text" name="name" maxlength="100" autocomplete="name" enterkeyhint="next" /><div class="rf-err" data-err="name"></div></label>
+        <label class="rf-field"><span class="req">Email</span><input type="email" name="email" maxlength="160" autocomplete="email" inputmode="email" autocapitalize="off" enterkeyhint="next" /><div class="rf-err" data-err="email"></div></label>
+        <label class="rf-field"><span>Company (optional)</span><input type="text" name="company" maxlength="120" autocomplete="organization" enterkeyhint="next" /></label>
+        <label class="rf-field"><span>Your country (optional)</span><input type="text" name="country" maxlength="60" autocomplete="country-name" enterkeyhint="done" /></label>
+      </div>
+      <div class="rf-hp" aria-hidden="true"><label>Leave empty<input type="text" name="hp" tabindex="-1" autocomplete="off" /></label></div>
+      <label class="rf-consent"><input type="checkbox" name="consent" /><span>I agree that Precision Machining Co. may contact me about this request. See the <a class="inline" href="/privacy/">Privacy Policy</a>.</span></label>
+      <div class="rf-err" data-err="consent"></div>
+    </fieldset>
+
+    <button class="rf-submit" type="submit">Send request</button>
+    <div class="rf-status" role="status" aria-live="polite"></div>
+    <p class="rf-note">Submissions are stored with our infrastructure provider Cloudflare (see the Privacy Policy). Your entries are also kept in this browser until you send them, so a closed tab does not lose them.</p>
+  </form>
+
+  <div class="alt">
+    <strong>Prefer email?</strong> Write to <a href="mailto:rfq@precisionmachining.co?subject=RFQ">rfq@precisionmachining.co</a> and attach the drawings.
+    <div class="email-row"><button type="button" class="btn-copy" id="copy-email">Copy email address</button></div>
+  </div>
+</div></div>
+<footer><div class="footer-bottom"><span>© <span class="copyright-year"></span> Advanced Tech Solutions LLC. All rights reserved.</span><span><a href="/privacy/">Privacy Policy</a> · <a href="/terms/">Terms of Service</a></span></div></footer>
+<script>
+document.querySelectorAll('.copyright-year').forEach(function (el) { el.textContent = new Date().getFullYear(); });
+(function () {
+  var form = document.getElementById('rfq-form');
+  var status = form.querySelector('.rf-status'), btn = form.querySelector('.rf-submit');
+  var KEY = 'pm.rfq.draft';
+  var FIELDS = ['material', 'quantity', 'description', 'drawing_url', 'export_control', 'name', 'email', 'company', 'country'];
+  function store(op, v) { try { if (op === 'get') return localStorage.getItem(KEY); if (op === 'set') localStorage.setItem(KEY, v); if (op === 'del') localStorage.removeItem(KEY); } catch (e) {} return null; }
+  function setIf(el, v) {
+    if (!el || el.value || typeof v !== 'string' || !v) return;
+    if (el.tagName === 'SELECT') { for (var i = 0; i < el.options.length; i++) if (el.options[i].value === v) { el.value = v; return; } return; }
+    el.value = v.slice(0, +el.getAttribute('maxlength') || 2000);
+  }
+  // 1) draft kept in this browser, 2) values passed in the address (e.g. from a calculator): ?material=aluminum&quantity=11_100&description=...
+  try { var d = JSON.parse(store('get') || '{}'); FIELDS.forEach(function (k) { setIf(form.elements[k], d[k]); }); } catch (e) {}
+  var q = new URLSearchParams(location.search);
+  FIELDS.forEach(function (k) { if (q.has(k)) { var el = form.elements[k]; if (el) { el.value = ''; setIf(el, q.get(k)); } } });
+  function saveDraft() { var o = {}; FIELDS.forEach(function (k) { o[k] = form.elements[k].value; }); store('set', JSON.stringify(o)); }
+  form.addEventListener('input', saveDraft); form.addEventListener('change', saveDraft);
+
+  form.addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    form.querySelectorAll('[data-err]').forEach(function (e) { e.textContent = ''; });
+    var p = { shop_id: 'site', hp: form.elements.hp.value };
+    Array.prototype.forEach.call(form.elements, function (el) {
+      if (!el.name || el.name === 'hp') return;
+      p[el.name] = el.type === 'checkbox' ? el.checked : el.value;
+    });
+    btn.disabled = true; status.textContent = 'Sending…'; status.className = 'rf-status';
+    fetch('https://pm-intake.pmrfq.workers.dev/api/rfq', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(p) })
+      .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return { s: r.status, b: j }; }); })
+      .then(function (res) {
+        if (res.b.ok) {
+          store('del'); form.reset(); form.hidden = true;
+          document.getElementById('done-ref').textContent = res.b.ref ? 'Reference: ' + res.b.ref + '.' : '';
+          var done = document.getElementById('done'); done.hidden = false; done.scrollIntoView({ block: 'start' });
+          return;
+        }
+        if (res.s === 422 && res.b.errors) {
+          var first = null;
+          Object.keys(res.b.errors).forEach(function (k) { var el = form.querySelector('[data-err="' + k + '"]'); if (el) { el.textContent = res.b.errors[k]; if (!first) first = el; } });
+          status.textContent = 'Please fix the highlighted fields.'; status.className = 'rf-status bad';
+          if (first) first.scrollIntoView({ block: 'center' });
+          return;
+        }
+        status.textContent = res.s === 429 ? 'Too many attempts. Please try again later or email rfq@precisionmachining.co.' : 'Something went wrong. Please email rfq@precisionmachining.co.';
+        status.className = 'rf-status bad';
+      })
+      .catch(function () { status.textContent = 'Network error. Your entries are saved in this browser. Please try again or email rfq@precisionmachining.co.'; status.className = 'rf-status bad'; })
+      .then(function () { btn.disabled = false; });
+  });
+  var copy = document.getElementById('copy-email');
+  copy.addEventListener('click', function () {
+    var done = function (t) { copy.textContent = t; setTimeout(function () { copy.textContent = 'Copy email address'; }, 2200); };
+    if (navigator.clipboard) navigator.clipboard.writeText('rfq@precisionmachining.co').then(function () { done('Copied'); }, function () { done('rfq@precisionmachining.co'); }); else done('rfq@precisionmachining.co');
+  });
+})();
+</script>
+</body>
+</html>

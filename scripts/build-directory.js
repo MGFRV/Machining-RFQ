@@ -244,7 +244,7 @@ function hubPage(shops, countries) {
 <p>These profiles are part of our sourcing service: you send one request to us and we choose the shops best suited to quote it. Each fact is labelled with its source (public company registers, OpenStreetMap, the shop's own website). No phone numbers, emails or websites are shown. Shops can <a class="inline" href="/directory/claim/">claim, correct or remove</a> their listing at any time.</p>
 ${EXPORT_NOTICE}
 <p class="small">Data sources: Brønnøysund Register Centre (NLOD 2.0), Finnish Patent and Registration Office (CC BY 4.0), © OpenStreetMap contributors (ODbL). Only legal entities are listed.</p>
-<p><a class="cta" href="/#rfq">Send a general RFQ</a></p></div>
+<p><a class="cta" href="/rfq/">Send a general RFQ</a></p></div>
 <script>
 (function () {
   var all = [], shown = 0, PAGE = 60, cur = [];
