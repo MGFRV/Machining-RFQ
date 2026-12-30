@@ -1,6 +1,8 @@
 const fs = require('fs');
 const path = require('path');
 
+const { inchName, inchSlug } = require('../inch-slug.js');
+
 module.exports = async ({ esc, field, grid, table, ROOT }) => {
   const t = await import('../../tools/assets/inch-threads.js');
   const data = JSON.parse(fs.readFileSync(path.join(ROOT, 'tools', 'data', 'inch-threads.json'), 'utf8'));
@@ -9,6 +11,9 @@ module.exports = async ({ esc, field, grid, table, ROOT }) => {
   const head = ['Size', 'Threads per inch', 'Major D, in', 'Pitch d<sub>2</sub>, in', 'UNR minor d<sub>3</sub>, in', 'Internal minor D<sub>1</sub>, in', 'Lead angle', 'Stress area, sq in'];
   const at = (name, n) => T.rows.find((r) => r.name === name && r.n === n);
   const q = at('1/4', 20), q28 = at('1/4', 28), n10 = at('#10', 24), n10f = at('#10', 32), h = at('1/2', 13);
+  const sizeLink = (d) => `<a href="/tools/inch-threads/${inchSlug(d)}/">${esc(inchName(d))}${inchName(d).startsWith('#') ? '' : ' in'}</a>`;
+  const sz = T.sizes();
+  const sizeLinks = `<p><strong>Number sizes:</strong> ${sz.filter((d) => inchName(d).startsWith('#')).map(sizeLink).join(' · ')}</p>\n<p><strong>Up to 1 in:</strong> ${sz.filter((d) => !inchName(d).startsWith('#') && d <= 1).map(sizeLink).join(' · ')}</p>\n<p><strong>Over 1 in:</strong> ${sz.filter((d) => d > 1).map(sizeLink).join(' · ')}</p>`;
   const counts = Object.fromEntries(t.SERIES.map((s) => [s, T.bySeries(s).length]));
 
   return {
@@ -48,7 +53,11 @@ ${table(head, rowsOf('UNC'))}
 ${table(head, rowsOf('UNF'))}
 
 <h2>UNEF extra-fine series</h2>
-${table(head, rowsOf('UNEF'))}`,
+${table(head, rowsOf('UNEF'))}
+
+<h2 id="sizes">A page for every size</h2>
+<p>Each of the ${T.sizes().length} standard nominal sizes has its own page with the basic dimensions of all its pitches, the tap drills and the printed class limits.</p>
+${sizeLinks}`,
     checks: [
       `The ${T.rows.length} thread sizes (which diameter goes with which pitch in each series) and the printed values of Tables 8 to 18 of ASME B1.1-1989 were read from the standard and compared by machine with the formulas used here: pitch diameter, basic minor diameter and the UNR design minor diameter agree in every cell that could be read (about 1,150 cells in 394 rows), after two independent readings of the page images. Several pages were also compared with the page image by eye.`,
       'Five printed values of the UNR design minor diameter (a reference column) are out of line with the rows above and below them and with the formula: 3/4-16 UNF (printed 0.6763, here 0.6755), 1-12 UNF (0.9001, here 0.9008), 1 5/8-6 (1.4271, here 1.4266), 1 1/8-8 (0.9792, here 0.9762) and 1 5/8-8 (1.4806, here 1.4762). They look like misprints in the standard and are not copied.',
