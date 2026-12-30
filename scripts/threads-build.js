@@ -105,7 +105,7 @@ ${tChecked}
 <h2>Frequently asked questions</h2>
 ${faqT.map(([q, a]) => `<h3>${esc(q)}</h3><p>${esc(a)}</p>`).join('\n')}
 ${tStdHtml}
-<p>Need threaded parts? <a href="/#rfq">Submit an RFQ</a>. See also the <a href="/tools/thread-measuring-wires-calculator/">three-wire measurement calculator</a>, the <a href="/tools/iso-2768-general-tolerances/">ISO 2768 general tolerances</a> and the <a href="/tools/iso-286-fits-calculator/">ISO 286 fits calculator</a>.</p>
+<p>Need threaded parts? <a href="/#rfq">Submit an RFQ</a>. See also the <a href="/tools/metric-tap-drill-chart/">metric tap drill chart</a>, the <a href="/tools/thread-measuring-wires-calculator/">three-wire measurement calculator</a>, the <a href="/tools/iso-2768-general-tolerances/">ISO 2768 general tolerances</a> and the <a href="/tools/iso-286-fits-calculator/">ISO 286 fits calculator</a>.</p>
 <script type="module" src="/tools/assets/thread-page.js"></script>`;
     const title = 'Metric Thread Calculator: Pitch, Classes, Hole Size';
     const desc = 'Free ISO metric thread calculator: limits for any class of ISO 965-1:2013 (6g, 4h, 5g6g, 6H, 7H), length groups and hole before tapping, M1 to M100.';
@@ -140,7 +140,7 @@ ${ex(r.external, 'major', 'External 6g: major diameter')}${ex(r.external, 'pitch
 <p class="calc-note">${esc(rend.groupsText(TH, sz.d, P))}</p>
 <h3>Other classes of ${esc(name)}×${P}</h3>
 ${rend.classTableHtml(TH, sz.d, P)}
-<p><a href="/tools/metric-thread-calculator/?d=${sz.d}&p=${P}">Open ${esc(name)}×${P} in the calculator →</a></p>`;
+<p><a href="/tools/metric-thread-calculator/?d=${sz.d}&p=${P}">Open ${esc(name)}×${P} in the calculator →</a> · <a href="/tools/metric-tap-drill-chart/?val=M${sz.d}x${P}">Tap drills for ${esc(name)}×${P} →</a></p>`;
     }).join('\n');
     const first = ps[0];
     const rr = TH.limits(sz.d, first, '6g', '6H');
