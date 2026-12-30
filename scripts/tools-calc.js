@@ -6,6 +6,7 @@
  */
 const fs = require('fs');
 const path = require('path');
+const { relatedBlock } = require('./tools-related.js');
 
 const ORDER = [
   'stl-volume-calculator', 'machining-cost-estimator', 'cutting-speed-feed-calculator', 'bolt-circle-calculator', 'true-position-calculator',
@@ -58,6 +59,8 @@ ${spec.sections}
 
 <h2>Frequently asked questions</h2>
 ${spec.faq.map(([q, a]) => `<h3>${esc(q)}</h3><p>${a}</p>`).join('\n')}
+
+${relatedBlock(slug)}
 
 <p>${spec.related} Have a drawing? <a href="/#rfq">Submit an RFQ</a> and we will find shops that can quote the part.</p>
 <script type="module" src="/tools/assets/${spec.script}"></script>`;

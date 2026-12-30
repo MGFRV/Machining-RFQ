@@ -1,0 +1,82 @@
+/*
+ * The map of related tools: one place that says which free tool page links to which, so that every tool is reachable from
+ * several others and no page is a dead end. Used by the page builders (tools-calc.js, build-tools.js, threads-build.js) to print the
+ * "Related tools" block, and by test/tools-links.test.mjs, which checks the map and the built pages.
+ * Add a new tool here (title, one line, and its related slugs) in the same change that adds the page.
+ */
+const TOOLS = {
+  'metric-thread-calculator': ['Metric thread calculator', 'limits of size of any ISO 965-1 class, pitch, hole before tapping, M1 to M100'],
+  'metric-tap-drill-chart': ['Metric tap drill chart', 'drills inside the minor-diameter limits of ISO metric tapped holes'],
+  'tap-drill-size-chart': ['UNC / UNF tap drill chart', 'drills and the 1A to 3B limits of unified inch threads'],
+  'thread-percentage-calculator': ['Thread percentage calculator', 'percent of full thread from the drill, and the drill for a wanted percent'],
+  'unified-inch-thread-chart': ['Unified inch thread chart', 'basic dimensions of UNC, UNF, UNEF and constant-pitch threads'],
+  'thread-measuring-wires-calculator': ['Three-wire thread measurement', 'dimension over the wires and the best wire size'],
+  'drill-size-chart': ['Drill size chart', 'number, letter, fractional and metric drills in inches and mm'],
+  'drill-point-depth-calculator': ['Drill point and hole depth', 'cone length of the drill point and the depth to drill'],
+  'iso-286-fits-calculator': ['ISO 286 fits calculator', 'limits and fits of holes and shafts, clearance and interference'],
+  'iso-tolerance-grades-it': ['ISO tolerance grades IT01 to IT18', 'the width of the tolerance zone by nominal size'],
+  'iso-2768-general-tolerances': ['ISO 2768 general tolerances', 'limits for dimensions without a tolerance on the drawing'],
+  'tolerance-stack-up-calculator': ['Tolerance stack-up calculator', 'worst case and RSS gap of a chain of dimensions'],
+  'true-position-calculator': ['True position calculator', 'deviation from X/Y, bonus tolerance and virtual condition'],
+  'turning-surface-finish-calculator': ['Turning surface finish calculator', 'theoretical Ra and Rz from the feed and the nose radius'],
+  'inch-fraction-to-mm-chart': ['Fraction to decimal to mm chart', 'inch fractions as decimals and millimetres'],
+  'thou-to-mm-converter': ['Thou to mm converter', 'thousandths of an inch and micrometres'],
+  'nm-to-ft-lb-converter': ['Nm to ft-lb converter', 'torque units'],
+  'kw-to-hp-converter': ['kW to hp converter', 'power units'],
+  'psi-to-bar-converter': ['psi to bar converter', 'pressure units'],
+  'sfm-to-m-min-converter': ['SFM to m/min converter', 'cutting speed units'],
+  'ipm-to-mm-min-converter': ['IPM to mm/min converter', 'feed rate units'],
+  'lb-to-kg-converter': ['lb to kg converter', 'mass units'],
+  'cutting-speed-feed-calculator': ['Cutting speed and feed calculator', 'spindle speed, feed rate, material removal rate and power'],
+  'machining-cost-estimator': ['Machining cost estimator', 'material, machine time, set-up and margin into a part price'],
+  'stock-weight-calculator': ['Stock weight calculator', 'weight of bar, plate and tube in kg and lb'],
+  'stl-volume-calculator': ['STL volume calculator', 'weight of a part from an STL file, read in the browser'],
+  'sheet-metal-bend-allowance-calculator': ['Sheet metal bend allowance', 'bend deduction, setback, flat length and K-factor'],
+  'bolt-circle-calculator': ['Bolt circle calculator', 'X/Y of equally spaced holes, with a G81/G83 program'],
+  'spur-gear-calculator': ['Spur gear calculator', 'pitch, outside and root diameter, tooth thickness and centre distance'],
+  'taper-and-sine-bar-calculator': ['Taper and sine bar calculator', 'taper ratios, angles and sine bar heights'],
+};
+
+const RELATED = {
+  'metric-thread-calculator': ['metric-tap-drill-chart', 'thread-percentage-calculator', 'thread-measuring-wires-calculator', 'unified-inch-thread-chart', 'drill-size-chart', 'iso-tolerance-grades-it'],
+  'metric-tap-drill-chart': ['metric-thread-calculator', 'thread-percentage-calculator', 'tap-drill-size-chart', 'drill-size-chart', 'thread-measuring-wires-calculator'],
+  'tap-drill-size-chart': ['unified-inch-thread-chart', 'thread-percentage-calculator', 'metric-tap-drill-chart', 'drill-size-chart', 'inch-fraction-to-mm-chart'],
+  'thread-percentage-calculator': ['metric-tap-drill-chart', 'tap-drill-size-chart', 'drill-size-chart', 'metric-thread-calculator', 'unified-inch-thread-chart'],
+  'unified-inch-thread-chart': ['tap-drill-size-chart', 'thread-percentage-calculator', 'metric-thread-calculator', 'inch-fraction-to-mm-chart', 'thread-measuring-wires-calculator'],
+  'thread-measuring-wires-calculator': ['metric-thread-calculator', 'unified-inch-thread-chart', 'metric-tap-drill-chart', 'turning-surface-finish-calculator', 'iso-tolerance-grades-it'],
+  'drill-size-chart': ['tap-drill-size-chart', 'metric-tap-drill-chart', 'thread-percentage-calculator', 'drill-point-depth-calculator', 'inch-fraction-to-mm-chart', 'cutting-speed-feed-calculator'],
+  'drill-point-depth-calculator': ['drill-size-chart', 'cutting-speed-feed-calculator', 'tap-drill-size-chart', 'metric-tap-drill-chart', 'machining-cost-estimator', 'bolt-circle-calculator'],
+  'iso-286-fits-calculator': ['iso-tolerance-grades-it', 'iso-2768-general-tolerances', 'tolerance-stack-up-calculator', 'true-position-calculator', 'turning-surface-finish-calculator', 'thou-to-mm-converter'],
+  'iso-tolerance-grades-it': ['iso-286-fits-calculator', 'iso-2768-general-tolerances', 'tolerance-stack-up-calculator', 'true-position-calculator', 'turning-surface-finish-calculator'],
+  'iso-2768-general-tolerances': ['iso-286-fits-calculator', 'iso-tolerance-grades-it', 'tolerance-stack-up-calculator', 'true-position-calculator', 'machining-cost-estimator'],
+  'tolerance-stack-up-calculator': ['iso-286-fits-calculator', 'iso-tolerance-grades-it', 'iso-2768-general-tolerances', 'true-position-calculator', 'bolt-circle-calculator'],
+  'true-position-calculator': ['bolt-circle-calculator', 'tolerance-stack-up-calculator', 'iso-2768-general-tolerances', 'iso-286-fits-calculator', 'drill-point-depth-calculator', 'spur-gear-calculator'],
+  'turning-surface-finish-calculator': ['cutting-speed-feed-calculator', 'iso-tolerance-grades-it', 'iso-286-fits-calculator', 'machining-cost-estimator', 'taper-and-sine-bar-calculator', 'thread-measuring-wires-calculator'],
+  'inch-fraction-to-mm-chart': ['thou-to-mm-converter', 'drill-size-chart', 'unified-inch-thread-chart', 'tap-drill-size-chart', 'lb-to-kg-converter'],
+  'thou-to-mm-converter': ['inch-fraction-to-mm-chart', 'drill-size-chart', 'iso-286-fits-calculator', 'turning-surface-finish-calculator', 'sheet-metal-bend-allowance-calculator'],
+  'nm-to-ft-lb-converter': ['psi-to-bar-converter', 'kw-to-hp-converter', 'lb-to-kg-converter', 'metric-thread-calculator', 'unified-inch-thread-chart'],
+  'kw-to-hp-converter': ['cutting-speed-feed-calculator', 'nm-to-ft-lb-converter', 'sfm-to-m-min-converter', 'ipm-to-mm-min-converter', 'machining-cost-estimator', 'psi-to-bar-converter'],
+  'psi-to-bar-converter': ['nm-to-ft-lb-converter', 'lb-to-kg-converter', 'kw-to-hp-converter', 'thou-to-mm-converter', 'sheet-metal-bend-allowance-calculator'],
+  'sfm-to-m-min-converter': ['cutting-speed-feed-calculator', 'ipm-to-mm-min-converter', 'kw-to-hp-converter', 'turning-surface-finish-calculator', 'thou-to-mm-converter'],
+  'ipm-to-mm-min-converter': ['cutting-speed-feed-calculator', 'sfm-to-m-min-converter', 'thou-to-mm-converter', 'kw-to-hp-converter', 'turning-surface-finish-calculator'],
+  'lb-to-kg-converter': ['stock-weight-calculator', 'stl-volume-calculator', 'machining-cost-estimator', 'nm-to-ft-lb-converter', 'psi-to-bar-converter'],
+  'cutting-speed-feed-calculator': ['sfm-to-m-min-converter', 'ipm-to-mm-min-converter', 'kw-to-hp-converter', 'turning-surface-finish-calculator', 'drill-point-depth-calculator', 'machining-cost-estimator'],
+  'machining-cost-estimator': ['stock-weight-calculator', 'stl-volume-calculator', 'cutting-speed-feed-calculator', 'sheet-metal-bend-allowance-calculator', 'iso-2768-general-tolerances', 'drill-point-depth-calculator'],
+  'stock-weight-calculator': ['stl-volume-calculator', 'machining-cost-estimator', 'lb-to-kg-converter', 'sheet-metal-bend-allowance-calculator', 'cutting-speed-feed-calculator'],
+  'stl-volume-calculator': ['stock-weight-calculator', 'machining-cost-estimator', 'lb-to-kg-converter', 'sheet-metal-bend-allowance-calculator', 'cutting-speed-feed-calculator'],
+  'sheet-metal-bend-allowance-calculator': ['stock-weight-calculator', 'machining-cost-estimator', 'thou-to-mm-converter', 'bolt-circle-calculator', 'stl-volume-calculator'],
+  'bolt-circle-calculator': ['true-position-calculator', 'drill-point-depth-calculator', 'spur-gear-calculator', 'tolerance-stack-up-calculator', 'sheet-metal-bend-allowance-calculator', 'taper-and-sine-bar-calculator'],
+  'spur-gear-calculator': ['bolt-circle-calculator', 'taper-and-sine-bar-calculator', 'iso-286-fits-calculator', 'machining-cost-estimator', 'turning-surface-finish-calculator'],
+  'taper-and-sine-bar-calculator': ['spur-gear-calculator', 'turning-surface-finish-calculator', 'bolt-circle-calculator', 'tolerance-stack-up-calculator', 'thou-to-mm-converter'],
+};
+
+const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+
+/** The "Related tools" block for a tool page: curated links with a one-line description each. */
+function relatedBlock(slug, max = 6) {
+  const list = (RELATED[slug] || []).slice(0, max);
+  if (!list.length) return '';
+  return `<h2>Related tools</h2>\n<ul class="tool-related">${list.map((s) => `<li><a href="/tools/${s}/"><strong>${esc(TOOLS[s][0])}</strong></a>: ${esc(TOOLS[s][1])}.</li>`).join('\n')}</ul>`;
+}
+
+module.exports = { TOOLS, RELATED, relatedBlock };

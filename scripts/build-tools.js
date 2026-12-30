@@ -7,6 +7,7 @@
  */
 const fs = require('fs');
 const path = require('path');
+const { relatedBlock } = require('./tools-related.js');
 
 const ROOT = path.resolve(__dirname, '..');
 const SITE_URL = 'https://precisionmachining.co';
@@ -204,6 +205,8 @@ ${faq.map(([q, a]) => `<h3>${esc(q)}</h3><p>${esc(a)}</p>`).join('\n')}
 </ul>
 <p class="calc-note">The numerical values are facts taken from these standards; the standards remain © ISO. Buy the current edition for contractual use.</p>
 
+${relatedBlock('iso-286-fits-calculator')}
+
 <p>Need parts made to a fit class? <a href="/#rfq">Submit an RFQ</a> with the drawing and the fit callouts, and read how inspection is handled in <a href="/blog/cmm-inspection-explained-what-procurement-teams-need-to-know/">CMM inspection explained</a>.</p>
 
 <script type="module" src="/tools/assets/iso286-page.js"></script>`;
@@ -287,6 +290,8 @@ ${faqIt.map(([q, a]) => `<h3>${esc(q)}</h3><p>${esc(a)}</p>`).join('\n')}
 <li>ISO 286-2:2010, … Part 2: Tables of standard tolerance classes and limit deviations for holes and shafts.</li>
 </ul>
 <p class="calc-note">The numerical values are facts taken from these standards; the standards remain © ISO. Buy the current edition for contractual use.</p>
+${relatedBlock('iso-tolerance-grades-it')}
+
 <p>Need parts to a specific grade? <a href="/#rfq">Submit an RFQ</a> with the drawing and tolerance callouts.</p>
 <script type="module" src="/tools/assets/iso286-it-page.js"></script>`;
     const itTitle = 'ISO Tolerance Grades IT01–IT18 by Nominal Size';
@@ -382,6 +387,8 @@ ${faqIt.map(([q, a]) => `<h3>${esc(q)}</h3><p>${esc(a)}</p>`).join('\n')}
 
 <h2>Frequently asked questions</h2>
 ${faqW.map(([q, a]) => `<h3>${esc(q)}</h3><p>${esc(a)}</p>`).join('\n')}
+
+${relatedBlock('stock-weight-calculator')}
 
 <p>Have a drawing? <a href="/#rfq">Submit an RFQ</a> and we will find shops that can quote the part. See also the <a href="/tools/iso-286-fits-calculator/">ISO 286 fits calculator</a> and the <a href="/tools/iso-tolerance-grades-it/">tolerance grades lookup</a>.</p>
 <script type="module" src="/tools/assets/stock-page.js"></script>`;
@@ -560,6 +567,8 @@ ${faqG.map(([q, a]) => `<h3>${esc(q)}</h3><p>${esc(a)}</p>`).join('\n')}
 <li>ISO 2768-2:1989, General tolerances — Part 2: Geometrical tolerances for features without individual tolerance indications.</li>
 </ul>
 <p class="calc-note">The numerical values are facts taken from these standards; the standards remain © ISO. Buy the current edition for contractual use.</p>
+${relatedBlock('iso-2768-general-tolerances')}
+
 <p>Drawing with ISO 2768 on it? <a href="/#rfq">Submit an RFQ</a>. See also the <a href="/tools/iso-286-fits-calculator/">ISO 286 fits calculator</a> and the <a href="/tools/stock-weight-calculator/">stock weight calculator</a>.</p>
 <script type="module" src="/tools/assets/general-tol-page.js"></script>`;
     const gTitle = 'ISO 2768 General Tolerances Table and Calculator (m, K)';
