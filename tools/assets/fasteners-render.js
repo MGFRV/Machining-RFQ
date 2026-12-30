@@ -44,7 +44,25 @@ export function shcsRows(r) {
     ['Thread length b (reference)', `${r.b} mm for screws long enough to be threaded as in the standard`],
   ];
 }
-const ROWS = { nut: nutRows, washer: washerRows, shcs: shcsRows };
+export function boltRows(r) {
+  const A = r.sminA !== null;
+  const gr = (a, b, n = 2) => (A ? `grade A ${f(a, n)} mm, grade B ${f(b, n)} mm` : `grade B ${f(b, n)} mm`);
+  const dim2 = (aMin, aMax, bMin, bMax) => (A ? `A ${f(aMin, 3)} \u2013 ${f(aMax, 3)} mm; B ${f(bMin, 3)} \u2013 ${f(bMax, 3)} mm` : `B ${f(bMin, 3)} \u2013 ${f(bMax, 3)} mm`);
+  return [
+    ['Thread', `M${r.d} \u00d7 ${r.P} mm (coarse)`],
+    ['Width across flats s', A ? `max ${f(r.smax)} mm; min A ${f(r.sminA)} mm, B ${f(r.sminB)} mm` : `max ${f(r.smax)} mm; min ${f(r.sminB)} mm (grade B)`],
+    ['Width across corners e', `min ${gr(r.eminA, r.eminB)}`],
+    ['Head height k', `nominal ${r.knom} mm; ${dim2(r.kAmin, r.kAmax, r.kBmin, r.kBmax)}`],
+    ['Wrenching height k<sub>w</sub>', `min ${gr(r.kwA, r.kwB)}`],
+    ['Bearing face diameter d<sub>w</sub>', `min ${gr(r.dwminA, r.dwminB)}`],
+    ['Shank d<sub>s</sub>', `max ${f(r.dsmax)} mm; min ${A ? `A ${f(r.dsminA)} mm, B ${f(r.dsminB)} mm` : `${f(r.dsminB)} mm (grade B)`}`],
+    ['Thread length b (reference)', `${r.b1 ?? '\u2013'} mm for l \u2264 125; ${r.b2 ?? '\u2013'} mm for 125 < l \u2264 200; ${r.b3} mm for l > 200`],
+    ['Under-head fillet r, thread run-out l<sub>f</sub>', `r min ${f(r.rmin)} mm; l<sub>f</sub> max ${f(r.lf, r.lf < 1 ? 2 : 1)} mm`],
+    ['Chamfer c, seat d<sub>a</sub>', `c ${f(r.cmin)} \u2013 ${f(r.cmax)} mm; d<sub>a</sub> max ${f(r.damax, 1)} mm`],
+    ['Product grade', A ? 'A (up to M24 and l \u2264 10 d or 150 mm) and B' : 'B (grade A does not apply above M24)'],
+  ];
+}
+const ROWS = { nut: nutRows, washer: washerRows, shcs: shcsRows, bolt: boltRows };
 
 export function renderLookup(res, title) {
   if (res.error) return `<p class="calc-error" role="alert">${esc(res.error)}</p>`;
@@ -57,6 +75,7 @@ export function renderChart(kind, rows) {
   const defs = {
     nut: [['Thread', (r) => `M${r.d}`], ['P', (r) => r.P], ['s max', (r) => f(r.smax)], ['s min', (r) => f(r.smin)], ['e min', (r) => f(r.emin)], ['m max', (r) => f(r.mmax)], ['m min', (r) => f(r.mmin)], ['m\u2032w min', (r) => f(r.mwmin)], ['dw min', (r) => f(r.dwmin)], ['c max', (r) => f(r.cmax)], ['da max', (r) => f(r.damax)]],
     washer: [['Size', (r) => `M${r.d}`], ['d1 min', (r) => f(r.d1min)], ['d1 max', (r) => f(r.d1max)], ['d2 max', (r) => f(r.d2max)], ['d2 min', (r) => f(r.d2min)], ['h nom', (r) => f(r.hnom, 2)], ['h max', (r) => f(r.hmax, 2)], ['h min', (r) => f(r.hmin, 2)], ['Mass, g', (r) => { const m = washerMassG(r); return f(m, m < 1 ? 3 : 2); }]],
+    bolt: [['Thread', (r) => `M${r.d}`], ['P', (r) => r.P], ['s max', (r) => f(r.smax)], ['s min B', (r) => f(r.sminB)], ['e min B', (r) => f(r.eminB)], ['k nom', (r) => r.knom], ['k max B', (r) => f(r.kBmax)], ['k min B', (r) => f(r.kBmin)], ['dw min B', (r) => f(r.dwminB)], ['b l\u2264125', (r) => r.b1 ?? '\u2013'], ['b \u2264200', (r) => r.b2 ?? '\u2013'], ['b >200', (r) => r.b3]],
     shcs: [['Thread', (r) => `M${r.d}${r.pref ? '' : '*'}`], ['P', (r) => r.P], ['dk max', (r) => f(r.dk_smooth)], ['dk min', (r) => f(r.dk_min)], ['k max', (r) => f(r.k_max)], ['k min', (r) => f(r.k_min)], ['s nom', (r) => f(r.s_nom, r.s_nom < 10 ? 1 : 0)], ['e min', (r) => f(r.e_min, 3)], ['t min', (r) => f(r.t_min)], ['ds max', (r) => f(r.ds_max)], ['b ref.', (r) => r.b]],
   }[kind];
   return `<div class="tbl-wrap"><table class="calc-table"><thead><tr>${defs.map(([h], i) => `<th scope="col">${h}</th>`).join('')}</tr></thead><tbody>${rows.map((r) => `<tr><th scope="row">${defs[0][1](r)}</th>${defs.slice(1).map(([, g]) => `<td>${g(r)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;

@@ -1,6 +1,6 @@
 /*
- * Metric fastener dimensions from the ISO standards: hexagon regular nuts (ISO 4032), plain washers (ISO 7089) and hexagon socket
- * head cap screws (ISO 4762). One engine for the three families: find a size by its thread, return the dimensions with their
+ * Metric fastener dimensions from the ISO standards: hexagon regular nuts (ISO 4032), plain washers (ISO 7089), hexagon socket
+ * head cap screws (ISO 4762) and hexagon head bolts (ISO 4014). One engine for the four families: find a size by its thread, return the dimensions with their
  * limits. Shared by the browser, the build and the tests. The data files carry the numbers of the standards; the checks that tie
  * them together (width across corners from the width across flats, the mass of a washer from its ring) are in test/fasteners.test.mjs.
  */
@@ -29,6 +29,6 @@ export function createFamily(data, kind) {
 /** approximate mass of one plain washer, g, from the nominal dimensions (d1 minimum, d2 maximum, nominal thickness) */
 export const washerMassG = (w, rho = STEEL_G_CM3) => (Math.PI / 4) * (w.d2max ** 2 - w.d1min ** 2) * w.hnom * rho / 1000;
 
-export function createFasteners({ nuts, washers, shcs }) {
-  return { nuts: createFamily(nuts, 'nut'), washers: createFamily(washers, 'washer'), shcs: createFamily(shcs, 'shcs') };
+export function createFasteners({ nuts, washers, shcs, bolts }) {
+  return { nuts: createFamily(nuts, 'nut'), washers: createFamily(washers, 'washer'), shcs: createFamily(shcs, 'shcs'), ...(bolts ? { bolts: createFamily(bolts, 'bolt') } : {}) };
 }

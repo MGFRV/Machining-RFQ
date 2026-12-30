@@ -9,7 +9,7 @@ import { createThread } from '../tools/assets/thread.js';
 
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const rd = (f) => JSON.parse(fs.readFileSync(path.join(root, 'tools', 'data', f), 'utf8'));
-const F = createFasteners({ nuts: rd('iso4032-nuts.json'), washers: rd('iso7089-washers.json'), shcs: rd('iso4762-shcs.json') });
+const F = createFasteners({ nuts: rd('iso4032-nuts.json'), washers: rd('iso7089-washers.json'), shcs: rd('iso4762-shcs.json'), bolts: rd('iso4014-bolts.json') });
 const TM = createThread(rd('thread-metric.json'));
 const near = (a, b, e) => Math.abs(a - b) <= e;
 
@@ -87,4 +87,31 @@ test('rendering the lookups and the charts', () => {
     const html = renderChart(k, fam.rows);
     assert.equal((html.match(/<tr>/g) || []).length, fam.rows.length + 1);
   }
+});
+
+test('hex bolts ISO 4014: 19 sizes; e_min = 1.13 s_min (A and B); k_w,min = 0.7 k_min; symmetric head height limits; b = 2d+6, 2d+12, 2d+25; pitch = ISO 262', () => {
+  const rows = F.bolts.rows;
+  assert.equal(rows.length, 19);
+  for (const x of rows) {
+    assert.ok(near(x.eminB, 1.13 * x.sminB, 0.0051), `e B M${x.d}`);
+    assert.ok(near(x.kwB, 0.7 * x.kBmin, 0.0051), `kw B M${x.d}`);
+    assert.ok(near(x.kBmax - x.knom, x.knom - x.kBmin, 1e-9), `k symmetric B M${x.d}`);
+    assert.ok(x.kBmax - x.knom > 0 && x.sminB < x.smax && x.dsminB < x.dsmax && x.cmin < x.cmax);
+    if (x.d <= 24) {
+      assert.ok(near(x.eminA, 1.13 * x.sminA, 0.0051), `e A M${x.d}`);
+      assert.ok(near(x.kwA, 0.7 * x.kAmin, 0.0051), `kw A M${x.d}`);
+      assert.ok(near(x.kAmax - x.knom, x.knom - x.kAmin, 1e-9), `k symmetric A M${x.d}`);
+      assert.ok(x.kAmax - x.knom < x.kBmax - x.knom, 'grade A is tighter');
+      assert.ok(x.sminA > x.sminB, 'grade A has the larger minimum width across flats');
+    } else assert.equal(x.sminA, null, `no grade A above M24 (M${x.d})`);
+    if (x.b1 !== null) assert.ok(near(x.b1, 2 * x.d + 6, 0.21), `b1 M${x.d}`);
+    if (x.b2 !== null) assert.ok(near(x.b2, 2 * x.d + 12, 0.21), `b2 M${x.d}`);
+    assert.ok(near(x.b3, 2 * x.d + 25, 0.21), `b3 M${x.d}`);
+    const s = TM.sizes.find((z) => z.d === x.d);
+    assert.ok(s && s.coarse === x.P, `coarse pitch of M${x.d}`);
+  }
+  assert.equal(F.bolts.find('M10').row.eminB, 17.59);
+  assert.match(renderLookup(F.bolts.find('M10'), 'Bolt'), /grade A 17\.77 mm, grade B 17\.59 mm/);
+  assert.match(renderLookup(F.bolts.find('M30'), 'Bolt'), /grade A does not apply above M24/);
+  assert.equal((renderChart('bolt', rows).match(/<tr>/g) || []).length, 20);
 });
