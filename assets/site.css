@@ -1,0 +1,85 @@
+/*
+ * Readability and mobile layer, loaded after the inline styles of every page (home, tools, blog, directory, legal pages).
+ * One file so that a mobile fix is made once: contrast of the grey text, a readable size on phones, a menu on every page,
+ * touch targets, tables that say they scroll, and no page wider than the screen.
+ */
+
+/* ---- contrast: the greys used for text meet 4.5:1 on the page background (#F5F4F0) and on white */
+:root { --c500: #6a635a; }
+.breadcrumb, .breadcrumb a, .article-date, .article-header .breadcrumb, .article-header .breadcrumb a { color: var(--c600) !important; }
+.article-header .breadcrumb span { color: var(--c500) !important; }
+/* pale meta lines on the blog index, article cards and directory */
+.article-meta, .meta, .small, .crumbs, .crumbs a { color: var(--c600) !important; }
+footer { --c500: #a8a198; --c400: #b9b3a9; }
+footer .footer-bottom { color: #a8a198; }
+.article-content a:not(.inline):not(.sidebar-cta):not(.rel):not(.nav-cta) { color: var(--accent); text-decoration: underline; text-underline-offset: 2px; text-decoration-thickness: 1px; }
+.article-content a:not(.inline):hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+#hero { overflow: hidden; }
+
+/* ---- tables that scroll sideways say so: the right edge fades while there is more to see */
+.tbl-wrap { -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain; }
+@media (max-width: 760px) {
+  .tbl-wrap.scrollable:not(.at-end) { -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 34px), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 34px), transparent); }
+}
+
+/* ---- menu on the pages built from the article template (the home page has its own, same markup) */
+.nav-burger { display: none; flex-direction: column; justify-content: center; align-items: center; gap: 5px; background: none; border: 1px solid var(--c200); cursor: pointer; padding: 0; width: 44px; height: 44px; }
+.nav-burger span { display: block; width: 18px; height: 2px; background: var(--c900); transition: transform .2s, opacity .2s; }
+.nav-burger.open { border-color: var(--accent); }
+.nav-burger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.nav-burger.open span:nth-child(2) { opacity: 0; }
+.nav-burger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+@media (max-width: 960px) {
+  nav .nav-burger { display: flex; }
+  nav .nav-links { display: none !important; position: fixed; top: 64px; left: 0; right: 0; flex-direction: column; align-items: stretch; gap: 0; padding: 6px 28px 20px; background: #F5F4F0; box-shadow: 0 12px 24px rgba(28,25,23,.12); border-bottom: 1px solid var(--c200); max-height: calc(100vh - 64px); overflow-y: auto; }
+  nav .nav-links.open { display: flex !important; }
+  nav .nav-links a, nav .nav-links a:not(.nav-cta) { display: block !important; padding: 15px 0; min-height: 48px; border-bottom: 1px solid var(--c100); font-size: 0.8rem; letter-spacing: 0.1em; color: var(--c600); }
+  nav .nav-links a:last-child { border-bottom: none; margin-top: 12px; text-align: center; }
+  nav .nav-links .nav-cta { background: var(--accent); color: var(--white); border: 1px solid var(--accent); padding: 14px 24px; }
+}
+
+/* ---- phones */
+@media (max-width: 640px) {
+  html { font-size: 17px; }
+  body { overflow-x: hidden; }
+  .container { padding: 0 20px; }
+  .nav-inner { padding: 0 20px !important; }
+  .logo { font-size: 0.78rem; letter-spacing: 0.12em; }
+  .article-header { padding: 92px 0 32px; }
+  .article-header .breadcrumb { flex-wrap: wrap; row-gap: 4px; margin-bottom: 18px; }
+  .article-h1 { line-height: 1.2; }
+  .article-lead { font-size: 0.95rem; }
+  .article-wrap { padding: 28px 0 56px; gap: 32px; }
+  .article-content h2 { margin-top: 32px; padding-top: 28px; letter-spacing: 0.08em; }
+  .article-content p, .article-content li { line-height: 1.7; }
+  .article-content ul, .article-content ol { padding-left: 18px; }
+  .article-content td, .article-content th { font-size: 0.85rem; }
+  .tool-card { padding: 16px; margin-left: -4px; margin-right: -4px; }
+  .calc-field input, .calc-field select, .su-table input, .su-table select, input, select, textarea { font-size: 16px !important; min-height: 46px; }
+  .calc-field label { font-size: 0.72rem; }
+  .calc-hint { font-size: 0.78rem; }
+  .calc-actions a, .calc-actions button, .calc-quick button { min-height: 44px; display: inline-flex; align-items: center; padding: 8px 14px; font-size: 0.78rem; }
+  .calc-table th, .calc-table td { padding: 10px 12px; }
+  .tbl-wrap th[scope="row"] { position: sticky; left: 0; z-index: 1; box-shadow: 1px 0 0 var(--c200); }
+  .back-link { min-height: 44px; padding: 10px 0; }
+  .logo { display: inline-flex; align-items: center; min-height: 44px; }
+  .nav-back { display: inline-flex; align-items: center; min-height: 44px; }
+  /* small result tables wrap instead of being cut; wide ones keep scrolling with the fade */
+  .calc-table:not(:has(td:nth-child(5))) th, .calc-table:not(:has(td:nth-child(5))) td { white-space: normal; overflow-wrap: anywhere; }
+  .filters { grid-template-columns: 1fr !important; }
+  .filters select, .filters input { font-size: 16px; }
+  .footer-col a { padding: 8px 0; margin-bottom: 0; }
+  .sidebar-cta { min-height: 46px; }
+  .article-sidebar .rel, .sidebar-block .rel { padding: 11px 0; }
+  /* the home page and the forms */
+  .btn-mailto, .btn-copy, .rf-submit, .cta, button.cta { min-height: 48px; }
+  .hero-live-dot, .hero-stats { font-size: 0.8rem; }
+  .rfq-form-card { padding: 16px !important; }
+  .rf-consent { font-size: 0.85rem; }
+  .rf-consent input, input[type="checkbox"], input[type="radio"] { width: 22px; height: 22px; min-height: 22px; flex: none; }
+  .nav-links a { min-height: 48px; }
+}
+@media (max-width: 380px) { html { font-size: 16px; } }

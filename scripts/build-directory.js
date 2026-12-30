@@ -103,6 +103,8 @@ ${(jsonld || []).map((j) => `<script type="application/ld+json">${ld(j)}</script
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
 <style>${CSS}</style>
+<link rel="stylesheet" href="/assets/site.css" />
+<script src="/assets/site.js" defer></script>
 </head>
 <body>
 <nav><div class="nav-inner"><a href="/" class="logo">${NAME}</a><a class="nav-back" href="/directory/">Shop directory</a></div></nav>
