@@ -130,6 +130,6 @@ export function renderInch(T, text) {
   }
   const rows = hit.map((r) => `<tr><th scope="row">${esc(sizeName(r.d))}-${esc(tpiText(r.n))} ${esc(r.series.join(', '))}</th><td>${fmt4(r.d)}</td><td>${fmt4(r.d2)}</td><td>${fmt4(r.d3)}</td><td>${fmt4(r.D1)}</td><td>${fmtLead(r.lead)}</td><td>${fmtArea(r.As)}</td></tr>`).join('');
   return `<div class="tbl-wrap"><table class="calc-table"><thead><tr><th scope="col">Thread</th><th scope="col">Major D, in</th><th scope="col">Pitch d<sub>2</sub>, in</th><th scope="col">UNR minor d<sub>3</sub>, in</th><th scope="col">Internal minor D<sub>1</sub>, in</th><th scope="col">Lead angle</th><th scope="col">Stress area, sq in</th></tr></thead><tbody>${rows}</tbody></table></div>
-<p class="calc-hint">Pitch ${hit.length === 1 ? `${(1 / hit[0].n).toFixed(4)} in (${tpiText(hit[0].n)} threads per inch)` : 'depends on the series'}. Basic (nominal) dimensions: tolerances and allowances of the classes 1A to 3B are not included.</p>`;
+<p class="calc-hint">Pitch ${hit.length === 1 ? `${(1 / hit[0].n).toFixed(4)} in (${tpiText(hit[0].n)} threads per inch)` : 'depends on the series'}. Basic (nominal) dimensions. For the limits of size of classes 1A to 3B and the tap drills, see the <a href="/tools/tap-drill-size-chart/">tap drill chart</a>.</p>`;
 }
 export { unrName };
