@@ -39,3 +39,21 @@ test('built tool pages: the calculator card is never inside a fold, FAQ question
   }
   assert.ok(withFaq >= 30, `only ${withFaq} pages with FAQ`);
 });
+
+test('intro paragraphs move under the calculator (closed), text kept; pages without a card are untouched', () => {
+  const out = collapse('<p>intro one</p>\n<div class="tool-card" id="calculator"><div>x</div></div>\n<h2>Worked example</h2><p>w</p>');
+  assert.ok(out.indexOf('id="calculator"') < out.indexOf('intro one'), 'calculator first');
+  assert.match(out, /<details class="fold"><summary><h2>About this tool<\/h2><\/summary>/);
+  assert.equal(collapse('<p>a</p><h2>Data</h2><table></table>'), '<p>a</p><h2>Data</h2><table></table>');
+});
+
+test('built tool pages: the calculator card comes before the intro text, and tool pages carry the tool-page class', () => {
+  const root = path.join(import.meta.dirname, '..', 'tools');
+  for (const d of ['stock-weight-calculator', 'machining-cost-estimator', 'metric-thread-calculator', 'metal-prices']) {
+    const f = path.join(root, d, 'index.html');
+    if (!fs.existsSync(f)) continue;
+    const html = fs.readFileSync(f, 'utf8');
+    assert.ok(html.indexOf('id="calculator"') > 0 && html.indexOf('id="calculator"') < html.indexOf('About this tool'), d);
+    assert.match(html, /<body class="tool-page">/, d);
+  }
+});
