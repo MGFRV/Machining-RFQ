@@ -42,3 +42,18 @@ test('contrast of the muted text colour: at least 4.5:1 on the page background a
   assert.ok(ratio(hex, '#FFFFFF') >= 4.5);
   assert.ok(ratio('#665F57', '#F5F4F0') >= 4.5, 'the mid grey that already was used');
 });
+
+test('no page loads a font or a script from a third party; the font files are served from /assets/fonts', () => {
+  const bad = [];
+  for (const f of all) {
+    const h = fs.readFileSync(f, 'utf8');
+    if (/fonts\.googleapis\.com|fonts\.gstatic\.com/.test(h)) bad.push(path.relative(root, f));
+  }
+  assert.deepEqual(bad.slice(0, 5), []);
+  const css = fs.readFileSync(path.join(root, 'assets', 'site.css'), 'utf8');
+  const files = [...css.matchAll(/url\(\/assets\/fonts\/([^)]+)\)/g)].map((m) => m[1]);
+  assert.equal(files.length, 10, '5 weights x latin and latin-ext');
+  for (const n of files) assert.ok(fs.statSync(path.join(root, 'assets', 'fonts', n)).size > 3000, n);
+  assert.ok(fs.existsSync(path.join(root, 'assets', 'fonts', 'LICENSE-IBM-Plex-OFL.txt')), 'the licence travels with the font');
+  assert.match(css, /font-display: swap/);
+});

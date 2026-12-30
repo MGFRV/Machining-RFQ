@@ -99,9 +99,6 @@ ${robots ? `<meta name="robots" content="${robots}" />\n` : ''}<link rel="canoni
 <meta property="og:url" content="${canonical}" />
 <meta property="og:site_name" content="${NAME}" />
 ${(jsonld || []).map((j) => `<script type="application/ld+json">${ld(j)}</script>`).join('\n')}
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
 <style>${CSS}</style>
 <link rel="stylesheet" href="/assets/site.css" />
 <script src="/assets/site.js" defer></script>
