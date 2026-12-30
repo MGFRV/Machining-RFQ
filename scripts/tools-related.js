@@ -11,6 +11,7 @@ const TOOLS = {
   'thread-percentage-calculator': ['Thread percentage calculator', 'percent of full thread from the drill, and the drill for a wanted percent'],
   'unified-inch-thread-chart': ['Unified inch thread chart', 'basic dimensions of UNC, UNF, UNEF and constant-pitch threads'],
   'thread-measuring-wires-calculator': ['Three-wire thread measurement', 'dimension over the wires and the best wire size'],
+  'interference-fit-calculator': ['Interference fit calculator', 'pressure, stresses, holding torque and shrink temperature of an ISO 286 press fit'],
   'bolt-torque-calculator': ['Bolt torque calculator', 'preload and tightening torque from the stress area, K or friction'],
   'drill-size-chart': ['Drill size chart', 'number, letter, fractional and metric drills in inches and mm'],
   'drill-point-depth-calculator': ['Drill point and hole depth', 'cone length of the drill point and the depth to drill'],
@@ -47,10 +48,10 @@ const RELATED = {
   'thread-measuring-wires-calculator': ['metric-thread-calculator', 'unified-inch-thread-chart', 'metric-tap-drill-chart', 'turning-surface-finish-calculator', 'iso-tolerance-grades-it'],
   'drill-size-chart': ['tap-drill-size-chart', 'metric-tap-drill-chart', 'thread-percentage-calculator', 'drill-point-depth-calculator', 'inch-fraction-to-mm-chart', 'cutting-speed-feed-calculator'],
   'drill-point-depth-calculator': ['drill-size-chart', 'cutting-speed-feed-calculator', 'tap-drill-size-chart', 'metric-tap-drill-chart', 'machining-cost-estimator', 'bolt-circle-calculator'],
-  'iso-286-fits-calculator': ['iso-tolerance-grades-it', 'iso-2768-general-tolerances', 'tolerance-stack-up-calculator', 'true-position-calculator', 'turning-surface-finish-calculator', 'thou-to-mm-converter'],
-  'iso-tolerance-grades-it': ['iso-286-fits-calculator', 'iso-2768-general-tolerances', 'tolerance-stack-up-calculator', 'true-position-calculator', 'turning-surface-finish-calculator'],
+  'iso-286-fits-calculator': ['iso-tolerance-grades-it', 'iso-2768-general-tolerances', 'tolerance-stack-up-calculator', 'true-position-calculator', 'turning-surface-finish-calculator', 'interference-fit-calculator'],
+  'iso-tolerance-grades-it': ['iso-286-fits-calculator', 'iso-2768-general-tolerances', 'tolerance-stack-up-calculator', 'true-position-calculator', 'turning-surface-finish-calculator', 'interference-fit-calculator'],
   'iso-2768-general-tolerances': ['iso-286-fits-calculator', 'iso-tolerance-grades-it', 'tolerance-stack-up-calculator', 'true-position-calculator', 'machining-cost-estimator'],
-  'tolerance-stack-up-calculator': ['iso-286-fits-calculator', 'iso-tolerance-grades-it', 'iso-2768-general-tolerances', 'true-position-calculator', 'bolt-circle-calculator'],
+  'tolerance-stack-up-calculator': ['iso-286-fits-calculator', 'iso-tolerance-grades-it', 'iso-2768-general-tolerances', 'true-position-calculator', 'bolt-circle-calculator', 'interference-fit-calculator'],
   'true-position-calculator': ['bolt-circle-calculator', 'tolerance-stack-up-calculator', 'iso-2768-general-tolerances', 'iso-286-fits-calculator', 'drill-point-depth-calculator', 'spur-gear-calculator'],
   'turning-surface-finish-calculator': ['cutting-speed-feed-calculator', 'iso-tolerance-grades-it', 'iso-286-fits-calculator', 'machining-cost-estimator', 'taper-and-sine-bar-calculator', 'thread-measuring-wires-calculator'],
   'inch-fraction-to-mm-chart': ['thou-to-mm-converter', 'drill-size-chart', 'unified-inch-thread-chart', 'tap-drill-size-chart', 'lb-to-kg-converter'],
@@ -69,7 +70,8 @@ const RELATED = {
   'bolt-circle-calculator': ['true-position-calculator', 'drill-point-depth-calculator', 'spur-gear-calculator', 'tolerance-stack-up-calculator', 'sheet-metal-bend-allowance-calculator', 'taper-and-sine-bar-calculator'],
   'spur-gear-calculator': ['bolt-circle-calculator', 'taper-and-sine-bar-calculator', 'iso-286-fits-calculator', 'machining-cost-estimator', 'turning-surface-finish-calculator'],
   'taper-and-sine-bar-calculator': ['spur-gear-calculator', 'turning-surface-finish-calculator', 'bolt-circle-calculator', 'tolerance-stack-up-calculator', 'thou-to-mm-converter'],
-  'bolt-torque-calculator': ['nm-to-ft-lb-converter', 'metric-thread-calculator', 'unified-inch-thread-chart', 'thread-percentage-calculator', 'lb-to-kg-converter', 'psi-to-bar-converter'],
+  'bolt-torque-calculator': ['nm-to-ft-lb-converter', 'metric-thread-calculator', 'unified-inch-thread-chart', 'thread-percentage-calculator', 'interference-fit-calculator', 'psi-to-bar-converter'],
+  'interference-fit-calculator': ['iso-286-fits-calculator', 'iso-tolerance-grades-it', 'tolerance-stack-up-calculator', 'bolt-torque-calculator', 'turning-surface-finish-calculator', 'thou-to-mm-converter'],
 };
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
