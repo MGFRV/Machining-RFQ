@@ -3,11 +3,13 @@
  * standard DecompressionStream (the same code runs in Node 18+ for the tests and in the Cloudflare Worker).
  *   1. World Bank Commodity Price Data ("Pink Sheet"), monthly xlsx, nominal US$ per metric ton; the metals are monthly averages
  *      of the London Metal Exchange settlement prices. Licence CC BY 4.0.
- *   2. U.S. Bureau of Labor Statistics Producer Price Index, iron and steel (WPU101), through the FRED CSV download.
+ *   2. U.S. Bureau of Labor Statistics Producer Price Index, iron and steel (series WPU101), from the BLS public data API
+ *      (v1, no key, 10 years per request). Public domain. The latest months are marked preliminary by BLS and are revised.
  */
 export const FIRST_YEAR = 2000;
 export const WB_PAGE = 'https://www.worldbank.org/en/research/commodity-markets';
-export const FRED_STEEL = 'https://fred.stlouisfed.org/graph/fredgraph.csv?id=WPU101';
+export const BLS_API = 'https://api.bls.gov/publicAPI/v1/timeseries/data/';
+export const BLS_STEEL_SERIES = 'WPU101';
 
 // Lead is in the source but not shown: it is not a material of machined parts.
 export const METALS = [
@@ -120,10 +122,28 @@ export async function parsePink(bytes) {
   return { series, updated };
 }
 
-/** FRED CSV (observation_date,VALUE) -> [[YYYY-MM, value]] */
-export function parseFredCsv(csv) {
-  return String(csv).trim().split(/\r?\n/).slice(1).map((l) => l.split(',')).filter((c) => /^\d{4}-\d{2}-01$/.test(c[0]) && Number(c[0].slice(0, 4)) >= FIRST_YEAR && c[1] !== '.' && Number.isFinite(Number(c[1])))
-    .map((c) => [c[0].slice(0, 7), Math.round(Number(c[1]) * 1000) / 1000]);
+/** One BLS API v1 answer for one series -> [[YYYY-MM, value]] (monthly periods M01..M12 only; M13 is the annual average). */
+export function parseBlsSeries(answer) {
+  if (!answer || answer.status !== 'REQUEST_SUCCEEDED') throw new Error(`BLS API: ${answer && answer.status} ${JSON.stringify(answer && answer.message || '').slice(0, 150)}`);
+  const rows = answer.Results?.series?.[0]?.data || [];
+  return rows.filter((d) => /^M(0[1-9]|1[0-2])$/.test(d.period) && Number.isFinite(Number(d.value)))
+    .map((d) => [`${d.year}-${d.period.slice(1)}`, Math.round(Number(d.value) * 1000) / 1000]);
+}
+
+/**
+ * BLS v1 gives at most 10 years per request and a small daily quota per IP address (shared by the Worker's neighbours), so:
+ * with a stored series only the current 10-year block is asked (one request; it also picks up the revisions BLS makes to the
+ * latest months) and merged into the stored points; without one, all blocks from FIRST_YEAR. `post(url, body)` returns parsed JSON.
+ */
+export async function fetchSteel(post, prevPoints = null, now = new Date()) {
+  const out = new Map((prevPoints || []).map((p) => [p[0], p[1]]));
+  const thisYear = now.getUTCFullYear();
+  const startFrom = prevPoints && prevPoints.length >= 200 ? Math.max(FIRST_YEAR, thisYear - ((thisYear - FIRST_YEAR) % 10)) : FIRST_YEAR;
+  for (let y = startFrom; y <= thisYear; y += 10) {
+    const answer = await post(BLS_API, { seriesid: [BLS_STEEL_SERIES], startyear: String(y), endyear: String(y + 9) });
+    for (const [m, v] of parseBlsSeries(answer)) out.set(m, v);
+  }
+  return [...out].sort((a, b) => (a[0] < b[0] ? -1 : 1));
 }
 
 export function findPinkLink(html) {
@@ -137,7 +157,7 @@ export function buildPayload({ pink, steel, link, retrieved }) {
     retrieved,
     sources: {
       worldBank: { name: 'World Bank Commodity Price Data (The Pink Sheet)', url: WB_PAGE, license: 'CC BY 4.0', licenseUrl: 'https://creativecommons.org/licenses/by/4.0/', updated: pink.updated, file: link, note: 'Monthly averages in nominal US dollars per metric ton; the underlying prices are London Metal Exchange settlement prices' },
-      bls: { name: 'U.S. Bureau of Labor Statistics, Producer Price Index by Commodity: Iron and Steel (WPU101), via FRED', url: 'https://fred.stlouisfed.org/series/WPU101', note: 'Index 1982 = 100, not seasonally adjusted' },
+      bls: { name: 'U.S. Bureau of Labor Statistics, Producer Price Index by Commodity: Iron and Steel (series WPU101)', url: 'https://www.bls.gov/ppi/', note: 'Index 1982 = 100, not seasonally adjusted; the latest months are preliminary and revised by BLS' },
     },
     series: [
       ...METALS.map((m) => ({ id: m.id, name: m.name, kind: 'price', unit: 'usd_per_tonne', source: 'worldBank', desc: m.desc, points: pink.series[m.id] })),
@@ -171,13 +191,19 @@ export function validate(next, prev) {
 
 export const sameData = (a, b) => !!a && !!b && JSON.stringify({ ...a, retrieved: 0 }) === JSON.stringify({ ...b, retrieved: 0 });
 
-/** Fetch both sources and return a validated payload. `get(url, 'text'|'bytes')` is injected so tests need no network. */
-export async function fetchPayload(get, prev, now = new Date()) {
+/** Fetch both sources and return a validated payload. `get(url, 'text'|'bytes')` and `post(url, body)` are injected so tests need no network. */
+export async function fetchPayload(get, post, prev, now = new Date(), warn = () => {}) {
   const html = await get(WB_PAGE, 'text');
   const link = findPinkLink(html);
   if (!link) throw new Error('link to CMO-Historical-Data-Monthly.xlsx not found on the World Bank page');
   const pink = await parsePink(await get(link, 'bytes'));
-  const steel = parseFredCsv(await get(FRED_STEEL, 'text'));
+  const prevSteel = prev && prev.series.find((x) => x.id === 'steel');
+  let steel;
+  try { steel = await fetchSteel(post, prevSteel ? prevSteel.points : null, now); } catch (e) {
+    if (!prevSteel) throw e;
+    steel = prevSteel.points; // keep the stored steel index and say so; the metals still update
+    warn(`steel index not refreshed: ${String(e.message || e).slice(0, 160)}`);
+  }
   const payload = buildPayload({ pink, steel, link, retrieved: now.toISOString().slice(0, 10) });
   validate(payload, prev);
   return payload;

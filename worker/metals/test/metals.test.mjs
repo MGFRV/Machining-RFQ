@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import zlib from 'node:zlib';
 import worker, { refresh } from '../src/index.js';
-import { parsePink, parseFredCsv, validate, findPinkLink, fetchPayload, sameData, METALS } from '../src/sources.js';
+import { parsePink, parseBlsSeries, validate, findPinkLink, fetchPayload, sameData, METALS } from '../src/sources.js';
 
 // ---------- a tiny xlsx writer (zip with one deflated and one stored entry) so no network and no fixtures are needed
 function crc32(buf) { let c, crc = 0xffffffff; for (let n = 0; n < buf.length; n++) { c = (crc ^ buf[n]) & 0xff; for (let k = 0; k < 8; k++) c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1; crc = (crc >>> 8) ^ c; } return (crc ^ 0xffffffff) >>> 0; }
@@ -38,13 +38,24 @@ function pinkXlsx({ drop = 0, gapAt = null, unit = '($/mt)' } = {}) {
     ['xl/worksheets/sheet2.xml', sheet, 8],
   ]);
 }
-const fredCsv = (n) => 'observation_date,WPU101\n' + months().slice(-n).map((m, i) => `${m.slice(0, 4)}-${m.slice(5)}-01,${(300 + i * 0.5).toFixed(3)}`).join('\n') + '\n';
+// BLS API v1 answer for one 10-year request: newest first, with an annual-average M13 row that must be ignored
+const blsAnswer = (body, n) => {
+  const [y0, y1] = [Number(body.startyear), Number(body.endyear)];
+  const data = months(y0, [y1, 12]).filter((m) => months().slice(-n).includes(m)).reverse().map((m) => ({ year: m.slice(0, 4), period: 'M' + m.slice(5), periodName: 'x', value: (300 + Number(m.slice(0, 4)) / 100 + Number(m.slice(5)) / 1000).toFixed(3) }));
+  if (data.length) data.push({ year: String(y0), period: 'M13', value: '999' });
+  return { status: 'REQUEST_SUCCEEDED', message: [], Results: { series: [{ seriesID: 'WPU101', data }] } };
+};
 const html = 'x <a href="https://thedocs.worldbank.org/en/doc/abc-0050012026/related/CMO-Historical-Data-Monthly.xlsx">Monthly data</a> y';
+const mkPost = (o = {}) => async (url, body) => {
+  if (o.fail) throw new Error(o.fail);
+  assert.equal(url, 'https://api.bls.gov/publicAPI/v1/timeseries/data/');
+  assert.deepEqual(body.seriesid, ['WPU101']);
+  return blsAnswer(body, o.fredN || 324);
+};
 const mkGet = (o = {}) => async (url, kind) => {
   if (o.fail) throw new Error(o.fail);
   if (url.includes('worldbank.org/en/research')) return html;
   if (url.endsWith('.xlsx')) return pinkXlsx(o.xlsx);
-  if (url.includes('fredgraph')) return fredCsv(o.fredN || 324);
   throw new Error('unexpected ' + url);
 };
 
@@ -63,23 +74,39 @@ test('parsePink refuses a wrong unit', async () => {
   await assert.rejects(() => parsePink(pinkXlsx({ unit: '($/kg)' })), /expected \(\$\/mt\)/);
 });
 
-test('parseFredCsv and findPinkLink', () => {
-  assert.deepEqual(parseFredCsv('observation_date,X\n2000-01-01,100.5\n2000-02-01,.\n1999-12-01,5\n2000-03-01,101.25\n'), [['2000-01', 100.5], ['2000-03', 101.25]]);
+test('parseBlsSeries keeps monthly periods only and refuses a failed answer; findPinkLink', () => {
+  const ok = { status: 'REQUEST_SUCCEEDED', Results: { series: [{ data: [{ year: '2000', period: 'M02', value: '101.25' }, { year: '2000', period: 'M13', value: '5' }, { year: '2000', period: 'M01', value: '-' }] }] } };
+  assert.deepEqual(parseBlsSeries(ok), [['2000-02', 101.25]]);
+  assert.throws(() => parseBlsSeries({ status: 'REQUEST_NOT_PROCESSED', message: ['threshold'] }), /REQUEST_NOT_PROCESSED/);
   assert.match(findPinkLink(html), /CMO-Historical-Data-Monthly\.xlsx$/);
   assert.equal(findPinkLink('nothing'), null);
 });
 
 test('fetchPayload builds six series from both sources', async () => {
-  const p = await fetchPayload(mkGet(), null);
+  const p = await fetchPayload(mkGet(), mkPost(), null);
   assert.deepEqual(p.series.map((s) => s.id), ['copper', 'aluminum', 'nickel', 'zinc', 'tin', 'steel']);
   assert.equal(p.sources.worldBank.license, 'CC BY 4.0');
   assert.equal(p.series.at(-1).kind, 'index');
 });
 
+test('steel: with stored points only the current block is asked and merged; a BLS failure keeps the stored index and warns', async () => {
+  const first = await fetchPayload(mkGet(), mkPost(), null);
+  const asked = [];
+  const post = async (url, body) => { asked.push(body.startyear); return blsAnswer(body, 324); };
+  const second = await fetchPayload(mkGet(), post, first);
+  assert.deepEqual(asked, [String(2020)], 'one request for the current decade');
+  assert.deepEqual(second.series.at(-1).points, first.series.at(-1).points);
+  const warns = [];
+  const kept = await fetchPayload(mkGet(), async () => { throw new Error('quota reached'); }, first, new Date(), (w) => warns.push(w));
+  assert.deepEqual(kept.series.at(-1).points, first.series.at(-1).points);
+  assert.match(warns[0], /steel index not refreshed: quota reached/);
+  await assert.rejects(() => fetchPayload(mkGet(), async () => { throw new Error('quota reached'); }, null), /quota reached/);
+});
+
 test('validate refuses short, shorter-than-before and backwards data', async () => {
-  const good = await fetchPayload(mkGet(), null);
-  await assert.rejects(() => fetchPayload(mkGet({ fredN: 50 }), null), /steel: only 50 points/);
-  await assert.rejects(() => fetchPayload(mkGet({ xlsx: { drop: 1 } }), good), /latest month went backwards|got shorter/);
+  const good = await fetchPayload(mkGet(), mkPost(), null);
+  await assert.rejects(() => fetchPayload(mkGet(), mkPost({ fredN: 50 }), null), /steel: only 50 points/);
+  await assert.rejects(() => fetchPayload(mkGet({ xlsx: { drop: 1 } }), mkPost(), good), /latest month went backwards|got shorter/);
   const old = structuredClone(good); old.series[0].points.push(['2099-01', 1]);
   assert.throws(() => validate(good, old), /got shorter|backwards/);
 });
@@ -96,23 +123,36 @@ const call = (e, path, init = {}) => worker.fetch(new Request('https://pm-metals
 
 test('refresh stores the data, reports no change on the second run, and keeps old data when a run fails', async () => {
   const db = fakeDb(); const e = env(db);
-  assert.deepEqual(await refresh(e, mkGet()), { ok: true, changed: true });
+  assert.deepEqual(await refresh(e, mkGet(), new Date(), mkPost()), { ok: true, changed: true, warnings: [] });
   const stored = db.rows.get('payload').value;
-  assert.deepEqual(await refresh(e, mkGet()), { ok: true, changed: false });
-  const bad = await refresh(e, mkGet({ fail: 'HTTP 500' }));
+  assert.deepEqual(await refresh(e, mkGet(), new Date(), mkPost()), { ok: true, changed: false, warnings: [] });
+  const bad = await refresh(e, mkGet({ fail: 'HTTP 500' }), new Date(), mkPost());
   assert.equal(bad.ok, false);
   assert.equal(db.rows.get('payload').value, stored, 'good data survives a failed run');
   const st = JSON.parse(db.rows.get('status').value);
-  assert.equal(st.ok, false); assert.match(st.error, /HTTP 500/); assert.ok(st.latest.copper, 'last good latest months kept in the status');
-  const worse = await refresh(e, mkGet({ xlsx: { drop: 2 } }));
+  assert.equal(st.ok, false); assert.match(st.error, /HTTP 500/); assert.ok(st.failingSince, 'first failure time recorded'); assert.ok(st.latest.copper, 'last good latest months kept in the status');
+  const since = JSON.parse(db.rows.get('status').value).failingSince;
+  const worse = await refresh(e, mkGet({ xlsx: { drop: 2 } }), new Date(), mkPost());
+  assert.equal(JSON.parse(db.rows.get('status').value).failingSince, since, 'failingSince keeps the first failure');
   assert.equal(worse.ok, false, 'older data does not replace newer');
   assert.equal(db.rows.get('payload').value, stored);
+});
+
+test('a steel warning is kept in the status with the time it started; a clean run clears it', async () => {
+  const db = fakeDb(); const e = env(db);
+  await refresh(e, mkGet(), new Date(), mkPost());
+  await refresh(e, mkGet(), new Date(), async () => { throw new Error('quota'); });
+  const a = JSON.parse(db.rows.get('status').value); assert.equal(a.ok, true); assert.match(a.warnings[0], /steel/); assert.ok(a.warnSince);
+  await refresh(e, mkGet(), new Date(), async () => { throw new Error('quota'); });
+  assert.equal(JSON.parse(db.rows.get('status').value).warnSince, a.warnSince);
+  await refresh(e, mkGet(), new Date(), mkPost());
+  const c = JSON.parse(db.rows.get('status').value); assert.equal(c.warnSince, null); assert.deepEqual(c.warnings, []); assert.equal(c.failingSince, null);
 });
 
 test('GET /api/metals: data with CORS for the site only; 503 before the first refresh; status; other methods refused', async () => {
   const db = fakeDb(); const e = env(db);
   assert.equal((await call(e, '/api/metals')).status, 503);
-  await refresh(e, mkGet());
+  await refresh(e, mkGet(), new Date(), mkPost());
   const ok = await call(e, '/api/metals', { headers: { origin: 'https://precisionmachining.co' } });
   assert.equal(ok.status, 200);
   assert.equal(ok.headers.get('access-control-allow-origin'), 'https://precisionmachining.co');
@@ -134,6 +174,6 @@ test('POST /api/metals/refresh needs the admin token', async () => {
 });
 
 test('sameData ignores only the retrieval date', async () => {
-  const a = await fetchPayload(mkGet(), null); const b = structuredClone(a); b.retrieved = '1999-01-01';
+  const a = await fetchPayload(mkGet(), mkPost(), null); const b = structuredClone(a); b.retrieved = '1999-01-01';
   assert.equal(sameData(a, b), true); b.series[0].points[0][1] += 1; assert.equal(sameData(a, b), false);
 });

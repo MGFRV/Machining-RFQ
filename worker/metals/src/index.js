@@ -1,6 +1,6 @@
 /*
  * pm-metals: keeps the monthly metal prices of the "Metal prices" tool page up to date.
- *  - scheduled (daily): fetches the World Bank Pink Sheet and the BLS steel index, validates them, stores the result in D1.
+ *  - scheduled (every 6 hours; the sources change monthly, a failed run is simply retried): fetches the World Bank Pink Sheet and the BLS steel price index (BLS public API), validates them, stores the result in D1.
  *    A bad or shorter download never replaces good data; the error is recorded and visible at /api/metals/status.
  *  - POST /api/metals/refresh (Bearer ADMIN_TOKEN): run the same refresh now.
  *  - GET /api/metals: the stored data (CORS only for the site). GET /api/metals/status: when it was refreshed, latest month, last error.
@@ -39,18 +39,26 @@ async function http(url, kind) {
   return kind === 'bytes' ? new Uint8Array(await r.arrayBuffer()) : r.text();
 }
 
-export async function refresh(env, get = http, now = new Date()) {
+async function httpPost(url, body) {
+  const r = await fetch(url, { method: 'POST', headers: { 'content-type': 'application/json', 'user-agent': 'precisionmachining.co metal prices refresh' }, body: JSON.stringify(body) });
+  if (!r.ok) throw new Error(`${url}: HTTP ${r.status}`);
+  return r.json();
+}
+
+export async function refresh(env, get = http, now = new Date(), post = httpPost) {
   const checked = now.toISOString();
   try {
     const prevText = await getKey(env, 'payload');
     const prev = prevText ? JSON.parse(prevText) : null;
-    const next = await fetchPayload(get, prev, now);
+    const warnings = [];
+    const next = await fetchPayload(get, post, prev, now, (w) => warnings.push(w));
     if (!sameData(prev, next)) await setKey(env, 'payload', JSON.stringify(next));
-    await setKey(env, 'status', JSON.stringify({ ok: true, checked, changed: !sameData(prev, next), latest: Object.fromEntries(next.series.map((s) => [s.id, s.points[s.points.length - 1][0]])), error: null }));
-    return { ok: true, changed: !sameData(prev, next) };
+    const prevStatus = JSON.parse((await getKey(env, 'status')) || '{}');
+    await setKey(env, 'status', JSON.stringify({ ok: true, checked, changed: !sameData(prev, next), latest: Object.fromEntries(next.series.map((s) => [s.id, s.points[s.points.length - 1][0]])), error: null, failingSince: null, warnings, warnSince: warnings.length ? (prevStatus.warnSince || checked) : null }));
+    return { ok: true, changed: !sameData(prev, next), warnings };
   } catch (e) {
     const prevStatus = JSON.parse((await getKey(env, 'status')) || '{}');
-    await setKey(env, 'status', JSON.stringify({ ...prevStatus, ok: false, checked, error: String(e && e.message || e).slice(0, 300), errorAt: checked }));
+    await setKey(env, 'status', JSON.stringify({ ...prevStatus, ok: false, checked, error: String(e && e.message || e).slice(0, 300), errorAt: checked, failingSince: prevStatus.failingSince || checked }));
     return { ok: false, error: String(e && e.message || e) };
   }
 }

@@ -2,6 +2,7 @@ name = "pm-metals"
 main = "src/index.js"
 compatibility_date = "2026-12-01"
 workers_dev = true
+preview_urls = false
 
 [[d1_databases]]
 binding = "DB"
@@ -12,6 +13,6 @@ database_id = "02f5a085-cd62-4b35-9076-b5f70a83eb1d"
 ALLOWED_ORIGINS = "https://precisionmachining.co,https://www.precisionmachining.co"
 
 [triggers]
-crons = ["15 6 * * *"]
+crons = ["15 */6 * * *"]
 
 # Secret (never commit): wrangler secret put ADMIN_TOKEN
