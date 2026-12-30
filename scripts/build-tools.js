@@ -596,6 +596,9 @@ ${relatedBlock('iso-2768-general-tolerances')}
   // metric threads: calculator page and one page per ISO 262 size (scripts/threads-build.js)
   await require('./threads-build.js')({ page, esc, jsonLd, SITE_URL, ROOT, DATE });
 
+  // unified inch threads: one page per standard size (scripts/inch-threads-build.js)
+  await require('./inch-threads-build.js')({ page, esc, jsonLd, SITE_URL, ROOT, DATE });
+
   // calculators without a standard behind them: description files in scripts/calc-pages/
   const calcSpecs = await require('./tools-calc.js').buildAll({ page, esc, jsonLd, SITE_URL, ROOT, DATE });
 
