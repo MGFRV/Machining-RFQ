@@ -93,6 +93,8 @@ export const RFQ_MATERIALS = ['aluminum', 'stainless', 'carbon_alloy_steel', 'to
 export const RFQ_QTY = ['1_10', '11_100', '101_1000', '1000_plus'];
 export const EXPORT_CONTROL = ['no', 'itar_ear', 'unsure'];
 export const CLAIM_KINDS = ['claim', 'remove', 'correct'];
+// A request sent to Precision Machining Co. itself (home page form), not to a listed shop.
+export const SITE_RFQ_ID = 'site';
 const SHOP_ID_RE = /^[a-z]{2}-[a-z0-9]{6,12}$/;
 
 function pickOne(v, allowed, field, errors, label) {
@@ -105,7 +107,7 @@ export function validateRfq(input) {
   const errors = {};
   const d = input && typeof input === 'object' && !Array.isArray(input) ? input : {};
   const shop_id = clean(d.shop_id, 20).toLowerCase();
-  if (!SHOP_ID_RE.test(shop_id)) errors.shop_id = 'Unknown shop.';
+  if (shop_id !== SITE_RFQ_ID && !SHOP_ID_RE.test(shop_id)) errors.shop_id = 'Unknown shop.';
   const name = clean(d.name, 100);
   if (name.length < 2) errors.name = 'Your name is required.';
   const email = clean(d.email, 160).toLowerCase();
