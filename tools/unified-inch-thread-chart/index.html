@@ -164,7 +164,7 @@
     <div class="calc-grid"><div class="calc-field" id="val-field"><label for="val" id="l-val">Thread</label><input id="val" name="val" inputmode="text" value="1/4-20" autocomplete="off" /><p class="calc-hint">For example 1/4-20, #10-32, 1 1/8-7, 1/2 UNC or just 9/16 to list its pitches.</p></div></div>
   </form>
   <div id="result" aria-live="polite"><div class="tbl-wrap"><table class="calc-table"><thead><tr><th scope="col">Thread</th><th scope="col">Major D, in</th><th scope="col">Pitch d<sub>2</sub>, in</th><th scope="col">UNR minor d<sub>3</sub>, in</th><th scope="col">Internal minor D<sub>1</sub>, in</th><th scope="col">Lead angle</th><th scope="col">Stress area, sq in</th></tr></thead><tbody><tr><th scope="row">1/4-20 UNC, 20-UN</th><td>0.2500</td><td>0.2175</td><td>0.1905</td><td>0.1959</td><td>4° 11′</td><td>0.03182</td></tr></tbody></table></div>
-<p class="calc-hint">Pitch 0.0500 in (20 threads per inch). Basic (nominal) dimensions: tolerances and allowances of the classes 1A to 3B are not included.</p></div>
+<p class="calc-hint">Pitch 0.0500 in (20 threads per inch). Basic (nominal) dimensions. For the limits of size of classes 1A to 3B and the tap drills, see the <a href="/tools/tap-drill-size-chart/">tap drill chart</a>.</p></div>
   <div class="calc-actions"><button type="button" id="copy-link">Copy link to this result</button></div>
   <noscript><p class="calc-warn">The calculator needs JavaScript. The worked examples below are plain HTML.</p></noscript>
 </div>
@@ -200,7 +200,7 @@
 <li>The tensile stress area is calculated with the formula of the standard (0.7854 (D − 0.9743 P)²). It agrees with the printed value to within one unit of the printed last digit; the standard prints three or four significant digits.</li>
 <li>The finder and the tables are tested for designations (1/4-20, #10-32, 1-8 against #1-64, decimals), unknown sizes and rounding ties (<code>test/inch-threads.test.mjs</code>).</li><li>The tests are in the site's repository (<code>test/inch-threads.test.mjs</code>).</li></ul>
 <h3>Limits</h3>
-<ul><li>Basic (nominal) dimensions only. Allowances and tolerances of the classes 1A, 2A, 3A, 1B, 2B and 3B, limits of size and tap drill sizes are not on this page.</li>
+<ul><li>Basic (nominal) dimensions only. Allowances, tolerances and limits of size of the classes 1A, 2A, 3A, 1B, 2B and 3B, and the tap drills, are on the <a href="/tools/tap-drill-size-chart/">tap drill chart</a>.</li>
 <li>Standard series only (sizes #0 to 6 in). Special (UNS) combinations are not included.</li>
 <li>Inch threads only; for ISO metric threads use the <a href="/tools/metric-thread-calculator/">metric thread calculator</a>.</li></ul>
 
@@ -211,7 +211,7 @@
 <h3>What is a #10-24 thread?</h3><p>A number size 10 screw: 0.190 in nominal diameter, 24 threads per inch (UNC). Its basic pitch diameter is 0.1629 in. #10-32 is the fine-pitch version.</p>
 <h3>Where do these numbers come from?</h3><p>From ASME B1.1-1989, Unified Inch Screw Threads (UN and UNR Thread Form). The sizes are the basic dimensions of Tables 8 to 18.</p>
 
-<p>See also the <a href="/tools/metric-thread-calculator/">metric thread calculator</a>, the <a href="/tools/drill-size-chart/">drill size chart</a>, the <a href="/tools/inch-fraction-to-mm-chart/">fraction to decimal to mm chart</a> and the <a href="/tools/thread-measuring-wires-calculator/">thread measuring wires calculator</a>. Have a drawing? <a href="/#rfq">Submit an RFQ</a> and we will find shops that can quote the part.</p>
+<p>See also the <a href="/tools/tap-drill-size-chart/">tap drill chart with class limits</a>, the <a href="/tools/metric-thread-calculator/">metric thread calculator</a>, the <a href="/tools/drill-size-chart/">drill size chart</a>, the <a href="/tools/inch-fraction-to-mm-chart/">fraction to decimal to mm chart</a> and the <a href="/tools/thread-measuring-wires-calculator/">thread measuring wires calculator</a>. Have a drawing? <a href="/#rfq">Submit an RFQ</a> and we will find shops that can quote the part.</p>
 <script type="module" src="/tools/assets/inch-threads-page.js"></script>
     </article>
     <aside class="article-sidebar">
