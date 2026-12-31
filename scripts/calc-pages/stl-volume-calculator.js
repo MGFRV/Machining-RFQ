@@ -66,7 +66,7 @@ ${table(['Material', 'Density, g/cm³', 'Weight of 100 cm³'], mats.map((x) => [
       'STEP: a box, a cylinder and a tube written as exact STEP solids (millimetres and inches) are read back; the box volume is exact, the cylinder and tube are 0.01 to 0.02 % low because of the triangulation; the meshes are watertight and a file that is not STEP, or has no solid, gives a message.',
     ],
     limits: [
-      'The volume of a mesh that is not watertight is not defined. The tool counts open edges and tells you when the result is only an estimate.',
+      'The volume of a mesh that is not watertight is not defined. The tool counts open edges and tells you when the result is only an estimate. For a model with more than 400,000 triangles (a scan, for instance) this check is skipped to keep the page fast, and the tool says so.',
       'STEP solids (boundary representations) are read; IGES and native CAD files are not. Export STEP or STL from your CAD system, or attach the file to an RFQ.',
       'A STEP file that holds only surfaces, not a closed solid, has no volume; the tool says so instead of guessing.',
       'Edges are matched by the exact coordinates stored in the file. A mesh whose vertices were rounded differently on neighbouring triangles may be reported as open although it is closed.',
