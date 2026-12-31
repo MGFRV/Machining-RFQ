@@ -45,7 +45,7 @@ export function renderThread(T, { d, P, ext, int, length }) {
   const b = r.basic;
   let html = `<h3>M${d}×${P} basic dimensions, mm</h3>
 <div class="tbl-wrap"><table class="calc-table"><tbody>
-<tr><th scope="row">Major diameter d, D</th><td>${d}</td></tr>
+<tr data-headline><th scope="row">Major diameter d, D</th><td>${d}</td></tr>
 <tr><th scope="row">Pitch diameter d2, D2</th><td>${f3(b.D2)}</td></tr>
 <tr><th scope="row">Minor diameter D1 (internal thread)</th><td>${f3(b.D1)}</td></tr>
 <tr><th scope="row">Thread depth: external h3, internal H1</th><td>${f3(b.h3)}, ${f3(b.H1)}</td></tr></tbody></table></div>
