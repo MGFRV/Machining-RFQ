@@ -44,9 +44,9 @@ test('metal strip: bad or short data leaves the strip out instead of showing wro
   assert.equal(S.monthLabel('2026-11'), 'Nov 2026');
 });
 
-test('metal strip: the script says what the numbers are, can be paused and closed, and respects reduced motion', () => {
+test('metal strip: the script says what the numbers are, has no buttons, and respects reduced motion', () => {
   assert.match(js, /monthly averages/i);
-  assert.match(js, /mt-pause/); assert.match(js, /aria-pressed/); assert.match(js, /pm-ticker-off/);
+  assert.doesNotMatch(js, /<button/); assert.doesNotMatch(js, /pm-ticker-off/);
   assert.match(js, /prefers-reduced-motion/);
   assert.match(js, /pm-metals\.pmrfq\.workers\.dev\/api\/metals/); assert.match(js, /\/tools\/data\/metals-monthly\.json/);
   assert.match(js, /tabindex="-1"/); // the items of the scrolling line are not tab stops
@@ -54,7 +54,7 @@ test('metal strip: the script says what the numbers are, can be paused and close
 
 test('metal strip: style sits under the 64 px header, stops on hover and keyboard focus, is not printed, and stays still for reduced motion', () => {
   assert.match(css, /\.metal-ticker \{ position: fixed; top: 64px;/);
-  assert.match(css, /\.metal-ticker:hover \.mt-track\.run, \.metal-ticker:has\(:focus-visible\) \.mt-track\.run, \.metal-ticker\.paused \.mt-track\.run \{ animation-play-state: paused; \}/);
+  assert.match(css, /\.metal-ticker:hover \.mt-track\.run, \.metal-ticker:has\(:focus-visible\) \.mt-track\.run \{ animation-play-state: paused; \}/);
   assert.match(css, /@media \(prefers-reduced-motion: reduce\)[^}]*\.mt-track\.run \{ animation: none; \}/);
   assert.match(css, /@media print \{ \.metal-ticker \{ display: none !important; \}/);
   assert.match(css, /@media \(scripting: none\) \{ html body:not\(\.ticker-off\) \{ padding-top: 0; \} \}/);

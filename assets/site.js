@@ -77,8 +77,8 @@
 
 /* Metal price strip under the header of every page: the latest monthly average of copper, aluminium, nickel, zinc, tin and the steel index with the
    change on the month before. Monthly averages (World Bank Pink Sheet, LME settlement prices; steel is the US producer price index), not live quotes.
-   Scrolls slowly; stops on hover, focus and with the Pause button (WCAG 2.2.2), stays still when the visitor asked for less motion, can be closed for
-   the session, hides when scrolling down on a phone, and is not printed. Data: the live Worker, else the snapshot of the site; cached in the browser for 6 hours. */
+   Scrolls slowly; stops on hover and keyboard focus, stays still when the visitor asked for less motion, hides when scrolling down on a phone, and is
+   not printed. Data: the live Worker, else the snapshot of the site; cached in the browser for 6 hours. */
 (function () {
   var ORDER = [['copper', 'Copper'], ['aluminum', 'Aluminium'], ['nickel', 'Nickel'], ['zinc', 'Zinc'], ['tin', 'Tin'], ['steel', 'Steel PPI']];
   var MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
@@ -105,18 +105,15 @@
   var off = function () { if (document.body) document.body.classList.add('ticker-off'); };
   var nav = document.querySelector('nav');
   if (!nav || !document.body || document.querySelector('.metal-ticker') || window.top !== window.self) { off(); return; }
-  try { if (sessionStorage.getItem('pm-ticker-off')) { off(); return; } } catch (e) { /* storage blocked: show it */ }
   var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var phone = window.matchMedia && window.matchMedia('(max-width: 760px)');
   var KEY = 'pm-metals-strip', TTL = 6 * 3600 * 1000;
   var bar = document.createElement('div');
   bar.className = 'metal-ticker'; bar.setAttribute('role', 'region'); bar.setAttribute('aria-label', 'Metal prices, monthly averages');
-  bar.innerHTML = '<a class="mt-label" href="/tools/metal-prices/">Metals</a><div class="mt-view"><ul class="mt-track"><li class="mt-wait">Metal prices \u2026</li></ul></div>' +
-    '<button type="button" class="mt-btn mt-pause" aria-pressed="false" aria-label="Pause the scrolling">Pause</button><button type="button" class="mt-btn mt-close" aria-label="Hide the metal prices">\u00d7</button>';
+  bar.innerHTML = '<a class="mt-label" href="/tools/metal-prices/">Metals</a><div class="mt-view"><ul class="mt-track"><li class="mt-wait">Metal prices \u2026</li></ul></div>';
   var anchor = document.querySelector('.nav-links') || nav;
   anchor.parentNode.insertBefore(bar, anchor.nextSibling);
   var view = bar.querySelector('.mt-view'), track = bar.querySelector('.mt-track'), label = bar.querySelector('.mt-label');
-  var pause = bar.querySelector('.mt-pause'), close = bar.querySelector('.mt-close');
   function place() { bar.style.top = Math.round(nav.getBoundingClientRect().bottom) + 'px'; }
   place(); window.addEventListener('resize', place);
 
@@ -156,13 +153,6 @@
       render(list); save(list);
     }).catch(function () { if (!cached || !cached.list) { bar.hidden = true; off(); } });
   }
-  pause.addEventListener('click', function () {
-    var on = bar.classList.toggle('paused'); pause.setAttribute('aria-pressed', String(on)); pause.textContent = on ? 'Play' : 'Pause'; pause.setAttribute('aria-label', on ? 'Resume the scrolling' : 'Pause the scrolling');
-  });
-  close.addEventListener('click', function () {
-    bar.hidden = true; off();
-    try { sessionStorage.setItem('pm-ticker-off', '1'); } catch (e) { /* ignore */ }
-  });
   /* on a phone: away while the visitor reads downwards, back on the first scroll up */
   var last = window.pageYOffset || 0;
   window.addEventListener('scroll', function () {
