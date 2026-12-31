@@ -101,4 +101,71 @@ function relatedBlock(slug, max = 6) {
   return `<h2>Related tools</h2>\n<ul class="tool-related">${list.map((s) => `<li><a href="/tools/${s}/"><strong>${esc(TOOLS[s][0])}</strong></a>: ${esc(TOOLS[s][1])}.</li>`).join('\n')}</ul>`;
 }
 
-module.exports = { TOOLS, RELATED, relatedBlock };
+
+/*
+ * The sections of the tools hub (/tools/) and of the home page strip: every tool is in exactly one section (test/tools-links.test.mjs).
+ * Order inside a section is the order on the page.
+ */
+const CATEGORIES = [
+  { id: 'tolerances', title: 'Tolerances, fits and GD&T', blurb: 'What a drawing allows: ISO fits, general tolerances, stack-ups, position and surface finish.',
+    slugs: ['iso-286-fits-calculator', 'iso-tolerance-grades-it', 'iso-2768-general-tolerances', 'interference-fit-calculator', 'tolerance-stack-up-calculator', 'true-position-calculator', 'surface-roughness-parameter-calculator', 'turning-surface-finish-calculator'] },
+  { id: 'threads', title: 'Threads and holes', blurb: 'Metric and inch threads, tap drills, drills and hole patterns.',
+    slugs: ['metric-thread-calculator', 'metric-tap-drill-chart', 'tap-drill-size-chart', 'unified-inch-thread-chart', 'thread-percentage-calculator', 'thread-measuring-wires-calculator', 'drill-size-chart', 'drill-point-depth-calculator', 'bolt-circle-calculator'] },
+  { id: 'fasteners', title: 'Fasteners', blurb: 'Dimensions of standard nuts, washers and screws, bolt strength classes and tightening torque.',
+    slugs: ['hex-bolt-dimensions', 'hex-nut-dimensions', 'flat-washer-dimensions', 'socket-head-cap-screw-dimensions', 'bolt-property-class-calculator', 'bolt-torque-calculator'] },
+  { id: 'material', title: 'Material, weight and pipe', blurb: 'How much stock weighs, what a model weighs, steel pipe and the price of the metal.',
+    slugs: ['stock-weight-calculator', 'stl-volume-calculator', 'pipe-weight-calculator', 'pipe-schedule-chart', 'metal-prices'] },
+  { id: 'cutting', title: 'Cutting and forming', blurb: 'Speeds and feeds, gears, tapers and sheet metal bends.',
+    slugs: ['cutting-speed-feed-calculator', 'spur-gear-calculator', 'taper-and-sine-bar-calculator', 'sheet-metal-bend-allowance-calculator'] },
+  { id: 'cost', title: 'Cost', blurb: 'What a part costs, from your own rates.',
+    slugs: ['machining-cost-estimator'] },
+  { id: 'units', title: 'Unit converters', blurb: 'Exact conversions from the definitions of the units.',
+    slugs: ['inch-fraction-to-mm-chart', 'thou-to-mm-converter', 'lb-to-kg-converter', 'nm-to-ft-lb-converter', 'psi-to-bar-converter', 'kw-to-hp-converter', 'sfm-to-m-min-converter', 'ipm-to-mm-min-converter'] },
+];
+
+/* Extra words people type that are not in the title or the line of a tool; used only by the search box (not shown). */
+const KEYWORDS = {
+  'iso-286-fits-calculator': 'h7 g6 f7 h6 k6 p6 s6 m6 n6 h8 h11 clearance interference transition press fit shaft hole limits deviations tolerance class',
+  'iso-tolerance-grades-it': 'it6 it7 it8 it9 it11 it14 grade tolerance micron',
+  'iso-2768-general-tolerances': 'mk fh general default tolerance unspecified fine medium coarse',
+  'interference-fit-calculator': 'press fit shrink fit interference pressure torque holding force heating',
+  'tolerance-stack-up-calculator': 'stack stackup worst case rss chain dimension',
+  'true-position-calculator': 'gdt gd&t position mmc bonus feature control frame',
+  'surface-roughness-parameter-calculator': 'ra rz rq rsk rku finish profile',
+  'turning-surface-finish-calculator': 'ra finish feed nose radius lathe turning',
+  'metric-thread-calculator': 'm3 m4 m5 m6 m8 m10 m12 m16 m20 pitch 6g 6h tap drill coarse fine iso 262 965',
+  'metric-tap-drill-chart': 'tap drill m3 m4 m5 m6 m8 m10 m12 hole before tapping',
+  'tap-drill-size-chart': 'unc unf 1/4-20 10-32 tap drill inch',
+  'unified-inch-thread-chart': 'unc unf unef 1/4-20 3/8-16 inch thread tpi',
+  'thread-percentage-calculator': 'thread engagement percent full thread tap drill',
+  'thread-measuring-wires-calculator': 'three wire pitch diameter measurement',
+  'drill-size-chart': 'drill bit number letter fractional decimal inch mm',
+  'drill-point-depth-calculator': 'drill point cone 118 135 depth blind hole',
+  'bolt-circle-calculator': 'pcd bolt hole pattern g-code coordinates bcd',
+  'hex-bolt-dimensions': 'hex head screw iso 4014 m6 m8 m10 m12 across flats head height',
+  'hex-nut-dimensions': 'nut iso 4032 m6 m8 m10 m12 across flats thickness',
+  'flat-washer-dimensions': 'washer iso 7089 m6 m8 m10 m12 outside diameter',
+  'socket-head-cap-screw-dimensions': 'shcs allen hex key cap screw iso 4762 m6 m8 m10',
+  'bolt-property-class-calculator': 'grade 8.8 10.9 12.9 strength proof load tensile stress area',
+  'bolt-torque-calculator': 'tightening torque preload nut factor k lubricated',
+  'stock-weight-calculator': 'weight mass bar plate tube round hex square flat steel aluminum aluminium brass titanium kg lb density',
+  'stl-volume-calculator': 'stl volume 3d model mass weight cad',
+  'pipe-weight-calculator': 'pipe weight lb/ft kg/m nps schedule steel',
+  'pipe-schedule-chart': 'pipe schedule 40 80 160 wall thickness nps dn',
+  'metal-prices': 'price copper aluminum aluminium nickel zinc tin steel lme chart commodity',
+  'cutting-speed-feed-calculator': 'rpm sfm surface speed feed chip load spindle milling turning drilling',
+  'spur-gear-calculator': 'gear module teeth pitch diameter pressure angle',
+  'taper-and-sine-bar-calculator': 'taper angle sine bar gauge blocks morse',
+  'sheet-metal-bend-allowance-calculator': 'bend allowance deduction k factor flat pattern sheet',
+  'machining-cost-estimator': 'price quote cost per part estimate shop rate setup time',
+  'inch-fraction-to-mm-chart': 'fraction inch to mm decimal 1/8 1/4 3/8',
+  'thou-to-mm-converter': 'thou mil 0.001 inch micron tenths',
+  'lb-to-kg-converter': 'pound kilogram lbs mass weight',
+  'nm-to-ft-lb-converter': 'torque newton metre foot pound in-lb',
+  'psi-to-bar-converter': 'pressure psi bar mpa kpa',
+  'kw-to-hp-converter': 'power kilowatt horsepower',
+  'sfm-to-m-min-converter': 'surface speed feet per minute metres per minute',
+  'ipm-to-mm-min-converter': 'feed rate inches per minute mm per minute',
+};
+
+module.exports = { TOOLS, RELATED, CATEGORIES, KEYWORDS, relatedBlock };

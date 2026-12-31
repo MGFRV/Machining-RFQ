@@ -65,3 +65,27 @@ test('every internal link of the tool pages leads to a page that exists', () => 
 test('no national-standard names in the map', () => {
   assert.ok(!/gost|\u0433\u043e\u0441\u0442/i.test(read('scripts/tools-related.js')));
 });
+
+test('hub sections: every tool is in exactly one section and the section slugs are real tools', async () => {
+  const { CATEGORIES } = require('../scripts/tools-related.js');
+  const all = CATEGORIES.flatMap((c) => c.slugs);
+  assert.deepEqual(all.filter((x, i) => all.indexOf(x) !== i), [], 'listed twice');
+  assert.deepEqual(Object.keys(TOOLS).filter((k) => !all.includes(k)), [], 'tool without a section');
+  assert.deepEqual(all.filter((k) => !TOOLS[k]), [], 'section lists a tool that does not exist');
+});
+
+test('every tool has search keywords', () => {
+  const { TOOLS, KEYWORDS } = require('../scripts/tools-related.js');
+  assert.deepEqual(Object.keys(TOOLS).filter((k) => !KEYWORDS[k]), []);
+  assert.deepEqual(Object.keys(KEYWORDS).filter((k) => !TOOLS[k]), []);
+});
+
+test('built hub: one line per tool in its section, a search box with the script, and the home page has the search form', async () => {
+  const hub = fs.readFileSync(new URL('../tools/index.html', import.meta.url), 'utf8');
+  assert.equal((hub.match(/<li data-tool /g) || []).length, Object.keys(TOOLS).length);
+  for (const slug of Object.keys(TOOLS)) assert.ok(hub.includes(`href="/tools/${slug}/"`), slug);
+  assert.match(hub, /data-tool-search/);
+  assert.match(hub, /src="\/assets\/tool-search\.js"/);
+  const home = fs.readFileSync(new URL('../index.html', import.meta.url), 'utf8');
+  assert.match(home, /<form class="hero-search" action="\/tools\/" method="get"/);
+});

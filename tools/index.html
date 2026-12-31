@@ -143,7 +143,7 @@
 </nav>
 <div class="article-header grid-bg">
   <div class="container">
-    <div class="breadcrumb"><a href="/">Home</a><span>/</span><a href="/tools/">Tools</a><span>/</span><span>Tools</span></div>
+    <div class="breadcrumb"><a href="/">Home</a><span>/</span><a href="/tools/">Tools</a><span>/</span><span>All tools</span></div>
     <div class="article-meta-row">
       <span class="section-label">// category: free tools</span>
       <span class="article-date">Updated Dec 29, 2026</span>
@@ -156,62 +156,102 @@
   <div class="article-wrap">
     <article class="article-content">
       <a href="/tools/" class="back-link">← All tools</a>
+<div class="tool-finder" role="search">
+  <label for="tool-search">Find a tool</label>
+  <input id="tool-search" type="search" data-tool-search placeholder="e.g. M10 thread, H7/g6" autocomplete="off" enterkeyhint="search" />
+  <p class="tool-status" id="tool-search-status" aria-live="polite"></p>
+</div>
 <p>Free reference tools for people who draw, buy and inspect machined parts. Each tool says where its numbers come from, a standard or plain geometry, and ships with automated tests.</p>
-<h2>Available now</h2>
-<ul>
-<li><a href="/tools/iso-286-fits-calculator/"><strong>ISO 286 fits calculator</strong></a>: hole and shaft tolerance classes, limit deviations, clearance and interference fits up to 3150 mm.</li>
-<li><a href="/tools/iso-tolerance-grades-it/"><strong>ISO tolerance grades (IT) lookup</strong></a>: the standard tolerance of every grade IT01 to IT18 for any size up to 3150 mm.</li>
-<li><a href="/tools/stock-weight-calculator/"><strong>Stock weight calculator</strong></a>: weight of round, square, hex and flat bar and tube in kg and lb, with an RFQ button.</li>
-<li><a href="/tools/iso-2768-general-tolerances/"><strong>ISO 2768 general tolerances</strong></a>: tables and calculator for classes f, m, c, v and H, K, L (for example ISO 2768-mK).</li>
-<li><a href="/tools/metric-thread-calculator/"><strong>Metric thread calculator</strong></a>: pitch, pitch diameter, 6g/6H limits and the hole size before tapping for every ISO 262 size M1 to M100, with a page per size.</li>
+<section class="tool-cat" data-cat>
+<h2>Tolerances, fits and GD&amp;T</h2>
+<p>What a drawing allows: ISO fits, general tolerances, stack-ups, position and surface finish.</p>
+<ul class="tool-list">
+<li data-tool data-text="iso 286 fits calculator iso 286 fits calculator : hole and shaft tolerance classes, limit deviations, clearance and interference fits up to 3150 mm. iso 286 fits calculator h7 g6 f7 h6 k6 p6 s6 m6 n6 h8 h11 clearance interference transition press fit shaft hole limits deviations tolerance class"><a href="/tools/iso-286-fits-calculator/"><strong>ISO 286 fits calculator</strong></a>: hole and shaft tolerance classes, limit deviations, clearance and interference fits up to 3150 mm.</li>
+<li data-tool data-text="iso tolerance grades it01 to it18 iso tolerance grades (it) lookup : the standard tolerance of every grade it01 to it18 for any size up to 3150 mm. iso tolerance grades it it6 it7 it8 it9 it11 it14 grade tolerance micron"><a href="/tools/iso-tolerance-grades-it/"><strong>ISO tolerance grades (IT) lookup</strong></a>: the standard tolerance of every grade IT01 to IT18 for any size up to 3150 mm.</li>
+<li data-tool data-text="iso 2768 general tolerances iso 2768 general tolerances : tables and calculator for classes f, m, c, v and h, k, l (for example iso 2768-mk). iso 2768 general tolerances mk fh general default tolerance unspecified fine medium coarse"><a href="/tools/iso-2768-general-tolerances/"><strong>ISO 2768 general tolerances</strong></a>: tables and calculator for classes f, m, c, v and H, K, L (for example ISO 2768-mK).</li>
+<li data-tool data-text="interference fit calculator interference fit calculator : iso 286 limits, contact pressure, hub and shaft stress, holding force and torque, shrink temperature. interference fit calculator press fit shrink fit interference pressure torque holding force heating"><a href="/tools/interference-fit-calculator/"><strong>Interference fit calculator</strong></a>: ISO 286 limits, contact pressure, hub and shaft stress, holding force and torque, shrink temperature.</li>
+<li data-tool data-text="tolerance stack-up calculator tolerance stack-up calculator : worst-case and rss gap of a chain of dimensions, asymmetric tolerances, contribution of each. tolerance stack up calculator stack stackup worst case rss chain dimension"><a href="/tools/tolerance-stack-up-calculator/"><strong>Tolerance stack-up calculator</strong></a>: worst-case and RSS gap of a chain of dimensions, asymmetric tolerances, contribution of each.</li>
+<li data-tool data-text="true position calculator true position calculator : deviation from x/y, bonus tolerance at mmc and lmc, virtual condition and fastener hole size. true position calculator gdt gd&amp;t position mmc bonus feature control frame"><a href="/tools/true-position-calculator/"><strong>True position calculator</strong></a>: deviation from X/Y, bonus tolerance at MMC and LMC, virtual condition and fastener hole size.</li>
+<li data-tool data-text="surface roughness parameter calculator surface roughness parameter calculator : ra, rq, rz, rsk, rku, rsm, rδq and rmr of a pasted profile, from the definitions of iso 4287. surface roughness parameter calculator ra rz rq rsk rku finish profile"><a href="/tools/surface-roughness-parameter-calculator/"><strong>Surface roughness parameter calculator</strong></a>: Ra, Rq, Rz, Rsk, Rku, RSm, RΔq and Rmr of a pasted profile, from the definitions of ISO 4287.</li>
+<li data-tool data-text="turning surface finish calculator turning surface finish calculator : theoretical ra and rz from feed and nose radius, and the feed for a target ra. turning surface finish calculator ra finish feed nose radius lathe turning"><a href="/tools/turning-surface-finish-calculator/"><strong>Turning surface finish calculator</strong></a>: theoretical Ra and Rz from feed and nose radius, and the feed for a target Ra.</li>
 </ul>
-<h2>Calculators for the shop floor and the buyer</h2>
-<p>Arithmetic and geometry that need no standard: you enter the numbers, the tool does the maths and shows its formulas.</p>
-<ul>
-<li><a href="/tools/stl-volume-calculator/"><strong>STL volume and weight calculator</strong></a>: volume, surface area and weight of a part from an STL file. The file stays in your browser.</li>
-<li><a href="/tools/machining-cost-estimator/"><strong>Machining cost estimator</strong></a>: price per part from your own rates, with the effect of quantity.</li>
-<li><a href="/tools/cutting-speed-feed-calculator/"><strong>Cutting speed and feed calculator</strong></a>: RPM, feed rate, removal rate, power and torque for milling, turning and drilling, with chip thinning.</li>
-<li><a href="/tools/bolt-circle-calculator/"><strong>Bolt circle calculator</strong></a>: X/Y of every hole, chord spacing and a G81/G83 drilling program to copy.</li>
-<li><a href="/tools/true-position-calculator/"><strong>True position calculator</strong></a>: deviation from X/Y, bonus tolerance at MMC and LMC, virtual condition and fastener hole size.</li>
-<li><a href="/tools/tolerance-stack-up-calculator/"><strong>Tolerance stack-up calculator</strong></a>: worst-case and RSS gap of a chain of dimensions, asymmetric tolerances, contribution of each.</li>
-<li><a href="/tools/taper-and-sine-bar-calculator/"><strong>Taper and sine bar calculator</strong></a>: taper ratio, half and included angle, taper per foot, sine bar height.</li>
-<li><a href="/tools/turning-surface-finish-calculator/"><strong>Turning surface finish calculator</strong></a>: theoretical Ra and Rz from feed and nose radius, and the feed for a target Ra.</li>
-<li><a href="/tools/inch-fraction-to-mm-chart/"><strong>Fraction to decimal to mm chart</strong></a>: every 1/64 inch in decimals and millimetres, with a converter that finds the nearest fraction.</li>
-<li><a href="/tools/sheet-metal-bend-allowance-calculator/"><strong>Sheet metal bend allowance calculator</strong></a>: bend allowance, bend deduction, setbacks, flat length, K-factor from a test bend.</li>
-<li><a href="/tools/thread-measuring-wires-calculator/"><strong>Three-wire thread measurement calculator</strong></a>: M over the wires, best wire size and pitch diameter, with ISO metric 6g/6h limits.</li>
-<li><a href="/tools/drill-point-depth-calculator/"><strong>Drill point and hole depth calculator</strong></a>: point length for any angle, programmed depth, hole volume and countersink depth.</li>
-<li><a href="/tools/spur-gear-calculator/"><strong>Spur gear calculator</strong></a>: pitch, outside and root diameter, circular pitch, centre distance, module and diametral pitch.</li>
-<li><a href="/tools/drill-size-chart/"><strong>Drill size chart</strong></a>: number, letter, fractional and metric drills in decimal inches and mm, with a finder for the nearest standard drill.</li>
-<li><a href="/tools/unified-inch-thread-chart/"><strong>UNC / UNF thread chart</strong></a>: major, pitch and minor diameters, lead angle and stress area of the standard unified inch threads (ASME B1.1), with a finder.</li>
-<li><a href="/tools/tap-drill-size-chart/"><strong>UNC / UNF tap drill chart</strong></a>: drills inside the minor-diameter limits and the 1A to 3B limits of size of the unified inch threads (ASME B1.1), with a finder.</li>
-<li><a href="/tools/metric-tap-drill-chart/"><strong>Metric tap drill chart</strong></a>: drills inside the ISO 965-1 minor-diameter limits of M1 to M27 tapped holes, any internal class, with the share of full thread.</li>
-<li><a href="/tools/thread-percentage-calculator/"><strong>Thread percentage calculator</strong></a>: percent of full thread from the drill diameter, and the drill for a wanted percent, metric and inch, on the ISO and the older tap-chart convention.</li>
-<li><a href="/tools/bolt-torque-calculator/"><strong>Bolt torque calculator</strong></a>: preload from the bolt strength and the share used, torque from the nut factor K or from thread and bearing friction, in N·m, ft·lb and in·lb.</li>
-<li><a href="/tools/interference-fit-calculator/"><strong>Interference fit calculator</strong></a>: ISO 286 limits, contact pressure, hub and shaft stress, holding force and torque, shrink temperature.</li>
-<li><a href="/tools/pipe-weight-calculator/"><strong>Steel pipe weight calculator</strong></a>: lb/ft and kg/m of any ASME B36.10M size and schedule or of a custom diameter and wall, with the inside diameter, areas and volume.</li>
-<li><a href="/tools/pipe-schedule-chart/"><strong>Pipe schedule chart</strong></a>: wall thickness of steel pipe NPS 1/8 to 80 by schedule, STD, XS and XXS from ASME B36.10M, with a page per size and per schedule.</li>
-<li><a href="/tools/hex-nut-dimensions/"><strong>Hex nut dimensions</strong></a>: width across flats, thickness, across corners, bearing face and chamfer of ISO 4032 nuts M1.6 to M64.</li>
-<li><a href="/tools/flat-washer-dimensions/"><strong>Flat washer dimensions</strong></a>: hole, outside diameter, thickness and mass of ISO 7089 washers 1.6 to 64.</li>
-<li><a href="/tools/socket-head-cap-screw-dimensions/"><strong>Socket head cap screw dimensions</strong></a>: head, hex key, shank and thread length of ISO 4762 screws M1.6 to M64.</li>
-<li><a href="/tools/bolt-property-class-calculator/"><strong>Bolt property class calculator</strong></a>: strength, hardness and elongation of ISO 898-1 classes 4.6 to 12.9, and the breaking and proof load of any thread M1.6 to M39.</li>
-<li><a href="/tools/surface-roughness-parameter-calculator/"><strong>Surface roughness parameter calculator</strong></a>: Ra, Rq, Rz, Rsk, Rku, RSm, RΔq and Rmr of a pasted profile, from the definitions of ISO 4287.</li>
-<li><a href="/tools/hex-bolt-dimensions/"><strong>Hex bolt dimensions</strong></a>: width across flats, head height, bearing face, shank and thread length of ISO 4014 bolts M1.6 to M64.</li>
-<li><a href="/tools/metal-prices/"><strong>Metal prices</strong></a>: monthly copper, aluminium, nickel, zinc, tin and steel index with a chart since 2000, refreshed automatically.</li>
+</section>
+<section class="tool-cat" data-cat>
+<h2>Threads and holes</h2>
+<p>Metric and inch threads, tap drills, drills and hole patterns.</p>
+<ul class="tool-list">
+<li data-tool data-text="metric thread calculator metric thread calculator : pitch, pitch diameter, 6g/6h limits and the hole size before tapping for every iso 262 size m1 to m100, with a page per size. metric thread calculator m3 m4 m5 m6 m8 m10 m12 m16 m20 pitch 6g 6h tap drill coarse fine iso 262 965"><a href="/tools/metric-thread-calculator/"><strong>Metric thread calculator</strong></a>: pitch, pitch diameter, 6g/6H limits and the hole size before tapping for every ISO 262 size M1 to M100, with a page per size.</li>
+<li data-tool data-text="metric tap drill chart metric tap drill chart : drills inside the iso 965-1 minor-diameter limits of m1 to m27 tapped holes, any internal class, with the share of full thread. metric tap drill chart tap drill m3 m4 m5 m6 m8 m10 m12 hole before tapping"><a href="/tools/metric-tap-drill-chart/"><strong>Metric tap drill chart</strong></a>: drills inside the ISO 965-1 minor-diameter limits of M1 to M27 tapped holes, any internal class, with the share of full thread.</li>
+<li data-tool data-text="unc / unf tap drill chart unc / unf tap drill chart : drills inside the minor-diameter limits and the 1a to 3b limits of size of the unified inch threads (asme b1.1), with a finder. tap drill size chart unc unf 1/4-20 10-32 tap drill inch"><a href="/tools/tap-drill-size-chart/"><strong>UNC / UNF tap drill chart</strong></a>: drills inside the minor-diameter limits and the 1A to 3B limits of size of the unified inch threads (ASME B1.1), with a finder.</li>
+<li data-tool data-text="unified inch thread chart unc / unf thread chart : major, pitch and minor diameters, lead angle and stress area of the standard unified inch threads (asme b1.1), with a finder. unified inch thread chart unc unf unef 1/4-20 3/8-16 inch thread tpi"><a href="/tools/unified-inch-thread-chart/"><strong>UNC / UNF thread chart</strong></a>: major, pitch and minor diameters, lead angle and stress area of the standard unified inch threads (ASME B1.1), with a finder.</li>
+<li data-tool data-text="thread percentage calculator thread percentage calculator : percent of full thread from the drill diameter, and the drill for a wanted percent, metric and inch, on the iso and the older tap-chart convention. thread percentage calculator thread engagement percent full thread tap drill"><a href="/tools/thread-percentage-calculator/"><strong>Thread percentage calculator</strong></a>: percent of full thread from the drill diameter, and the drill for a wanted percent, metric and inch, on the ISO and the older tap-chart convention.</li>
+<li data-tool data-text="three-wire thread measurement three-wire thread measurement calculator : m over the wires, best wire size and pitch diameter, with iso metric 6g/6h limits. thread measuring wires calculator three wire pitch diameter measurement"><a href="/tools/thread-measuring-wires-calculator/"><strong>Three-wire thread measurement calculator</strong></a>: M over the wires, best wire size and pitch diameter, with ISO metric 6g/6h limits.</li>
+<li data-tool data-text="drill size chart drill size chart : number, letter, fractional and metric drills in decimal inches and mm, with a finder for the nearest standard drill. drill size chart drill bit number letter fractional decimal inch mm"><a href="/tools/drill-size-chart/"><strong>Drill size chart</strong></a>: number, letter, fractional and metric drills in decimal inches and mm, with a finder for the nearest standard drill.</li>
+<li data-tool data-text="drill point and hole depth drill point and hole depth calculator : point length for any angle, programmed depth, hole volume and countersink depth. drill point depth calculator drill point cone 118 135 depth blind hole"><a href="/tools/drill-point-depth-calculator/"><strong>Drill point and hole depth calculator</strong></a>: point length for any angle, programmed depth, hole volume and countersink depth.</li>
+<li data-tool data-text="bolt circle calculator bolt circle calculator : x/y of every hole, chord spacing and a g81/g83 drilling program to copy. bolt circle calculator pcd bolt hole pattern g-code coordinates bcd"><a href="/tools/bolt-circle-calculator/"><strong>Bolt circle calculator</strong></a>: X/Y of every hole, chord spacing and a G81/G83 drilling program to copy.</li>
 </ul>
+</section>
+<section class="tool-cat" data-cat>
+<h2>Fasteners</h2>
+<p>Dimensions of standard nuts, washers and screws, bolt strength classes and tightening torque.</p>
+<ul class="tool-list">
+<li data-tool data-text="hex bolt dimensions hex bolt dimensions : width across flats, head height, bearing face, shank and thread length of iso 4014 bolts m1.6 to m64. hex bolt dimensions hex head screw iso 4014 m6 m8 m10 m12 across flats head height"><a href="/tools/hex-bolt-dimensions/"><strong>Hex bolt dimensions</strong></a>: width across flats, head height, bearing face, shank and thread length of ISO 4014 bolts M1.6 to M64.</li>
+<li data-tool data-text="hex nut dimensions hex nut dimensions : width across flats, thickness, across corners, bearing face and chamfer of iso 4032 nuts m1.6 to m64. hex nut dimensions nut iso 4032 m6 m8 m10 m12 across flats thickness"><a href="/tools/hex-nut-dimensions/"><strong>Hex nut dimensions</strong></a>: width across flats, thickness, across corners, bearing face and chamfer of ISO 4032 nuts M1.6 to M64.</li>
+<li data-tool data-text="flat washer dimensions flat washer dimensions : hole, outside diameter, thickness and mass of iso 7089 washers 1.6 to 64. flat washer dimensions washer iso 7089 m6 m8 m10 m12 outside diameter"><a href="/tools/flat-washer-dimensions/"><strong>Flat washer dimensions</strong></a>: hole, outside diameter, thickness and mass of ISO 7089 washers 1.6 to 64.</li>
+<li data-tool data-text="socket head cap screw dimensions socket head cap screw dimensions : head, hex key, shank and thread length of iso 4762 screws m1.6 to m64. socket head cap screw dimensions shcs allen hex key cap screw iso 4762 m6 m8 m10"><a href="/tools/socket-head-cap-screw-dimensions/"><strong>Socket head cap screw dimensions</strong></a>: head, hex key, shank and thread length of ISO 4762 screws M1.6 to M64.</li>
+<li data-tool data-text="bolt property class calculator bolt property class calculator : strength, hardness and elongation of iso 898-1 classes 4.6 to 12.9, and the breaking and proof load of any thread m1.6 to m39. bolt property class calculator grade 8.8 10.9 12.9 strength proof load tensile stress area"><a href="/tools/bolt-property-class-calculator/"><strong>Bolt property class calculator</strong></a>: strength, hardness and elongation of ISO 898-1 classes 4.6 to 12.9, and the breaking and proof load of any thread M1.6 to M39.</li>
+<li data-tool data-text="bolt torque calculator bolt torque calculator : preload from the bolt strength and the share used, torque from the nut factor k or from thread and bearing friction, in n·m, ft·lb and in·lb. bolt torque calculator tightening torque preload nut factor k lubricated"><a href="/tools/bolt-torque-calculator/"><strong>Bolt torque calculator</strong></a>: preload from the bolt strength and the share used, torque from the nut factor K or from thread and bearing friction, in N·m, ft·lb and in·lb.</li>
+</ul>
+</section>
+<section class="tool-cat" data-cat>
+<h2>Material, weight and pipe</h2>
+<p>How much stock weighs, what a model weighs, steel pipe and the price of the metal.</p>
+<ul class="tool-list">
+<li data-tool data-text="stock weight calculator stock weight calculator : weight of bar, plate and tube in kg and lb. stock weight calculator weight mass bar plate tube round hex square flat steel aluminum aluminium brass titanium kg lb density"><a href="/tools/stock-weight-calculator/"><strong>Stock weight calculator</strong></a>: weight of bar, plate and tube in kg and lb.</li>
+<li data-tool data-text="stl volume calculator stl volume and weight calculator : volume, surface area and weight of a part from an stl file. the file stays in your browser. stl volume calculator stl volume 3d model mass weight cad"><a href="/tools/stl-volume-calculator/"><strong>STL volume and weight calculator</strong></a>: volume, surface area and weight of a part from an STL file. The file stays in your browser.</li>
+<li data-tool data-text="steel pipe weight calculator steel pipe weight calculator : lb/ft and kg/m of any asme b36.10m size and schedule or of a custom diameter and wall, with the inside diameter, areas and volume. pipe weight calculator pipe weight lb/ft kg/m nps schedule steel"><a href="/tools/pipe-weight-calculator/"><strong>Steel pipe weight calculator</strong></a>: lb/ft and kg/m of any ASME B36.10M size and schedule or of a custom diameter and wall, with the inside diameter, areas and volume.</li>
+<li data-tool data-text="pipe schedule chart pipe schedule chart : wall thickness of steel pipe nps 1/8 to 80 by schedule, std, xs and xxs from asme b36.10m, with a page per size and per schedule. pipe schedule chart pipe schedule 40 80 160 wall thickness nps dn"><a href="/tools/pipe-schedule-chart/"><strong>Pipe schedule chart</strong></a>: wall thickness of steel pipe NPS 1/8 to 80 by schedule, STD, XS and XXS from ASME B36.10M, with a page per size and per schedule.</li>
+<li data-tool data-text="metal prices metal prices : monthly copper, aluminium, nickel, zinc, tin and steel index with a chart since 2000, refreshed automatically. metal prices price copper aluminum aluminium nickel zinc tin steel lme chart commodity"><a href="/tools/metal-prices/"><strong>Metal prices</strong></a>: monthly copper, aluminium, nickel, zinc, tin and steel index with a chart since 2000, refreshed automatically.</li>
+</ul>
+</section>
+<section class="tool-cat" data-cat>
+<h2>Cutting and forming</h2>
+<p>Speeds and feeds, gears, tapers and sheet metal bends.</p>
+<ul class="tool-list">
+<li data-tool data-text="cutting speed and feed calculator cutting speed and feed calculator : rpm, feed rate, removal rate, power and torque for milling, turning and drilling, with chip thinning. cutting speed feed calculator rpm sfm surface speed feed chip load spindle milling turning drilling"><a href="/tools/cutting-speed-feed-calculator/"><strong>Cutting speed and feed calculator</strong></a>: RPM, feed rate, removal rate, power and torque for milling, turning and drilling, with chip thinning.</li>
+<li data-tool data-text="spur gear calculator spur gear calculator : pitch, outside and root diameter, circular pitch, centre distance, module and diametral pitch. spur gear calculator gear module teeth pitch diameter pressure angle"><a href="/tools/spur-gear-calculator/"><strong>Spur gear calculator</strong></a>: pitch, outside and root diameter, circular pitch, centre distance, module and diametral pitch.</li>
+<li data-tool data-text="taper and sine bar calculator taper and sine bar calculator : taper ratio, half and included angle, taper per foot, sine bar height. taper and sine bar calculator taper angle sine bar gauge blocks morse"><a href="/tools/taper-and-sine-bar-calculator/"><strong>Taper and sine bar calculator</strong></a>: taper ratio, half and included angle, taper per foot, sine bar height.</li>
+<li data-tool data-text="sheet metal bend allowance sheet metal bend allowance calculator : bend allowance, bend deduction, setbacks, flat length, k-factor from a test bend. sheet metal bend allowance calculator bend allowance deduction k factor flat pattern sheet"><a href="/tools/sheet-metal-bend-allowance-calculator/"><strong>Sheet metal bend allowance calculator</strong></a>: bend allowance, bend deduction, setbacks, flat length, K-factor from a test bend.</li>
+</ul>
+</section>
+<section class="tool-cat" data-cat>
+<h2>Cost</h2>
+<p>What a part costs, from your own rates.</p>
+<ul class="tool-list">
+<li data-tool data-text="machining cost estimator machining cost estimator : price per part from your own rates, with the effect of quantity. machining cost estimator price quote cost per part estimate shop rate setup time"><a href="/tools/machining-cost-estimator/"><strong>Machining cost estimator</strong></a>: price per part from your own rates, with the effect of quantity.</li>
+</ul>
+</section>
+<section class="tool-cat" data-cat>
 <h2>Unit converters</h2>
-<p>Exact conversions from the definitions of the units, with tables of common values:</p>
-<ul>
-<li><a href="/tools/nm-to-ft-lb-converter/"><strong>Nm to ft-lb converter</strong></a>: newton metres to pound-force feet and back, with tables.</li>
-<li><a href="/tools/kw-to-hp-converter/"><strong>kW to hp converter</strong></a>: kilowatts to mechanical and metric horsepower and back.</li>
-<li><a href="/tools/psi-to-bar-converter/"><strong>psi to bar converter</strong></a>: psi to bar, MPa, kPa and ksi and back.</li>
-<li><a href="/tools/sfm-to-m-min-converter/"><strong>SFM to m/min converter</strong></a>: surface feet per minute to metres per minute and back.</li>
-<li><a href="/tools/ipm-to-mm-min-converter/"><strong>ipm to mm/min converter</strong></a>: inches per minute to millimetres per minute and back.</li>
-<li><a href="/tools/lb-to-kg-converter/"><strong>lb to kg converter</strong></a>: pounds to kilograms, grams and ounces and back.</li>
-<li><a href="/tools/thou-to-mm-converter/"><strong>thou to mm converter</strong></a>: thousandths of an inch to millimetres and micrometres and back.</li>
+<p>Exact conversions from the definitions of the units.</p>
+<ul class="tool-list">
+<li data-tool data-text="fraction to decimal to mm chart fraction to decimal to mm chart : every 1/64 inch in decimals and millimetres, with a converter that finds the nearest fraction. inch fraction to mm chart fraction inch to mm decimal 1/8 1/4 3/8"><a href="/tools/inch-fraction-to-mm-chart/"><strong>Fraction to decimal to mm chart</strong></a>: every 1/64 inch in decimals and millimetres, with a converter that finds the nearest fraction.</li>
+<li data-tool data-text="thou to mm converter thou to mm converter : thousandths of an inch to millimetres and micrometres and back. thou to mm converter thou mil 0.001 inch micron tenths"><a href="/tools/thou-to-mm-converter/"><strong>thou to mm converter</strong></a>: thousandths of an inch to millimetres and micrometres and back.</li>
+<li data-tool data-text="lb to kg converter lb to kg converter : pounds to kilograms, grams and ounces and back. lb to kg converter pound kilogram lbs mass weight"><a href="/tools/lb-to-kg-converter/"><strong>lb to kg converter</strong></a>: pounds to kilograms, grams and ounces and back.</li>
+<li data-tool data-text="nm to ft-lb converter nm to ft-lb converter : newton metres to pound-force feet and back, with tables. nm to ft lb converter torque newton metre foot pound in-lb"><a href="/tools/nm-to-ft-lb-converter/"><strong>Nm to ft-lb converter</strong></a>: newton metres to pound-force feet and back, with tables.</li>
+<li data-tool data-text="psi to bar converter psi to bar converter : psi to bar, mpa, kpa and ksi and back. psi to bar converter pressure psi bar mpa kpa"><a href="/tools/psi-to-bar-converter/"><strong>psi to bar converter</strong></a>: psi to bar, MPa, kPa and ksi and back.</li>
+<li data-tool data-text="kw to hp converter kw to hp converter : kilowatts to mechanical and metric horsepower and back. kw to hp converter power kilowatt horsepower"><a href="/tools/kw-to-hp-converter/"><strong>kW to hp converter</strong></a>: kilowatts to mechanical and metric horsepower and back.</li>
+<li data-tool data-text="sfm to m/min converter sfm to m/min converter : surface feet per minute to metres per minute and back. sfm to m min converter surface speed feet per minute metres per minute"><a href="/tools/sfm-to-m-min-converter/"><strong>SFM to m/min converter</strong></a>: surface feet per minute to metres per minute and back.</li>
+<li data-tool data-text="ipm to mm/min converter ipm to mm/min converter : inches per minute to millimetres per minute and back. ipm to mm min converter feed rate inches per minute mm per minute"><a href="/tools/ipm-to-mm-min-converter/"><strong>ipm to mm/min converter</strong></a>: inches per minute to millimetres per minute and back.</li>
 </ul>
+</section>
+<p id="tool-empty" class="tool-status" hidden>No tool matches. Try one word, for example &ldquo;thread&rdquo;, &ldquo;weight&rdquo; or &ldquo;fit&rdquo;.</p>
+<section class="tool-cat" data-cat data-always>
 <h2>Common fits</h2>
 <p>Limit deviations and clearance of the most used hole and shaft combinations, for every size up to 500 mm:</p>
-<ul><li><a href="/tools/fits/h7-f6/">H7/f6</a></li><li><a href="/tools/fits/h7-g6/">H7/g6</a></li><li><a href="/tools/fits/h7-h6/">H7/h6</a></li><li><a href="/tools/fits/h7-js6/">H7/js6</a></li><li><a href="/tools/fits/h7-k6/">H7/k6</a></li><li><a href="/tools/fits/h7-m6/">H7/m6</a></li><li><a href="/tools/fits/h7-n6/">H7/n6</a></li><li><a href="/tools/fits/h7-p6/">H7/p6</a></li><li><a href="/tools/fits/h7-r6/">H7/r6</a></li><li><a href="/tools/fits/h7-s6/">H7/s6</a></li><li><a href="/tools/fits/h8-f7/">H8/f7</a></li><li><a href="/tools/fits/h8-h7/">H8/h7</a></li><li><a href="/tools/fits/h9-e8/">H9/e8</a></li><li><a href="/tools/fits/h11-c11/">H11/c11</a></li><li><a href="/tools/fits/g7-h6/">G7/h6</a></li><li><a href="/tools/fits/f8-h7/">F8/h7</a></li><li><a href="/tools/fits/k7-h6/">K7/h6</a></li><li><a href="/tools/fits/n7-h6/">N7/h6</a></li><li><a href="/tools/fits/p7-h6/">P7/h6</a></li><li><a href="/tools/fits/h6-g5/">H6/g5</a></li></ul>
+<ul class="fit-links"><li><a href="/tools/fits/h7-f6/">H7/f6</a></li><li><a href="/tools/fits/h7-g6/">H7/g6</a></li><li><a href="/tools/fits/h7-h6/">H7/h6</a></li><li><a href="/tools/fits/h7-js6/">H7/js6</a></li><li><a href="/tools/fits/h7-k6/">H7/k6</a></li><li><a href="/tools/fits/h7-m6/">H7/m6</a></li><li><a href="/tools/fits/h7-n6/">H7/n6</a></li><li><a href="/tools/fits/h7-p6/">H7/p6</a></li><li><a href="/tools/fits/h7-r6/">H7/r6</a></li><li><a href="/tools/fits/h7-s6/">H7/s6</a></li><li><a href="/tools/fits/h8-f7/">H8/f7</a></li><li><a href="/tools/fits/h8-h7/">H8/h7</a></li><li><a href="/tools/fits/h9-e8/">H9/e8</a></li><li><a href="/tools/fits/h11-c11/">H11/c11</a></li><li><a href="/tools/fits/g7-h6/">G7/h6</a></li><li><a href="/tools/fits/f8-h7/">F8/h7</a></li><li><a href="/tools/fits/k7-h6/">K7/h6</a></li><li><a href="/tools/fits/n7-h6/">N7/h6</a></li><li><a href="/tools/fits/p7-h6/">P7/h6</a></li><li><a href="/tools/fits/h6-g5/">H6/g5</a></li></ul>
+</section>
+<script src="/assets/tool-search.js" defer></script>
     </article>
     <aside class="article-sidebar">
       <div class="sidebar-block">
