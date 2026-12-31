@@ -1,4 +1,6 @@
 import { MATERIALS, SHAPES, stockWeight, renderStock, fmtWeight, LB_PER_KG } from './stock.js';
+import { rfqHref } from './calc-ui.js';
+import { partNow, partPatch } from './part-browser.js';
 
 const $ = (id) => document.getElementById(id);
 const num = (v) => {
@@ -17,6 +19,11 @@ function main() {
   if (MATERIALS.some((m) => m.id === p.get('material'))) matEl.value = p.get('material');
   if (p.get('unit') === 'in') unitEl.value = 'in';
   for (const [el, key] of [[d1, 'a'], [d2, 'b'], [len, 'l'], [qty, 'q'], [price, 'p']]) if (p.has(key)) el.value = p.get(key);
+  // "My part": material and quantity carry over from earlier tools; the example numbers are only saved after the visitor has typed
+  const mine = partNow().data;
+  if (!p.has('material') && mine.material) matEl.value = mine.material;
+  if (!p.has('q') && mine.qty) qty.value = String(mine.qty);
+  let touched = ['shape', 'material', 'unit', 'a', 'b', 'l', 'q', 'p'].some((k) => p.has(k));
 
   const u0 = () => unitEl.value;
   function layout() {
@@ -45,25 +52,22 @@ function main() {
     const rfq = $('rfq-link'), cost = $('cost-link');
     if (r.error) { rfq.hidden = true; if (cost) cost.hidden = true; return; }
     if (cost) {
-      // hand the blank over to the cost estimator; the finished part volume is left empty on purpose (STL tool or CAD gives it)
+      // hand the blank over to the cost estimator; the finished part volume comes from "My part" if the model was measured, else it stays empty
       const pricePerKg = num(price.value) > 0 ? (u0() === 'in' ? num(price.value) * LB_PER_KG : num(price.value)) : NaN;
-      const cq = new URLSearchParams({ blank: r.volumeCm3.toFixed(3), part: '', density: String(mat.density), qty: String(r.qty) });
+      const cq = new URLSearchParams({ blank: r.volumeCm3.toFixed(3), density: String(mat.density), qty: String(r.qty) });
       if (Number.isFinite(pricePerKg)) cq.set('price', String(Number(pricePerKg.toFixed(4))));
       cost.href = `/tools/machining-cost-estimator/?${cq}`;
       cost.hidden = false;
     }
     const u = unitEl.value;
     const dimText = SHAPES[shape].dims.map((n, i) => `${n} ${dims[i]} ${u}`).join(', ');
-    const body = [
-      'Part description:', `Material: ${mat.name}`, `Stock: ${SHAPES[shape].name}, ${dimText}, length ${num(len.value)} ${u}`,
-      `Quantity: ${r.qty}`, `Estimated stock weight per piece: ${fmtWeight(r.kg)} kg / ${fmtWeight(r.lb)} lb (precisionmachining.co stock weight calculator)`,
-      'Process (milling / turning / other):', 'Lead time:', 'Tolerance requirements:', 'Notes:', '', '(Please attach the drawing: PDF, STEP or DXF.)',
-    ].join('\r\n');
-    rfq.href = `mailto:rfq@precisionmachining.co?subject=${encodeURIComponent('RFQ — ' + SHAPES[shape].name + ' ' + mat.name)}&body=${encodeURIComponent(body)}`;
+    const stockNote = `${SHAPES[shape].name} ${dimText.replace(/,/g, ' x')}, length ${num(len.value)} ${u}`;
+    rfq.href = rfqHref(`${SHAPES[shape].name} ${mat.name}`, [`Material: ${mat.name}`, `Stock: ${stockNote}`, `Quantity: ${r.qty}`, `Estimated stock weight per piece: ${fmtWeight(r.kg)} kg / ${fmtWeight(r.lb)} lb (precisionmachining.co stock weight calculator)`]);
+    if (touched) partPatch({ data: { material: mat.id, density: mat.density, qty: r.qty, blankVolume: r.volumeCm3, blankMass: r.kg, blankNote: stockNote }, result: { slug: 'stock-weight-calculator', title: 'Stock', summary: `${stockNote}, ${mat.name}: ${fmtWeight(r.kg)} kg each` } });
     rfq.hidden = false;
   }
 
-  for (const el of [shapeEl, matEl, unitEl, d1, d2, len, qty, price]) el.addEventListener('input', update);
+  for (const el of [shapeEl, matEl, unitEl, d1, d2, len, qty, price]) el.addEventListener('input', () => { touched = true; update(); });
   $('calc').addEventListener('submit', (e) => { e.preventDefault(); update(); });
   $('copy-link').addEventListener('click', async (e) => {
     try { await navigator.clipboard.writeText(location.href); e.target.textContent = 'Link copied'; } catch { e.target.textContent = 'Copy the address from the browser bar'; }

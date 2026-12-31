@@ -162,6 +162,7 @@
   <p class="tool-status" id="tool-search-status" aria-live="polite"></p>
 </div>
 <p>Free reference tools for people who draw, buy and inspect machined parts. Each tool says where its numbers come from, a standard or plain geometry, and ships with automated tests.</p>
+<p>Working on one part? The stock weight, STL / STEP volume and cost tools remember it in your browser, so you type it once: see <a href="/part/">My part</a>.</p>
 <section class="tool-cat" data-cat>
 <h2>Tolerances, fits and GD&amp;T</h2>
 <p>What a drawing allows: ISO fits, general tolerances, stack-ups, position and surface finish.</p>
@@ -285,5 +286,6 @@
     el.textContent = new Date().getFullYear();
   });
 </script>
+<script type="module" src="/tools/assets/part-ui.js"></script>
 </body>
 </html>
