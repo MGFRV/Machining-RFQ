@@ -125,7 +125,7 @@
   <link rel="stylesheet" href="/assets/site.css" />
   <script src="/assets/site.js" defer></script>
 </head>
-<body>
+<body class="tool-page">
 <nav>
   <div class="nav-inner">
     <a href="/" class="logo">Precision Machining Co.</a>
@@ -156,9 +156,6 @@
   <div class="article-wrap">
     <article class="article-content">
       <a href="/tools/" class="back-link">← All tools</a>
-
-<p>Enter the thickness, the inside bend radius, the bend angle and a K-factor, and the lengths of the two legs. The calculator returns the bend allowance, the bend deduction, the setbacks and the length of the flat blank. If you do not know the K-factor, bend a test strip, measure it and the calculator derives the K-factor of your own material and tooling. No table of K-factors is built in, because the right value depends on the material, the radius, the tooling and the process.</p>
-
 <div class="tool-card" id="calculator">
   <form id="calc" class="calc-form" autocomplete="off" novalidate>
     <div class="calc-grid"><div class="calc-field" id="T-field"><label for="T" id="l-T">Material thickness T</label><input id="T" name="T" inputmode="decimal" value="2" autocomplete="off" /></div><div class="calc-field" id="R-field"><label for="R" id="l-R">Inside bend radius R</label><input id="R" name="R" inputmode="decimal" value="2" autocomplete="off" /></div><div class="calc-field" id="unit-field"><label for="unit" id="l-unit">Units</label><select id="unit" name="unit"><option value="mm" selected>Millimetres</option><option value="in">Inches</option></select></div></div>
@@ -173,6 +170,7 @@
 </div>
 
 
+<details class="fold"><summary><h2>About this tool</h2></summary><div class="fold-body"><p>Enter the thickness, the inside bend radius, the bend angle and a K-factor, and the lengths of the two legs. The calculator returns the bend allowance, the bend deduction, the setbacks and the length of the flat blank. If you do not know the K-factor, bend a test strip, measure it and the calculator derives the K-factor of your own material and tooling. No table of K-factors is built in, because the right value depends on the material, the radius, the tooling and the process.</p></div></details>
 <details class="fold"><summary><h2>Formulas</h2></summary><div class="fold-body">
 <p>T thickness, R inside bend radius, θ bend angle (how far the sheet turns), K K-factor:</p>
 <ul>

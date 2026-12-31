@@ -57,3 +57,11 @@ test('no page loads a font or a script from a third party; the font files are se
   assert.ok(fs.existsSync(path.join(root, 'assets', 'fonts', 'LICENSE-IBM-Plex-OFL.txt')), 'the licence travels with the font');
   assert.match(css, /font-display: swap/);
 });
+
+test('no dead "#" links on the home page and a 12 px floor for labels in the shared CSS', () => {
+  const home = fs.readFileSync(new URL('../index.html', import.meta.url), 'utf8');
+  assert.equal((home.match(/href="#"/g) || []).length, 0);
+  const css = fs.readFileSync(new URL('../assets/site.css', import.meta.url), 'utf8');
+  assert.match(css, /font-size: max\(12px, 0\.75rem\)/);
+  assert.match(css, /table\.facts/);
+});

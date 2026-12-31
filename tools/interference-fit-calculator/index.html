@@ -125,7 +125,7 @@
   <link rel="stylesheet" href="/assets/site.css" />
   <script src="/assets/site.js" defer></script>
 </head>
-<body>
+<body class="tool-page">
 <nav>
   <div class="nav-inner">
     <a href="/" class="logo">Precision Machining Co.</a>
@@ -156,9 +156,6 @@
   <div class="article-wrap">
     <article class="article-content">
       <a href="/tools/" class="back-link">← All tools</a>
-
-<p>Enter the nominal diameter and the hole and shaft classes (<strong>50 mm, H7, s6</strong>), the outer diameter of the hub, the length of the fit, the friction coefficient and the moduli of the materials. The limits of size and the smallest and largest interference come from the <a href="/tools/iso-286-fits-calculator/">ISO 286 fits calculator</a>; the pressure and stresses at both extremes follow from the elastic thick-walled cylinder. The strengths of the hub and the shaft are optional: with them the page gives safety factors. The friction coefficient and the material data are yours to enter; the page contains no table of them.</p>
-
 <div class="tool-card" id="calculator">
   <form id="calc" class="calc-form" autocomplete="off" novalidate>
     <h3>Fit</h3>
@@ -182,6 +179,7 @@
 </div>
 
 
+<details class="fold"><summary><h2>About this tool</h2></summary><div class="fold-body"><p>Enter the nominal diameter and the hole and shaft classes (<strong>50 mm, H7, s6</strong>), the outer diameter of the hub, the length of the fit, the friction coefficient and the moduli of the materials. The limits of size and the smallest and largest interference come from the <a href="/tools/iso-286-fits-calculator/">ISO 286 fits calculator</a>; the pressure and stresses at both extremes follow from the elastic thick-walled cylinder. The strengths of the hub and the shaft are optional: with them the page gives safety factors. The friction coefficient and the material data are yours to enter; the page contains no table of them.</p></div></details>
 <details class="fold"><summary><h2>Formulas</h2></summary><div class="fold-body">
 <ul>
 <li><strong>Limits.</strong> The interference is the difference between the shaft and the hole at their limits of size (ISO 286-1): the smallest interference is the smallest shaft minus the largest hole, the largest interference is the largest shaft minus the smallest hole. For H7/s6 at 50 mm: 18 to 59 µm.</li>

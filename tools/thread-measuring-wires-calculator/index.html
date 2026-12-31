@@ -125,7 +125,7 @@
   <link rel="stylesheet" href="/assets/site.css" />
   <script src="/assets/site.js" defer></script>
 </head>
-<body>
+<body class="tool-page">
 <nav>
   <div class="nav-inner">
     <a href="/" class="logo">Precision Machining Co.</a>
@@ -156,9 +156,6 @@
   <div class="article-wrap">
     <article class="article-content">
       <a href="/tools/" class="back-link">← All tools</a>
-
-<p>The three-wire method measures the pitch diameter of an external thread with a micrometer and three wires of equal diameter. Enter the pitch and the pitch diameter to get the reading M you should see, or enter the reading you measured to get the pitch diameter. The best wire size is calculated for you. For ISO metric threads choose the size and the tolerance class and the page gives the range of M that a good part must show, using the same pitch diameter limits as the <a href="/tools/metric-thread-calculator/">metric thread calculator</a>.</p>
-
 <div class="tool-card" id="calculator">
   <form id="calc" class="calc-form" autocomplete="off" novalidate>
     <div class="calc-grid"><div class="calc-field" id="angle-field"><label for="angle" id="l-angle">Thread type</label><select id="angle" name="angle"><option value="60" selected>ISO metric and unified, 60°</option></select></div><div class="calc-field" id="P-field"><label for="P" id="l-P">Pitch P, mm</label><input id="P" name="P" inputmode="decimal" value="1.5" autocomplete="off" /></div><div class="calc-field" id="E-field"><label for="E" id="l-E">Pitch diameter E, mm</label><input id="E" name="E" inputmode="decimal" value="9.026" autocomplete="off" /></div></div>
@@ -174,6 +171,7 @@
 </div>
 
 
+<details class="fold"><summary><h2>About this tool</h2></summary><div class="fold-body"><p>The three-wire method measures the pitch diameter of an external thread with a micrometer and three wires of equal diameter. Enter the pitch and the pitch diameter to get the reading M you should see, or enter the reading you measured to get the pitch diameter. The best wire size is calculated for you. For ISO metric threads choose the size and the tolerance class and the page gives the range of M that a good part must show, using the same pitch diameter limits as the <a href="/tools/metric-thread-calculator/">metric thread calculator</a>.</p></div></details>
 <details class="fold"><summary><h2>Formulas</h2></summary><div class="fold-body">
 <ul>
 <li><strong>Dimension over the wires:</strong> M = E + W · (1 + 1 ÷ sin(α ÷ 2)) − (P ÷ 2) ÷ tan(α ÷ 2), where α is the thread flank angle and E the pitch diameter.</li>

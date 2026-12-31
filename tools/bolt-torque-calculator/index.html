@@ -125,7 +125,7 @@
   <link rel="stylesheet" href="/assets/site.css" />
   <script src="/assets/site.js" defer></script>
 </head>
-<body>
+<body class="tool-page">
 <nav>
   <div class="nav-inner">
     <a href="/" class="logo">Precision Machining Co.</a>
@@ -156,9 +156,6 @@
   <div class="article-wrap">
     <article class="article-content">
       <a href="/tools/" class="back-link">← All tools</a>
-
-<p>Enter the thread (<strong>M10</strong>, <strong>M12x1.25</strong>, <strong>1/2-13</strong>), the strength of the bolt and the share of it to use as preload (<strong>75 %</strong>), and the nut factor <strong>K</strong>. You get the preload, the tightening torque in N·m, ft·lb and in·lb, and a table of how much K changes the answer. Instead of the strength you can enter the preload or the torque. The friction form (thread and under-head friction coefficients) shows where the torque goes. The strength is an input: take it from the fastener standard or the certificate of your bolt, this page lists no property classes and no recommended torques.</p>
-
 <div class="tool-card" id="calculator">
   <form id="calc" class="calc-form" autocomplete="off" novalidate>
     <div class="calc-grid"><div class="calc-field" id="val-field"><label for="val" id="l-val">Thread</label><input id="val" name="val" inputmode="text" value="M10" autocomplete="off" /><p class="calc-hint">For example M10, M12x1.25, 1/2-13 or #10-32. Units follow the thread: metric = MPa, kN, N·m, mm; inch = ksi, lbf, ft·lb, in.</p></div><div class="calc-field" id="strength-field"><label for="strength" id="l-strength">Strength of the bolt (yield or proof)</label><input id="strength" name="strength" inputmode="decimal" value="640" autocomplete="off" /><p class="calc-hint">MPa for a metric thread, ksi for an inch thread. From the standard or the certificate.</p></div><div class="calc-field" id="pct-field"><label for="pct" id="l-pct">Share of the strength used as preload, %</label><input id="pct" name="pct" inputmode="decimal" value="75" autocomplete="off" /><p class="calc-hint">From 1 to 100.</p></div><div class="calc-field" id="mode-field"><label for="mode" id="l-mode">Torque from</label><select id="mode" name="mode"><option value="K" selected>Nut factor K</option><option value="friction">Friction coefficients</option></select></div><div class="calc-field" id="K-field"><label for="K" id="l-K">Nut factor K</label><input id="K" name="K" inputmode="decimal" value="0.2" autocomplete="off" /><p class="calc-hint">A starting value often quoted for plain dry steel; use the figure for your finish and lubricant.</p></div></div>
@@ -179,6 +176,7 @@
 </div>
 
 
+<details class="fold"><summary><h2>About this tool</h2></summary><div class="fold-body"><p>Enter the thread (<strong>M10</strong>, <strong>M12x1.25</strong>, <strong>1/2-13</strong>), the strength of the bolt and the share of it to use as preload (<strong>75 %</strong>), and the nut factor <strong>K</strong>. You get the preload, the tightening torque in N·m, ft·lb and in·lb, and a table of how much K changes the answer. Instead of the strength you can enter the preload or the torque. The friction form (thread and under-head friction coefficients) shows where the torque goes. The strength is an input: take it from the fastener standard or the certificate of your bolt, this page lists no property classes and no recommended torques.</p></div></details>
 <details class="fold"><summary><h2>Formulas</h2></summary><div class="fold-body">
 <ul>
 <li><strong>Stress area.</strong> The tensile stress area A<sub>s</sub> is the area that carries the load in a threaded part. Metric: A<sub>s</sub> = π/4 · ((d<sub>2</sub> + d<sub>3</sub>) / 2)² with d<sub>2</sub> = d − 0.649519 P and d<sub>3</sub> = d − 1.226869 P. Inch (ASME B1.1): A<sub>s</sub> = 0.7854 (D − 0.9743 P)². For M10 it is 58.0 mm².</li>

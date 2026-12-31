@@ -125,7 +125,7 @@
   <link rel="stylesheet" href="/assets/site.css" />
   <script src="/assets/site.js" defer></script>
 </head>
-<body>
+<body class="tool-page">
 <nav>
   <div class="nav-inner">
     <a href="/" class="logo">Precision Machining Co.</a>
@@ -156,9 +156,6 @@
   <div class="article-wrap">
     <article class="article-content">
       <a href="/tools/" class="back-link">← All tools</a>
-
-<p>Drop an STL file, choose the material and the units of the model, and read the volume, surface area, bounding box, centre of mass and the weight of the part. The file is read by your browser and is not uploaded anywhere: you can check this in the network tab of your browser tools. The result has a button that opens an RFQ email with the numbers already filled in.</p>
-
 <div class="tool-card" id="calculator">
   <form id="calc" class="calc-form" autocomplete="off" novalidate>
     <div id="drop" class="dropzone"><label for="file" id="l-file"><strong>Choose an STL file</strong> or drop it here</label><input id="file" type="file" accept=".stl,model/stl,application/sla" /><p class="calc-hint">Binary and ASCII STL, up to 400 MB. <a href="/tools/assets/sample-box-40x25x10.stl" download>Download a sample file</a> (a 40 × 25 × 10 mm block) to try it.</p></div>
@@ -178,6 +175,7 @@
 </div>
 
 
+<details class="fold"><summary><h2>About this tool</h2></summary><div class="fold-body"><p>Drop an STL file, choose the material and the units of the model, and read the volume, surface area, bounding box, centre of mass and the weight of the part. The file is read by your browser and is not uploaded anywhere: you can check this in the network tab of your browser tools. The result has a button that opens an RFQ email with the numbers already filled in.</p></div></details>
 <details class="fold"><summary><h2>How the volume is calculated</h2></summary><div class="fold-body">
 <ol>
 <li><strong>Triangles.</strong> An STL file describes the surface of the part as a list of triangles, three corner points each.</li>

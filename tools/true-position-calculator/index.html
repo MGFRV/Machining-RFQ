@@ -125,7 +125,7 @@
   <link rel="stylesheet" href="/assets/site.css" />
   <script src="/assets/site.js" defer></script>
 </head>
-<body>
+<body class="tool-page">
 <nav>
   <div class="nav-inner">
     <a href="/" class="logo">Precision Machining Co.</a>
@@ -156,9 +156,6 @@
   <div class="article-wrap">
     <article class="article-content">
       <a href="/tools/" class="back-link">← All tools</a>
-
-<p>Enter the position tolerance, the size limits of the hole or pin and what you measured: the actual size and the X and Y offset of the centre from the true position. The calculator returns the position deviation, the bonus tolerance you get from the size, the virtual condition, and tells you whether the feature passes. It also converts a ± coordinate tolerance to a diameter zone and sizes a clearance hole for a fastener.</p>
-
 <div class="tool-card" id="calculator">
   <form id="calc" class="calc-form" autocomplete="off" novalidate>
     <div class="calc-grid"><div class="calc-field" id="kind-field"><label for="kind" id="l-kind">Feature</label><select id="kind" name="kind"><option value="hole" selected>Hole (internal)</option><option value="pin">Pin or boss (external)</option></select></div><div class="calc-field" id="modifier-field"><label for="modifier" id="l-modifier">Material condition</label><select id="modifier" name="modifier"><option value="mmc" selected>MMC (Ⓜ)</option><option value="lmc">LMC (Ⓛ)</option><option value="rfs">RFS (no modifier)</option></select></div><div class="calc-field" id="unit-field"><label for="unit" id="l-unit">Units</label><select id="unit" name="unit"><option value="mm" selected>Millimetres</option><option value="in">Inches</option></select></div></div>
@@ -174,6 +171,7 @@
 </div>
 
 
+<details class="fold"><summary><h2>About this tool</h2></summary><div class="fold-body"><p>Enter the position tolerance, the size limits of the hole or pin and what you measured: the actual size and the X and Y offset of the centre from the true position. The calculator returns the position deviation, the bonus tolerance you get from the size, the virtual condition, and tells you whether the feature passes. It also converts a ± coordinate tolerance to a diameter zone and sizes a clearance hole for a fastener.</p></div></details>
 <details class="fold"><summary><h2>How it works</h2></summary><div class="fold-body">
 <ol>
 <li><strong>Position deviation.</strong> The measured centre is offset from the true position by dx and dy. The distance is √(dx² + dy²), and the position result is given as the <em>diameter</em> of the circle that just contains the centre: 2 · √(dx² + dy²).</li>

@@ -125,7 +125,7 @@
   <link rel="stylesheet" href="/assets/site.css" />
   <script src="/assets/site.js" defer></script>
 </head>
-<body>
+<body class="tool-page">
 <nav>
   <div class="nav-inner">
     <a href="/" class="logo">Precision Machining Co.</a>
@@ -156,9 +156,6 @@
   <div class="article-wrap">
     <article class="article-content">
       <a href="/tools/" class="back-link">← All tools</a>
-
-<p>Stock, parts and shipments are weighed in pounds or kilograms. Enter a weight to see it in kilograms, grams, pounds and ounces. The <a href="/tools/stock-weight-calculator/">stock weight calculator</a> gives both already.</p>
-
 <div class="tool-card" id="calculator">
   <form id="calc" class="calc-form" autocomplete="off" novalidate data-cat="mass" data-from="lb" data-to="kg">
     <div class="calc-grid"><div class="calc-field" id="value-field"><label for="value" id="l-value">Value</label><input id="value" name="value" inputmode="decimal" value="10" autocomplete="off" /></div><div class="calc-field" id="from-field"><label for="from" id="l-from">From</label><select id="from" name="from"><option value="kg">kilogram</option><option value="g">gram</option><option value="lb" selected>pound</option><option value="oz">ounce</option></select></div><div class="calc-field" id="to-field"><label for="to" id="l-to">To</label><select id="to" name="to"><option value="kg" selected>kilogram</option><option value="g">gram</option><option value="lb">pound</option><option value="oz">ounce</option></select></div></div>
@@ -169,6 +166,7 @@
 </div>
 
 
+<details class="fold"><summary><h2>About this tool</h2></summary><div class="fold-body"><p>Stock, parts and shipments are weighed in pounds or kilograms. Enter a weight to see it in kilograms, grams, pounds and ounces. The <a href="/tools/stock-weight-calculator/">stock weight calculator</a> gives both already.</p></div></details>
 <h2>Conversion factor</h2>
 <p>1 lb = <strong>0.45359237</strong> kg, and 1 kg = <strong>2.204622622</strong> lb.</p>
 <p>The avoirdupois pound is defined as exactly 0.45359237 kg, so 1 kg = 2.2046226218 lb.</p>

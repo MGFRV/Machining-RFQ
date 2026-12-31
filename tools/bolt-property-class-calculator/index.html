@@ -125,7 +125,7 @@
   <link rel="stylesheet" href="/assets/site.css" />
   <script src="/assets/site.js" defer></script>
 </head>
-<body>
+<body class="tool-page">
 <nav>
   <div class="nav-inner">
     <a href="/" class="logo">Precision Machining Co.</a>
@@ -156,9 +156,6 @@
   <div class="article-wrap">
     <article class="article-content">
       <a href="/tools/" class="back-link">← All tools</a>
-
-<p>Enter a metric thread (<strong>M10</strong>, <strong>M12x1.25</strong>) and, if you like, a property class (<strong>8.8</strong>, <strong>10.9</strong>, <strong>12.9</strong>). You get the stress area, the minimum breaking load, the proof load and the strength, hardness and elongation of the class, and the loads of all classes for that thread. The classes and their properties are Table 3 of ISO 898-1:2013; the loads are computed as the standard defines them, from the stress area. Nothing is sent anywhere: the calculation runs in your browser.</p>
-
 <div class="tool-card" id="calculator">
   <form id="calc" class="calc-form" autocomplete="off" novalidate><div class="calc-grid"><div class="calc-field" id="val-field"><label for="val" id="l-val">Metric thread</label><input id="val" name="val" inputmode="text" value="M10" autocomplete="off" /><p class="calc-hint">M1.6 to M39; fine pitch from M8×1 to M39×3, for example M12x1.25.</p></div><div class="calc-field" id="cls-field"><label for="cls" id="l-cls">Property class (optional)</label><select id="cls" name="cls"><option value="">All classes</option><option value="4.6">4.6</option><option value="4.8">4.8</option><option value="5.6">5.6</option><option value="5.8">5.8</option><option value="6.8">6.8</option><option value="8.8" selected>8.8</option><option value="9.8">9.8</option><option value="10.9">10.9</option><option value="12.9">12.9</option></select></div></div></form>
   <div id="result" aria-live="polite"><p class="calc-fit"><strong>M10, class 8.8:</strong> breaking load at least <strong>46.4 kN</strong> (10,400 lbf), proof load <strong>33.6 kN</strong> (7,560 lbf).</p>
@@ -175,6 +172,7 @@
 </div>
 
 
+<details class="fold"><summary><h2>About this tool</h2></summary><div class="fold-body"><p>Enter a metric thread (<strong>M10</strong>, <strong>M12x1.25</strong>) and, if you like, a property class (<strong>8.8</strong>, <strong>10.9</strong>, <strong>12.9</strong>). You get the stress area, the minimum breaking load, the proof load and the strength, hardness and elongation of the class, and the loads of all classes for that thread. The classes and their properties are Table 3 of ISO 898-1:2013; the loads are computed as the standard defines them, from the stress area. Nothing is sent anywhere: the calculation runs in your browser.</p></div></details>
 <h2>Property classes of ISO 898-1 (Table 3)</h2>
 <p>The two numbers of a class: the first is one hundredth of the nominal tensile strength in MPa, the second ten times the ratio of the nominal yield strength to it. Class 8.8: 800 MPa nominal, 0.8 × 800 = 640 MPa nominal yield. Minimum values below; the yield column is the lower yield R<sub>eL</sub> for 4.6 and 5.6, the 0.2 % proof stress R<sub>p0.2</sub> for 8.8 and up, and R<sub>pf</sub> for 4.8, 5.8 and 6.8, where the standard gives a value for the proof load ratio only (it is not a test result). A is the elongation after fracture of a machined specimen, Z the reduction of area. Class 8.8 has two rows because its minimum values change above 16 mm; 9.8 is for threads up to M16 only.</p>
 <div class="tbl-wrap"><table class="calc-table"><thead><tr><th scope="col">Class</th><th scope="col">R<sub>m</sub> min, MPa</th><th scope="col">Yield min, MPa</th><th scope="col">S<sub>p</sub>, MPa</th><th scope="col">A min, %</th><th scope="col">Z min, %</th><th scope="col">HV</th><th scope="col">HBW</th><th scope="col">HRC</th></tr></thead><tbody><tr><th scope="row">4.6</th><td>400</td><td>240</td><td>225</td><td>22</td><td>–</td><td>120–220</td><td>114–209</td><td>67–95 HRB</td></tr><tr><th scope="row">4.8</th><td>420</td><td>340</td><td>310</td><td>–</td><td>–</td><td>130–220</td><td>124–209</td><td>71–95 HRB</td></tr><tr><th scope="row">5.6</th><td>500</td><td>300</td><td>280</td><td>20</td><td>–</td><td>155–220</td><td>147–209</td><td>79–95 HRB</td></tr><tr><th scope="row">5.8</th><td>520</td><td>420</td><td>380</td><td>–</td><td>–</td><td>160–220</td><td>152–209</td><td>82–95 HRB</td></tr><tr><th scope="row">6.8</th><td>600</td><td>480</td><td>440</td><td>–</td><td>–</td><td>190–250</td><td>181–238</td><td>89–99.5 HRB</td></tr><tr><th scope="row">8.8<br><small>d &lt;= 16 mm</small></th><td>800</td><td>640</td><td>580</td><td>12</td><td>52</td><td>250–320</td><td>245–316</td><td>22–32</td></tr><tr><th scope="row">8.8<br><small>d &gt; 16 mm</small></th><td>830</td><td>660</td><td>600</td><td>12</td><td>52</td><td>255–335</td><td>250–331</td><td>23–34</td></tr><tr><th scope="row">9.8<br><small>d &lt;= 16 mm</small></th><td>900</td><td>720</td><td>650</td><td>10</td><td>48</td><td>290–360</td><td>286–355</td><td>28–37</td></tr><tr><th scope="row">10.9</th><td>1040</td><td>940</td><td>830</td><td>9</td><td>48</td><td>320–380</td><td>316–375</td><td>32–39</td></tr><tr><th scope="row">12.9</th><td>1220</td><td>1100</td><td>970</td><td>8</td><td>44</td><td>385–435</td><td>380–429</td><td>39–44</td></tr></tbody></table></div>

@@ -125,7 +125,7 @@
   <link rel="stylesheet" href="/assets/site.css" />
   <script src="/assets/site.js" defer></script>
 </head>
-<body>
+<body class="tool-page">
 <nav>
   <div class="nav-inner">
     <a href="/" class="logo">Precision Machining Co.</a>
@@ -156,9 +156,6 @@
   <div class="article-wrap">
     <article class="article-content">
       <a href="/tools/" class="back-link">← All tools</a>
-
-<p>Type a thread (<strong>M10</strong>, <strong>M10x1.25</strong>, <strong>M8x1</strong>, or <strong>12 fine</strong>) and an internal tolerance class (6H unless you need another). The result lists the drills of the <a href="/tools/drill-size-chart/">drill size chart</a> whose diameter lies inside the minor-diameter limits D<sub>1</sub> of the tapped hole, how much of a full thread each one leaves, and the pitch and minor diameter limits of the internal thread. The table below gives the same for every ISO 262 thread whose hole reaches the 25 mm end of the drill table (M1 to M27), in class 6H.</p>
-
 <div class="tool-card" id="calculator">
   <form id="calc" class="calc-form" autocomplete="off" novalidate>
     <div class="calc-grid"><div class="calc-field" id="val-field"><label for="val" id="l-val">Thread</label><input id="val" name="val" inputmode="text" value="M10" autocomplete="off" /><p class="calc-hint">For example M10, M10x1.25, M8x1 or 12 fine. A size without a pitch lists all its ISO 262 pitches.</p></div><div class="calc-field" id="cls-field"><label for="cls" id="l-cls">Internal class</label><input id="cls" name="cls" inputmode="text" value="6H" autocomplete="off" /><p class="calc-hint">For example 6H, 7H, 5H, 6G.</p></div></div>
@@ -178,6 +175,7 @@
 </div>
 
 
+<details class="fold"><summary><h2>About this tool</h2></summary><div class="fold-body"><p>Type a thread (<strong>M10</strong>, <strong>M10x1.25</strong>, <strong>M8x1</strong>, or <strong>12 fine</strong>) and an internal tolerance class (6H unless you need another). The result lists the drills of the <a href="/tools/drill-size-chart/">drill size chart</a> whose diameter lies inside the minor-diameter limits D<sub>1</sub> of the tapped hole, how much of a full thread each one leaves, and the pitch and minor diameter limits of the internal thread. The table below gives the same for every ISO 262 thread whose hole reaches the 25 mm end of the drill table (M1 to M27), in class 6H.</p></div></details>
 <details class="fold"><summary><h2>How the drills are chosen</h2></summary><div class="fold-body">
 <ul>
 <li><strong>The limits.</strong> The minor diameter D<sub>1</sub> of a tapped hole must lie between the minimum and the maximum of its tolerance class (ISO 965-1:2013). In class 6H the minimum is the basic minor diameter d − 1.0825 P and the width of the band is the tolerance T<sub>D1</sub> of grade 6. A drill is listed when its diameter is inside the band. The limits come from the same engine as the <a href="/tools/metric-thread-calculator/">metric thread calculator</a>.</li>
