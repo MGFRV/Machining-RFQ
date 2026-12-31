@@ -50,5 +50,5 @@ test('stock weight page offers the cost estimator and the script hands the blank
   const html = read('tools/stock-weight-calculator/index.html');
   assert.ok(html.includes('id="cost-link"') && html.includes('/tools/machining-cost-estimator/'));
   const js = read('tools/assets/stock-page.js');
-  assert.ok(js.includes('volumeCm3') && js.includes("part: ''"));
+  assert.ok(js.includes('volumeCm3') && !js.includes("part: ''"), 'the blank is handed over; the part volume is no longer sent empty, it comes from My part when known');
 });

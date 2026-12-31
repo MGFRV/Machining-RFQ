@@ -1,6 +1,7 @@
 import { parseSTL, measureMesh, checkClosed, weightOf, renderStl, TO_MM, fmtNum } from './stl.js';
 import { readStep, loadOcct } from './step.js';
 import { rfqHref } from './calc-ui.js';
+import { partNow, partPatch } from './part-browser.js';
 import { MATERIALS } from './stock.js';
 
 const MATS = MATERIALS.map((m) => [m.id, m.name, m.density]);
@@ -20,10 +21,11 @@ function show() {
   last = { m, name, density };
   res.innerHTML = `<p class="calc-note">File: ${mesh.name.replace(/[<>&"]/g, '')} (${isStep ? `STEP, ${mesh.bodies} ${mesh.bodies === 1 ? 'body' : 'bodies'}, units read from the file` : `${mesh.format} STL, interpreted in ${$('unit').value}`}).</p>${renderStl(m, density, name)}`;
   const w = weightOf(m.volume, density);
+  partPatch({ data: { material: id, density, partVolume: m.volume / 1000, size: m.size }, result: { slug: 'stl-volume-calculator', title: 'Model', summary: `${fmtNum(m.volume / 1000, 4)} cm³, ${m.size.map((v) => fmtNum(v, 1)).join(' × ')} mm, ${name}: ${fmtNum(w.kg, 4)} kg` } });
   const rfq = $('rfq-link'), cost = $('cost-link');
   rfq.href = rfqHref(`RFQ — ${name} part`, ['Part description:', `Material: ${name}`, `Volume ${fmtNum(m.volume / 1000, 3)} cm³, weight ${fmtNum(w.kg, 4)} kg, bounding box ${m.size.map((v) => fmtNum(v, 1)).join(' × ')} mm (precisionmachining.co STL tool; the file itself was not uploaded)`, 'Quantity:']);
   rfq.hidden = false;
-  cost.href = `/tools/machining-cost-estimator/?blank=&part=${encodeURIComponent((m.volume / 1000).toFixed(3))}&density=${density}`;
+  cost.href = `/tools/machining-cost-estimator/?part=${encodeURIComponent((m.volume / 1000).toFixed(3))}&density=${density}`;
   cost.hidden = false;
 }
 
@@ -58,7 +60,7 @@ async function load(file) {
 
 try {
   $('material').innerHTML = MATS.map(([id, name, d]) => `<option value="${id}">${name} (${d} g/cm³)</option>`).join('');
-  $('material').value = 'steel';
+  $('material').value = MATS.some((m) => m[0] === partNow().data.material) ? partNow().data.material : 'steel';
   $('file').addEventListener('change', (e) => load(e.target.files[0]));
   for (const id of ['material', 'unit']) $(id).addEventListener('change', show);
   const drop = $('drop');

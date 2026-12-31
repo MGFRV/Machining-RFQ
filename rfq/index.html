@@ -43,6 +43,9 @@
     .done { background: var(--white); border: 1px solid var(--c200); border-left: 4px solid #166534; padding: 24px; }
     .done h2 { font-size: 1.05rem; margin-bottom: 10px; }
     .done p { font-size: .86rem; color: var(--c600); margin-bottom: 10px; }
+    .part-offer { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; background: #F1EFE9; border-left: 3px solid var(--accent); padding: 12px 14px; margin-bottom: 14px; font-size: .84rem; }
+    .part-offer[hidden] { display: none; }
+    .part-offer button { font: inherit; font-size: .78rem; font-weight: 600; min-height: 44px; padding: 0 16px; border: 1px solid var(--accent); background: var(--white); color: var(--accent); cursor: pointer; }
     .alt { margin-top: 28px; font-size: .84rem; color: var(--c600); }
     .alt a { color: var(--accent); }
     .alt .email-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 8px; }
@@ -69,6 +72,11 @@
     <p id="done-ref"></p>
     <p>We will email you at the address you gave. Drawings and CAD files can be sent as a reply to our email, or as a link in a new request.</p>
     <p><a class="inline" href="/tools/">Back to the free tools</a></p>
+  </div>
+
+  <div id="part-offer" class="part-offer" hidden>
+    <span id="part-offer-text"></span>
+    <button type="button" id="part-offer-add">Add it to the request</button>
   </div>
 
   <form id="rfq-form" novalidate>
@@ -168,6 +176,28 @@ document.querySelectorAll('.copyright-year').forEach(function (el) { el.textCont
     if (navigator.clipboard) navigator.clipboard.writeText('rfq@precisionmachining.co').then(function () { done('Copied'); }, function () { done('rfq@precisionmachining.co'); }); else done('rfq@precisionmachining.co');
   });
 })();
+</script>
+<script type="module">
+import { partNow } from '/tools/assets/part-browser.js';
+import { isEmpty, summaryLines, rfqMaterial, rfqQuantity } from '/tools/assets/part-store.js';
+var form = document.getElementById('rfq-form'), box = document.getElementById('part-offer');
+function offer() {
+  var p = partNow(), lines = summaryLines(p), ta = form.elements.description;
+  if (isEmpty(p) || !lines.length || (ta.value && ta.value.indexOf(lines[0]) !== -1)) { box.hidden = true; return; }
+  document.getElementById('part-offer-text').textContent = 'You have a part saved in this browser (' + lines.length + (lines.length === 1 ? ' line' : ' lines') + ' from the calculators).';
+  box.hidden = false;
+}
+document.getElementById('part-offer-add').addEventListener('click', function () {
+  var p = partNow(), ta = form.elements.description, add = summaryLines(p).join('\n');
+  ta.value = ((ta.value ? ta.value + '\n' : '') + add).slice(0, 2000);
+  var m = rfqMaterial(p.data.material), q = rfqQuantity(p.data.qty);
+  if (m && !form.elements.material.value) form.elements.material.value = m;
+  if (q && !form.elements.quantity.value) form.elements.quantity.value = q;
+  ta.dispatchEvent(new Event('input', { bubbles: true }));
+  box.hidden = true;
+});
+form.addEventListener('input', offer);
+offer();
 </script>
 </body>
 </html>

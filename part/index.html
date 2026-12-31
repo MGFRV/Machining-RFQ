@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My part | Precision Machining Co.</title>
+  <meta name="description" content="The numbers of one part from the free calculators, kept in your browser: blank, finished part, cost estimate. Send them as a request in one click." />
+  <meta name="robots" content="noindex" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root { --c50:#F5F4F0; --c100:#ECEAE6; --c200:#D5D1CB; --c400:#9E978D; --c500:#6a635a; --c600:#665F57; --c900:#1C1917; --white:#FFFFFF; --accent:#0A1930; --mono:'IBM Plex Mono', 'Courier New', monospace; }
+    body { font-family: var(--mono); background: var(--c50); color: var(--c900); line-height: 1.7; }
+    .container { max-width: 860px; margin: 0 auto; padding: 0 28px; }
+    nav { position: fixed; inset: 0 0 auto 0; height: 64px; z-index: 10; background: rgba(245,244,240,.96); border-bottom: 1px solid var(--c200); }
+    .nav-inner { max-width: 1200px; margin: 0 auto; padding: 0 28px; height: 100%; display: flex; align-items: center; justify-content: space-between; }
+    .logo { font-size: .82rem; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--c900); text-decoration: none; }
+    .nav-back { font-size: .68rem; text-transform: uppercase; letter-spacing: .14em; color: var(--c600); text-decoration: none; }
+    .page { padding: 96px 0 72px; }
+    .label { font-size: .68rem; text-transform: uppercase; letter-spacing: .18em; color: var(--accent); border-bottom: 1px solid var(--accent); display: inline-block; padding-bottom: 4px; margin-bottom: 18px; }
+    h1 { font-size: clamp(1.7rem, 5vw, 2.6rem); font-weight: 300; margin-bottom: 12px; line-height: 1.2; }
+    h2 { font-size: 1rem; margin: 30px 0 10px; }
+    .lead { font-size: .88rem; color: var(--c600); margin-bottom: 22px; }
+    .card { background: var(--white); border: 1px solid var(--c200); padding: 20px; margin-bottom: 18px; }
+    .grid3 { display: grid; gap: 12px; grid-template-columns: 1fr; }
+    label.f { display: block; font-size: .76rem; font-weight: 500; color: var(--c600); }
+    label.f input, label.f select { display: block; width: 100%; margin-top: 4px; font: inherit; font-size: 16px; min-height: 48px; padding: 10px 12px; border: 1px solid var(--c400); border-radius: 0; background: var(--white); color: var(--c900); -webkit-appearance: none; appearance: none; }
+    table { width: 100%; border-collapse: collapse; font-size: .84rem; }
+    th, td { text-align: left; vertical-align: top; padding: 10px 8px 10px 0; border-bottom: 1px solid var(--c100); }
+    th { font-weight: 500; color: var(--c600); width: 42%; }
+    td a { color: var(--accent); }
+    ol.route { list-style: none; counter-reset: s; }
+    ol.route li { counter-increment: s; display: flex; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--c100); font-size: .86rem; }
+    ol.route li::before { content: counter(s); flex: none; width: 28px; height: 28px; line-height: 26px; text-align: center; border: 1px solid var(--c400); font-size: .78rem; }
+    ol.route li.done::before { content: '\2713'; background: #166534; border-color: #166534; color: #fff; }
+    ol.route a { color: var(--accent); font-weight: 600; }
+    ol.route small { display: block; color: var(--c500); font-size: .76rem; }
+    .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+    [hidden] { display: none !important; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; font: inherit; font-size: .8rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; min-height: 48px; padding: 0 20px; border: 1px solid var(--accent); background: var(--accent); color: #fff; text-decoration: none; cursor: pointer; }
+    .btn.ghost { background: var(--white); color: var(--accent); }
+    .note { font-size: .78rem; color: var(--c500); margin-top: 14px; line-height: 1.6; }
+    #empty p { font-size: .88rem; margin-bottom: 10px; color: var(--c600); }
+    footer { background: var(--c900); padding: 32px 0; }
+    .footer-bottom { max-width: 1200px; margin: 0 auto; padding: 0 28px; display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; color: #b9b2a8; font-size: .75rem; }
+    .footer-bottom a { color: #b9b2a8; text-decoration: none; }
+    @media (min-width: 700px) { .container { padding: 0 48px; } .nav-inner, .footer-bottom { padding: 0 48px; } .grid3 { grid-template-columns: 2fr 2fr 1fr; } }
+    @media (max-width: 560px) { #facts tr, #results tr { display: block; padding: 8px 0; border-bottom: 1px solid var(--c100); } #facts tbody, #results tbody { display: block; } #facts th, #facts td, #results th, #results td { display: block; width: auto; border: 0; padding: 2px 0; } #facts td:last-child a, #results td:last-child a { display: inline-block; padding: 8px 0; } }
+    @media print { nav, footer, .actions, .part-bar { display: none !important; } .card { border: 0; padding: 0; } body { background: #fff; } }
+  </style>
+  <link rel="stylesheet" href="/assets/site.css" />
+  <script src="/assets/site.js" defer></script>
+  <link rel="canonical" href="https://precisionmachining.co/part/" />
+</head>
+<body>
+<nav><div class="nav-inner"><a href="/" class="logo">Precision Machining Co.</a><a class="nav-back" href="/tools/">← All tools</a></div></nav>
+<div class="page"><div class="container">
+  <div class="label">My part</div>
+  <h1>One part, all the calculators.</h1>
+  <p class="lead">The numbers you worked out in the free tools are kept here, in this browser, so the next tool starts from them and you can send the whole part as a request. Nothing leaves your computer until you press the request button.</p>
+
+  <div id="empty" class="card" hidden>
+    <p><strong>No part saved yet.</strong> Start with any of the tools below; what you calculate appears here by itself.</p>
+  </div>
+
+  <div id="sheet" hidden>
+    <div class="card">
+      <div class="grid3">
+        <label class="f">Part name<input id="p-name" type="text" maxlength="80" autocomplete="off" placeholder="e.g. Bracket rev B" /></label>
+        <label class="f">Material<select id="p-material"></select></label>
+        <label class="f">Quantity<input id="p-qty" type="text" inputmode="numeric" autocomplete="off" /></label>
+      </div>
+    </div>
+    <h2>What is known</h2>
+    <div class="card"><div class="tbl-wrap"><table id="facts"><tbody></tbody></table></div></div>
+    <h2>Results of the tools</h2>
+    <div class="card" id="results-card"><div class="tbl-wrap"><table id="results"><tbody></tbody></table></div></div>
+  </div>
+
+  <h2>The way through the tools</h2>
+  <div class="card"><ol class="route" id="route"></ol></div>
+
+  <div class="actions" id="actions" hidden>
+    <a class="btn" id="rfq" href="/rfq/">Request a quote with this part</a>
+    <button type="button" class="btn ghost" id="copy">Copy as text</button>
+    <button type="button" class="btn ghost" id="print">Print</button>
+    <button type="button" class="btn ghost" id="clear">Remove from this browser</button>
+  </div>
+  <p class="note">The part is stored in your browser (localStorage), on this device only. We cannot see it. Clearing your browser data or pressing "Remove" deletes it. Quantity, material and name can be changed here; the other numbers come from the tools and change when you recalculate.</p>
+</div></div>
+<footer><div class="footer-bottom"><span>© <span class="copyright-year"></span> Advanced Tech Solutions LLC. All rights reserved.</span><span><a href="/privacy/">Privacy Policy</a> · <a href="/terms/">Terms of Service</a></span></div></footer>
+<script>document.querySelectorAll('.copyright-year').forEach(function (el) { el.textContent = new Date().getFullYear(); });</script>
+<script type="module" src="/tools/assets/part-sheet.js"></script>
+</body>
+</html>

@@ -68,6 +68,7 @@ function page({ title, description, canonical, h1, lead, crumb, body, ld, catego
   html = html.replace('<a href="/blog/" class="back-link">← Back to Blog</a>', '<a href="/tools/" class="back-link">← All tools</a>');
   html = html.replace('content="article"', 'content="website"');
   html = html.replace('<body>', '<body class="tool-page">');
+  html = html.replace('</body>', '<script type="module" src="/tools/assets/part-ui.js"></script>\n</body>');
   for (const [k, v] of Object.entries(sub)) html = html.split(k).join(v);
   html = html.replace('</style>', `${TOOL_CSS}  </style>`);
   html = html.replace(/<div class="sidebar-block">\s*<div class="sidebar-block-head">Related<\/div>[\s\S]*?<\/div>\s*<\/aside>/, `<div class="sidebar-block">
@@ -633,6 +634,7 @@ ${c.slugs.map((sl) => `<li data-tool data-text="${esc(`${TOOL_MAP[sl][0]} ${plai
   <p class="tool-status" id="tool-search-status" aria-live="polite"></p>
 </div>
 <p>Free reference tools for people who draw, buy and inspect machined parts. Each tool says where its numbers come from, a standard or plain geometry, and ships with automated tests.</p>
+<p>Working on one part? The stock weight, STL / STEP volume and cost tools remember it in your browser, so you type it once: see <a href="/part/">My part</a>.</p>
 ${sections}
 <p id="tool-empty" class="tool-status" hidden>No tool matches. Try one word, for example &ldquo;thread&rdquo;, &ldquo;weight&rdquo; or &ldquo;fit&rdquo;.</p>
 <section class="tool-cat" data-cat data-always>

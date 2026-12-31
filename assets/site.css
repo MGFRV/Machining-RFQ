@@ -237,3 +237,11 @@ ul.fit-links a { display: inline-block; padding: 10px 12px; min-height: 44px; bo
 .hard-h { font-size: 1rem; margin: 18px 0 6px; }
 .calc-table td.num { font-variant-numeric: tabular-nums; font-weight: 600; }
 .calc-table tr.is-source th, .calc-table tr.is-source td { background: #F1EFE9; }
+
+/* "My part" bar and notes */
+.part-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; background: #F1EFE9; border: 1px solid #D5D1CB; border-left: 3px solid #0A1930; padding: 8px 12px; margin: 0 0 14px; font-size: .8rem; }
+.part-bar[hidden] { display: none; }
+.part-bar-text { flex: 1 1 auto; min-width: 0; overflow-wrap: anywhere; }
+.part-bar-link { font-weight: 600; color: #0A1930; min-height: 44px; display: inline-flex; align-items: center; }
+.part-bar-clear { font: inherit; font-size: .78rem; min-height: 44px; padding: 0 12px; border: 1px solid #9E978D; background: #fff; cursor: pointer; }
+.part-note { font-size: .8rem; color: #4a453d; border-left: 3px solid #0A1930; background: #F1EFE9; padding: 8px 12px; margin: 8px 0; }
