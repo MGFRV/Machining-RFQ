@@ -74,3 +74,25 @@
     if (history.replaceState) history.replaceState(null, '', '#result');
   });
 })();
+
+/* Print: the tool page carries its address (the numbers are in it) and the date; a button for people who do not know Ctrl+P. */
+(function () {
+  var card = document.querySelector('.tool-card');
+  var host = document.querySelector('article.article-content');
+  if (!card || !host || !window.print) return;
+  var row = document.createElement('div');
+  row.className = 'calc-actions print-btn-row';
+  row.innerHTML = '<button type="button" class="print-btn">Print or save as PDF</button>';
+  card.parentNode.insertBefore(row, card.nextSibling);
+  row.firstChild.addEventListener('click', function () { window.print(); });
+  var src = null;
+  window.addEventListener('beforeprint', function () {
+    if (src) return;
+    src = document.createElement('p');
+    src.className = 'print-source';
+    var d = new Date(), pad = function (n) { return (n < 10 ? '0' : '') + n; };
+    src.textContent = 'Source: ' + location.href + ' \u00b7 precisionmachining.co \u00b7 printed ' + d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()) + '. Check the numbers against your drawing and your standard before you cut.';
+    host.appendChild(src);
+  });
+  window.addEventListener('afterprint', function () { if (src && src.parentNode) src.parentNode.removeChild(src); src = null; });
+})();

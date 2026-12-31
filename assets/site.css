@@ -256,3 +256,25 @@ ul.fit-links a { display: inline-block; padding: 10px 12px; min-height: 44px; bo
   .result-bar:focus-visible { outline: 2px solid #fff; outline-offset: -4px; }
   body.has-result-bar { padding-bottom: 60px; }
 }
+/* Printing a tool page (a chart for the wall, a result for the job folder): the tool and its tables only, one column, no menu, sidebar, FAQ or related list */
+@media print {
+  @page { margin: 14mm; }
+  body:has(.tool-card) { background: #fff !important; color: #000; }
+  body:has(.tool-card) nav, body:has(.tool-card) footer, body:has(.tool-card) .article-sidebar, body:has(.tool-card) .breadcrumb, body:has(.tool-card) .back-link,
+  body:has(.tool-card) .part-bar, body:has(.tool-card) .result-bar, body:has(.tool-card) .calc-actions, body:has(.tool-card) .print-btn, body:has(.tool-card) .article-meta-row,
+  body:has(.tool-card) details.fold, body:has(.tool-card) details.faq, body:has(.tool-card) ul.tool-related, body:has(.tool-card) .tool-related + p,
+  body:has(.tool-card) h2:has(+ details.faq), body:has(.tool-card) h2:has(+ ul.tool-related) { display: none !important; }
+  body:has(.tool-card) .article-header { padding: 0 0 8px; background: none !important; border: 0; }
+  body:has(.tool-card) .article-wrap { display: block; padding: 8px 0 0; }
+  body:has(.tool-card) .container { max-width: none; padding: 0; }
+  body:has(.tool-card) .tool-card { box-shadow: none; border: 1px solid #999; break-inside: avoid; }
+  body:has(.tool-card) .tbl-wrap { overflow: visible !important; }
+  body:has(.tool-card) table { font-size: 9.5pt; }
+  body:has(.tool-card) tr, body:has(.tool-card) img, body:has(.tool-card) svg { break-inside: avoid; }
+  body:has(.tool-card) thead { display: table-header-group; }
+  body:has(.tool-card) h1, body:has(.tool-card) h2 { break-after: avoid; }
+  body:has(.tool-card) select { appearance: none; -webkit-appearance: none; }
+  .print-source { display: block !important; margin-top: 14px; padding-top: 6px; border-top: 1px solid #999; font-size: 8.5pt; color: #333; overflow-wrap: anywhere; }
+}
+.print-source { display: none; }
+.print-btn-row { margin: 12px 0 0; }
