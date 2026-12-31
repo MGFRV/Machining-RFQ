@@ -27,7 +27,7 @@ export function renderTorque(r) {
 <tr><th scope="row">Tensile stress area A<sub>s</sub></th><td>${fmt(r.As)} mm\u00b2 = ${(r.As / MM2_PER_IN2).toFixed(4)} in\u00b2</td></tr>
 <tr><th scope="row">Preload F (${esc(src)})</th><td>${force(r.F)}</td></tr>
 <tr><th scope="row">Stress F / A<sub>s</sub></th><td>${stressText(r.stress)}${r.ratio !== null ? `, ${(r.ratio * 100).toFixed(0)} % of the strength entered` : ''}</td></tr>
-<tr><th scope="row">Tightening torque T</th><td>${both(r.T)}</td></tr>
+<tr data-headline><th scope="row">Tightening torque T</th><td>${both(r.T)}</td></tr>
 <tr><th scope="row">${r.mode === 'K' ? 'Nut factor K (entered)' : 'Equivalent nut factor K = T / (d F)'}</th><td>${r.mode === 'K' ? r.K : r.Keq.toFixed(3)}</td></tr>
 </tbody></table></div>${warn}${parts}
 <div class="tbl-wrap"><table class="calc-table"><caption>How much the nut factor matters (same preload and same torque)</caption><thead><tr><th scope="col">K</th><th scope="col">Torque for this preload</th><th scope="col">Preload at this torque</th></tr></thead><tbody>${rows}</tbody></table></div>`;

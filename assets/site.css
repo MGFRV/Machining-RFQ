@@ -245,3 +245,14 @@ ul.fit-links a { display: inline-block; padding: 10px 12px; min-height: 44px; bo
 .part-bar-link { font-weight: 600; color: #0A1930; min-height: 44px; display: inline-flex; align-items: center; }
 .part-bar-clear { font: inherit; font-size: .78rem; min-height: 44px; padding: 0 12px; border: 1px solid #9E978D; background: #fff; cursor: pointer; }
 .part-note { font-size: .8rem; color: #4a453d; border-left: 3px solid #0A1930; background: #F1EFE9; padding: 8px 12px; margin: 8px 0; }
+
+/* result bar of the calculators on a phone (assets/site.js) */
+.result-bar { display: none; }
+@media (max-width: 760px) {
+  .result-bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 52px; padding: 8px 16px calc(8px + env(safe-area-inset-bottom)); background: #0A1930; color: #fff; text-decoration: none; font-size: .88rem; box-shadow: 0 -4px 16px rgba(10,25,48,.22); }
+  .result-bar[hidden] { display: none; }
+  .result-bar-text { flex: 1 1 auto; min-width: 0; overflow: hidden; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-height: 1.3; font-weight: 600; overflow-wrap: anywhere; }
+  .result-bar-go { flex: none; font-size: .8rem; letter-spacing: .04em; text-transform: uppercase; border: 1px solid rgba(255,255,255,.55); padding: 8px 12px; }
+  .result-bar:focus-visible { outline: 2px solid #fff; outline-offset: -4px; }
+  body.has-result-bar { padding-bottom: 60px; }
+}
