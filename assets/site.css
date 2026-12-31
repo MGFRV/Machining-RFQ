@@ -278,3 +278,9 @@ ul.fit-links a { display: inline-block; padding: 10px 12px; min-height: 44px; bo
 }
 .print-source { display: none; }
 .print-btn-row { margin: 12px 0 0; }
+
+/* skip link (assets/site.js): off screen until a keyboard user reaches it */
+.skip-link { position: absolute; left: 8px; top: -80px; z-index: 100; background: #0A1930; color: #fff; padding: 12px 16px; font-size: .85rem; text-decoration: none; }
+.skip-link:focus { top: 8px; outline: 2px solid #fff; outline-offset: 2px; }
+[tabindex="-1"]:focus { outline: none; }
+@media print { .skip-link { display: none !important; } }

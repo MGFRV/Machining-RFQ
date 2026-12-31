@@ -96,3 +96,14 @@
   });
   window.addEventListener('afterprint', function () { if (src && src.parentNode) src.parentNode.removeChild(src); src = null; });
 })();
+
+/* Keyboard: a "Skip to content" link as the first thing a Tab reaches; it jumps past the menu to the calculator, or to the page title. */
+(function () {
+  var target = document.getElementById('calculator') || document.querySelector('h1');
+  if (!target || document.querySelector('.skip-link')) return;
+  if (!target.id) target.id = 'page-title';
+  target.setAttribute('tabindex', '-1');
+  var a = document.createElement('a');
+  a.className = 'skip-link'; a.href = '#' + target.id; a.textContent = 'Skip to content';
+  document.body.insertBefore(a, document.body.firstChild);
+})();

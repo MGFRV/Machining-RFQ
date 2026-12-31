@@ -28,3 +28,10 @@ test('print: only tool pages are changed (the rules are scoped to pages with a t
   assert.ok(rules.length > 5);
   assert.ok(rules.every((l) => /body:has\(\.tool-card\)|\.print-source|@page/.test(l)));
 });
+
+test('keyboard: a skip link comes first, hidden until focused, and not printed', () => {
+  assert.match(js, /skip-link/);
+  assert.match(js, /Skip to content/);
+  assert.match(css, /\.skip-link:focus \{ top: 8px;/);
+  assert.match(css, /@media print \{ \.skip-link \{ display: none !important; \} \}/);
+});
