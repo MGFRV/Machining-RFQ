@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { parseSTL, measureMesh, checkClosed, weightOf, boxMesh, toBinarySTL, TO_MM } from '../tools/assets/stl.js';
+import { parseSTL, measureMesh, checkClosed, CLOSED_CHECK_LIMIT, renderStl, weightOf, boxMesh, toBinarySTL, TO_MM } from '../tools/assets/stl.js';
 
 const near = (a, b, tol = 1e-9) => assert.ok(Math.abs(a - b) <= tol * Math.max(1, Math.abs(b)), `${a} vs ${b}`);
 
@@ -114,4 +114,15 @@ test('weight: 10 cm3 of steel 7.85 g/cm3 is 78.5 g', () => {
 test('garbage input is refused', () => {
   assert.throws(() => parseSTL(new TextEncoder().encode('hello world, this is not an stl file')), /not a binary or ASCII STL/);
   assert.throws(() => parseSTL(new Uint8Array(4)), /too small/);
+});
+
+test('watertight check is skipped above the triangle limit and the page says so', () => {
+  const big = new Float64Array((CLOSED_CHECK_LIMIT + 1) * 9);
+  const c = checkClosed(big);
+  assert.equal(c.skipped, true);
+  assert.equal(checkClosed(boxMesh(5, 5, 5)).skipped, false);
+  const m = measureMesh(boxMesh(10, 10, 10));
+  const html = renderStl({ ...m, triangles: 12, closed: { open: 0, nonManifold: 0, skipped: true } }, 7.85, 'Steel');
+  assert.match(html, /too many triangles for the watertight check/);
+  assert.doesNotMatch(renderStl({ ...m, triangles: 12, closed: { open: 0, nonManifold: 0, skipped: false } }, 7.85, 'Steel'), /watertight check/);
 });

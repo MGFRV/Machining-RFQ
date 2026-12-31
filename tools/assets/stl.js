@@ -85,7 +85,8 @@ export function measureMesh(tris, scale = 1) {
  * Vertices are matched by their exact stored coordinates (CAD exporters write shared vertices identically).
  * @returns {{open: number, nonManifold: number, skipped: boolean}}
  */
-export function checkClosed(tris, limit = 1_500_000) {
+export const CLOSED_CHECK_LIMIT = 400_000; // triangles; the check keeps a table of every edge (about 3 s and 200 MB at this size, and a crash near 1.5 million on a small device)
+export function checkClosed(tris, limit = CLOSED_CHECK_LIMIT) {
   const n = tris.length / 9;
   if (n > limit) return { open: 0, nonManifold: 0, skipped: true };
   const ids = new Map();
@@ -160,6 +161,7 @@ export function renderStl(r, density, matName) {
   if (r.closed && !r.closed.skipped && (r.closed.open || r.closed.nonManifold)) {
     warn.push(`The mesh is not watertight (${r.closed.open} open edges${r.closed.nonManifold ? `, ${r.closed.nonManifold} shared by more than two faces` : ''}). The volume below is only an estimate; repair the model or export it again from CAD.`);
   }
+  if (r.closed && r.closed.skipped) warn.push('The model has too many triangles for the watertight check, so it was skipped. The volume, weight and size are calculated as usual; a model with holes in its surface would give a wrong volume.');
   if (r.inverted) warn.push('The triangle winding points inwards. The volume is shown as a positive number; the model is probably fine for machining but check the export.');
   return `${warn.map((t) => `<p class="calc-warn">${t}</p>`).join('')}
 <table class="calc-table"><tbody>
