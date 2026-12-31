@@ -1,4 +1,5 @@
 import { parseSTL, measureMesh, checkClosed, weightOf, renderStl, TO_MM, fmtNum } from './stl.js';
+import { readStep, loadOcct } from './step.js';
 import { rfqHref } from './calc-ui.js';
 import { MATERIALS } from './stock.js';
 
@@ -12,11 +13,12 @@ function show() {
   const res = $('result');
   if (!mesh) return;
   const [id, name, density] = MATS.find((m) => m[0] === $('material').value) || MATS[0];
-  const scale = TO_MM[$('unit').value] || 1;
+  const isStep = mesh.format === 'STEP';
+  const scale = isStep ? 1 : (TO_MM[$('unit').value] || 1); // a STEP file states its units; the reader returns millimetres
   const m = measureMesh(mesh.tris, scale);
   m.closed = mesh.closed;
   last = { m, name, density };
-  res.innerHTML = `<p class="calc-note">File: ${mesh.name.replace(/[<>&"]/g, '')} (${mesh.format} STL), interpreted in ${$('unit').value}.</p>${renderStl(m, density, name)}`;
+  res.innerHTML = `<p class="calc-note">File: ${mesh.name.replace(/[<>&"]/g, '')} (${isStep ? `STEP, ${mesh.bodies} ${mesh.bodies === 1 ? 'body' : 'bodies'}, units read from the file` : `${mesh.format} STL, interpreted in ${$('unit').value}`}).</p>${renderStl(m, density, name)}`;
   const w = weightOf(m.volume, density);
   const rfq = $('rfq-link'), cost = $('cost-link');
   rfq.href = rfqHref(`RFQ — ${name} part`, ['Part description:', `Material: ${name}`, `Volume ${fmtNum(m.volume / 1000, 3)} cm³, weight ${fmtNum(w.kg, 4)} kg, bounding box ${m.size.map((v) => fmtNum(v, 1)).join(' × ')} mm (precisionmachining.co STL tool; the file itself was not uploaded)`, 'Quantity:']);
@@ -25,15 +27,27 @@ function show() {
   cost.hidden = false;
 }
 
+const isStepName = (name) => /\.(stp|step)$/i.test(name);
+
 async function load(file) {
   const res = $('result');
   if (!file) return;
   if (file.size > 400 * 1024 * 1024) { res.innerHTML = '<p class="calc-error" role="alert">The file is larger than 400 MB. Export a coarser mesh.</p>'; return; }
-  res.innerHTML = '<p class="calc-note">Reading the file in your browser…</p>';
+  const stepFile = isStepName(file.name);
+  res.innerHTML = stepFile ? '<p class="calc-note">Loading the STEP reader (7.6 MB, only the first time) and reading the file in your browser…</p>' : '<p class="calc-note">Reading the file in your browser…</p>';
+  $('unit-field') && ($('unit-field').hidden = stepFile);
   try {
     const buf = await file.arrayBuffer();
-    const { tris, format } = parseSTL(buf);
-    mesh = { tris, format, name: file.name, closed: checkClosed(tris) };
+    if (stepFile) {
+      const occt = await loadOcct();
+      res.innerHTML = '<p class="calc-note">Building the solid and measuring it…</p>';
+      await new Promise((r) => setTimeout(r, 30)); // let the message paint before the heavy work
+      const { tris, bodies } = readStep(occt, new Uint8Array(buf));
+      mesh = { tris, format: 'STEP', bodies, name: file.name, closed: checkClosed(tris) };
+    } else {
+      const { tris, format } = parseSTL(buf);
+      mesh = { tris, format, name: file.name, closed: checkClosed(tris) };
+    }
     show();
   } catch (e) {
     mesh = null;
